@@ -2,6 +2,7 @@
 export { Button, getButtonClassName } from "./Button";
 export { Card } from "./Card";
 export { CommonImage } from "./CommonImage";
+export { ImageSlider, type SliderImage } from "./ImageSlider";
 export { SectionTitle } from "./SectionTitle";
 export { Tag } from "./Tag";
 export { ImagePlaceholder } from "./ImagePlaceholder";

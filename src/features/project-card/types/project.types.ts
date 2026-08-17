@@ -11,6 +11,8 @@ export interface Project {
   tags: string[];
   thumbnail?: string;
   gif?: string;
+  /** 상세 페이지 갤러리에 추가로 노출할 이미지 (thumbnail·gif 다음 순서) */
+  images?: string[];
   size?: "sm" | "md";
   links?: {
     demo?: string;

@@ -4,7 +4,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { type Project } from "@/features/project-card";
 import { type MdxPost } from "@/shared/lib/mdx";
-import { CommonImage, Tag } from "@/shared/ui";
+import { CommonImage, ImageSlider, Tag, type SliderImage } from "@/shared/ui";
 import { mdxComponents } from "@/shared/ui/mdx-components";
 
 // rehype-pretty-code 이전에 실행:
@@ -53,22 +53,50 @@ interface ProjectDetailPageProps {
   post: MdxPost | null;
 }
 
+// thumbnail → gif → images 순서로 갤러리 구성 (중복 src 제거)
+function buildGallery(project: Project): SliderImage[] {
+  const candidates: SliderImage[] = [
+    ...(project.thumbnail
+      ? [{ src: project.thumbnail, alt: project.title }]
+      : []),
+    ...(project.gif ? [{ src: project.gif, alt: `${project.title} 데모` }] : []),
+    ...(project.images ?? []).map((src, i) => ({
+      src,
+      alt: `${project.title} 스크린샷 ${i + 1}`,
+    })),
+  ];
+
+  const seen = new Set<string>();
+  return candidates.filter((image) => {
+    if (seen.has(image.src)) return false;
+    seen.add(image.src);
+    return true;
+  });
+}
+
 export default function ProjectDetailPage({
   project,
   post,
 }: ProjectDetailPageProps) {
+  const gallery = buildGallery(project);
+
   return (
     <main className="min-h-screen pt-28 pb-24">
       <article className="container mx-auto px-6">
-        {/* Hero image */}
-        {project.thumbnail && (
-          <div className="mb-10 overflow-hidden rounded-xl shadow-lg">
-            <CommonImage
-              src={project.thumbnail}
-              alt={project.title}
-              className="h-auto w-full object-cover"
-            />
-          </div>
+        {/* Hero: 2장 이상이면 슬라이더, 1장이면 단일 이미지 */}
+        {gallery.length > 1 ? (
+          <ImageSlider images={gallery} className="mb-10" />
+        ) : (
+          gallery.length === 1 && (
+            <div className="bg-surface mb-10 flex justify-center overflow-hidden rounded-xl p-2 shadow-lg">
+              <CommonImage
+                src={gallery[0].src}
+                alt={gallery[0].alt}
+                loading="eager"
+                className="max-h-[clamp(16rem,55vh,32rem)] w-auto max-w-full rounded-lg object-contain"
+              />
+            </div>
+          )
         )}
 
         {/* Header */}

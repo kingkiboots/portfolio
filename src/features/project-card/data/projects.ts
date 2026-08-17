@@ -13,6 +13,7 @@ export const projects: Project[] = [
     role: "풀스택 개발",
     thumbnail: "/resources/img/projects/worth-it-auction/onboarding-1.webp",
     gif: "/resources/img/projects/worth-it-auction/onboarding-2.gif",
+    images: ["/resources/img/projects/worth-it-auction/onboarding-3.webp"],
     size: "sm",
     tags: [
       "Next.JS",
