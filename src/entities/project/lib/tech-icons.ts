@@ -1,5 +1,5 @@
 import { type IconType } from "react-icons";
-import { SiRecoil, SiReactquery, SiSocket, SiSpringboot } from "react-icons/si";
+import { SiReactquery, SiRecoil, SiSocket, SiSpringboot } from "react-icons/si";
 
 const DEVICON_BASE =
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
@@ -63,6 +63,11 @@ export const techMap: Record<string, TechEntry> = {
     type: "img",
     url: `${DEVICON_BASE}/storybook/storybook-original.svg`,
   },
+  "Next.JS": {
+    type: "img",
+    url: `${DEVICON_BASE}/nextjs/nextjs-plain.svg`,
+    hoverUrl: `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
+  },
   Docker: { type: "img", url: `${DEVICON_BASE}/docker/docker-plain.svg` },
   Django: { type: "img", url: `${DEVICON_BASE}/django/django-plain.svg` },
   Git: { type: "img", url: `${DEVICON_BASE}/git/git-original.svg` },
@@ -120,6 +125,11 @@ export const techMap: Record<string, TechEntry> = {
   Puppeteer: {
     type: "img",
     url: `${DEVICON_BASE}/puppeteer/puppeteer-original.svg`,
+  },
+  Supabase: {
+    type: "img",
+    url: `${DEVICON_BASE}/supabase/supabase-plain.svg`,
+    hoverUrl: `${DEVICON_BASE}/supabase/supabase-original.svg`,
   },
   Vitest: { type: "img", url: `${DEVICON_BASE}/vitest/vitest-original.svg` },
   Turborepo: { type: "img", url: `${DEVICON_BASE}/turbo/turbo-original.svg` },

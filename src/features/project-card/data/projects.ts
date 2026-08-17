@@ -2,6 +2,33 @@ import { type Project } from "../types/project.types";
 
 export const projects: Project[] = [
   {
+    slug: "worth-it-auction",
+    category: "personal",
+    title: "실시간 경매 시스템",
+    description:
+      "오프라인 행사 참가자들을 위한 실시간 가치 경매 웹 애플리케이션 및 현황판 대시보드",
+    detail:
+      "현장에서 진행되는 특별한 오프라인 경매를 위한 실시간 모바일 웹 경매 플랫폼입니다. 참여자들이 자신의 스마트폰을 이용해 실시간으로 랭킹을 확인하고, 입찰 경쟁을 벌이며, 낙찰의 순간을 경험할 수 있도록 빠르고 직관적인 UX를 제공합니다.",
+    period: "2026.07 - 2026.08",
+    role: "풀스택 개발",
+    thumbnail: "/resources/img/projects/worth-it-auction/onboarding-1.webp",
+    gif: "/resources/img/projects/worth-it-auction/onboarding-2.gif",
+    size: "sm",
+    tags: [
+      "Next.JS",
+      "Typescript",
+      "Supabase",
+      "React",
+      "Tailwind CSS",
+      "GSAP",
+      "FSD",
+    ],
+    links: {
+      website: "https://worth-it-auction.vercel.app/",
+      github: "https://github.com/kingkiboots/worth-it-auction",
+    },
+  },
+  {
     slug: "kbank-admin-portal",
     category: "work",
     title: "케이뱅크 서비스 관리자포털 구축",
@@ -127,7 +154,7 @@ export const projects: Project[] = [
     role: "프론트엔드 개발",
     thumbnail:
       "https://front.happypointcard.com/ha/resources/api/images_renewal/event/event-share-default.png",
-    size: "sm",
+    size: "md",
     tags: [
       "React",
       "Javascript",

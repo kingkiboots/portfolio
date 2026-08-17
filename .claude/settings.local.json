@@ -12,7 +12,14 @@
       "Bash(find .:*)",
       "Bash(ls:*)",
       "Bash(grep:*)",
-      "Bash(pnpm tsc *)"
+      "Bash(pnpm tsc *)",
+      "Bash(git -C /Users/tuffhr7/Desktop/codingGillie/nextjs/workspace/nextjs-portfolio add src/shared/ui/mdx-components/Caption.tsx src/shared/ui/mdx-components/ArchitectureImage.tsx src/shared/ui/mdx-components/MermaidDiagram.tsx src/shared/ui/mdx-components/index.tsx app/globals.css)",
+      "Bash(git -C /Users/tuffhr7/Desktop/codingGillie/nextjs/workspace/nextjs-portfolio commit -m ' *)",
+      "Bash(git -C /Users/tuffhr7/Desktop/codingGillie/nextjs/workspace/nextjs-portfolio add src/widgets/header/ui/ProjectDetailHeader.tsx src/widgets/project-detail-nav-bar/ui/ProjectDetailNavBar.tsx)",
+      "Bash(node -p \"require\\('mermaid/package.json'\\).version\")",
+      "Bash(grep -iE \"^jsdom$|puppeteer|playwright\")",
+      "Bash(grep -v '^\\\\s*[0-9]*:```$')",
+      "Bash(pnpm build *)"
     ]
   }
 }
