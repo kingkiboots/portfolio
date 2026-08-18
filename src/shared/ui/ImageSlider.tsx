@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { CommonImage } from "./CommonImage";
 
@@ -81,6 +81,20 @@ export function ImageSlider({ images, className = "" }: ImageSliderProps) {
     }
   };
 
+  const handlePrevClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    e.nativeEvent.stopImmediatePropagation();
+    goTo(index - 1);
+  };
+
+  const handleNextClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    e.nativeEvent.stopImmediatePropagation();
+    goTo(index + 1);
+  };
+
   return (
     <div
       className={`group relative ${className}`}
@@ -121,7 +135,7 @@ export function ImageSlider({ images, className = "" }: ImageSliderProps) {
       {/* Prev / Next */}
       <button
         type="button"
-        onClick={() => goTo(index - 1)}
+        onClick={handlePrevClick}
         aria-label="이전 이미지"
         className="bg-surface/80 text-foreground border-border duration-fast hover:bg-surface absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border opacity-0 shadow-md backdrop-blur transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-md:opacity-100"
       >
@@ -142,7 +156,7 @@ export function ImageSlider({ images, className = "" }: ImageSliderProps) {
       </button>
       <button
         type="button"
-        onClick={() => goTo(index + 1)}
+        onClick={handleNextClick}
         aria-label="다음 이미지"
         className="bg-surface/80 text-foreground border-border duration-fast hover:bg-surface absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border opacity-0 shadow-md backdrop-blur transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 max-md:opacity-100"
       >
