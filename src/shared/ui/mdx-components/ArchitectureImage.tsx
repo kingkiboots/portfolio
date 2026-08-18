@@ -21,7 +21,10 @@ export function ArchitectureImage({
         <CommonImage
           src={src}
           alt={alt || caption || "Architecture diagram"}
-          className={isFullWidth ? "w-full" : ""}
+          // max-h로 높이를 제한하되 object-contain으로 원본 비율 유지 (세로로 긴 다이어그램 대응)
+          className={`max-h-[clamp(14rem,50vh,28rem)] object-contain ${
+            isFullWidth ? "w-full" : "w-auto max-w-full"
+          }`}
           aspectRatio={isFullWidth ? "wide" : "square"}
         />
       </div>
