@@ -6,16 +6,18 @@ type MDXComponents = NonNullable<MDXRemoteProps["components"]>;
 
 import { HighlightBox } from "./HighlightBox";
 import { ArchitectureImage } from "./ArchitectureImage";
+import { ImageGroup } from "./ImageGroup";
 import { ResultCard } from "./ResultCard";
 import { MermaidDiagram } from "./MermaidDiagram";
 import { Caption } from "./Caption";
 
-export { HighlightBox, ArchitectureImage, ResultCard, Caption };
+export { HighlightBox, ArchitectureImage, ImageGroup, ResultCard, Caption };
 
 export const mdxComponents: MDXComponents = {
   // Custom components
   HighlightBox,
   ArchitectureImage,
+  ImageGroup,
   ResultCard,
 
   // img override: basePath prefix + error fallback
