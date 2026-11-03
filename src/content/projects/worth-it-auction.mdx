@@ -184,6 +184,56 @@ sequenceDiagram
 
 #### 해결 방법:
 - 프론트엔드의 단순 검증에 의존하지 않고, 백엔드(Supabase/PostgreSQL) 단에 RPC(Remote Procedure Call)와 데이터베이스 락(Row-level Lock)을 결합한 place_bid 트랜잭션 함수를 직접 설계했습니다.
+``` sql
+CREATE OR REPLACE FUNCTION public.place_bid(
+p_item_id bigint,
+p_bid_amount bigint
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+v_user_id uuid;
+v_start_time timestamptz;
+v_end_time timestamptz;
+v_current_price bigint;
+v_user_credit bigint;
+v_old_winner_id uuid;
+
+BEGIN
+
+-- 1. [트랜잭션 락] FOR UPDATE로 배타적 락(Lock) 획득
+-- 이 행을 읽는 순간 타 유저의 동시 입찰 트랜잭션은 대기 상태에 빠집니다.
+SELECT current_price, winner_id INTO v_current_price, v_old_winner_id
+FROM public.auction_items
+WHERE id = p_item_id
+FOR UPDATE;
+
+-- 2. [최고가 방어] 누군가 0.1초 차이로 먼저 락을 풀고 가격을 올렸다면, v_current_price가 높아져 있으므로 여기서 튕겨냅니다.
+IF p_bid_amount <= v_current_price THEN
+RETURN jsonb_build_object(
+'success', false,
+'message', '입찰 실패! 누군가 먼저 높은 가격에 입찰했습니다. 최소 ' || (v_current_price + 10000)::text || '원 이상으로 다시 시도해 주세요.'
+);
+END IF;
+
+-- 3. [잔액 락] 유저의 잔액 정보도 Lock을 걸어 안전하게 조회합니다.
+SELECT credit INTO v_user_credit FROM public.users WHERE id = v_user_id FOR UPDATE;
+
+-- 4. [원자적 업데이트] 이전 낙찰자 환불, 최고가 갱신, 새 낙찰자 크레딧 차감을 하나의 트랜잭션으로 처리
+IF v_old_winner_id IS NOT NULL THEN
+  UPDATE public.users SET credit = credit + v_current_price WHERE id = v_old_winner_id;
+END IF;
+
+UPDATE public.auction_items SET current_price = p_bid_amount, winner_id = v_user_id ...;
+UPDATE public.users SET credit = credit - p_bid_amount WHERE id = v_user_id;
+INSERT INTO public.bids (item_id, user_id, bid_amount)
+VALUES (p_item_id, auth.uid(), p_bid_amount);
+
+END;
+$$;
+```
 - 입찰 요청이 들어오면 해당 아이템 row에 Lock을 걸어 동시 접근을 제어하고, '최소 입찰가 충족', '1만 원 단위', '잔여 크레딧'을 DB 단에서 완벽하게 검증한 뒤에만 데이터를 Insert 하도록 로직을 일원화했습니다.
 
 #### 결과:
@@ -224,7 +274,7 @@ sequenceDiagram
 단발성 오프라인 행사의 특성상 별도의 웹 애널리틱스 없이 가볍게 프론트엔드를 배포하였으며, 트래픽 및 성과 지표는 행사 규모와 백엔드(Supabase) 로깅 시스템을 기준으로 추산했습니다. 트래픽이 몰리는 상황에서도 무결성을 완벽하게 유지하며 서비스를 성공적으로 마무리했습니다.
 
 - 오프라인 트래픽 처리 지표
-  - 참가자(소셜 로그인 인증 완료) 규모: 약 [000]명
+  - 참가자(소셜 로그인 인증 완료) 규모: 약 [150]명
   - 최대 동시 접속(Peak) 추산: 동시 접속 [00]명 / 초당 API 요청 [00]회
 
 - 시스템 무결성 및 안정성 지표

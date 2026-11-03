@@ -101,6 +101,30 @@ flowchart TD
 - 열린 탭의 컴포넌트는 모두 마운트된 상태를 유지하며, 단지 `display: none;` 속성으로 설정되도록 했습니다. 이 방식 덕분에 탭을 전환해도 비활성탭의 언마운트가 일어나지 않아 폼 입력값, 그리드 스크롤 위치, 조회 조건 등 사용하던 상태가 그대로 남아있게 되었습니다.
 - 전체 탭을 계속 마운트하는 데 따른 메모리 부담은 최대 탭 수를 20개로 제한하여 충분히 관리하도록 했습니다.
 
+#### 메뉴-컴포넌트 매핑 (MdiUtil)
+- MdiProvider가 알고 있는 것은 열린 탭 목록(`menuId`)뿐이라, `menuId`로 실제 화면 컴포넌트를 찾아올 수단이 필요했습니다. react-router의 `<Route element>`는 라우터 내부에서만 소비되는 정보여서 외부에서 꺼내 쓸 수 없었기 때문에, `MdiUtil.getElement(menuId)`라는 매핑 함수를 따로 두고 `menuId` → 컴포넌트를 반환하게 했습니다.
+
+```jsx caption="MdiUtil.jsx - menuId로 화면 컴포넌트를 반환하는 매핑 함수"
+const KioskMgmtLayout = import('view/layout/kiosk/kioskMgmt/KioskMgmtLayout');
+
+const getElement = (menuId) => {
+  switch (menuId) {
+    // 2d / 키오스크 / 키오스크 목록 / 홍길동
+    case 'KioskMgmt':
+      return <KioskMgmtLayout />;
+    // ...
+    default:
+      return <ErrorLayout />;
+  }
+};
+```
+
+- 이 구조의 비용은 <strong className="text-semibold text-warning">화면을 하나 추가할 때 Router와 MdiUtil 두 곳에 모두 등록해야 한다는 점</strong>입니다. 한쪽만 등록하면 증상이 갈립니다.
+    - Router에만 등록: URL 직접 진입은 되지만, 탭으로 열었을 때 `getElement`가 `default`로 빠져 ErrorLayout이 렌더링됩니다.
+    - MdiUtil에만 등록: 탭 전환은 동작하지만, 해당 URL로 직접 진입하거나 새로고침하면 `<Route path="*">`에 걸려 에러 페이지로 이동합니다.
+- 그럼에도 이 방식을 택한 이유는, 이미 완성된 동료들의 화면 코드와 기존 Router 구조를 건드리지 않는 것이 최우선 제약이었기 때문입니다. 기존 라우팅은 그대로 두고 매핑 레이어만 새로 얹는 편이 마이그레이션 비용이 가장 적었습니다. 등록 누락은 화면 추가 체크리스트와 `{깊이} / {프로그램명} / {메뉴명} / {작성자}` 주석 규칙으로 팀 내에서 관리했습니다.
+- 다시 설계한다면 메뉴 정의(`menuId`, `url`, `component`)를 한 곳의 레지스트리로 모으고, 거기서 `<Route>` 목록과 MdiUtil 매핑을 함께 생성해 단일 소스로 관리했을 것입니다.
+
 #### 탭과 라우터의 동기화 (useThreadView)
 - 열린 탭 목록은 Recoil의 전역 상태인 `threadViewListState`로 관리하게 했습니다. 이 덕분에 탭바(MdiLayout)와 렌더러(MdiProvider) 모두 동일한 상태를 구독하며 각 컴포넌트가 항상 일관된 정보를 바탕으로 동작하게 했습니다.
 - 탭을 추가하거나 전환, 혹은 닫을 때마다 `navigate(url, { replace: true })`를 사용해 라우터 상태와 실시간으로 동기화 되도록 했습니다. 
