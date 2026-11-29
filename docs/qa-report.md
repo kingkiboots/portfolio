@@ -862,3 +862,156 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 두 개인 프로젝트의 개발 기간과 동시 접속 규모는 미확인이다. 프로젝트별 약 150~200명은 사용자 진술에 따른 실제 행사 이용자 수다.
 
 검증 결과 — `pnpm build` 통과(정적 페이지 12개 생성, 기존 ESLint 경고 있음), `npx tsc --noEmit` 통과.
+
+## 2026-11-30 최종 QA (pipeline/20261129-1812 @ f25e36137c81760061180ffb249ace4f57e161d1)
+
+`pipeline/20261129-1812` HEAD `f25e361` (`pipeline: 3 content (보완 대조)`, 2026-11-30 07:54:15 Asia/Seoul) 기준. 코드는 수정하지 않음. 3단계 보완 대조(0913616 기준, 수정은 f25e361에 반영) 뒤에 이 섹션을 추가한다.
+
+### 환경
+
+| 항목 | 값 |
+| --- | --- |
+| 점검 시각 | 2026-11-30 08:02–08:06 (Asia/Seoul, UTC+9) |
+| 커밋 | `f25e36137c81760061180ffb249ace4f57e161d1` |
+| 브랜치 | `pipeline/20261129-1812` (작업 트리 깨끗함을 확인 후 시작) |
+| Node | v24.22.1 |
+| pnpm | 10.34.6 |
+| Next.js | 15.5.2 (`output: "export"`, `trailingSlash: true`) |
+| 빌드 플래그 | `GITHUB_ACTIONS=true` (`basePath`·`assetPrefix` = `/portfolio`) |
+| 정적 서빙 | `/workspace/portfolio/out`을 `/tmp/portfolio-serve/portfolio`로 복사 후 `python3 -m http.server 8080 --bind 127.0.0.1`. 기준 URL `http://127.0.0.1:8080/portfolio/` |
+| 브라우저 | Playwright 1.65.1 + Chromium. 뷰포트 모바일 390×844, 데스크톱 1440×900 |
+| 스크린샷 | `/workspace/portfolio-qa/final-2026-11-30/` (저장소 밖) |
+
+### 빌드 / 타입 / lint
+
+- `pnpm exec tsc --noEmit`: 성공 (exit 0, 출력 없음).
+- `pnpm lint` (`eslint src/`): 성공 (exit 0). 에러 0, 경고 6 — 기준선과 동일 (`@next/next/no-img-element`: `ProjectTechStack.tsx:47`, `ProjectThumbnail.tsx:45,54,65,82`, `CommonImage.tsx:44`).
+- `GITHUB_ACTIONS=true pnpm build`: 성공 (exit 0). 컴파일·정적 페이지 12/12·export 완료.
+- 빌드 중 추가 경고: ESLint 설정에서 Next.js plugin 미감지. `no-img-element` 6건은 lint와 동일.
+- 생성된 라우트: `/`, `/_not-found`, `/projects/[slug]` 7개 (`woori-samsung-wallet-money`, `kbank-admin-portal`, `lotte-hotel-renewal`, `e4net-homepage-renewal`, `sectanine-pay2`, `worth-it-auction`, `glimpse-of-epiphany`).
+- 정적 서빙은 python http.server로 성공.
+
+### 페이지별 결과
+
+방문: `out` HTML 10개(홈, `404.html`, `404/`, 프로젝트 7). 크롤링으로 추가된 미방문 내부 페이지는 없음. 모든 방문 페이지 HTTP 200. 콘솔 에러·경고 0, `pageerror` 0, 실패 네트워크(4xx/5xx·requestfailed) 0. 문서 가로 스크롤 없음. 미클립 뷰포트 오버플로 0.
+
+내부 링크 경로 10개는 모두 HTTP 200. 인페이지 해시 중 1건 대상 없음(아래 신규 이슈). 홈 섹션 앵커 `#summary` `#projects` `#skills` `#timeline` `#contact` 및 `#main-content`는 존재.
+
+| 페이지 | 콘솔 에러 | 깨진 내부 링크 | 모바일 레이아웃 (390×844) | 데스크톱 레이아웃 (1440×900) |
+| --- | --- | --- | --- | --- |
+| `/portfolio/` | 없음 | 없음. 섹션 앵커·`#main-content` 존재 | 문서 가로 스크롤 없음. 스킵 링크 대상 있음 | 동일 |
+| `/portfolio/404.html`, `/portfolio/404/` | 없음 | 없음. `#main-content` 존재 | 문서 가로 스크롤 없음. 커스텀 404 UI | 동일. title 1개: `페이지를 찾을 수 없습니다 \| 김기현 포트폴리오` |
+| `/portfolio/projects/woori-samsung-wallet-money/` | 없음 | 경로 404 없음. `#main-content` 존재 | 가로 스크롤 없음 | 동일 |
+| `/portfolio/projects/kbank-admin-portal/` | 없음 | 경로 404 없음. 본문 TOC 해시 4건 모두 대상 존재 | 가로 스크롤 없음 | 동일 |
+| `/portfolio/projects/lotte-hotel-renewal/` | 없음 | 목차 「수행 업무」 해시 `#-수행-업무`의 대상 없음(실제 heading id는 `수행-업무`). 나머지 TOC 5건은 존재 | 가로 스크롤 없음 | 동일 |
+| `/portfolio/projects/e4net-homepage-renewal/` | 없음 | 경로 404 없음. `#main-content` 존재 | 가로 스크롤 없음 | 동일 |
+| `/portfolio/projects/sectanine-pay2/` | 없음 | 경로 404 없음. `#main-content` 존재 | 가로 스크롤 없음 | 동일 |
+| `/portfolio/projects/worth-it-auction/` | 없음 | 경로 404 없음. `#main-content` 존재 | 가로 스크롤 없음 | 동일 |
+| `/portfolio/projects/glimpse-of-epiphany/` | 없음 | 경로 404 없음. `#main-content` 존재 | 가로 스크롤 없음 | 동일 |
+
+### 추가 점검: 앵커 이동, 헤더 가림, sticky 내비
+
+**메인 헤더 앵커 (홈, 390·1440)**  
+`getAssetPath`가 붙은 헤더 링크 클릭 후 URL은 `http://127.0.0.1:8080/portfolio/#summary|projects|skills|timeline|contact`. 각 섹션 제목(`핵심 성과` / `프로젝트` / `기술` / `타임라인` / `연락`)의 top과 고정 헤더 bottom을 비교했을 때 `covered=false`. 헤더가 보일 때 간격은 107–163px(모바일), 111–154px(데스크톱). `html`에 `scroll-padding-top: 5rem`이 있음. 데스크톱에서 기술·타임라인·연락은 `lg` 3열 그리라 같은 세로 위치(scrollY=2013)로 이동한다.
+
+**프로젝트 상세 → 메인**  
+프로젝트 상세 헤더(`ProjectDetailHeader`)에는 메인의 다섯 앵커(요약/프로젝트/기술/타임라인/연락)가 없다. 있는 링크는 모바일 `프로젝트 목록으로`(`href="/portfolio/#projects"`)와 데스크톱 로고 `홈으로 이동`(`href="/portfolio/"`)뿐이다.  
+- 모바일 390: `프로젝트 목록으로` 클릭 → `http://127.0.0.1:8080/portfolio/#projects`, `basePath` 포함, 「프로젝트」 제목 top=176 / 헤더 bottom=65, `covered=false`.  
+- 데스크톱 1440: 로고 클릭 → `http://127.0.0.1:8080/portfolio/`, `basePath` 포함. (모바일의 목록 링크는 `md:hidden`, 데스크톱 로고는 `hidden md:block`이라 반대 뷰포트에서는 비가시.)
+
+**ProjectDetailNavBar (kbank·glimpse, 390·1440)**  
+`position: sticky; bottom: 0`. 노출 규칙: 문서 최상단 숨김, 스크롤 다운 숨김, 스크롤 업 노출, 문서 끝 노출.  
+- 스크롤 0: `translate-y-full`로 숨김, 본문 가림 0.  
+- 스크롤 업(중간): 뷰포트 하단에 노출. 그 순간의 본문과 부분 겹침이 관측됨(예: kbank 모바일 다이어그램 하단 「업무 앱」「공유 패키지」 14px, glimpse 모바일 문장 15px·데스크톱 「약 150~200명」 22px). sticky 하단 바의 일반적인 중간 스크롤 오버레이.  
+- 문서 끝: 내비바가 문서 흐름 자리를 차지. kbank 데스크톱·모바일에서 마지막 본문 bottom이 내비바 top보다 64px 위, 가림 0. 증거: `nav-trueend-kbank-admin-portal-desktop.png`.
+
+### 외부 링크
+
+고유 URL 10개. `mailto:`는 HTTP 검사 대상 아님.
+
+| URL | 결과 |
+| --- | --- |
+| https://drive.google.com/file/d/1bpI9RlMSOhka54v4RBOxdbMBr_7dgzRm/view?usp=drive_link | 200 |
+| https://github.com/kingkiboots | 200 |
+| https://www.linkedin.com/in/kihyeon-kim-4b175b200/ | 확인 불가. 자동화·Chromium 모두 HTTP 999, title 빈 문자열 |
+| https://wheatbeingdeep-codinggiliee.tistory.com/ | 200 |
+| https://www.lottehotel.com/ | 200 |
+| https://www.e4net.net/ | 자동화 403(확인 불가). Chromium 재요청 200, 제목 `E4NET에 오신걸 환영합니다.` |
+| https://napi.happypointcard.com/page/gate/happypay-money.spc?returl=%252Fgateway.html%253Fview%253Dmain.html | 200 |
+| https://worth-it-auction.vercel.app/ | 200 |
+| https://github.com/kingkiboots/worth-it-auction | 200 |
+| https://github.com/kingkiboots/glimpse-of-epiphany | 200 |
+
+확인된 깨진 외부 링크는 없음.
+
+### 기준선 대비 변화
+
+- 정적 페이지 17→12. 게시 프로젝트 12→7. 기준선에 있던 `admin-typescript-migration`, `e4-edu-aos/ios/web`, `game-matching-site`, `ho-eat`, `mr-dog-ms-cat`는 `out`에 없고 해당 URL은 로컬 정적 서버에서 404. 렌더된 홈 HTML에도 해당 슬러그·제목이 없음.
+- 메인이 원페이지로 바뀜(히어로, `#summary`, `#projects`, `#skills`, `#timeline`, `#contact`). 헤더는 앵커 내비.
+- 404는 기본 Next.js 페이지 대신 `app/not-found.tsx` 커스텀 UI.
+- 하단 내비바는 `fixed`에서 `sticky` + 스크롤 위치별 표시/숨김으로 바뀜. 상세 `<main>`은 `pt-28 pb-16`.
+- lint 경고 6건은 기준선과 동일.
+
+### 기준선 이슈 재검증
+
+1. **스킵 링크 대상 `#main-content`**: **해결**. 홈·프로젝트 상세 7개·404(`app/not-found.tsx`) 모두 `document.getElementById('main-content')`가 존재하고, `SkipLink`의 `href="#main-content"`가 있음.
+2. **하단 고정 내비바가 첫 뷰포트 본문을 가림**: **해결(첫 화면·문서 끝)**. 스크롤 0에서 내비바는 숨김. 문서 끝에서는 sticky가 자기 높이를 차지해 마지막 본문(예: kbank 「교육 전후 소요 시간: [ ]」)이 내비바 위에 보인다. 스크롤 업 중의 하단 노출 겹침은 위 「추가 점검」에 기록.
+3. **404 title 중복**: **해결**. `out/404.html`의 `<title>`은 1개, 값은 `페이지를 찾을 수 없습니다 | 김기현 포트폴리오`. Playwright `document.title`도 동일.
+
+### 콘텐츠 재대조
+
+대상: `git` 상 사이트에 보이는 텍스트(특히 851ec43 이후 원페이지 + f25e361 보완). 렌더된 HTML(`out/*/index.html`에서 스크립트 제거 후 추출)과 `docs/experience-master.md`, 3단계 보완 대조의 남은 [ ] / 보류를 기준으로 확인. `src/widgets/home/model/project-highlights.ts`와 메인 신규 텍스트(summary/skills/timeline/contact, 히어로)를 포함.
+
+**보완 대조에서 고친 문구 (f25e361) — 렌더된 홈에 반영됨**
+
+- 케이뱅크 불릿: `Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합` (구 문구 「Turborepo·Module Federation으로 … 런타임에 통합」은 렌더된 페이지에 없음).
+- Pay2.0 조직 표기는 `[ ]`, 기간은 `기간 [ ]`.
+- 핵심 성과 라벨: `개인 프로젝트별 실제 행사 이용자`.
+- 타임라인 부가 문장: `기간이 확인된 프로젝트는 최신순으로 표시합니다.`
+- 연락 안내: `연락처와 프로필 링크는 등록된 항목만 표시합니다.`
+
+**수치·보류 — 확정값으로 채워지거나, 시트에서 보류한 수치가 다시 들어간 흔적은 렌더된 페이지에서 확인되지 않음**
+
+- 홈 핵심 성과: `250 → 2,000`(약 8배, 「상세 자료 기재 기준」), `2s → 200ms`(「측정 환경 [ ]」), `2026.10.26`, `약 150~200명`(「사용자 진술」). 보완 대조의 남은 보류와 일치.
+- 보류로 적힌 9배/10배, 캐시 80%/약 6분의 1, 프리렌더링 총량 9,000/10,000, 온보딩 60%/75%, FCP 2.7초/3초, 홈의 10x/80%/60% 카피는 렌더된 홈·프로젝트 HTML에 없음. 롯데 상세에는 「FCP 수치는 측정 조건 확인 전까지 표기를 보류합니다.」만 있음.
+- Pay2.0·개인 프로젝트 상세에 `기간 [ ]`, 동시 접속·초당 요청·업로드 실패율·회사명·구현 범위·스택·개선 수치 `[ ]`가 그대로 남아 있음. 웹뷰 오픈일·개선 후 TBT `[ ]`도 우리은행 상세에 유지.
+- 우리은행 상세의 「TBT 약 20초」는 경험 마스터 우리은행_경험정리 7행과 일치.
+- 홈 히어로 「롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 프론트엔드 공통 담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을 맡았습니다.」는 해당 탭의 담당 범위 서술과 모순되지 않음.
+- 타임라인 기간·역할·제목(우리은행 2026.06 – 진행 중(2026.12.04 예정) 등)은 보완 대조 표의 일치 항목과 같고, 렌더된 홈 텍스트와 동일.
+- 기술 그룹 항목·근거 조직명은 `project-highlights.ts`의 `skillGroups` 그대로 홈에 렌더됨.
+
+**삭제 후보 프로젝트 노출**
+
+- 게시 목록에 없는 7개 슬러그(`admin-typescript-migration`, `e4-edu-aos`, `e4-edu-ios`, `e4-edu-web`, `game-matching-site`, `ho-eat`, `mr-dog-ms-cat`)는 홈 렌더 텍스트에 없음. 해당 `/projects/<slug>/`는 로컬 정적 서버에서 404. MDX 파일은 `src/content/projects/`에 남아 있으나 생성 대상이 아님.
+
+**소스에만 남은 구 문구 (화면에 안 보임)**
+
+- `src/features/project-card/data/projects.ts`의 kbank `detail`에 보완 전 문장(「Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합했습니다.」)이 남아 있다. 현재 원페이지·상세 본문(MDX)에는 렌더되지 않음.
+
+**텍스트 관찰 (수정하지 않음)**
+
+- 연락 섹션 안내 「연락처와 프로필 링크는 등록된 항목만 표시합니다.」는 방문자를 향한 초대 문장보다, 등록된 항목만 보여 준다는 시스템·운영 안내에 가깝게 읽힌다. 실제 화면에는 이메일·GitHub·LinkedIn·블로그·이력서가 함께 표시된다.
+
+### 신규 이슈
+
+1. **[중간][링크]** 롯데호텔 상세 목차 「수행 업무」 해시 대상 불일치  
+   - 재현: `/portfolio/projects/lotte-hotel-renewal/`. `src/content/projects/lotte-hotel-renewal.mdx` 13행 `[수행 업무](#-수행-업무)`가 `href="#-수행-업무"`로 렌더됨. 같은 파일 21행 `## 수행 업무`의 생성 id는 `수행-업무`(선행 하이픈 없음). 클릭해도 해당 제목으로 이동하지 않음. 나머지 목차 5개 해시는 대상이 존재. 다른 프로젝트 상세의 인페이지 해시는 모두 존재.  
+   - 구분: 링크(레이아웃·본문 사실관계 아님).
+
+### 관찰 (막는 이슈로 보지 않음)
+
+- 프로젝트 상세에서 스크롤 업 시 하단 내비바가 뷰포트 하단에 나타나 그 순간의 본문과 일부 겹침. 첫 화면과 문서 끝에서는 가리지 않음.
+- LinkedIn HTTP 999, e4net.net 자동화 403 / 브라우저 200 — 기준선과 동일 양상.
+- lint `no-img-element` 경고 6건, 런타임 오류 없음.
+
+### 스크린샷 경로
+
+디렉터리: `/workspace/portfolio-qa/final-2026-11-30/`
+
+- 홈: `home-mobile.png`, `home-desktop.png`
+- 404: `404-mobile.png`, `404-desktop.png`, `404.html-mobile.png`, `404.html-desktop.png`
+- 프로젝트: `projects-<slug>-mobile.png` / `-desktop.png` (7개 슬러그)
+- 앵커 이동 후 뷰포트: `anchor-{summary,projects,skills,timeline,contact}-{mobile,desktop}.png`
+- 상세→메인: `from-detail-mobile-projects.png`, `from-detail-desktop-home.png`
+- sticky 내비: `nav-scrollup-*-*.png`, `nav-trueend-*-*.png` 등
+- 측정 데이터: `qa-results.json`, 실행 로그 `qa-run.log`
