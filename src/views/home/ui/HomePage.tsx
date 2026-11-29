@@ -1,58 +1,25 @@
-import { ScrollReveal } from "@/shared/ui";
 import {
-  CareerSection,
-  HeroSection,
-  MyExpertiseSection,
-  ProjectsSection,
+  ContactSection,
+  KeyResultsSection,
+  OnePageHero,
+  ProjectOverviewSection,
+  ProjectTimelineSection,
+  SkillGroupsSection,
 } from "@/widgets/home";
 
 export default function HomePage() {
   return (
-    <main id="main-content" className="min-h-screen" tabIndex={-1}>
-      {/* Hero / About Section */}
-      <HeroSection />
+    <main id="main-content" className="break-keep" tabIndex={-1}>
+      {/* 히어로 → 핵심 성과 → 프로젝트 → 기술 → 타임라인 → 연락 */}
+      <OnePageHero />
+      <KeyResultsSection />
+      <ProjectOverviewSection />
 
-      <section
-        id="my-expertise"
-        className="section bg-surface-elevated/50"
-        aria-labelledby="projects-heading"
-      >
-        <ScrollReveal>
-          <MyExpertiseSection />
-        </ScrollReveal>
-      </section>
-      {/* Projects Section */}
-      <section
-        id="projects"
-        className="section"
-        aria-labelledby="projects-heading"
-      >
-        <ScrollReveal>
-          <ProjectsSection />
-        </ScrollReveal>
-      </section>
-
-      {/* Skills Section */}
-      {/* <section
-        id="skills"
-        className="section bg-surface-elevated/50"
-        aria-labelledby="skills-heading"
-      >
-        <ScrollReveal>
-          <SkillsSection />
-        </ScrollReveal>
-      </section> */}
-
-      {/* Career Section */}
-      <section
-        id="career"
-        className="section bg-surface-elevated/50"
-        aria-labelledby="career-heading"
-      >
-        <ScrollReveal>
-          <CareerSection />
-        </ScrollReveal>
-      </section>
+      <div className="section container grid grid-cols-1 gap-12 *:min-w-0 lg:grid-cols-[1.3fr_1fr_0.8fr] lg:gap-10">
+        <SkillGroupsSection />
+        <ProjectTimelineSection />
+        <ContactSection />
+      </div>
     </main>
   );
 }

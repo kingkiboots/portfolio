@@ -159,6 +159,14 @@
 html {
   overflow-x: hidden;
   scroll-behavior: smooth;
+  /* 고정 헤더(h-16 = 4rem) + 여유 1rem: 앵커 이동·포커스가 헤더에 가리지 않게 */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {

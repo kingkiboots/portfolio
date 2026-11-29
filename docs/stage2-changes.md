@@ -29,3 +29,18 @@
 - `src/widgets/home/ui/HeroSection.tsx` — 성과 문구를 바꿨다. 'Time to First PR 60%'와 '80%'를 빼고 '10x'는 2s → 200ms로 바꿨으며, 8배 처리량과 쿼리 키 관리 행동을 넣었다.
 - `src/widgets/home/ui/CareerSection.tsx` — 시트 근거가 없는 '2022.10 - Present'와 학력 항목(가천대학교·영미어문학과)을 삭제하고, 기간은 optional로 바꿨다.
 - `src/widgets/home/ui/ProjectsSection.tsx` — 두 행사 프로젝트의 AI 활용과 직접 수행 범위를 알리는 안내문을 추가했다. featured 카드 2개 사이의 빈칸을 없애려고 `grid-flow-row-dense`를 썼다.
+
+## 원페이지 메인 (2026-11-30, 커밋 'design: 원페이지 메인 + 레퍼런스')
+
+채용 담당자가 메인 한 페이지에서 프로젝트별 역할과 성과를 바로 볼 수 있게 홈을 다시 구성했다. 근거는 `docs/design/main-onepage-references.md`(레퍼런스·근거 자료)와 Canva 데스크톱 시안 `docs/design/canva-main-onepage-desktop.png`이다. 문구는 site-content-plan.md의 확정 문구만 썼고 보류 수치는 넣지 않았다.
+
+- 섹션 순서: 히어로 → 핵심 성과(`#summary`) → 프로젝트(`#projects`) → 기술(`#skills`) → 타임라인(`#timeline`) → 연락(`#contact`).
+- `src/widgets/home/model/project-highlights.ts` (신규) — 프로젝트별 대상 조직·불릿, 지표 카드 4개, 기술 그룹, 프로젝트 기간 기준 타임라인. 제목·기간·역할·태그는 projects.ts에서 읽는다.
+- `src/widgets/home/ui/OnePageHero.tsx`, `KeyResultsSection.tsx`, `ProjectOverviewSection.tsx`, `SkillGroupsSection.tsx`, `ProjectTimelineSection.tsx`, `ContactSection.tsx`, `link-styles.ts` (신규). 기존 HeroSection·MyExpertiseSection·ProjectsSection·CareerSection은 지우지 않았고 메인에서만 빠졌다.
+- `src/views/home/ui/HomePage.tsx` — 새 섹션 순서, `id="main-content"` 유지, 한국어 줄바꿈 `break-keep`.
+- `src/widgets/header/ui/Header.tsx` — 내비를 앵커(요약·프로젝트·기술·타임라인·연락)로 교체. 헤더의 채워진 Contact 버튼을 빼서 한 화면 Primary 1개 유지.
+- `src/widgets/footer/ui/Footer.tsx` — 연락 블록과 `id="contact"`를 메인 ContactSection으로 옮겼다(중복 id 방지). 상세 페이지 하단에는 연락 블록이 없어지고 소셜 아이콘만 남는다.
+- `src/shared/ui/SocialIcon.tsx` — 44px 터치 영역, `transition-all` 제거, 아이콘 색 secondary → subtle(대비).
+- `app/globals.css` — `scroll-padding-top: 5rem`, reduced-motion에서 smooth scroll 해제.
+- 스크롤 등장 애니메이션은 메인에 쓰지 않았다(JS 전 opacity 0 상태가 남지 않게).
+- 확인: pnpm build 통과(정적 12페이지), tsc --noEmit 오류 0, lint 오류 0·기존 no-img-element 경고 6. 390·1440·320px에서 가로 스크롤 없음, 중복 id 없음, main 안 링크·버튼 24px 미만 없음. 스크린샷은 `/workspace/portfolio-shots/main-*.png`(저장소 밖).

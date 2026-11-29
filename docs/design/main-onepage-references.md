@@ -75,3 +75,9 @@
 - 3D/게임형 히어로, 카운트업 애니메이션 숫자, 마키(무한 스크롤) 기술 로고 — 스캔 시간과 `prefers-reduced-motion`에 불리.
 - "N years of experience", "Users impacted" 같은 근거 없는 총합 수치.
 - 카드나 섹션 배경에 글래스 효과(13절: 글래스는 헤더·하단 바·모달만).
+
+## 5. Canva 시안
+
+- 데스크톱 시안(1366×768 내보내기, 레이아웃 기준): <https://canva.link/z44lau4ozhzoymd> · PNG `docs/design/canva-main-onepage-desktop.png`
+- 모바일(390px) 시안은 만들지 못했다. Canva의 크기 조정은 데스크톱 레이아웃을 그대로 축소했고, 모바일용으로 새로 생성한 시안도 데스크톱 배치를 복사해 버려 쓸 수 없었다. 390px는 1열 스택(지표 2×2, 카드 1열)으로 코드에서 바로 구현했다.
+- 시안 문구는 이 문서 3절과 site-content-plan.md의 확정 문구만 넣었다. 시안과 코드가 다르면 확정 문구, 1–12절 토큰, 13절 기준 순으로 우선한다.

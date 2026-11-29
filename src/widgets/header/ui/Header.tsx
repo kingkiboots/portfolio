@@ -10,10 +10,11 @@ import { getAssetPath } from "@/shared/lib";
 import { useMainHeaderScroll } from "../lib/use-main-header-scroll";
 
 const navItems = [
-  { label: "Expertise", href: "/#my-expertise" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Career", href: "/#career" },
-  { label: "Contact", href: "/#contact" },
+  { label: "요약", href: "/#summary" },
+  { label: "프로젝트", href: "/#projects" },
+  { label: "기술", href: "/#skills" },
+  { label: "타임라인", href: "/#timeline" },
+  { label: "연락", href: "/#contact" },
 ];
 
 export const Header = memo(() => {
@@ -27,7 +28,7 @@ export const Header = memo(() => {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 transition-[transform,background-color] duration-300 motion-reduce:transition-none ${
         isVisible ? "translate-y-0" : "-translate-y-full"
       }`}
       style={{
@@ -59,7 +60,7 @@ export const Header = memo(() => {
               <NavigationMenu.Item key={item.href}>
                 <NavigationMenu.Link
                   href={getAssetPath(item.href)}
-                  className={`focus-visible:ring-primary focus-visible:ring-offset-background px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                  className={`focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-11 items-center rounded-sm px-4 text-sm font-medium transition-colors duration-150 active:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
                     bgOpacity > 0.5
                       ? "text-foreground/80 hover:text-primary"
                       : "text-subtle hover:text-foreground"
@@ -79,7 +80,7 @@ export const Header = memo(() => {
               href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-border text-foreground hover:bg-surface-elevated hover:border-primary duration-fast focus-visible:ring-primary focus-visible:ring-offset-background inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-4 text-sm font-medium transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="border-border text-foreground hover:bg-surface-elevated hover:border-primary focus-visible:ring-primary focus-visible:ring-offset-background inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-4 text-sm font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:opacity-70"
             >
               <svg
                 className="h-4 w-4"
@@ -95,15 +96,10 @@ export const Header = memo(() => {
                   d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                 />
               </svg>
-              Resume
+              이력서
+              <span className="sr-only">(새 창)</span>
             </a>
           ) : null}
-          <a
-            href="#contact"
-            className="bg-primary hover:bg-primary-dark duration-fast focus-visible:ring-primary focus-visible:ring-offset-background inline-flex h-9 items-center justify-center rounded-md px-4 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            Contact
-          </a>
         </div>
 
         {/* Mobile Menu */}
@@ -178,7 +174,7 @@ export const Header = memo(() => {
                       <a
                         href={getAssetPath(item.href)}
                         onClick={handleMobileMenuClose}
-                        className="text-subtle hover:text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary block rounded-md px-4 py-3 text-base font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        className="text-subtle hover:text-foreground hover:bg-surface-elevated focus-visible:ring-primary block rounded-md px-4 py-3 text-base font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none active:opacity-70"
                         role="menuitem"
                       >
                         {item.label}
@@ -193,7 +189,7 @@ export const Header = memo(() => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={handleMobileMenuClose}
-                      className="border-border text-foreground hover:bg-surface-elevated hover:border-primary duration-fast focus-visible:ring-primary flex h-10 w-full items-center justify-center gap-1.5 rounded-md border text-base font-medium transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="border-border text-foreground hover:bg-surface-elevated hover:border-primary focus-visible:ring-primary flex h-11 w-full items-center justify-center gap-1.5 rounded-md border text-base font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:opacity-70"
                     >
                       <svg
                         className="h-4 w-4"
@@ -209,16 +205,10 @@ export const Header = memo(() => {
                           d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                         />
                       </svg>
-                      Resume
+                      이력서
+                      <span className="sr-only">(새 창)</span>
                     </a>
                   ) : null}
-                  <a
-                    href="#contact"
-                    onClick={handleMobileMenuClose}
-                    className="bg-primary hover:bg-primary-dark duration-fast focus-visible:ring-primary flex h-10 w-full items-center justify-center rounded-md text-base font-medium text-white transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-                  >
-                    Contact
-                  </a>
                 </div>
               </nav>
             </Dialog.Content>
