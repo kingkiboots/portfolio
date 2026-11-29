@@ -114,7 +114,7 @@ export const keyResults: KeyResult[] = [
   },
   {
     value: "약 150~200명",
-    label: "개인 프로젝트별 실제 행사 이용자",
+    label: "실시간 경매 시스템의 실제 행사 이용자",
     note: "사용자 진술",
     href: "/projects/worth-it-auction/",
     linkLabel: "실시간 경매 시스템 사례 보기",
