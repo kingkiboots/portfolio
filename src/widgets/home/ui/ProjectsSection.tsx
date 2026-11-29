@@ -58,8 +58,7 @@ export function ProjectsSection() {
       />
       <p className="text-subtle -mt-6 mb-8 max-w-2xl text-sm leading-relaxed">
         Personal의 두 행사 프로젝트는 기획·설계를 AI와 함께 결정하고 구현
-        대부분을 바이브 코딩으로 진행했습니다. 각 상세 페이지에 직접 수행한 UI
-        작업과 검증 범위를 구분해 적었습니다.
+        대부분을 바이브 코딩으로 진행했습니다. 경매 프로젝트에서는 설계를 함께 결정했고, 사진 프로젝트에서는 레이아웃과 컴포넌트 CSS를 직접 작성하고 업로드 수정을 검증했습니다.
       </p>
 
       <Tabs.Root

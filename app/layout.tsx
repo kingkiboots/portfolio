@@ -38,7 +38,7 @@ const pretendard = localFont({
 
 export const metadata: Metadata = {
   title: "김기현 - Web Frontend Developer",
-  description: "기술과 협업으로 가치를 창출하는 개발자 김기현의 포트폴리오",
+  description: "롯데호텔 채널시스템과 케이뱅크 관리자 포털의 프론트엔드 공통 개발을 담당한 김기현의 포트폴리오",
 };
 
 export default function RootLayout({

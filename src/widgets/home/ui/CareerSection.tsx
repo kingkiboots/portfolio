@@ -22,10 +22,10 @@ const careerItems: CareerItem[] = [
     id: "1",
     type: "work",
     title: "Frontend Core Developer",
-    organization: "(주)이포넷",
+    organization: "참여 프로젝트 · 롯데호텔 채널시스템 / 케이뱅크 관리자 포털",
     responsibilities: [
       "프론트엔드 아키텍처 설계",
-      "애플리케이션 빌드/배포",
+      "개발 환경 및 빌드 스크립트 구성",
       "공통 UI 및 컴포넌트, 공통 모듈 및 커스텀훅 개발",
       "프론트엔드 성능 최적화",
       "컴포넌트 문서화, 개발 가이드 작성 및 교육",
@@ -39,10 +39,7 @@ const careerItems: CareerItem[] = [
       "Tanstack Query",
       "Storybook",
       "Vitest",
-      "HTML/CSS",
       "MUI",
-      "Git",
-      "Figma",
     ],
   },
 ];

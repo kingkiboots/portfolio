@@ -55,7 +55,7 @@ export const HeroSection = memo(() => {
 
           {/* Achievement Stats - 부가 설명 */}
           <p className="text-subtle lg:text-md mb-12 text-sm tracking-wide sm:text-base">
-            Page transition{" "}
+            Lotte Hotel · Reported page transition{" "}
             <span className="text-secondary font-semibold">2s → 200ms</span>{" "}
             with hover preloading • Prerendering throughput{" "}
             <span className="text-secondary font-semibold">250 → 2,000</span>{" "}

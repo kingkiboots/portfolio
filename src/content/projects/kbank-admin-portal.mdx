@@ -67,22 +67,22 @@ Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하�
 ### 모노레포를 선택한 이유
 
 - **다중 도메인 통합 및 병렬 개발 환경 구축**:
-은행 시스템 내 여러 비즈니스 도메인을 단일 관리자 포털로 통합하고, 다수 팀이 간섭 없이 동시에 기능을 확장할 수 있도록 **모노레포(Monorepo) 아키텍처**를 설계 및 도입이 고려되었습니다.
+여러 팀이 업무별 앱을 병렬로 개발할 수 있도록 구조를 나눴습니다.
 
-- **독립성 보장 및 공통 자원 최적화**:
-각 도메인별 애플리케이션의 **독립적인 개발을 보장**하면서도, 공통 UI 컴포넌트, 유틸리티, 타입 정의 등을 중복 없이 효율적으로 공유할 수 있는 시스템 구조 설계가 필요했습니다.
+- **업무별 앱과 공유 패키지**
+UI·유틸리티·타입은 여러 앱에서 함께 사용하도록 분리했습니다.
 
-- **CI/CD 파이프라인 연계를 통한 운영 안정성 확보**:
-KBank 가 보유한 자동화 파이프라인과 테스트 환경을 모노레포 구조에 활용하여, ‘개발-테스트-배포’로 이어지는 자동화 환경을 구성할 수 있었으므로, 모노레포 도입 비용이 절감될 것으로 판단했습니다.
+- **기존 개발 환경 활용**
+케이뱅크의 기존 CI/CD·테스트 환경을 활용할 수 있다고 판단해 모노레포를 제안했습니다.
 
 
 ### 모노레포 구현 방법
 
 #### Turborepo(빌드 최적화 및 의존성 관리):
-여러 도메인 앱과 공통 패키지 간의 의존성을 분석하고 관리하여, 순환참조 방지와 관리 효율을 높이기 위해 Turborepo를 도입했습니다. 또한 각 팀이 동시에 개발을 진행하는 과정에서 발생할 수 있는 빌드 병목 문제를 해소하기 위해, 병렬 작업과 캐싱 기능을 활용할 수 있는 점도 주된 선택 이유였습니다.
+Turborepo와 pnpm으로 업무 앱과 공유 패키지를 관리했습니다.
 
 #### Module Federation(마이크로 프론트엔드 및 런타임 통합):
-업무별로 나눈 앱을 하나의 포털 레이아웃에서 통합하기 위해 Module Federation을 적용했습니다. 런타임 시 브라우저 내 공통 라이브러리 중복 로드를 방지하는 **싱글톤** 기능을 활용할 수 있다는 것도 선택 이유였습니다.
+Module Federation으로 업무 앱을 하나의 포털에 런타임에 통합했습니다.
 당시 배포 인프라에서는 앱별 독립 배포를 하지 못했지만, 향후 인프라 변경 가능성을 고려해 앱 경계를 분리하는 방향을 택했습니다.
 
 #### 이 구조를 택한 배경
@@ -91,66 +91,23 @@ KBank 가 보유한 자동화 파이프라인과 테스트 환경을 모노레�
 
 ### 모노레포 패키지 구성
 모노레포의 패키지 구성은 아래와 같습니다.<br/>
-엄격한 계층 구조를 갖고 있으며 계층과 패키지 마다 명확한 기능과 책임을 갖도록 했습니다.
+업무 앱과 공통 UI·설정·유틸리티의 책임을 구분했습니다.
 
 <HighlightBox type="info" title="모노레포 구성">
 - **apps/**: 각 서비스 도메인별 관리자 앱
 - **apps/host**: 각 서비스 도메인을 통합하는 앱
 - **apps/[remote]**: 각 서비스 도메인별 관리자 앱
-- **packages/ui**: MUI 기반 디자인 시스템 컴포넌트
-- **packages/config**: ESLint, TypeScript, Vite 등 공통 설정
-- **packages/utils**: 공통 유틸리티 함수
-- **packages/...**: 그 외 애플리케이션 전역으로 사용되는 공통 모듈
+- **packages/**: 공통 UI·설정·유틸리티
 </HighlightBox>
 
 아래 그림과 같이 개별 서비스 모듈을 분리하여 **단일 프로젝트(모놀리식 구조)의 비대화를 방지**하도록 했습니다.
 공통 패키지는 여러 앱이 함께 사용하므로, 앱 경계가 있더라도 공통 패키지 변경은 여러 앱에 영향을 줄 수 있습니다.
 ```mermaid
 flowchart TD
-    subgraph root
-        turbo[turborepo]
-    end
-
-    subgraph workspace
-        apps["apps<br/>(비즈니스 애플리케이션)"]
-        packages["packages<br/>(프로젝트 공용 빌드 공유 패키지)"]
-    end
-
-    subgraph remote
-        host[host]
-        convenience[편의서비스]
-        benefit[혜택]
-        customer[고객]
-        external-integration[대외통합]
-        portal[포털]
-        ui[ui]
-        hooks[hooks]
-        tsconfig[tsconfig]
-    end
-
-    turbo --> apps
-    turbo --> packages
-
-    apps --> host
-    apps --> convenience
-    apps --> benefit
-    apps --> customer
-    apps --> external-integration
-    apps --> portal
-
-    packages --> ui
-    packages --> hooks
-    packages --> tsconfig
-
-    %% ── 클래스 정의 (fill=배경색, stroke=테두리, color=글씨색) ──
-    classDef rootBox fill:#1a1a1a,stroke:#000,color:#fff,font-size:16px;
-    classDef blueBox fill:#2f6fd0,stroke:#1a4a99,color:#fff,font-size:14px;
-    classDef orangeBox fill:#e8842b,stroke:#b8631a,color:#fff,font-size:13px;
-
-    %% ── 클래스 적용 ──
-    class turbo rootBox;
-    class apps,packages blueBox;
-    class host,convenience,benefit,customer,external-integration,portal,ui,hooks,tsconfig orangeBox;
+  root[모노레포] --> apps[업무 앱]
+  root --> packages[공유 패키지]
+  apps --> host[Host]
+  apps --> remote[Remote]
 ```
 
 사용자가 애플리케이션 이용 시 호출되는 모듈 간의 계층 구조입니다.<br/>
@@ -158,59 +115,9 @@ host의 router는 각 리모트 패키지를 호출하여 각 애플리케이션
 **packages**에 해당하는 공통 패키지들은 host, remotes 등 전역에서 사용됩니다.
 
 ```mermaid
-flowchart TD
-    user[사용자]
-
-    subgraph host
-        navigate[Navigate]
-        view[view]
-        features[features]
-    end
-
-    subgraph business["remote(business)"]
-        convenience[편의서비스]
-        benefit[혜택]
-        customer[고객]
-        external[대외통합]
-        TBD[TBD]
-    end
-
-    subgraph libraries["core libraries"]
-        auth[Auth]
-        utils[utils]
-        ui[ui]
-        hooks[hooks]
-    end
-
-    user --> host
-
-    navigate --> convenience
-    navigate --> benefit
-    navigate --> customer
-    navigate --> external
-    navigate --> TBD
-
-    view --> ui
-    features --> hooks
-    features --> utils
-
-    convenience --> auth
-    convenience --> utils
-    benefit --> utils
-    benefit --> ui
-    customer --> ui
-    customer --> hooks
-    external --> hooks
-
-    classDef hostBox fill:#4a72b8,stroke:#2f4f80,color:#fff,font-size:14px;
-    classDef bizBox fill:#e8a13b,stroke:#b87a1a,color:#fff,font-size:14px;
-    classDef libBox fill:#4a72b8,stroke:#2f4f80,color:#fff,font-size:14px;
-    classDef userBox fill:#d9b84a,stroke:#a8881a,color:#fff,font-size:14px;
-
-    class user userBox;
-    class navigate,view,features hostBox;
-    class convenience,benefit,customer,external,TBD bizBox;
-    class auth,utils,ui,hooks libBox;
+flowchart LR
+  host[포털] --> remote[업무 앱]
+  remote --> shared[공유 패키지]
 ```
 
 
@@ -220,37 +127,24 @@ flowchart TD
 #### 업무 흐름의 단절
 은행 관리자 애플리케이션 특성상, 여러 업무 화면을 한꺼번에 참고하면서 작업하는 경우가 많습니다. 하지만 한번에 하나의 화면만 볼 수 있도록 구현된 인터페이스에서는 업무 효율도 떨어질 수밖에 없었습니다.
 
-#### 단일 페이지 렌더링의 한계
-기존 구조에서는 react-router의 `<Outlet />`을 이용해, URL에 따라 하나의 remote 앱만 화면에 그리는 방식이었습니다. 덕분에 메뉴를 이동할 때마다 이전 페이지는 곧바로 unmount되고, 이 과정에서 **폼에 입력한 값, 조회한 데이터, 각종 컴포넌트 상태가 모두 초기화** 문제가 발생했습니다.
+#### 탭 전환 시 유지할 상태
+탭을 오갈 때 입력값과 조회 결과를 유지해야 했습니다.
 
 ```
-기존 구조:
-URL: /benefit/giftcard/media-management → MediaManagamentPage 마운트
-URL: /customer/some-page                → MediaManagamentPage 언마운트 → CustomerSomePage 마운트
-
-예를 들어, 사용자가 benefit 페이지에서 폼을 작성하다가
-customer 페이지로 잠깐 이동했다가 돌아오면 → 입력 내용이 사라집니다.
+업무 화면 → 다른 탭 → 기존 화면의 입력값과 조회 결과 유지
 ```
 
 #### MDI 탭내에서 화면 이동 시 화이트 페이지
 LNB가 아닌, MDI Tab내에서 페이지 이동을 할 경우 해당 경로는 등록되지 않았다며 흰 페이지가 노출되었습니다.
 
 ### 원인 분석
-#### 1) react-router Outlet의 근본적 한계
-
-`<Outlet />`은 현재 URL에 따라 필요한 **컴포넌트 하나만 화면에 보여주는 구조**입니다. 새로운 URL로 이동하면 이전에 있던 컴포넌트는 React 트리에서 완전히 사라지고(unmount), 새로 필요한 컴포넌트만 흐름에 따라 다시 나타나게 됩니다.
-즉, 한 번에 여러 컴포넌트를 유지할 수 없고, 항상 한 화면만 보여준다는 점이 설계 원칙입니다.
-그래서 Outlet을 사용할 경우, 각 컴포넌트의 상태가 자연스럽게 유지되지 않는 한계가 있습니다.
-
+#### 탭 내부 경로 처리
+메인 라우터와 탭 내부의 경로 처리를 구분해야 했습니다.
 ```mermaid
-graph TD
-    subgraph "Outlet 기반 (기존)"
-        OL[Outlet] -->|"URL: /benefit/*"| BA[BenefitApp 마운트]
-        OL -->|"URL: /customer/*"| CA[CustomerApp 마운트]
-        BA -.->|URL 변경 시| UM["BenefitApp unmount ❌<br/>상태 소실"]
-    end
-
-    style UM fill:#E24B4A,color:#fff
+flowchart LR
+  M[메인 라우터] --> P[MDI 패널]
+  P --> R[MemoryRouter]
+  R --> A[업무 앱]
 ```
 
 
@@ -274,7 +168,7 @@ graph TD
 - 공유·삭제 동작 여부를 제어하는 boolean/콜백 인터페이스를 제공하고, Confluence에 문서화했습니다.
 
 <HighlightBox type="info" title="AI 활용 범위">
-구현과 디버깅은 직접 했고, Gemini에는 작성한 소스와 설명을 바탕으로 구조 검토·다이어그램·문서 정리 지원을 받았습니다.
+MDI 구현과 디버깅은 직접 했고, Gemini에는 작성한 소스와 설명을 바탕으로 구조 검토·다이어그램·문서 정리 지원을 받았습니다.
 </HighlightBox>
 
 

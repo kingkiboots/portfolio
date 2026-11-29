@@ -28,7 +28,7 @@ const expertiseItems = [
     subtitle: "Development",
     underlineColor: "bg-secondary/50",
     description:
-      "Bridging backend foundations with frontend expertise to architect holistic systems.",
+      "Connected a Next.js card lookup screen to session data in Spring Boot.",
   },
   {
     id: "frontend",
@@ -51,7 +51,7 @@ const expertiseItems = [
     subtitle: "React",
     underlineColor: "bg-primary/60",
     description:
-      "Passionate about UI/UX and performance optimization, with over 3 years of React experience.",
+      "Built shared React components and preloaded page chunks on link hover for Lotte Hotel.",
   },
   {
     id: "dx",
