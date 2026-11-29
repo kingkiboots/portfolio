@@ -81,7 +81,11 @@ export default function ProjectDetailPage({
   const gallery = buildGallery(project);
 
   return (
-    <main className="min-h-screen pt-28 pb-24">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen pt-28 pb-16 focus:outline-none"
+    >
       <article className="container mx-auto px-6">
         {/* Hero: 2장 이상이면 슬라이더, 1장이면 단일 이미지 */}
         {gallery.length > 1 ? (
@@ -106,23 +110,25 @@ export default function ProjectDetailPage({
           </h1>
 
           <div className="text-subtle mt-4 flex flex-wrap items-center gap-4 text-sm">
-            <span className="inline-flex items-center gap-1.5">
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-              {project.period}
-            </span>
+            {project.period && (
+              <span className="inline-flex items-center gap-1.5">
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+                {project.period}
+              </span>
+            )}
             {project.role && (
               <span className="inline-flex items-center gap-1.5">
                 <svg
@@ -201,21 +207,23 @@ export default function ProjectDetailPage({
           {/* Sidebar */}
           <aside className="order-first lg:order-last lg:col-span-1">
             <div className="sticky top-28 space-y-8">
-              {/* Tech stack */}
-              <div className="border-border bg-surface rounded-lg border p-6">
-                <h3 className="text-tertiary mb-4 text-sm font-semibold tracking-wider uppercase">
-                  Tech Stack
-                </h3>
-                <ul className="flex flex-wrap gap-2" role="list">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>
-                      <Tag variant="primary" size="sm">
-                        {tag}
-                      </Tag>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Tech stack (확인 전인 프로젝트는 게시 보류) */}
+              {project.tags.length > 0 && (
+                <div className="border-border bg-surface rounded-lg border p-6">
+                  <h3 className="text-tertiary mb-4 text-sm font-semibold tracking-wider uppercase">
+                    Tech Stack
+                  </h3>
+                  <ul className="flex flex-wrap gap-2" role="list">
+                    {project.tags.map((tag) => (
+                      <li key={tag}>
+                        <Tag variant="primary" size="sm">
+                          {tag}
+                        </Tag>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Links */}
               {(project.links?.website ||

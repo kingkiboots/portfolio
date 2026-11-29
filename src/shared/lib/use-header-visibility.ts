@@ -19,6 +19,8 @@ export interface UseHeaderVisibilityOptions {
   onClick?: (info: ClickInfo, isVisible: boolean) => boolean | undefined;
   /** scroll 위치로 배경 투명도(0~1)를 계산 */
   getBgOpacity?: (scrollY: number) => number;
+  /** 초기 노출 여부 (기본 true) */
+  initialVisible?: boolean;
 }
 
 export interface UseHeaderVisibilityReturn {
@@ -31,10 +33,11 @@ export interface UseHeaderVisibilityReturn {
 export function useHeaderVisibility(
   options: UseHeaderVisibilityOptions = {},
 ): UseHeaderVisibilityReturn {
-  const [isVisible, setIsVisible] = useState(true);
+  const initialVisible = options.initialVisible ?? true;
+  const [isVisible, setIsVisible] = useState(initialVisible);
   const [bgOpacity, setBgOpacity] = useState(0);
 
-  const isVisibleRef = useRef(true);
+  const isVisibleRef = useRef(initialVisible);
   const lastScrollY = useRef(0);
 
   // 콜백을 ref로 보관 → effect 의존 배열 없이 항상 최신값 사용

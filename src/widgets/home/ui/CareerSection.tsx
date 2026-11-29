@@ -10,7 +10,8 @@ interface CareerItem {
   type: "work" | "education";
   title: string;
   organization: string;
-  period: string;
+  /** 원본 시트로 확인되지 않은 기간은 생략 */
+  period?: string;
   description?: string;
   responsibilities?: string[];
   skills?: string[];
@@ -22,7 +23,6 @@ const careerItems: CareerItem[] = [
     type: "work",
     title: "Frontend Core Developer",
     organization: "(주)이포넷",
-    period: "2022.10 - Present",
     responsibilities: [
       "프론트엔드 아키텍처 설계",
       "애플리케이션 빌드/배포",
@@ -44,13 +44,6 @@ const careerItems: CareerItem[] = [
       "Git",
       "Figma",
     ],
-  },
-  {
-    id: "2",
-    type: "education",
-    title: "영미어문학과",
-    organization: "가천대학교",
-    period: "2014.03 - 2022.02",
   },
 ];
 
@@ -106,16 +99,17 @@ function CareerCard({ item, isLast }: { item: CareerItem; isLast: boolean }) {
               {item.organization}
             </p>
           </div>
-          <time
-            className={`rounded-sm px-3 py-1 text-xs font-medium ${
-              isWork
-                ? "bg-primary/10 text-primary"
-                : "bg-secondary/10 text-secondary"
-            } `}
-            dateTime={item.period}
-          >
-            {item.period}
-          </time>
+          {item.period && (
+            <span
+              className={`rounded-sm px-3 py-1 text-xs font-medium ${
+                isWork
+                  ? "bg-primary/10 text-primary"
+                  : "bg-secondary/10 text-secondary"
+              } `}
+            >
+              {item.period}
+            </span>
+          )}
         </header>
 
         {/* Description */}
@@ -227,7 +221,7 @@ export function CareerSection() {
 
   return (
     <div className="container mx-auto px-6">
-      <SectionTitle title="Career" subtitle="저의 경력과 학력 사항입니다." />
+      <SectionTitle title="Career" subtitle="저의 경력 사항입니다." />
 
       <div
         ref={listRef}

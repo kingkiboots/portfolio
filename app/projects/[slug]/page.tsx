@@ -4,18 +4,19 @@ import {
   getAllProjectSlugs,
   getProjectBySlug,
 } from "@/features/project-card";
-import { getPostBySlug, getAllPostSlugs } from "@/shared/lib/mdx";
+import { getPostBySlug } from "@/shared/lib/mdx";
 import ProjectDetailPage from "@/views/project-detail";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+// 게시 대상은 projects.ts에 등록된 프로젝트만.
+// 목록에서 제외한 프로젝트의 MDX는 파일이 남아 있어도 페이지를 생성하지 않는다.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  const projectSlugs = getAllProjectSlugs();
-  const postSlugs = getAllPostSlugs();
-  const allSlugs = [...new Set([...projectSlugs, ...postSlugs])];
-  return allSlugs.map((slug) => ({ slug }));
+  return getAllProjectSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

@@ -1,5 +1,6 @@
 import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 import React from "react";
+import Link from "next/link";
 import { CommonImage } from "@/shared/ui";
 
 type MDXComponents = NonNullable<MDXRemoteProps["components"]>;
@@ -69,7 +70,16 @@ export const mdxComponents: MDXComponents = {
       {children}
     </li>
   ),
-  a: ({ children, href, ...props }) => (
+  a: ({ children, href, ...props }) =>
+    // 사이트 내부 경로는 next/link로 렌더해 GitHub Pages basePath를 붙인다
+    href?.startsWith("/") ? (
+      <Link
+        href={href}
+        className="text-primary decoration-primary/30 duration-fast hover:decoration-primary font-medium underline underline-offset-2 transition-colors"
+      >
+        {children}
+      </Link>
+    ) : (
     <a
       href={href}
       className="text-primary decoration-primary/30 duration-fast hover:decoration-primary font-medium underline underline-offset-2 transition-colors"
@@ -79,7 +89,7 @@ export const mdxComponents: MDXComponents = {
     >
       {children}
     </a>
-  ),
+    ),
   strong: ({ children, ...props }) => (
     <strong className="text-foreground font-semibold" {...props}>
       {children}

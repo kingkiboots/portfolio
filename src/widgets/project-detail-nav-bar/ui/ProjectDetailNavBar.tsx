@@ -7,10 +7,10 @@ import * as Popover from "@radix-ui/react-popover";
 import * as Separator from "@radix-ui/react-separator";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { projects } from "@/features/project-card";
-import { useProjectDetailVisibility } from "@/shared/lib";
+import { useNavBarVisibility } from "../lib/use-nav-bar-visibility";
 
 export function ProjectDetailNavBar() {
-  const { isVisible } = useProjectDetailVisibility();
+  const { isVisible, show } = useNavBarVisibility();
   const params = useParams<{ slug: string }>();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -27,9 +27,13 @@ export function ProjectDetailNavBar() {
     <Tooltip.Provider delayDuration={500}>
       <nav
         data-header-chrome
-        className={`fixed right-0 bottom-0 left-0 z-50 transition-all duration-300 ${
-          isVisible ? "translate-y-0" : "translate-y-full"
+        // fixed 대신 문서 흐름 안의 sticky: 문서 끝에서는 자기 높이만큼 자리를 차지해
+        // 본문 마지막 내용을 가리지 않는다 (뷰포트 폭과 무관)
+        className={`sticky bottom-0 z-50 pb-[env(safe-area-inset-bottom)] transition-all duration-300 ${
+          isVisible ? "translate-y-0" : "pointer-events-none translate-y-full"
         }`}
+        // 숨김 상태에서 키보드 포커스가 들어오면 노출
+        onFocusCapture={show}
         aria-label="프로젝트 네비게이션"
         style={{
           backgroundColor: "rgb(var(--color-background-rgb) / 0.85)",
