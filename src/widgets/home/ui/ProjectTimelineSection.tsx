@@ -13,7 +13,7 @@ export function ProjectTimelineSection() {
       >
         타임라인
       </h2>
-      <p className="text-subtle mt-1 text-xs">프로젝트 기간 기준, 최신순</p>
+      <p className="text-subtle mt-1 text-xs">기간이 확인된 프로젝트는 최신순으로 표시합니다.</p>
       <ol className="border-border mt-5 border-l">
         {timelineItems.map((item) => (
           <li key={item.slug} className="relative pb-4 pl-5 last:pb-0">

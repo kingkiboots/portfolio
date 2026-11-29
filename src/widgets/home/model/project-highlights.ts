@@ -26,7 +26,7 @@ export const projectHighlights: Record<string, ProjectHighlight> = {
     organization: "케이뱅크",
     shortName: "케이뱅크",
     bullets: [
-      "Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합",
+      "Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합",
       "MDI 탭 전환 시 기존 화면을 마운트한 채 숨겨 입력값과 조회 상태 유지",
       "Confluence 가이드·실습으로 운영 개발자 교육, MR에서 구조와 훅 사용을 리뷰하고 승인",
     ],
@@ -50,7 +50,7 @@ export const projectHighlights: Record<string, ProjectHighlight> = {
     ],
   },
   "sectanine-pay2": {
-    organization: "SPC",
+    organization: "[ ]",
     shortName: "Pay2.0",
     periodFallback: "기간 [ ]",
     bullets: [
@@ -114,7 +114,7 @@ export const keyResults: KeyResult[] = [
   },
   {
     value: "약 150~200명",
-    label: "개인 행사 프로젝트 2건의 실제 이용자",
+    label: "개인 프로젝트별 실제 행사 이용자",
     note: "사용자 진술",
     href: "/projects/worth-it-auction/",
     linkLabel: "실시간 경매 시스템 사례 보기",

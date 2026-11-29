@@ -51,7 +51,7 @@ export function ContactSection() {
         연락
       </h2>
       <p className="text-subtle mt-3 max-w-prose text-sm text-pretty">
-        이메일, GitHub, LinkedIn, 블로그로 연락하실 수 있습니다.
+        연락처와 프로필 링크는 등록된 항목만 표시합니다.
       </p>
       {links.length > 0 ? (
         <ul className="mt-5 flex flex-wrap gap-2">
