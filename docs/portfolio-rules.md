@@ -1,15 +1,19 @@
-# Design Guideline
+# Portfolio Rules
+
+포트폴리오 디자인 톤앤매너, 금지 사항, 콘텐츠 작성 규칙
+
+## Design Guideline
 
 이 문서는 포트폴리오 프로젝트의 디자인 가이드라인을 정리합니다.
 전체 톤앤매너는 **미니멀하고 차분한(calm & peaceful)** 느낌을 추구합니다.
 
 ---
 
-## 1. 컬러 시스템
+### 1. 컬러 시스템
 
 Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언하고, 다크모드는 `prefers-color-scheme: dark`에서 `:root` 오버라이드로 전환합니다.
 
-### 포인트 컬러
+#### 포인트 컬러
 
 | 이름 | Light | Dark | 용도 |
 |------|-------|------|------|
@@ -20,7 +24,7 @@ Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언하고, 다크모
 각 포인트 컬러는 `light`, `dark` 변형을 가집니다 (예: `primary-light`, `primary-dark`).
 다크모드에서는 전체적으로 한 단계 밝은 값으로 시프트합니다.
 
-### 배경 & 표면
+#### 배경 & 표면
 
 | 토큰 | Light | Dark | 용도 |
 |------|-------|------|------|
@@ -28,7 +32,7 @@ Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언하고, 다크모
 | `surface` | `#ffffff` | `#141414` | 카드, 사이드바 배경 |
 | `surface-elevated` | `#fafafa` | `#1a1a1a` | 섹션 배경 (짝수 섹션 교차용) |
 
-### 텍스트 계층
+#### 텍스트 계층
 
 | 토큰 | Light | Dark | 용도 |
 |------|-------|------|------|
@@ -39,7 +43,7 @@ Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언하고, 다크모
 
 텍스트 계층은 쿨톤(slate) 계열로 통일하여 차분한 느낌을 유지합니다.
 
-### 보더
+#### 보더
 
 | 토큰 | Light | Dark |
 |------|-------|------|
@@ -48,9 +52,9 @@ Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언하고, 다크모
 
 ---
 
-## 2. 타이포그래피
+### 2. 타이포그래피
 
-### 폰트 스택
+#### 폰트 스택
 
 ```
 Inter (영문) → Pretendard (한글) → system-ui → sans-serif
@@ -59,7 +63,7 @@ Inter (영문) → Pretendard (한글) → system-ui → sans-serif
 - **Inter**: Google Fonts CDN, `--font-inter` CSS 변수
 - **Pretendard**: 로컬 woff2 (400, 500, 600, 700), `--font-pretendard` CSS 변수, `display: swap`
 
-### 기본 설정
+#### 기본 설정
 
 | 속성 | 값 |
 |------|-----|
@@ -68,7 +72,7 @@ Inter (영문) → Pretendard (한글) → system-ui → sans-serif
 | letter-spacing | -0.01em |
 | antialiasing | `antialiased` (Tailwind) |
 
-### 텍스트 크기 용도
+#### 텍스트 크기 용도
 
 | 크기 | 용도 |
 |------|------|
@@ -81,22 +85,22 @@ Inter (영문) → Pretendard (한글) → system-ui → sans-serif
 
 ---
 
-## 3. 간격 & 레이아웃
+### 3. 간격 & 레이아웃
 
-### 간격 토큰
+#### 간격 토큰
 
 | 토큰 | 값 | 용도 |
 |------|-----|------|
 | `--spacing-section` | `6rem` (96px) | 섹션 간 상하 패딩 |
 | `--spacing-container` | `1.5rem` (24px) | 컨테이너 좌우 패딩 |
 
-### 컨테이너
+#### 컨테이너
 
 ```
 max-width: 1200px, 좌우 auto margin, padding: 1.5rem
 ```
 
-### 그리드 시스템 (프로젝트 섹션)
+#### 그리드 시스템 (프로젝트 섹션)
 
 ```
 grid-cols-1 → md:grid-cols-3, gap-6, auto-rows-fr
@@ -107,7 +111,7 @@ grid-cols-1 → md:grid-cols-3, gap-6, auto-rows-fr
 
 ---
 
-## 4. 모서리 둥글기 (Border Radius)
+### 4. 모서리 둥글기 (Border Radius)
 
 | 토큰 | 값 | 용도 |
 |------|-----|------|
@@ -120,7 +124,7 @@ grid-cols-1 → md:grid-cols-3, gap-6, auto-rows-fr
 
 ---
 
-## 5. 그림자 (Shadows)
+### 5. 그림자 (Shadows)
 
 라이트 모드는 낮은 불투명도(3~15%), 다크모드는 높은 불투명도(10~40%)로 설정합니다.
 
@@ -135,7 +139,7 @@ grid-cols-1 → md:grid-cols-3, gap-6, auto-rows-fr
 
 ---
 
-## 6. 전환 효과 (Transitions)
+### 6. 전환 효과 (Transitions)
 
 | 토큰 | 값 | 용도 |
 |------|-----|------|
@@ -147,9 +151,9 @@ grid-cols-1 → md:grid-cols-3, gap-6, auto-rows-fr
 
 ---
 
-## 7. 인터랙션 패턴
+### 7. 인터랙션 패턴
 
-### 프로젝트 카드 호버
+#### 프로젝트 카드 호버
 
 ```
 hover:scale-[1.02]           /* 살짝 확대 */
@@ -163,7 +167,7 @@ hover:shadow-primary/10      /* primary 컬러 글로우 */
 - **모바일**: GIF 직접 재생 (호버 불가 환경)
 - "View Project" 텍스트: `text-primary` 전환 + 화살표 `translate-x-1`
 
-### 기술 스택 아이콘
+#### 기술 스택 아이콘
 
 - **기본 상태**: `text-tertiary` 색상으로 통일 (톤앤매너 일관성)
   - devicon (img): CSS `mask-image`로 `bg-tertiary` 단색 적용
@@ -172,13 +176,13 @@ hover:shadow-primary/10      /* primary 컬러 글로우 */
   - devicon: 숨겨둔 원본 이미지 `opacity-100`으로 노출
   - react-icons: CSS 변수 `--brand-color`로 색상 전환
 
-### 헤더
+#### 헤더
 
 - 스크롤 감지 기반 show/hide (히어로 영역 50% 이후부터)
 - 배경 불투명도: 스크롤 위치에 비례하여 0→1 (liquid-glass 효과)
 - 모바일: Radix Dialog 기반 풀스크린 메뉴
 
-### 스크롤 등장 애니메이션
+#### 스크롤 등장 애니메이션
 
 Intersection Observer 기반 `scroll-fade-in` 클래스:
 
@@ -190,7 +194,7 @@ Intersection Observer 기반 `scroll-fade-in` 클래스:
 
 ---
 
-## 8. 글래스모피즘 (Liquid Glass)
+### 8. 글래스모피즘 (Liquid Glass)
 
 iOS 위젯 스타일의 유리 효과:
 
@@ -207,7 +211,7 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
 
 ---
 
-## 9. 그라데이션 텍스트
+### 9. 그라데이션 텍스트
 
 | 클래스 | 방향 | 컬러 | 용도 |
 |--------|------|------|------|
@@ -218,7 +222,7 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
 
 ---
 
-## 10. MDX 콘텐츠 타이포그래피
+### 10. MDX 콘텐츠 타이포그래피
 
 `.mdx-content` 래퍼 안에서의 스타일:
 
@@ -234,7 +238,7 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
 | `pre` | `border border-border`, `bg-surface-elevated`, `rounded-lg` |
 | `table` | `border-collapse`, `text-sm`, thead `font-semibold text-foreground` |
 
-### 커스텀 MDX 컴포넌트
+#### 커스텀 MDX 컴포넌트
 
 | 컴포넌트 | 용도 | 변형 |
 |----------|------|------|
@@ -245,7 +249,7 @@ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
 
 ---
 
-## 11. 반응형 브레이크포인트
+### 11. 반응형 브레이크포인트
 
 Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreakpoint` 훅으로 접근합니다.
 
@@ -256,7 +260,7 @@ Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreak
 | `lg` | 1024px | 상세 페이지 3열 그리드 (본문 2:사이드바 1) |
 | `xl` | 1280px | — |
 
-### 기술 스택 아이콘 표시 개수
+#### 기술 스택 아이콘 표시 개수
 
 | 화면 | sm 카드 | md (featured) 카드 |
 |------|---------|---------------------|
@@ -265,7 +269,7 @@ Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreak
 
 ---
 
-## 12. 접근성
+### 12. 접근성
 
 - `::selection`: primary 컬러 배경 + 흰색 텍스트
 - `:focus-visible`: 2px solid primary, offset 2px
