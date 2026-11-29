@@ -1015,3 +1015,12 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 상세→메인: `from-detail-mobile-projects.png`, `from-detail-desktop-home.png`
 - sticky 내비: `nav-scrollup-*-*.png`, `nav-trueend-*-*.png` 등
 - 측정 데이터: `qa-results.json`, 실행 로그 `qa-run.log`
+
+### 재검증 (837ffd6 → 최종 HEAD 5dfd1d7, 2026-11-30 08:13 KST)
+
+- 대상: `837ffd6`(롯데 목차 앵커 수정)에서 재검증. 이후 `cf982f8`(메인 카드 스크린샷 복원)은 사용자 결정으로 `5dfd1d7`에서 revert되었고, `git diff 837ffd6 5dfd1d7` 결과가 비어 있어 이 결과를 최종 HEAD `5dfd1d7`에 그대로 적용함.
+- 롯데호텔 상세 목차 6개 모두 대상 id가 존재하고 클릭 시 해당 제목으로 이동함(`#수행-업무` 포함).
+- 20개 페이지·뷰포트 조합(390px/1440px)에서 HTTP 오류, 누락 해시, 콘솔 에러, 페이지 에러, 실패 요청, 가로 스크롤 모두 0건.
+- 결과: 통과. 막는 이슈 없음.
+- 사용자 확인 필요(비차단): 연락 섹션 문구 「연락처와 프로필 링크는 등록된 항목만 표시합니다.」가 시스템 안내처럼 읽힘. 스크롤 업 중에만 sticky 하단 내비가 본문 하단을 약 14px 덮음(kbank 모바일).
+- 원자료: `/workspace/portfolio-qa/final-2026-11-30/reverify-837ffd6.json`, 스크린샷 `home-mobile.png`, `home-desktop.png`.
