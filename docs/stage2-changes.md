@@ -44,3 +44,4 @@
 - `app/globals.css` — `scroll-padding-top: 5rem`, reduced-motion에서 smooth scroll 해제.
 - 스크롤 등장 애니메이션은 메인에 쓰지 않았다(JS 전 opacity 0 상태가 남지 않게).
 - 확인: pnpm build 통과(정적 12페이지), tsc --noEmit 오류 0, lint 오류 0·기존 no-img-element 경고 6. 390·1440·320px에서 가로 스크롤 없음, 중복 id 없음, main 안 링크·버튼 24px 미만 없음. 스크린샷은 `/workspace/portfolio-shots/main-*.png`(저장소 밖).
+- 메인 프로젝트 카드 스크린샷 복원 (2026-11-30, 'design: 메인 프로젝트 카드 스크린샷 복원') — 신규 `src/widgets/home/ui/ProjectOverviewThumbnail.tsx`가 기존 ProjectCard와 같은 방식으로 `ProjectThumbnail`을 씁니다(projects.ts thumbnail·gif → 없으면 라이브 링크 OG 이미지 → 없으면 플레이스홀더). 7개 카드 모두 텍스트 위에 16:9 스크린샷을 두고, 이미지는 lazy입니다. 우리은행·glimpse-of-epiphany는 이미지가 없어 플레이스홀더로 나옵니다. 문구는 바꾸지 않았습니다.

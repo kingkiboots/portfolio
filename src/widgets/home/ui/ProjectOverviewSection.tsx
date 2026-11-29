@@ -8,6 +8,7 @@ import {
   projectHighlights,
 } from "../model/project-highlights";
 import { chipClass, subtleLinkClass, textLinkClass } from "./link-styles";
+import { ProjectOverviewThumbnail } from "./ProjectOverviewThumbnail";
 
 const MAX_VISIBLE_TAGS = 6;
 
@@ -43,108 +44,113 @@ function ProjectOverviewCard({
   return (
     <article
       aria-labelledby={headingId}
-      className={`border-border bg-surface flex h-full flex-col border shadow-xs ${
-        featured ? "rounded-2xl p-6" : "rounded-xl p-5"
+      className={`group border-border bg-surface flex h-full flex-col overflow-hidden border shadow-xs ${
+        featured ? "rounded-2xl" : "rounded-xl"
       }`}
     >
-      {/* 1. 대상 조직 · 기간 */}
-      {isPersonal || highlight?.organization || period ? (
-        <p className="text-subtle flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-          {isPersonal ? (
-            <span className="border-border text-foreground rounded-sm border px-1.5 py-0.5 font-semibold">
-              개인
-            </span>
-          ) : null}
-          {highlight?.organization ? (
-            <span className="text-foreground font-semibold">
-              {highlight.organization}
-            </span>
-          ) : null}
-          {highlight?.organization && period ? (
-            <span aria-hidden="true">·</span>
-          ) : null}
-          {period ? <span className="tabular-nums">{period}</span> : null}
-        </p>
-      ) : null}
+      {/* 0. 스크린샷 (모바일·데스크톱 모두 텍스트 위) */}
+      <ProjectOverviewThumbnail project={project} />
 
-      {/* 2. 프로젝트명 */}
-      <h3
-        id={headingId}
-        className={`text-foreground mt-2 font-semibold text-balance ${
-          featured ? "text-lg" : "text-base"
-        }`}
-      >
-        {project.title}
-      </h3>
-
-      {/* 3. 내 역할 */}
-      {project.role ? (
-        <p className="mt-2 text-sm">
-          <span className="text-subtle mr-2">내 역할</span>
-          <strong className="text-foreground font-semibold">
-            {project.role}
-          </strong>
-        </p>
-      ) : null}
-
-      {/* 4. 성과·행동 불릿 (최대 3개) */}
-      {highlight?.bullets.length ? (
-        <ul className="text-foreground/80 marker:text-tertiary mt-3 list-disc space-y-1.5 pl-5 text-sm text-pretty">
-          {highlight.bullets.slice(0, 3).map((bullet) => (
-            <li key={bullet}>{bullet}</li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="mt-auto pt-4">
-        {/* 5. 기술 태그 */}
-        {visibleTags.length > 0 ? (
-          <ul className="flex flex-wrap gap-1.5" aria-label="사용 기술">
-            {visibleTags.map((tag) => (
-              <li key={tag} className={chipClass}>
-                {formatTagLabel(tag)}
-              </li>
-            ))}
-            {hiddenTagCount > 0 ? (
-              <li className={chipClass}>
-                <span aria-hidden="true">+{hiddenTagCount}</span>
-                <span className="sr-only">외 {hiddenTagCount}개</span>
-              </li>
+      <div className={`flex flex-1 flex-col ${featured ? "p-6" : "p-5"}`}>
+        {/* 1. 대상 조직 · 기간 */}
+        {isPersonal || highlight?.organization || period ? (
+          <p className="text-subtle flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            {isPersonal ? (
+              <span className="border-border text-foreground rounded-sm border px-1.5 py-0.5 font-semibold">
+                개인
+              </span>
             ) : null}
+            {highlight?.organization ? (
+              <span className="text-foreground font-semibold">
+                {highlight.organization}
+              </span>
+            ) : null}
+            {highlight?.organization && period ? (
+              <span aria-hidden="true">·</span>
+            ) : null}
+            {period ? <span className="tabular-nums">{period}</span> : null}
+          </p>
+        ) : null}
+
+        {/* 2. 프로젝트명 */}
+        <h3
+          id={headingId}
+          className={`text-foreground mt-2 font-semibold text-balance ${
+            featured ? "text-lg" : "text-base"
+          }`}
+        >
+          {project.title}
+        </h3>
+
+        {/* 3. 내 역할 */}
+        {project.role ? (
+          <p className="mt-2 text-sm">
+            <span className="text-subtle mr-2">내 역할</span>
+            <strong className="text-foreground font-semibold">
+              {project.role}
+            </strong>
+          </p>
+        ) : null}
+
+        {/* 4. 성과·행동 불릿 (최대 3개) */}
+        {highlight?.bullets.length ? (
+          <ul className="text-foreground/80 marker:text-tertiary mt-3 list-disc space-y-1.5 pl-5 text-sm text-pretty">
+            {highlight.bullets.slice(0, 3).map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
           </ul>
         ) : null}
 
-        {/* 6. 상세·라이브 링크 */}
-        <div className="mt-2 flex flex-wrap items-center gap-x-4">
-          <Link
-            href={getProjectDetailHref(project.slug)}
-            className={textLinkClass}
-          >
-            {shortName} 사례 보기
-            <span aria-hidden="true">→</span>
-          </Link>
-          {project.links?.website ? (
-            <a
-              href={project.links.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={subtleLinkClass}
-            >
-              사이트 열기
-              <span className="sr-only">({shortName}, 새 창)</span>
-            </a>
+        <div className="mt-auto pt-4">
+          {/* 5. 기술 태그 */}
+          {visibleTags.length > 0 ? (
+            <ul className="flex flex-wrap gap-1.5" aria-label="사용 기술">
+              {visibleTags.map((tag) => (
+                <li key={tag} className={chipClass}>
+                  {formatTagLabel(tag)}
+                </li>
+              ))}
+              {hiddenTagCount > 0 ? (
+                <li className={chipClass}>
+                  <span aria-hidden="true">+{hiddenTagCount}</span>
+                  <span className="sr-only">외 {hiddenTagCount}개</span>
+                </li>
+              ) : null}
+            </ul>
           ) : null}
-          {project.links?.github ? (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={subtleLinkClass}
+
+          {/* 6. 상세·라이브 링크 */}
+          <div className="mt-2 flex flex-wrap items-center gap-x-4">
+            <Link
+              href={getProjectDetailHref(project.slug)}
+              className={textLinkClass}
             >
-              GitHub
-              <span className="sr-only">({shortName} 저장소, 새 창)</span>
-            </a>
-          ) : null}
+              {shortName} 사례 보기
+              <span aria-hidden="true">→</span>
+            </Link>
+            {project.links?.website ? (
+              <a
+                href={project.links.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={subtleLinkClass}
+              >
+                사이트 열기
+                <span className="sr-only">({shortName}, 새 창)</span>
+              </a>
+            ) : null}
+            {project.links?.github ? (
+              <a
+                href={project.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={subtleLinkClass}
+              >
+                GitHub
+                <span className="sr-only">({shortName} 저장소, 새 창)</span>
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>
@@ -204,7 +210,8 @@ export function ProjectOverviewSection() {
         >
           개인 프로젝트
           <span className="ml-2 font-normal">
-            AI와 설계를 결정·논의하고 구현 대부분은 바이브 코딩으로 진행했습니다.
+            AI와 설계를 결정·논의하고 구현 대부분은 바이브 코딩으로
+            진행했습니다.
           </span>
         </p>
         <ul
