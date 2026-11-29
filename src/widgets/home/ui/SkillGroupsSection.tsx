@@ -1,4 +1,4 @@
-import { skillGroups } from "../model/project-highlights";
+import { skillGroups, splitList } from "../model/project-highlights";
 import { chipClass } from "./link-styles";
 
 export function SkillGroupsSection() {
@@ -13,12 +13,16 @@ export function SkillGroupsSection() {
       <dl className="mt-6 space-y-5">
         {skillGroups.map((group) => (
           <div key={group.title}>
-            <dt className="flex flex-wrap items-baseline gap-x-2 text-sm">
-              <span className="text-foreground font-semibold">
-                {group.title}
-              </span>
-              <span className="text-subtle text-xs">— {group.evidence}</span>
+            <dt className="text-foreground text-sm font-semibold">
+              {group.title}
             </dt>
+            <dd className="mt-1">
+              <ul className="text-subtle flex flex-wrap gap-x-3 text-xs">
+                {splitList(group.evidence).map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </dd>
             <dd className="mt-2">
               <ul
                 className="flex flex-wrap gap-1.5"

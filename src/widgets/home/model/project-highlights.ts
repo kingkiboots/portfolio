@@ -235,6 +235,43 @@ export function formatPeriod(period: string): string {
   return period.replace(" - ", " – ");
 }
 
+/**
+ * " · "로 이어진 역할 문자열을 항목 배열로 나눈다 (단어는 그대로, 가운뎃점은 줄바꿈 구조로 대체)
+ * "기획·설계"처럼 공백 없는 가운뎃점은 낱말 안의 표기이므로 나누지 않는다.
+ */
+export function splitMeta(text: string): string[] {
+  return text.split(" · ");
+}
+
+/** "케이뱅크·롯데호텔·이포넷" 같은 근거 목록을 항목 배열로 나눈다 (단어는 그대로) */
+export function splitList(text: string): string[] {
+  return text.split("·");
+}
+
+export interface KeyResultGroup {
+  href: string;
+  linkLabel: string;
+  results: KeyResult[];
+}
+
+/** 같은 사례(href)를 가리키는 성과를 한 묶음으로 모은다 (keyResults 순서 유지) */
+export function groupKeyResults(results: KeyResult[]): KeyResultGroup[] {
+  const groups: KeyResultGroup[] = [];
+  for (const result of results) {
+    const group = groups.find((g) => g.href === result.href);
+    if (group) {
+      group.results.push(result);
+    } else {
+      groups.push({
+        href: result.href,
+        linkLabel: result.linkLabel,
+        results: [result],
+      });
+    }
+  }
+  return groups;
+}
+
 export function getProjectDetailHref(slug: string): string {
   return `/projects/${slug}/`;
 }

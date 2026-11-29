@@ -53,16 +53,16 @@ export const Header = memo(() => {
           Kihyeon Kim
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop: 이름 + 오른쪽 한 묶음의 텍스트 링크 (가운데 링크·우측 버튼 3분할 대신) */}
         <NavigationMenu.Root className="hidden md:flex">
-          <NavigationMenu.List className="flex items-center gap-1">
+          <NavigationMenu.List className="flex items-center gap-5">
             {navItems.map((item) => (
               <NavigationMenu.Item key={item.href}>
                 <NavigationMenu.Link
                   href={getAssetPath(item.href)}
-                  className={`focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-11 items-center rounded-sm px-4 text-sm font-medium transition-colors duration-150 active:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                  className={`focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-11 items-center rounded-sm text-sm font-medium underline-offset-4 transition-colors duration-150 hover:underline active:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
                     bgOpacity > 0.5
-                      ? "text-foreground/80 hover:text-primary"
+                      ? "text-foreground/80 hover:text-foreground"
                       : "text-subtle hover:text-foreground"
                   }`}
                 >
@@ -70,43 +70,27 @@ export const Header = memo(() => {
                 </NavigationMenu.Link>
               </NavigationMenu.Item>
             ))}
+            {hasResume ? (
+              <NavigationMenu.Item>
+                <NavigationMenu.Link
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-11 items-center rounded-sm text-sm font-semibold underline decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-2 active:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  이력서
+                  <span className="sr-only">(새 창)</span>
+                </NavigationMenu.Link>
+              </NavigationMenu.Item>
+            ) : null}
           </NavigationMenu.List>
         </NavigationMenu.Root>
-
-        {/* CTA Buttons - Desktop */}
-        <div className="hidden items-center gap-2 md:flex">
-          {hasResume ? (
-            <a
-              href={resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-border text-foreground hover:bg-surface-elevated hover:border-primary focus-visible:ring-primary focus-visible:ring-offset-background inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-4 text-sm font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:opacity-70"
-            >
-              <svg
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                />
-              </svg>
-              이력서
-              <span className="sr-only">(새 창)</span>
-            </a>
-          ) : null}
-        </div>
 
         {/* Mobile Menu */}
         <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <Dialog.Trigger asChild>
             <button
-              className="text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary focus-visible:ring-offset-background flex h-10 w-10 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:hidden"
+              className="text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary focus-visible:ring-offset-background flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:hidden"
               aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
             >
               <svg
@@ -147,7 +131,7 @@ export const Header = memo(() => {
 
               <Dialog.Close asChild>
                 <button
-                  className="text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  className="text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
                   aria-label="메뉴 닫기"
                 >
                   <svg

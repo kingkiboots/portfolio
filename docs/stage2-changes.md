@@ -44,3 +44,57 @@
 - `app/globals.css` — `scroll-padding-top: 5rem`, reduced-motion에서 smooth scroll 해제.
 - 스크롤 등장 애니메이션은 메인에 쓰지 않았다(JS 전 opacity 0 상태가 남지 않게).
 - 확인: pnpm build 통과(정적 12페이지), tsc --noEmit 오류 0, lint 오류 0·기존 no-img-element 경고 6. 390·1440·320px에서 가로 스크롤 없음, 중복 id 없음, main 안 링크·버튼 24px 미만 없음. 스크린샷은 `/workspace/portfolio-shots/main-*.png`(저장소 밖).
+
+## 2026-11-30 메인 AI 티 제거 (hallmark/taste)
+
+`hallmark redesign`(audit → 지정 5건)과 design-taste-frontend의 copy-tells 규칙을 메인(홈)과 메인 헤더에만 적용했다. 기존 토큰, 폰트(Inter + Pretendard), 자간·행간, `.liquid-glass`, scroll-fade는 그대로다. 문구·수치·회사명·기간·기술명은 바꾸지 않았고, 삭제한 것은 아래 5번의 안내 문장 2개뿐이다. 메인 카드에는 이미지를 넣지 않았다.
+
+1. **통계 스트립 제거 / 히어로 한 화면 완결**
+   - 독립 섹션이던 핵심 성과 4칸 가로 그리드를 없애고 히어로 오른쪽 열로 옮겼다. 성과는 같은 사례 링크끼리 묶어 "프로젝트명, 내 역할, 성과(수치, 설명, ※주석), 사례 링크" 순서로 보여준다. 롯데호텔 2건, 우리은행 1건, 개인 프로젝트 1건이다. 프로젝트명과 역할은 projects.ts 값을, 개인 묶음의 제목은 기존 '개인 프로젝트' 문구를 썼다.
+   - 히어로는 lg 이상에서 `min-h-svh`이다. 1440×900에서 다음 섹션 '프로젝트' 제목이 보이지 않고, 핵심 성과는 첫 화면 안에 있다. `id="summary"`는 유지했다(헤더 '요약' 앵커).
+   - 같은 사례로 가는 '롯데호텔 사례 보기'가 두 번 나오던 것은 묶음당 한 번으로 줄었다.
+2. **아이브로우 제거**: 이름 위 'Web Frontend Developer' 라벨을 지우고, 같은 텍스트를 h1 둘째 줄로 옮겼다.
+3. **가운뎃점·화살표 → 구조**
+   - '업무 5 · 개인 2'를 `dl`(업무 5 / 개인 2) 라벨-값으로 바꿨다.
+   - 카드의 '조직 · 기간'은 두 줄(조직, 기간)로 나눴다.
+   - '○○ 사례 보기 →'에서 화살표만 뺐다(핵심 성과 링크 포함).
+   - 역할의 ' · ' 구분(예: '계정계 연동 개발 · 모바일 웹뷰 기능 개발')은 표시할 때만 줄바꿈 목록으로 나눈다. 카드, 핵심 성과, 타임라인 모두 같다. '기획·설계'처럼 공백 없는 낱말 안 가운뎃점은 그대로 둔다.
+   - 기술 섹션 근거의 '— 케이뱅크·롯데호텔·…'는 대시를 빼고 항목 목록으로 나눴다.
+   - 데이터 값 '250 → 2,000', '2s → 200ms'의 화살표는 수치 표기라 유지했다.
+4. **헤더**
+   - 좌 이름 / 중앙 링크 / 우 테두리·아이콘 이력서 버튼의 3분할을 바꿨다. 이제 이름과 오른쪽 한 묶음의 텍스트 링크이고, 이력서는 그 묶음의 마지막 링크(primary 밑줄 텍스트)다.
+   - 앵커 링크(getAssetPath로 basePath 처리), 이력서 새 창 링크, 모바일 Radix Dialog 메뉴는 유지했다. 모바일 메뉴 열기·닫기 버튼은 40px에서 44px로 키웠다.
+   - 상세 페이지 헤더(ProjectDetailHeader)는 건드리지 않았다.
+5. **안내 문장 삭제와 반복감 축소**
+   - 삭제: ContactSection의 '연락처와 프로필 링크는 등록된 항목만 표시합니다.', ProjectTimelineSection의 '기간이 확인된 프로젝트는 최신순으로 표시합니다.'
+   - 프로젝트: 대표 3건은 큰 카드로 남겼다(제목 text-xl, 내 역할 라벨-값). 나머지 업무 2건과 개인 2건은 카드 대신 구분선 리스트 행이다. 왼쪽에 조직·기간·제목·내 역할, 오른쪽에 불릿·기술·링크를 둔다.
+   - 타임라인: 장식 점을 제거했다. 색만으로 '진행 중'을 표시하던 점이다. 진행 중 항목은 큰 제목의 리드 항목으로 맨 앞에 두고, 나머지는 기간 열과 제목·역할로 된 조밀한 행이다. 처음에는 리드 항목에 primary 왼쪽 선을 넣었으나, 13절 "Primary는 CTA·링크·포커스에만"에 어긋나 재점검 때 뺐다. 위계는 글자 크기와 구분선으로만 준다.
+
+**변경 파일**
+
+- `src/widgets/home/ui/OnePageHero.tsx`
+- `src/widgets/home/ui/KeyResultsSection.tsx`
+- `src/widgets/home/ui/ProjectOverviewSection.tsx`
+- `src/widgets/home/ui/ProjectTimelineSection.tsx`
+- `src/widgets/home/ui/SkillGroupsSection.tsx`
+- `src/widgets/home/ui/ContactSection.tsx`
+- `src/widgets/home/model/project-highlights.ts`: 표시용 함수 `splitMeta`, `splitList`, `groupKeyResults`만 추가했고 텍스트 값은 그대로다.
+- `src/views/home/ui/HomePage.tsx`: 별도 KeyResultsSection 제거
+- `src/widgets/header/ui/Header.tsx`
+- `app/globals.css`: html·body의 `overflow-x: hidden`을 `clip`으로 바꿨다(sticky 보존). 처음 넣었던 Hallmark stamp 주석은 design-skills-2.md("Hallmark 스탬프는 이 코드베이스에 넣지 않는다")에 따라 없앴다.
+
+**확인**
+
+- `pnpm build` 통과, `npx tsc --noEmit` 오류 0, `pnpm lint` 오류 0(기존 no-img-element 경고 6).
+- sloplint(정적 분석) 결과:
+  - overflow FAIL은 해결했다.
+  - 남은 FAIL과 REFLEX는 모두 기존 전역 토큰에서 나온다(`.liquid-glass` rgba 리터럴, `#fff` 토큰, scroll-fade, 그라데이션 텍스트). 1–12절 우선 규칙에 따라 waive했다.
+  - 렌더 단계는 puppeteer가 없어 실행되지 않았다.
+- 화면 확인(out 정적 빌드 캡처 `/workspace/portfolio-shots/v2-main-*.png`): 1440×900에서 '프로젝트' 제목 top=996px로 첫 화면 밖, 핵심 성과는 첫 화면 안, 320/390/1440에서 가로 스크롤 0.
+
+**재점검 (design-taste-frontend copy-tells, hallmark redesign.md, design-skills-2.md 대조)**
+
+- 통계 스트립, 아이브로우, 링크 화살표, 가운뎃점 메타, 3분할 헤더, 안내 문장 2개는 캡처 기준으로 남아 있지 않다.
+- 고친 것: 타임라인 리드 항목의 primary 왼쪽 선 제거(`ProjectTimelineSection.tsx`, 위 5번).
+- 범위 밖이라 그대로 둔 것: 푸터의 "Roughly designed in Freeform and coded in Cursor…"는 copy-tells가 말하는 푸터 사인오프에 해당하지만, 푸터는 이번 대상이 아니고 삭제 허용 문장에도 들지 않는다.
+- 재점검 후 pnpm build, tsc --noEmit, lint 모두 오류 0(기존 경고 6).

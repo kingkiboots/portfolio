@@ -156,8 +156,13 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  /* hidden 대신 clip: 가로 넘침만 자르고 sticky(상세 하단 내비바)를 깨지 않는다 */
+  overflow-x: clip;
+}
+
 html {
-  overflow-x: hidden;
   scroll-behavior: smooth;
   /* 고정 헤더(h-16 = 4rem) + 여유 1rem: 앵커 이동·포커스가 헤더에 가리지 않게 */
   scroll-padding-top: 5rem;

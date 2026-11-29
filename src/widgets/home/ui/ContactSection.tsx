@@ -50,9 +50,6 @@ export function ContactSection() {
       >
         연락
       </h2>
-      <p className="text-subtle mt-3 max-w-prose text-sm text-pretty">
-        연락처와 프로필 링크는 등록된 항목만 표시합니다.
-      </p>
       {links.length > 0 ? (
         <ul className="mt-5 flex flex-wrap gap-2">
           {links.map((link, index) => (
