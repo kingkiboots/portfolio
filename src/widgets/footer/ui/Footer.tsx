@@ -31,10 +31,6 @@ export const Footer = memo(() => {
 
           {/* Credits */}
           <p className="text-foreground text-center text-sm leading-relaxed">
-            Roughly designed in <span className="text-secondary">Freeform</span>{" "}
-            and coded in <span className="text-secondary">Cursor</span>.
-            <br className="sm:hidden" />
-            <span className="hidden sm:inline"> </span>
             Built with <span className="text-secondary">Next.js</span> and{" "}
             <span className="text-secondary">Tailwind CSS</span>.
           </p>

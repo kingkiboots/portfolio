@@ -98,3 +98,4 @@
 - 고친 것: 타임라인 리드 항목의 primary 왼쪽 선 제거(`ProjectTimelineSection.tsx`, 위 5번).
 - 범위 밖이라 그대로 둔 것: 푸터의 "Roughly designed in Freeform and coded in Cursor…"는 copy-tells가 말하는 푸터 사인오프에 해당하지만, 푸터는 이번 대상이 아니고 삭제 허용 문장에도 들지 않는다.
 - 재점검 후 pnpm build, tsc --noEmit, lint 모두 오류 0(기존 경고 6).
+- 사용자 요청으로 푸터의 "Roughly designed in Freeform and coded in Cursor…" 문장을 삭제했다(`src/widgets/footer/ui/Footer.tsx`). "Built with Next.js and Tailwind CSS."는 유지한다.
