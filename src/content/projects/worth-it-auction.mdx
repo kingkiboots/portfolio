@@ -1,64 +1,62 @@
 ---
-title: "삶으로 쓰는 예배 전 (실시간 경매 시스템)"
+title: "실시간 경매 시스템"
 subtitle: "오프라인 행사 참가자들을 위한 실시간 가치 경매 웹 애플리케이션 및 현황판 대시보드"
 ---
 
 ## 프로젝트 개요
-오프라인으로 진행되는 **삶으로 쓰는 예배 전(展): 상황 경매**를 위한 실시간 모바일 웹 경매 플랫폼입니다. 참여자들이 자신의 스마트폰을 이용해 실시간으로 랭킹을 확인하고, 입찰 경쟁을 벌이며, 낙찰의 순간을 경험할 수 있도록 빠르고 직관적인 UX를 제공합니다.
+오프라인 행사 참가자는 휴대폰으로 입찰하고 현장 TV로 경매 상황을 봤습니다. 운영자는 노트북으로 경매를 관리했습니다.
+개발 기간은 [ ]입니다.
+
+<HighlightBox type="info" title="AI 활용과 역할">
+- 기획·아키텍처·기술 스택은 AI와 대화하며 함께 결정했습니다.
+- 구현 대부분은 바이브 코딩으로 진행했습니다. 모든 코드를 직접 작성했다는 의미가 아닙니다.
+</HighlightBox>
 
 ## 기술 스택
 ### Frontend
 - Framework: Next.js (App Router)
 - Language: TypeScript
-- Styling: Tailwind CSS
-- Animation: GSAP (실시간 랭킹 변동, 유효성 검증 에러 Shake 애니메이션 등)
 - Architecture: FSD (Feature-Sliced Design) 기반의 폴더 구조 설계
 
 ### Backend & Database (BaaS)
-- Database: Supabase (PostgreSQL)
-- Auth: Supabase Auth (Kakao 소셜 로그인)
-- Realtime: Supabase Realtime (WebSockets)
-- API: Supabase RPC (Remote Procedure Call) for Transaction atomicity
+- 인증: Supabase Auth
+- 실시간 갱신: Supabase Realtime
+- 동시 입찰 처리 설계: Supabase RPC
 
 
 
-## 아키텍처 설계
-이 프로젝트는 오프라인 현장에서 수많은 유저가 동시에 접속하고 입찰하는 상황을 가정하여 설계되었습니다.
+## 아키텍처 설계 의도
+아래는 README에 기록된 설계 의도입니다. 실측이나 코드 검증으로 확인한 성과가 아닙니다.
 
-1. **Zero-JS 렌더링 최적화**: 첫 진입점인 랜딩(온보딩) 페이지는 무거운 JS 라이브러리를 배제하고, 순수 HTML과 CSS(Scroll-Snap, Object-Fit)만으로 모바일 네이티브 앱 수준의 뷰를 0.001초 만에 렌더링합니다.
-2. **Optimistic UI & Realtime Sync**: 유저가 입찰을 시도할 때, 서버의 응답을 기다리지 않고 즉각적으로 클라이언트 상태를 먼저 업데이트(Optimistic Update)하여 지연 없는 쾌적한 UX를 제공합니다. 동시에 Supabase Realtime 채널을 통해 다른 모든 접속자에게 입찰 현황이 브로드캐스트됩니다.
-3. **Transaction 안전성**: 동시 다발적인 입찰(Race Condition)을 방어하기 위해 DB 단에서 유효성을 검사하는 Supabase RPC(place_bid) 함수를 사용하여 안전하게 입찰 로직을 처리합니다.
+1. **낙관적 UI**로 입찰을 화면에 먼저 반영하도록 설계했습니다.
+2. **동시 입찰**을 처리하기 위해 Supabase RPC를 선택했습니다.
 
 ## Database Schema
 <ArchitectureImage 
   src="/resources/img/projects/worth-it-auction/db-schema.png"
 />
 
-데이터베이스는 Supabase(PostgreSQL)를 기반으로 설계되었으며, 주요 테이블 간의 관계는 다음과 같습니다.
+### README에 기록된 기술 선택
 
-### Tables Overview
+| 영역 | 기술 |
+|---|---|
+| 화면 | Next.js App Router |
+| 인증 | Supabase Auth |
+| 실시간 갱신 | Supabase Realtime |
+| 동시 입찰 처리 | Supabase RPC |
 
-| Table                 | Description                                                                       |
-| :-------------------- | :-------------------------------------------------------------------------------- |
-| **`auction_items`**   | 경매에 올라온 물품들의 정보와 현재 입찰 상태, 낙찰자 정보를 관리합니다.           |
-| **`bids`**            | 유저의 모든 입찰 이력을 기록하며, `auction_items`와 `users`를 연결합니다.         |
-| **`users`**           | 경매 서비스의 사용자 프로필 및 크레딧 정보를 관리하며 Supabase Auth와 연동됩니다. |
-| **`global_settings`** | 경매 종료 시간 등 시스템 전체의 설정값을 관리하는 키-밸류 저장소입니다.           |
+### 행사에서 사용한 기기
 
-### Key Relationships
-
-- **Auction & Bids**: `auction_items`는 여러 개의 `bids`를 가질 수 있습니다 (1:N 관계).
-- **Users & Bids**: `users`는 여러 개의 `bids`를 생성할 수 있습니다 (1:N 관계).
-- **Winner Link**: `auction_items`의 `winner_id`는 `users` 테이블을 참조하여 현재 낙찰자를 식별합니다.
+- 참가자는 휴대폰으로 입찰했습니다.
+- 현장에서는 대형 TV로 경매 상황을 확인했습니다.
+- 운영자는 노트북을 사용했습니다.
 
 ## 주요 기능
-- **📱 앱 퀄리티의 랜딩 페이지 (Onboarding)**
+- **참가자 시작 화면**
   <ArchitectureImage 
     src="/resources/img/projects/worth-it-auction/landing-page.gif"
   />
-  - 자바스크립트 상태 관리 없이 순수 CSS(Tailwind)로 구현된 플로팅 디바이스 Mockup UI.
-  - 반응형 디자인이 적용되어 어떠한 모바일 기기에서도 핵심 정보가 잘리지 않고 100% 노출됩니다.
-- **🔑 카카오 소셜 로그인 & 프로필 설정**
+- **인증 화면**
   <ImageGroup>
     <ArchitectureImage
       src="/resources/img/projects/worth-it-auction/kakao-login.png"
@@ -67,18 +65,11 @@ subtitle: "오프라인 행사 참가자들을 위한 실시간 가치 경매 �
       src="/resources/img/projects/worth-it-auction/nickname.png"
     />
   </ImageGroup>
-  - Supabase Auth 기반의 카카오 OAuth 로그인으로 별도 회원가입 절차 없이 빠르게 입장합니다.
-  - 최초 로그인 시 자동 생성된 닉네임을 확인/수정하는 프로필 설정(Setup Profile) 단계를 거칩니다.
-- **⚡ 실시간 입찰 현황판 (Realtime Dashboard)**
+- **실시간 경매 화면**
   <ArchitectureImage 
     src="/resources/img/projects/worth-it-auction/onboarding-2.gif"
   />
-  - WebSocket을 활용한 실시간 랭킹 및 입찰가 변동 확인.
-  - 내가 1등일 때, 남에게 1등을 뺏겼을 때(실시간 알림 및 버튼 노출)를 즉각적으로 시각화합니다.
-- **🏆 직관적인 경매 마감 상태 (Auction Status)**
-  - **낙찰 성공:** 금빛 엠비언트 글로우(Glow) 효과와 스케일 업 애니메이션으로 승리감을 극대화합니다.
-  - **유찰(실패):** 카드 흑백화(Grayscale) 및 블러 오버레이 처리로 상태를 명확히 구분합니다.
-- **🛡️ 사용자 친화적 에러 핸들링 (Error Feedback)**
+- **입찰 안내 화면**
   <ImageGroup>
     <ArchitectureImage
       src="/resources/img/projects/worth-it-auction/auction-error-1.png"
@@ -87,197 +78,57 @@ subtitle: "오프라인 행사 참가자들을 위한 실시간 가치 경매 �
       src="/resources/img/projects/worth-it-auction/auction-error-2.png"
     />
   </ImageGroup>
-  - 입찰 금액 부족, 1만 원 단위 미충족 등의 에러 발생 시, 0.4초간 입력창이 흔들리는(Shake) 애니메이션과 붉은색 테두리 포커싱으로 유저에게 명확하고 즉각적인 시각적 피드백을 제공합니다.
-  - 모바일 환경을 고려한 퀵 버튼(+1만, +5만, +10만) 지원.
-- **📋 나의 입찰 내역 (My Values)**
+- **참가자 화면**
   <ArchitectureImage 
     src="/resources/img/projects/worth-it-auction/onboarding-3.webp"
   />
-  - 내가 참여한 모든 입찰 항목과 현재 상태(진행 중/낙찰/유찰)를 한 번에 모아 확인합니다.
-- **🛠️ 마스터 전용 경매 통제실 (Admin Panel)**
+- **운영자 화면**
   <ArchitectureImage 
     src="/resources/img/projects/worth-it-auction/admin.png"
   />
-  - `master` 권한을 가진 계정만 접근 가능한 관리자 페이지에서 경매 시작/즉시 종료/상태 초기화를 제어합니다.
+  - 운영자는 노트북을 사용했습니다.
 
 ## 프로젝트 구조
 
 FSD(Feature-Sliced Design)를 따라 계층별로 폴더를 분리했습니다.
 
 ```
-src/
-├── app/        # Next.js App Router 페이지 및 라우트 (/, /login, /setup-profile, /auction, /my-values, /admin, /api/health)
-├── widgets/    # 여러 feature/entity를 조합한 화면 단위 UI (header, auction 목록, my-values 위젯 등)
-├── features/   # 사용자 행동 단위 기능 (입찰하기, 카카오 로그인, 관리자 경매 제어 등)
-├── entities/   # 도메인 모델 및 관련 UI (auction 등)
-└── shared/     # 공통 UI, Supabase 클라이언트(db), 유틸, 타입, 라우트 상수 등
+Next.js App Router
+TypeScript
+FSD
 ```
 
 ## 데이터 흐름
 ```mermaid
-sequenceDiagram
-    autonumber
-    
-    participant User as 📱 참가자 (모바일 웹)
-    participant Dashboard as 🖥️ 현황판 대시보드
-
-    box Client Next.js (Frontend)
-    participant Client as Next.js Client
-    end
-    
-    box Server Supabase (BaaS)
-    participant Auth as Supabase Auth (카카오)
-    participant DB as PostgreSQL (RPC / Tables)
-    participant Realtime as Supabase Realtime (WebSocket)
-    end
-
-    %% 1. 인증 프로세스
-    rect rgb(240, 248, 255)
-    Note over User, Auth: [1] 카카오톡 로그인 및 세션 초기화
-    User->>Auth: 카카오 소셜 로그인 요청
-    Auth-->>Client: Session Token 발급 (크레딧 초기화)
-    end
-
-    %% 2. 실시간 데이터 구독 (WebSocket)
-    rect rgb(245, 245, 245)
-    Note over Client, Realtime: [2] 경매 현황 실시간 구독 (WebSocket)
-    Client->>Realtime: channel.subscribe() 연결
-    Dashboard->>Realtime: channel.subscribe() 연결
-    Note over Client, Dashboard: DB 변경 사항 발생 시 즉각적으로 Push 받음
-    end
-
-    %% 3. 입찰 트랜잭션 & 낙관적 업데이트(Optimistic UI)
-    rect rgb(255, 240, 245)
-    Note over User, DB: [3] 경매 입찰 요청 (Race Condition 방어 & UX 최적화)
-    User->>Client: 특정 아이템 입찰 요청 (ex. +1만 원)
-    
-    %% RPC 호출
-    Client->>DB: Supabase RPC (place_bid) 호출
-    
-    Note over DB: 1. Row-level Lock 획득<br/>2. 최소 입찰가 및 단위(1만 원) 검증<br/>3. 잔여 크레딧 검증 및 차감<br/>4. bids Insert & Lock 해제
-    
-    DB-->>Client: 트랜잭션 성공 응답
-    
-    %% 낙관적 업데이트
-    Note over Client: ⚡ Optimistic Update (낙관적 업데이트)<br/>웹소켓 수신 전 로컬 상태를 즉시 갱신
-    Client-->>User: 즉각적인 입찰 성공 UI 렌더링 (딜레이 0초)
-    end
-    
-    %% 4. 실시간 브로드캐스트
-    rect rgb(240, 248, 255)
-    Note over DB, Dashboard: [4] 전체 클라이언트 브로드캐스트
-    DB->>Realtime: auction_items 테이블 UPDATE 감지
-    Realtime-->>Client: 변경된 데이터 Push (타 유저 화면 갱신)
-    Realtime-->>Dashboard: 변경된 랭킹 데이터 Push
-    Dashboard-->>Dashboard: 랭킹 변동 및 순위 스왑 애니메이션 실행
-    end
+flowchart LR
+  P[참가자 휴대폰] --> A[실시간 경매]
+  A --> T[현장 TV]
+  M[운영자 노트북] --> A
 ```
 
-## 핵심 문제 해결 경험
-### 1. 대규모 동시 접속 환경에서의 데이터 무결성 보장 (Race Condition 방어)
-#### 문제 상황:
-- 현장 행사 특성상 여러 참가자가 동시에 동일한 아이템에 입찰을 시도하는 병목 상황이 빈번하게 발생했습니다.
-- 클라이언트 측에서 단순히 입찰가를 비교하여 업데이트할 경우, 찰나의 시간 차이로 인해 초과 입찰이 승인되거나 크레딧이 중복 차감되는 데이터 정합성 파괴(Race Condition) 위험이 컸습니다.
+## 설계 메모 (README 기준)
+### 1. 동시 입찰 처리
+#### 고려한 상황:
+- 여러 참가자가 같은 아이템에 동시에 입찰할 수 있습니다.
+- 클라이언트에서만 입찰가를 비교하면 초과 입찰이 승인되거나 크레딧이 중복 차감될 위험이 있습니다.
 
-#### 해결 과제:
-- 트래픽 스파이크 속에서도 1원의 오차 없이 잔여 크레딧과 최고 입찰가를 검증하는 안전하고 원자적(Atomic)인 트랜잭션 시스템이 필요했습니다.
-
-#### 해결 방법:
-- 프론트엔드의 단순 검증에 의존하지 않고, 백엔드(Supabase/PostgreSQL) 단에 RPC(Remote Procedure Call)와 데이터베이스 락(Row-level Lock)을 결합한 place_bid 트랜잭션 함수를 직접 설계했습니다.
+#### 설계:
+- README에는 동시 입찰 처리를 위한 Supabase RPC 선택이 기록돼 있습니다.
 ``` sql
-CREATE OR REPLACE FUNCTION public.place_bid(
-p_item_id bigint,
-p_bid_amount bigint
-)
-RETURNS jsonb
-LANGUAGE plpgsql
-SECURITY DEFINER
-AS $$
-DECLARE
-v_user_id uuid;
-v_start_time timestamptz;
-v_end_time timestamptz;
-v_current_price bigint;
-v_user_credit bigint;
-v_old_winner_id uuid;
-
-BEGIN
-
--- 1. [트랜잭션 락] FOR UPDATE로 배타적 락(Lock) 획득
--- 이 행을 읽는 순간 타 유저의 동시 입찰 트랜잭션은 대기 상태에 빠집니다.
-SELECT current_price, winner_id INTO v_current_price, v_old_winner_id
-FROM public.auction_items
-WHERE id = p_item_id
-FOR UPDATE;
-
--- 2. [최고가 방어] 누군가 0.1초 차이로 먼저 락을 풀고 가격을 올렸다면, v_current_price가 높아져 있으므로 여기서 튕겨냅니다.
-IF p_bid_amount <= v_current_price THEN
-RETURN jsonb_build_object(
-'success', false,
-'message', '입찰 실패! 누군가 먼저 높은 가격에 입찰했습니다. 최소 ' || (v_current_price + 10000)::text || '원 이상으로 다시 시도해 주세요.'
-);
-END IF;
-
--- 3. [잔액 락] 유저의 잔액 정보도 Lock을 걸어 안전하게 조회합니다.
-SELECT credit INTO v_user_credit FROM public.users WHERE id = v_user_id FOR UPDATE;
-
--- 4. [원자적 업데이트] 이전 낙찰자 환불, 최고가 갱신, 새 낙찰자 크레딧 차감을 하나의 트랜잭션으로 처리
-IF v_old_winner_id IS NOT NULL THEN
-  UPDATE public.users SET credit = credit + v_current_price WHERE id = v_old_winner_id;
-END IF;
-
-UPDATE public.auction_items SET current_price = p_bid_amount, winner_id = v_user_id ...;
-UPDATE public.users SET credit = credit - p_bid_amount WHERE id = v_user_id;
-INSERT INTO public.bids (item_id, user_id, bid_amount)
-VALUES (p_item_id, auth.uid(), p_bid_amount);
-
-END;
-$$;
+-- 동시 입찰 처리 설계: Supabase RPC
 ```
-- 입찰 요청이 들어오면 해당 아이템 row에 Lock을 걸어 동시 접근을 제어하고, '최소 입찰가 충족', '1만 원 단위', '잔여 크레딧'을 DB 단에서 완벽하게 검증한 뒤에만 데이터를 Insert 하도록 로직을 일원화했습니다.
 
-#### 결과:
-- 수백 건의 동시 다발적인 입찰 요청 속에서도 단 한 건의 크레딧 오류나 데이터 불일치 없이 에러율 0%의 완벽한 정합성을 달성했습니다.
+### 2. 실시간 동기화와 낙관적 업데이트
+- README에는 Supabase Realtime과 낙관적 UI를 사용하는 설계가 기록돼 있습니다.
 
-### 2. 현장 몰입감을 극대화하는 실시간 동기화와 낙관적 업데이트(Optimistic UI)
-#### 문제 상황:
-- 오프라인 경매의 묘미는 치열한 눈치싸움입니다. 누군가 내 물품에 상향 입찰을 했을 때 이를 1초의 지연 없이 즉각적으로 인지해야 했습니다.
-- 반대로, 내가 입찰 버튼을 눌렀을 때 서버 통신(RPC) 및 웹소켓 브로드캐스트를 기다리느라 화면 갱신이 0.5초라도 지연되면 유저는 버튼을 연타하게 되는 UX 저하가 발생했습니다.
+## 결과
 
-#### 해결 과제:
-- 인프라 과부하를 막으면서도 완벽한 실시간(Realtime) 경험을 제공하고, 입찰 시 체감 지연 시간을 0(Zero)으로 만들어야 했습니다.
+<ResultCard
+  type="info"
+  title="실제 행사 이용자"
+  value="약 150~200명"
+  description="사용자 진술 기준"
+/>
 
-#### 해결 방법:
-- 실시간 양방향 통신: 단순 Polling 방식이 아닌 Supabase Realtime(웹소켓)을 도입하여 auction_items 테이블의 UPDATE 이벤트를 구독(Subscribe)하고, 타인의 입찰 내역을 푸시(Push) 받아 즉각 렌더링했습니다.
-- Optimistic UI (낙관적 업데이트): 내가 입찰을 성공했을 때는 웹소켓의 응답을 기다리지 않고, 클라이언트 로컬 State를 즉시 1등 상태로 갱신하여 딜레이 없는 쾌적한 피드백을 제공했습니다.
-- 직관적 UX 설계: 에러 발생 시 0.4초간 인풋 창이 흔들리는 애니메이션(Shake)을 적용하고, 뺏겼을 때와 낙찰/유찰 상태의 CSS(금빛 엠비언트 글로우 등)를 명확히 분리하여 렌더링했습니다.
-
-#### 결과:
-서버 리소스 낭비를 막으면서도 완벽한 실시간 동기화를 이뤄냈으며, 유저의 행동에 즉각 반응하는 앱 수준의 반응성으로 오프라인 행사 현장의 긴장감과 몰입도를 크게 높였습니다.
-
-### 3. 일회성 이벤트의 개인정보 생명주기(Lifecycle) 완벽 통제
-#### 문제 상황:
-- 원활한 서비스 진입을 위해 참가자들의 카카오톡 소셜 연동을 필수적으로 거쳐야 했으나, 행사가 종료된 이후에도 연동 과정에서 수집된 유저 정보가 DB에 방치될 보안 리스크가 있었습니다.
-
-#### 해결 과제:
-- 포트폴리오에 활용할 비식별 트래픽 지표(방문자 수 등)는 보존하되, 참가자의 개인정보는 철저하고 안전하게 파기하는 데이터 파이프라인 구성이 필요했습니다.
-
-#### 해결 방법:
-- 포트폴리오 및 성과 증명에 활용할 핵심 지표(총 입찰 횟수, 품목별 최종 낙찰가, 누적 트래픽 등)는 특정 개인을 특정할 수 없는 비식별 통계 데이터로만 집계하여 별도로 보존했습니다.
-- 행사 종료 즉시 Supabase의 사용자 테이블 및 카카오 연동 인증 데이터를 Hard Delete(영구 삭제)하는 보안 정책을 자체적으로 수립하고 즉각 실행했습니다.
-
-#### 결과:
-참가자들의 프라이버시 침해 리스크를 원천 차단했으며, 단순히 기능을 구현하는 것을 넘어 데이터의 수집부터 폐기까지 책임지는 시니어 레벨의 보안 의식을 실천했습니다.
-
-## 성과 및 회고
-### 정량적 성과
-단발성 오프라인 행사의 특성상 별도의 웹 애널리틱스 없이 가볍게 프론트엔드를 배포하였으며, 트래픽 및 성과 지표는 행사 규모와 백엔드(Supabase) 로깅 시스템을 기준으로 추산했습니다. 트래픽이 몰리는 상황에서도 무결성을 완벽하게 유지하며 서비스를 성공적으로 마무리했습니다.
-
-- 오프라인 트래픽 처리 지표
-  - 참가자(소셜 로그인 인증 완료) 규모: 약 [150]명
-  - 최대 동시 접속(Peak) 추산: 동시 접속 [00]명 / 초당 API 요청 [00]회
-
-- 시스템 무결성 및 안정성 지표
-  - 총 입찰 트랜잭션 수: [0,000]회 달성 (DB bids 테이블 및 RPC 호출 기준)
-  - 크레딧 초과 및 데이터 충돌(Race Condition): 0건
-  - 서비스 다운타임 및 에러율: 0%
+- 최대 동시 접속자 수: [ ]
+- 초당 요청 수: [ ]

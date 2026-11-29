@@ -60,7 +60,7 @@ export const SocialIcon = memo<SocialIconProps>(({ type, href, className = "" })
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`duration-fast hover:bg-surface-elevated text-secondary hover:text-primary inline-flex h-10 w-10 items-center justify-center rounded-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${className}`}
+            className={`hover:bg-surface-elevated text-subtle hover:text-primary inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors duration-150 active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${className}`}
             aria-label={label}
           >
             {icons[type]}

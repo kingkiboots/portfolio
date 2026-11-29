@@ -277,3 +277,114 @@ Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreak
 - `aria-label`, `aria-hidden`: 장식 요소와 인터랙티브 요소 구분
 - `role="region"`, `role="list"`: 시맨틱 역할 명시
 - 이미지: `alt` 텍스트, `loading="lazy"`
+
+---
+
+### 13. 디자인 리뷰 기준 (외부 스킬 정리)
+
+2026-11-30(Asia/Seoul)에 아래 4개 공개 스킬을 읽고, 이 사이트(Next.js 15 정적 export, Tailwind, GSAP, Radix)에 바로 쓸 규칙만 정리했다. 원문·라이선스는 `docs/design/references/`를 본다. **1–12절에 이미 있는 토큰과 패턴이 우선**이며, 충돌하면 기존 값을 유지한다.
+
+**출처**
+
+- Apple Look — [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) (MIT)
+- Better Interface — [jakubkrehel/skills/better-interface](https://github.com/jakubkrehel/skills/tree/main/skills/better-interface) (MIT). 도메인 규칙은 같은 저장소의 `better-accessibility`, `better-layout`, `better-typography`, `better-colors`, `better-ui`, `better-motion`, `better-writing`을 함께 읽었다.
+- Apple Design by Emil Kowalski — [emilkowalski/skills/apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) (MIT). 성능 관련은 같은 저장소의 `animation-performance`를 참고했다.
+- Superfuture Design Review — [Superfuture/design-review](https://github.com/Superfuture/design-review). GitHub에 SPDX 라이선스가 없고 LICENSE 파일도 없다. README 하단에 "MIT © Joey Primiani"만 있어 원문은 저장하지 않고 요약만 두었다.
+
+웹 포트폴리오에는 Apple 네이티브 관례(탭 바, 메뉴 바, 시스템 폰트를 기본으로 쓰기 등)는 적용하지 않는다. 접근성, 타이포, 컬러, 레이아웃, 모션, 글래스 같은 기반 원칙만 가져온다.
+
+#### 기존 규칙과 다른 점 (기존 값 유지)
+
+- **자간.** 이 사이트 기본은 `letter-spacing: -0.01em`이다. 스킬들은 크기별로 다르게 주라고 한다(큰 제목 `-0.01em`~`-0.02em`, 본문 `0`, 작은 대문자 라벨 `+0.05em`). 전역 토큰은 바꾸지 않는다. 새로 짜는 대형 타이틀만 `-0.02em`까지 조이는 것은 허용한다.
+- **행간.** 기본 `line-height: 1.6`을 유지한다. 스킬 권고는 디스플레이 1.1(또는 1.0–1.2), 제목 1.2–1.3, 본문 1.5–1.6이다. 짧은 페이지 타이틀에만 더 타이트한 행간을 쓸 수 있다. 세 줄 이상 본문은 1.4 미만으로 줄이지 않는다.
+- **스크롤 등장 시간.** 기존 `scroll-fade-in` 0.8s / 1.2s / 1.5s를 유지한다. Superfuture는 입장 모션을 300–500ms로 보지만, 이미 정한 사이트 언어가 우선이다.
+- **이징 토큰.** `duration-fast|normal|slow`의 `ease`와 스크롤용 `cubic-bezier(0.16, 1, 0.3, 1)`를 유지한다. 새로 만드는 입장/퇴장만 ease-out과, 입장보다 짧은 퇴장을 쓴다.
+- **폰트.** Inter + Pretendard를 유지한다. Emil 스킬의 "시스템 폰트를 기본으로"는 적용하지 않는다.
+- **글래스.** 기존 `.liquid-glass`의 `blur(50px) saturate(200%)`를 유지한다. 블러 *값 자체*를 애니메이션할 때만 20px 미만으로 둔다(Emil `animation-performance`).
+- **대비 임계값.** 웹이므로 WCAG 2.2 AA를 쓴다(본문 4.5:1, 큰 텍스트 24px 또는 약 19px bold 이상은 3:1, UI·아이콘 3:1). Apple HIG의 "17pt 이하는 4.5:1, 18pt 또는 bold는 3:1"은 네이티브 기준이라 여기서는 쓰지 않는다.
+
+#### 타이포그래피
+
+- 위계는 크기와 무게로 만든다. 18px 미만에서 weight 100–300(thin/light)은 쓰지 않는다. 캡션은 가급적 12px 미만으로 내리지 않는다.
+- 긴 MDX 본문은 한 줄 약 45–75ch(목표는 60–75자 분량)를 넘기지 않게 줄 길이를 제한한다.
+- 제목은 `text-wrap: balance`, 본문 단락은 `pretty`. UI 텍스트에 `justify`를 쓰지 않는다.
+- 타이머, 성과 수치(`ResultCard`), 표의 숫자 열은 `tabular-nums`.
+- `font-size`는 `rem`, `line-height`는 단위 없는 값. 모바일 입력 필드 글자 크기는 16px 이상(iOS 자동 줌 방지).
+- `truncate`나 `line-clamp`로 자른 값에는 전체를 볼 방법(상세 페이지, 키보드로 열리는 툴팁)이 있어야 한다.
+
+#### 간격·레이아웃
+
+- 그룹 안 간격의 최소 2배를 그룹 사이에 둔다. 구분선보다 여백으로 먼저 묶는다.
+- 같은 열·행은 공유 가장자리에 맞춘다. 1–2px 어긋난 정렬은 결함이다.
+- 한 뷰의 강조 CTA는 하나다. Primary 색 채우기는 그 하나에만 쓴다.
+- 본문과 컨트롤은 컨테이너 여백과 safe area 안에 두고, 이미지나 배경만 가장자리까지 밀어낸다. 고정 헤더·하단 바가 있으면 `scroll-padding`을 그 높이만큼 넣어 앵커와 포커스가 가리지 않게 한다.
+- 320px 너비와 200% 줌에서 가로 스크롤, 겹침, 잘림이 없어야 한다. `width: 100vw` 대신 `100%`, 모바일 전체 높이는 `100dvh`.
+- 화면 밖·접힌 콘텐츠에는 "더 있다"는 시각 단서가 필요하다.
+
+#### 컬러
+
+- 의미는 색만으로 전달하지 않는다. 아이콘, 라벨, 밑줄 중 하나를 함께 쓴다.
+- 컴포넌트는 시맨틱 토큰만 쓰고 hex를 직접 넣지 않는다. 보더 토큰을 텍스트에, 텍스트 토큰을 배경에 빌리지 않는다.
+- Primary는 CTA, 링크, 포커스에만 쓴다. 한 화면에서 채워진 Primary 버튼은 하나다.
+- 라이트/다크 모두에서, 텍스트가 실제로 얹힌 배경을 기준으로 대비를 잰다. `bg-primary/30`처럼 알파가 있으면 합성된 색으로 계산한다.
+- 외형 전환은 `prefers-color-scheme`만 따른다. 앱 전용 다크모드 토글은 추가하지 않는다(현재 구현과 같음).
+- `prefers-contrast: more`에서는 배경을 더 불투명하게, 보더를 더 분명하게 둔다.
+
+#### 모션·애니메이션
+
+이 사이트의 모션 스택은 CSS 트랜지션, GSAP, 기존 `scroll-fade-in`이다. Motion/Framer 스프링 라이브러리를 새로 넣지 않는다.
+
+- 자주 일어나는 상호작용(호버, 링크 색, 아이콘)은 150ms 이하이고 `opacity` / `color` / `transform`만 바꾼다. 기존 `duration-fast`와 맞다.
+- 모달·패널처럼 큰 면은 350–450ms, 퇴장은 입장보다 짧게.
+- 제스처로 잡는 UI가 생기면 고정 `@keyframes` 대신 현재 화면 값에서 이어지는 GSAP 트윈을 쓰고, 애니메이션 중에 입력을 잠그지 않는다. 기본은 바운스 없음. 튕김은 플릭·드래그 해제에만.
+- 버튼 누름 피드백은 pointer-down에서 즉시. 스케일은 약 `0.96`–`0.97`, 100–150ms ease-out. disabled는 스케일하지 않는다.
+- 입장과 퇴장은 같은 경로를 쓴다. 팝오버·메뉴의 `transform-origin`은 트리거에 둔다(Radix가 주는 origin 변수).
+- `transition: all`은 쓰지 않는다. 기본은 `transform`과 `opacity`. `will-change`는 첫 프레임이 끊기거나 1px 점프가 실제로 보일 때만 넣는다.
+- **`prefers-reduced-motion: reduce`.** 슬라이드, 스케일, 패럴랙스, GSAP/`scroll-fade-in`의 이동은 약 200ms opacity 크로스페이드로 바꾸고 오버슈트는 제거한다. 의미는 모션만으로 전달하지 않는다. `ImageSlider`는 이미 이 쿼리를 쓰므로, 같은 패턴을 전역으로 넓힌다.
+- **`prefers-reduced-transparency: reduce`.** `.liquid-glass`는 블러를 끄고 불투명 배경으로 대체한다.
+
+#### 인터랙션 상태
+
+- 모든 인터랙티브 요소에 hover(`@media (hover: hover)` 또는 Tailwind 4 `hover:`), `:focus-visible`, `:active`, disabled가 있어야 한다. `outline: none`만 두고 대체 링이 없으면 결함이다. 기존 포커스 링(2px solid primary, offset 2px)을 유지하되, 인접 배경 대비 3:1을 확인한다.
+- 로딩, 빈 상태, 에러를 해피패스와 같이 설계한다. 에러는 원인과 다음 행동을 말하고, "Oops"나 느낌표만 두지 않는다. CTA 문구는 동작을 동사로 적는다.
+- 터치 타깃은 44×44px을 목표로 하고, WCAG 2.5.8 하한은 24×24px이다. 타깃이 겹치면 안 된다.
+- 아이콘만 있는 컨트롤에는 동작 이름 `aria-label`(예: "메뉴 닫기"). 장식 이미지는 `alt=""`.
+- 모바일 메뉴 등 오버레이는 Radix Dialog가 포커스 트랩, Escape, 트리거 복귀를 처리하게 둔다. 스크롤 가능한 오버레이에는 `overscroll-behavior: contain`.
+
+#### 글래스 (8절 보강)
+
+- 글래스는 떠 있는 기능 층(헤더, 하단 바, 모달)에만 쓴다. 카드, 본문, 섹션 배경에 `.liquid-glass`를 깔지 않는다.
+- 글래스 위에 글래스를 쌓지 않는다.
+- 글래스 위 텍스트는 대비를 높이고, 색은 솔리드 층에 둔다.
+
+#### 2단계·4단계 체크리스트
+
+구현이 끝난 2단계와 QA 4단계에서 아래를 확인한다. 숫자는 추정하지 말고 측정한다. 둥근 모서리, 그림자, 톤처럼 취향에 가까운 값은 1–12절을 따르고, 아래 실패만 이슈로 올린다.
+
+리뷰는 짧게, 중요한 것부터 적는다. 각 항목은 What / Why / Fix(구체적 값). 심각도는 Blocking(사용 불가 또는 WCAG AA 실패) → Important → Polish. 잘된 점 2–4개와, 가장 먼저 고칠 한 가지를 남긴다. 고칠 때는 삭제 → 네이티브/Radix → 기존 토큰 → 값 수정 → 새 토큰 추가 순으로 가장 싼 수리를 고른다.
+
+**Blocking으로 볼 것**
+
+- 접근 가능한 이름이 없는 컨트롤
+- 포커스 링이 없거나, 포인터로만 되고 키보드로 갈 수 없는 경로
+- `prefers-reduced-motion`을 무시하는 이동·자동 재생
+- 320px 또는 200% 줌에서 잘리거나 겹치거나 가로 스크롤
+- 본문·컨트롤 텍스트 대비 미달
+- 색만으로 상태를 전달
+- 파괴적 동작에 확인이나 실행 취소가 없음
+- 고정 헤더·하단 바가 본문이나 포커스를 가림
+- SkipLink 대상 `id`가 없는 페이지
+
+**이어서 확인할 것**
+
+- [ ] 첫 시선과 Primary CTA가 분명한가
+- [ ] 타입 크기가 2절 용도표를 벗어난 임의 값이 아닌가
+- [ ] MDX 본문 줄 길이, 제목 wrapping, 수치 `tabular-nums`
+- [ ] 간격이 `--spacing-section` / `--spacing-container`와 4/8 계열을 따르는가
+- [ ] 라이트·다크 모두에서 대비와 글래스 위 가독성이 되는가
+- [ ] 모션에 목적이 있는가, `transition: all`이 없는가, 입력을 막지 않는가
+- [ ] hover / focus-visible / active / disabled / loading / empty / error가 있는가
+- [ ] 터치 타깃 44px, 시맨틱 헤딩·랜드마크, 이미지 alt
+- [ ] 390px·1440px(및 320px)에서 겹침과 가로 스크롤이 없는가
+- [ ] CTA 문구가 동작을 설명하는가
+- [ ] 색·타입·간격·radius·shadow 토큰을 재사용하는가

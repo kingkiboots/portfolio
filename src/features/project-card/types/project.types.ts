@@ -6,7 +6,8 @@ export interface Project {
   title: string;
   description: string;
   detail?: string;
-  period: string;
+  /** 확인되지 않은 기간은 생략 (상세 페이지에서 표기 보류) */
+  period?: string;
   role?: string;
   tags: string[];
   thumbnail?: string;
