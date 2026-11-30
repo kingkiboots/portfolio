@@ -1,32 +1,53 @@
-// 섹션 배경 글자(KEY PERFORMANCES, TECH STACK)의 등장 안무.
-// q는 타이포 구간의 진행도(0~1)다. 처음에는 화면 한가운데에서 진하게 서 있다가(center stage),
-// 제자리(CSS가 정한 아래쪽 자리)로 내려오며 작아지고 옅어진다.
-import { clamp01, easeInOut, lerp, range } from "@/shared/lib/motion";
+// 섹션 배경 글자(KEY PERFORMANCES, TECH STACK)의 안무.
+// 콘텐츠와는 별개의 스크롤 타임라인으로 움직인다: 더 느린 패럴랙스로 들어오고, 긴 scrub으로 질질 따라오며
+// 화면 한가운데에서 제자리(CSS가 정한 배경 자리)로 옮겨 가면서 작아지고 옅어진다. 단계 경계나 스냅은 없다.
+import { gsap } from "@/shared/lib/gsap-plugins";
+import { lerp } from "@/shared/lib/motion";
 
-/** 한가운데에 머무는 구간의 끝 (q 기준) */
-const HOLD_END = 0.38;
-/** 제자리에 닿는 시점 */
-const SETTLE_END = 0.86;
-/** 제자리에서의 글자 농도 (배경 글자) */
+/** 제자리에서의 글자 농도와 크기 (한가운데 = 1) */
 const REST_INK = 0.09;
-/** 한가운데에서의 크기 배율 (제자리 = 1) */
-const STAGE_SCALE = 1;
 const REST_SCALE = 0.84;
+/** 섹션이 고정된 뒤 글자가 제자리로 가는 데 쓰는 스크롤 길이 (화면 높이 단위) */
+const SETTLE_SCREENS = 1.15;
+/** 들어올 때 화면보다 덜 움직이는 정도 (화면 높이 대비) */
+const PARALLAX = 0.25;
 
-/** 타이포가 제자리로 다 내려왔는지 (0~1). 콘텐츠가 떠오르는 정도에 쓴다 */
-export const backdropSettled = (q: number) => range(q, SETTLE_END - 0.12, 1);
+/** matchMedia 콜백 안에서 부른다(되돌리기는 matchMedia가 한다). 반환한 함수는 인라인 스타일을 지운다 */
+export function animateBackdrop(
+  el: HTMLElement,
+  stage: HTMLElement,
+  section: HTMLElement,
+) {
+  const state = { enter: 0, settle: 0 };
 
-export function paintBackdrop(el: HTMLElement, stage: HTMLElement, q: number) {
-  const move = easeInOut(range(q, HOLD_END, SETTLE_END));
-  // 제자리(아래쪽)에서 화면 가운데까지 끌어올릴 거리
-  const restCenter = el.offsetTop + el.offsetHeight / 2;
-  const lift = restCenter - stage.clientHeight / 2;
-  const arrive = range(q, 0, 0.12);
-  el.style.transform = `translate3d(0, ${(-lift * (1 - move)).toFixed(1)}px, 0) scale(${lerp(lerp(0.94, STAGE_SCALE, arrive), REST_SCALE, move).toFixed(4)})`;
-  el.style.setProperty("--ink", lerp(1, REST_INK, clamp01(move * 1.15)).toFixed(3));
-}
+  const paint = () => {
+    const vh = window.innerHeight;
+    // 제자리에서 화면 가운데까지의 거리 (아래에 있으면 양수, 위에 있으면 음수)
+    const lift = el.offsetTop + el.offsetHeight / 2 - stage.clientHeight / 2;
+    const y = -lift * (1 - state.settle) - (1 - state.enter) * vh * PARALLAX;
+    const scale = lerp(lerp(0.92, 1, state.enter), REST_SCALE, state.settle);
+    el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+    el.style.setProperty("--ink", lerp(1, REST_INK, state.settle).toFixed(3));
+  };
 
-export function clearBackdrop(el: HTMLElement) {
-  el.style.transform = "";
-  el.style.removeProperty("--ink");
+  gsap
+    .timeline({
+      onUpdate: paint,
+      scrollTrigger: {
+        trigger: section,
+        // 섹션이 화면 아래에서 보이기 시작할 때부터, 고정된 뒤 SETTLE_SCREENS만큼 더 내려갈 때까지
+        start: "top bottom",
+        end: () => `+=${window.innerHeight * (1 + SETTLE_SCREENS)}`,
+        scrub: 1.4,
+        invalidateOnRefresh: true,
+      },
+    })
+    .to(state, { enter: 1, duration: 1, ease: "none" })
+    .to(state, { settle: 1, duration: SETTLE_SCREENS, ease: "sine.inOut" });
+  paint();
+
+  return () => {
+    el.style.transform = "";
+    el.style.removeProperty("--ink");
+  };
 }

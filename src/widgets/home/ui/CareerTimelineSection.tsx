@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RevealTitle } from "@/shared/ui";
 import {
   getProjectDetailHref,
   splitMeta,
@@ -14,9 +15,9 @@ export function CareerTimelineSection() {
   return (
     <section id="timeline" className="tl" aria-labelledby="timeline-heading">
       <div className="container">
-        <h2 id="timeline-heading" className="sec-title">
+        <RevealTitle id="timeline-heading" className="sec-title">
           타임라인
-        </h2>
+        </RevealTitle>
 
         <ol className="tl-list">
           {timelineItems.map((item) => (

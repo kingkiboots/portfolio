@@ -6,10 +6,8 @@ import { projects } from "@/features/project-card";
 import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
 import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
 import { keyResults, type KeyResult } from "../model/project-highlights";
-import {
-  clearBackdrop,
-  paintBackdrop,
-} from "../model/backdrop-stage";
+import { useTitleReveal } from "@/shared/lib/use-title-reveal";
+import { animateBackdrop } from "../model/backdrop-stage";
 import { resultCharts } from "../model/result-charts";
 import { ResultChart } from "./ResultChart";
 import { textLinkClass } from "./link-styles";
@@ -23,8 +21,8 @@ function projectNameOf(result: KeyResult) {
 
 const COUNT = keyResults.length;
 // 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .kp 높이 식과 같은 값이다.
-/** 배경 글자가 한가운데에 섰다가 제자리로 내려가는 구간 */
-const TYPE = 0.9;
+/** 앞머리: 배경 글자가 내려가기 시작하는 동안 첫 카드가 겹쳐 올라온다 */
+const LEAD = 0.55;
 /** 첫 카드가 올라오는 구간 */
 const INTRO = 0.4;
 const TAIL = 0.5;
@@ -44,6 +42,12 @@ function travel(d: number) {
  */
 export function AchievementCardsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLParagraphElement>(null);
+  useTitleReveal(backdropRef, {
+    trigger: sectionRef,
+    decorative: true,
+    start: "top 60%",
+  });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -55,8 +59,12 @@ export function AchievementCardsSection() {
       const slots = Array.from(section.querySelectorAll<HTMLElement>(".kp-slot"));
       const backdrop = section.querySelector<HTMLElement>(".kp-backdrop");
       const stage = section.querySelector<HTMLElement>(".kp-stage");
-      const total = TYPE + INTRO + (COUNT - 1) + TAIL;
+      const total = LEAD + INTRO + (COUNT - 1) + TAIL;
       const state = { p: 0 };
+
+      // 배경 글자는 카드와 다른 타임라인(더 긴 scrub, 느린 패럴랙스)으로 따로 움직인다
+      const resetBackdrop =
+        backdrop && stage ? animateBackdrop(backdrop, stage, section) : null;
 
       // 카드마다 차트 타임라인을 만들어 두고, 카드가 가운데로 오는 정도에 맞춰 진행도를 준다.
       // (Bklit 자체 애니메이션은 꺼 두었다. 막대가 자라고 숫자가 올라가는 것은 전부 GSAP이다.)
@@ -112,7 +120,7 @@ export function AchievementCardsSection() {
       const render = () => {
         const pos = state.p * total;
         // 마지막 카드는 날아가지 않고 가운데에 남는다
-        const f = Math.min(COUNT - 1, pos - TYPE - INTRO);
+        const f = Math.min(COUNT - 1, pos - LEAD - INTRO);
         const vh = window.innerHeight;
         const vw = window.innerWidth;
 
@@ -134,10 +142,6 @@ export function AchievementCardsSection() {
           );
         });
 
-        // 1) 글자가 한가운데에 선다 → 2) 제자리로 내려가며 작아진다 → 3) 그 뒤에 카드가 올라온다
-        if (backdrop && stage) {
-          paintBackdrop(backdrop, stage, Math.min(1, pos / TYPE));
-        }
       };
 
       gsap.to(state, {
@@ -162,7 +166,7 @@ export function AchievementCardsSection() {
         gsap.set(slots, {
           clearProps: "transform,opacity,visibility,filter,pointerEvents,zIndex",
         });
-        if (backdrop) clearBackdrop(backdrop);
+        resetBackdrop?.();
       };
     });
     return () => mm.revert();
@@ -177,7 +181,11 @@ export function AchievementCardsSection() {
       style={{ "--kp-n": COUNT } as React.CSSProperties}
     >
       <div className="kp-stage">
-        <p className="kp-backdrop backdrop-type" aria-hidden="true">
+        <p
+          ref={backdropRef}
+          className="kp-backdrop backdrop-type"
+          aria-hidden="true"
+        >
           Key <br />
           Performances
         </p>

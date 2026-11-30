@@ -17,6 +17,7 @@ import {
   range,
 } from "@/shared/lib/motion";
 import type { ShowcaseProject } from "../model/showcase-projects";
+import { useTitleReveal } from "@/shared/lib/use-title-reveal";
 import { textLinkClass } from "./link-styles";
 
 /** 거대 제목이 한 줄에 들어가도록 긴 이름은 작게 */
@@ -42,6 +43,8 @@ export function ProjectShowcaseStage({
 }) {
   const COUNT = showcaseProjects.length;
   const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useTitleReveal(headingRef, { trigger: sectionRef, start: "top 55%" });
   const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
@@ -288,7 +291,7 @@ export function ProjectShowcaseStage({
 
         <div className="pj-inner">
           <div className="pj-heading-wrap">
-            <h2 id="projects-heading" className="pj-heading">
+            <h2 ref={headingRef} id="projects-heading" className="pj-heading">
               프로젝트
             </h2>
           </div>

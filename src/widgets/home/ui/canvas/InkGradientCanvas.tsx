@@ -30,7 +30,7 @@ export default function InkGradientCanvas() {
       pointerEvents="none"
       lazyLoad={false}
     >
-      {/* 평면을 왼쪽 아래로 당기고 반대로 기울여, 밝은 aqua가 이름 밑에 오고 진한 블루가 바깥으로 흐르게 한다 */}
+      {/* 액센트 블루가 주색이고 aqua는 보조다. 이름 밑의 진한 블루는 CSS(.lh-heading::before)가 받치고, 셰이더는 그 둘레에서 흐른다 */}
       <ShaderGradient
         control="props"
         type="plane"
@@ -40,8 +40,8 @@ export default function InkGradientCanvas() {
         uDensity={1.2}
         uFrequency={5.5}
         uAmplitude={1}
-        color1={PALETTE.aqua}
-        color2={PALETTE.accent}
+        color1={PALETTE.accent}
+        color2={PALETTE.aqua}
         color3={PALETTE.canvas}
         brightness={1.35}
         reflection={0.1}

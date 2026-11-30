@@ -162,7 +162,6 @@ export function LayeredHero() {
               </CanvasBoundary>
             </div>
           ) : null}
-          <div className="lh-scrim" />
         </div>
 
         {showPlates ? (

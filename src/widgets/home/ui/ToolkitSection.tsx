@@ -1,30 +1,47 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
 import {
   clamp01,
   DESKTOP_QUERY,
-  easeOut,
+  easeInOut,
   lerp,
   MOTION_QUERY,
+  range,
 } from "@/shared/lib/motion";
-import {
-  backdropSettled,
-  clearBackdrop,
-  paintBackdrop,
-} from "../model/backdrop-stage";
+import { useTitleReveal } from "@/shared/lib/use-title-reveal";
+import { animateBackdrop } from "../model/backdrop-stage";
 import { skillGroups, splitList } from "../model/project-highlights";
 
-const COUNT = skillGroups.length;
+/** 묶음 순서대로의 구분색 이름. 색과 고른 이유는 app/globals.css의 기술 섹션 주석에 있다 */
+const TONES = ["front", "build", "quality", "etc"] as const;
+
 // 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .fo 높이 식과 같은 값이다.
-/** 배경 글자가 한가운데에 섰다가 제자리로 내려가는 구간 */
-const TYPE = 0.9;
-/** 첫 폴더가 열리는 구간 */
-const INTRO = 0.3;
+/** 앞머리: 배경 글자가 제자리로 가는 동안 카드가 겹쳐 올라오기 시작한다 */
+const LEAD = 0.5;
+/** 카드 안무와 아이콘이 쓰는 길이 */
+const BODY = 2.5;
 const TAIL = 0.5;
-/** 열린 폴더 하나가 아래 폴더들을 밀어 내리는 거리(px) */
-const OPEN_PUSH = 132;
+
+// 카드 안무의 구간 (LEAD 이후의 위치 기준). 서로 겹쳐서 단계가 끊겨 보이지 않게 한다
+const RISE = [0, 0.6] as const; // 하단 중앙에서 겹친 채 올라온다
+const FAN = [0.3, 1.05] as const; // 위로 호를 그리며 펼쳐진다
+const LINE = [0.95, 1.55] as const; // 가로 한 줄로 정돈된다
+const ICONS_START = 1.45; // 아이콘이 카드 위로 올라오기 시작
+const ICON_GROUP_LAG = 0.1;
+const ICON_ITEM_LAG = 0.05;
+const ICON_SPAN = 0.34;
+
+/** 부채꼴일 때 카드별 높이(화면 높이 대비)와 기울기(도). 둘째 카드가 가장 높고 오른쪽이 왼쪽을 덮는다 */
+const FAN_LIFT = [-0.03, -0.13, -0.06, -0.1];
+const FAN_TILT = [-9, -3, 4, 9];
+
+/** 살짝 넘쳤다가 돌아오는 이징 (스프링 느낌). 스크롤 위치에 묶여 있어 되감아도 같은 모양이다 */
+function backOut(t: number, overshoot = 1.70158) {
+  const u = t - 1;
+  return 1 + (overshoot + 1) * u * u * u + overshoot * u * u;
+}
 
 /**
  * 로고 파일이 없으므로 원 안에는 이름에서 기계적으로 뽑은 이니셜만 넣는다(가짜 로고를 만들지 않는다).
@@ -42,15 +59,19 @@ function initialsOf(name: string) {
 }
 
 /**
- * 기술 (reelfolio Folio 템플릿의 연출을 스크롤로 옮긴 것).
- * 묶음이 폴더로 쌓여 있고 한 번에 하나만 열린다. 열린 폴더에서 기술이 원형 아이콘으로 쏟아져 나온다.
- * 폴더 이름·항목·쓴 프로젝트는 skillGroups 그대로다. 정적 모드에서는 모든 폴더가 열린 채 세로로 놓인다.
+ * 기술. 묶음 네 개가 색이 다른 비닐 슬리브 카드다.
+ * 스크롤만으로: 하단 중앙에서 겹친 채 올라온다 → 위로 호를 그리며 펼쳐진다 → 가로 한 줄로 정돈된다
+ * → 카드마다 기술 아이콘이 위로 튀어 올라온다. 클릭은 필요 없다.
+ * 묶음 이름·항목·쓴 프로젝트는 skillGroups 그대로다. 정적 모드에서는 카드와 아이콘이 바로 놓인다.
  */
 export function ToolkitSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
-  const activeRef = useRef(0);
-  const [active, setActive] = useState(0);
+  const backdropRef = useRef<HTMLParagraphElement>(null);
+  useTitleReveal(backdropRef, {
+    trigger: sectionRef,
+    decorative: true,
+    start: "top 60%",
+  });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -60,79 +81,67 @@ export function ToolkitSection() {
     const mm = gsap.matchMedia();
     mm.add(`${MOTION_QUERY} and ${DESKTOP_QUERY}`, () => {
       const groups = Array.from(section.querySelectorAll<HTMLElement>(".fo-group"));
-      const folders = groups.map((group) =>
-        group.querySelector<HTMLElement>(".fo-folder"),
-      );
-      const panels = groups.map((group) =>
-        group.querySelector<HTMLElement>(".fo-panel"),
+      const cards = groups.map((group) =>
+        group.querySelector<HTMLElement>(".fo-card"),
       );
       const itemSets = groups.map((group) =>
         Array.from(group.querySelectorAll<HTMLElement>(".fo-item")),
       );
       const backdrop = section.querySelector<HTMLElement>(".fo-backdrop");
       const stage = section.querySelector<HTMLElement>(".fo-stage");
-      const content = section.querySelector<HTMLElement>(".fo-groups");
-      const total = TYPE + INTRO + (COUNT - 1) + TAIL;
-      const stops = skillGroups.map(
-        (_, index) => (TYPE + INTRO + index) / total,
-      );
+      const total = LEAD + BODY + TAIL;
+      const middle = (groups.length - 1) / 2;
       const state = { p: 0 };
 
+      // 배경 글자는 카드와 다른 타임라인(더 긴 scrub, 느린 패럴랙스)으로 따로 움직인다
+      const resetBackdrop =
+        backdrop && stage ? animateBackdrop(backdrop, stage, section) : null;
+
       const render = () => {
-        const pos = state.p * total;
-        const typeProgress = Math.min(1, pos / TYPE);
-        const f = Math.min(COUNT - 1, Math.max(0, pos - TYPE - INTRO));
-        const intro = clamp01((pos - TYPE) / INTRO);
+        const q = state.p * total - LEAD;
+        const vh = window.innerHeight;
+        // 제자리(가로 한 줄)에서 이웃 카드까지의 거리
+        const step =
+          groups.length > 1 ? groups[1].offsetLeft - groups[0].offsetLeft : 0;
 
-        // 1) 글자가 한가운데에 선다 → 2) 제자리로 내려가며 작아진다 → 3) 폴더가 떠오른다
-        if (backdrop && stage) paintBackdrop(backdrop, stage, typeProgress);
-        if (content) {
-          const rise = easeOut(backdropSettled(typeProgress));
-          content.style.opacity = rise.toFixed(3);
-          content.style.transform = `translate3d(0, ${((1 - rise) * 64).toFixed(1)}px, 0)`;
-          content.style.visibility = rise < 0.01 ? "hidden" : "visible";
-        }
+        const rise = backOut(range(q, RISE[0], RISE[1]), 1.1);
+        const fan = backOut(range(q, FAN[0], FAN[1]), 2.2);
+        const line = easeInOut(range(q, LINE[0], LINE[1]));
 
-        let pushed = 0;
-        groups.forEach((group, index) => {
-          // 폴더 사이의 가운데 지점에서는 둘 다 닫혀 있다
-          let open = clamp01(1 - Math.abs(f - index) * 2);
-          if (index === 0) open *= intro;
-          const eased = easeOut(open);
-          group.style.setProperty("--open", eased.toFixed(3));
-
-          // 열린 폴더의 몸통만큼 그 아래 폴더들이 내려가, 서류철에서 하나를 펼친 모양이 된다
-          const folder = folders[index];
-          if (folder) {
-            folder.style.transform = `translate3d(0, ${(pushed * OPEN_PUSH).toFixed(1)}px, 0)`;
-          }
-          pushed += eased;
-
-          const panel = panels[index];
-          if (panel) {
-            panel.style.opacity = clamp01(open * 2).toFixed(3);
-            panel.style.visibility = open < 0.01 ? "hidden" : "visible";
-          }
-
-          // 항목은 폴더 쪽(왼쪽 아래)에서 차례로 튀어나와 제자리를 찾는다
-          const items = itemSets[index];
-          items.forEach((item, itemIndex) => {
-            const delay = (itemIndex / Math.max(1, items.length)) * 0.45;
-            const t = easeOut(clamp01((open - delay) / 0.55));
-            const spin = ((itemIndex * 47) % 50) - 25;
-            item.style.transform = `translate3d(${((1 - t) * -(260 + itemIndex * 34)).toFixed(1)}px, ${((1 - t) * (70 - (itemIndex % 4) * 30)).toFixed(1)}px, 0) rotate(${((1 - t) * spin).toFixed(1)}deg) scale(${lerp(0.2, 1, t).toFixed(3)})`;
-            item.style.opacity = clamp01(t * 1.6).toFixed(3);
-          });
+        cards.forEach((card, index) => {
+          if (!card) return;
+          const offset = index - middle;
+          // 더미: 가운데에 거의 포개진다. 부채꼴: 간격의 70%만 벌어져 서로 겹친다. 줄: 제자리(0)
+          const xStack = -offset * step + offset * 16;
+          const xFan = -offset * step * 0.3;
+          const x = lerp(lerp(xStack, xFan, fan), 0, line);
+          const y =
+            (1 - rise) * vh * 0.85 +
+            lerp(lerp(0, FAN_LIFT[index % 4] * vh, fan), 0, line);
+          const tilt = lerp(lerp(offset * 2, FAN_TILT[index % 4], fan), 0, line);
+          const scale = lerp(lerp(0.9, 1.08, fan), 1, line);
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         });
 
-        const nextActive = Math.round(f);
-        if (nextActive !== activeRef.current) {
-          activeRef.current = nextActive;
-          setActive(nextActive);
-        }
+        // 아이콘: 카드가 줄을 서면 묶음·항목마다 조금씩 늦게, 넘쳤다 돌아오며 튀어 올라온다
+        itemSets.forEach((items, groupIndex) => {
+          items.forEach((item, itemIndex) => {
+            // 카드에 가까운(아래쪽) 것부터 올라온다
+            const order = items.length - 1 - itemIndex;
+            const begin =
+              ICONS_START +
+              groupIndex * ICON_GROUP_LAG +
+              order * ICON_ITEM_LAG;
+            const raw = range(q, begin, begin + ICON_SPAN);
+            const pop = backOut(raw, 2.6);
+            item.style.transform = `translate3d(0, ${((1 - pop) * 72).toFixed(1)}px, 0) scale(${Math.max(0, pop).toFixed(3)})`;
+            item.style.opacity = clamp01(raw * 3).toFixed(3);
+            item.style.visibility = raw <= 0 ? "hidden" : "visible";
+          });
+        });
       };
 
-      const tween = gsap.to(state, {
+      gsap.to(state, {
         p: 1,
         ease: "none",
         onUpdate: render,
@@ -140,64 +149,19 @@ export function ToolkitSection() {
           trigger: section,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.9,
-          snap: {
-            // 폴더가 반쯤 열린 채 멈추지 않도록, 멈춘 자리에서 가장 가까운 폴더로 붙인다
-            snapTo: (value: number) => {
-              // 타이포 구간은 붙이지 않고 자유롭게 스크롤한다
-              if (value < (TYPE * 0.92) / total) return value;
-              if (value > stops[COUNT - 1] + (TAIL * 0.4) / total) return value;
-              return stops.reduce((closest, stop) =>
-                Math.abs(stop - value) < Math.abs(closest - value)
-                  ? stop
-                  : closest,
-              );
-            },
-            inertia: false,
-            duration: { min: 0.2, max: 0.5 },
-            delay: 0.08,
-            ease: "power2.inOut",
-          },
+          scrub: 0.7,
         },
       });
       render();
 
-      scrollToIndexRef.current = (index: number) => {
-        const trigger = tween.scrollTrigger;
-        if (!trigger) return;
-        gsap.to(window, {
-          scrollTo: {
-            y: trigger.start + stops[index] * (trigger.end - trigger.start),
-            autoKill: true,
-          },
-          duration: 0.8,
-          ease: "power2.inOut",
-          overwrite: true,
-        });
-      };
-
       return () => {
-        scrollToIndexRef.current = null;
-        groups.forEach((group) => group.style.removeProperty("--open"));
-        if (backdrop) clearBackdrop(backdrop);
-        if (content) content.removeAttribute("style");
-        gsap.set(
-          [...folders, ...panels, ...itemSets.flat()].filter(Boolean),
-          { clearProps: "transform,opacity,visibility" },
-        );
+        resetBackdrop?.();
+        gsap.set([...cards, ...itemSets.flat()].filter(Boolean), {
+          clearProps: "transform,opacity,visibility",
+        });
       };
     });
     return () => mm.revert();
-  }, []);
-
-  /** 폴더 탭을 누르면 그 폴더가 열리는 위치로 간다 (정적 모드에서는 그 묶음으로 이동) */
-  const openFolder = useCallback((index: number) => {
-    if (scrollToIndexRef.current) {
-      scrollToIndexRef.current(index);
-      return;
-    }
-    const groups = sectionRef.current?.querySelectorAll(".fo-group");
-    groups?.item(index)?.scrollIntoView({ block: "start" });
   }, []);
 
   return (
@@ -206,10 +170,13 @@ export function ToolkitSection() {
       ref={sectionRef}
       className="fo"
       aria-labelledby="skills-heading"
-      style={{ "--fo-n": COUNT } as React.CSSProperties}
     >
       <div className="fo-stage">
-        <p className="fo-backdrop backdrop-type" aria-hidden="true">
+        <p
+          ref={backdropRef}
+          className="fo-backdrop backdrop-type"
+          aria-hidden="true"
+        >
           Tech Stack
         </p>
 
@@ -227,48 +194,38 @@ export function ToolkitSection() {
                   key={group.title}
                   className="fo-group"
                   aria-labelledby={headingId}
+                  data-tone={TONES[index % TONES.length]}
                   style={{ "--i": index } as React.CSSProperties}
                 >
-                  <div className="fo-folder">
-                    <div className="fo-back" aria-hidden="true" />
-                    <h3 id={headingId} className="contents">
-                      <button
-                        type="button"
-                        className="fo-tab"
-                        aria-pressed={index === active}
-                        onClick={() => openFolder(index)}
-                      >
-                        {group.title}
-                      </button>
+                  <div className="fo-card">
+                    <h3 id={headingId} className="fo-pill">
+                      {group.title}
                     </h3>
-                    <div className="fo-paper" aria-hidden="true" />
-                    <div className="fo-paper" aria-hidden="true" />
-                    <div className="fo-front" aria-hidden="true" />
-                  </div>
-
-                  <div className="fo-panel min-w-0">
+                    <div className="fo-vinyl" aria-hidden="true">
+                      <span className="fo-hub">
+                        <span className="fo-shape" />
+                      </span>
+                    </div>
                     <ul
-                      className="flex flex-wrap gap-x-3 text-base font-semibold"
+                      className="fo-evidence"
                       aria-label={`${group.title}을 쓴 프로젝트`}
                     >
                       {splitList(group.evidence).map((name) => (
                         <li key={name}>{name}</li>
                       ))}
                     </ul>
-                    <ul
-                      className="fo-items mt-6"
-                      aria-label={`${group.title} 기술`}
-                    >
-                      {group.items.map((item) => (
-                        <li key={item} className="fo-item">
-                          <span className="fo-disc" aria-hidden="true">
-                            {initialsOf(item)}
-                          </span>
-                          <span className="fo-name">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
+
+                  <ul className="fo-items" aria-label={`${group.title} 기술`}>
+                    {group.items.map((item) => (
+                      <li key={item} className="fo-item">
+                        <span className="fo-disc" aria-hidden="true">
+                          {initialsOf(item)}
+                        </span>
+                        <span className="fo-name">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               );
             })}

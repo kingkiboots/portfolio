@@ -2,6 +2,7 @@
 
 import { useResume } from "@/features/resume";
 import { ENV } from "@/shared/env";
+import { RevealTitle } from "@/shared/ui";
 
 interface ContactLink {
   key: string;
@@ -34,9 +35,9 @@ export function ContactLinksSection() {
       data-nav-tone="dark"
     >
       <div className="ct-grid container">
-        <h2 id="contact-heading" className="ct-title">
+        <RevealTitle id="contact-heading" className="ct-title">
           연락
-        </h2>
+        </RevealTitle>
 
         <div className="min-w-0">
           {ENV.EMAIL ? (
