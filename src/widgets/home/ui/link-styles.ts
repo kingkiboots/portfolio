@@ -6,8 +6,8 @@ const focusRing =
 
 const buttonBase = `inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium duration-150 transition-[color,background-color,border-color,transform] active:scale-[0.97] ${focusRing}`;
 
-/** 한 화면에 하나만 쓰는 채움 Primary 버튼. 다크모드에서는 primary-dark로 흰 글자 대비 확보 */
-export const primaryButtonClass = `${buttonBase} bg-primary text-white shadow-sm hover:bg-primary-dark dark:bg-primary-dark dark:hover:bg-primary-dark/85`;
+/** 한 화면에 하나만 쓰는 채움 Primary 버튼. 황동 바탕에 먹색 글자(대비 8:1 이상) */
+export const primaryButtonClass = `${buttonBase} bg-brass text-ink shadow-sm hover:bg-brass-light`;
 
 export const outlineButtonClass = `${buttonBase} border border-border bg-surface text-foreground hover:border-primary hover:bg-surface-elevated`;
 

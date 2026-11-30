@@ -12,3 +12,8 @@ export { ProjectOverviewSection } from "./ui/ProjectOverviewSection";
 export { SkillGroupsSection } from "./ui/SkillGroupsSection";
 export { ProjectTimelineSection } from "./ui/ProjectTimelineSection";
 export { ContactSection } from "./ui/ContactSection";
+
+// 전면 리디자인 프로토타입 (히어로 레이어 + 프로젝트 쇼케이스)
+export { LayeredHero } from "./ui/LayeredHero";
+export { IntroResultsSection } from "./ui/IntroResultsSection";
+export { ProjectShowcaseSection } from "./ui/ProjectShowcaseSection";
