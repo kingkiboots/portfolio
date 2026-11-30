@@ -1676,3 +1676,11 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 정적 출력의 연락 CTA는 `mailto:gihyeon5631@daum.net`이다. 홈에서 카드 href 14개 각각에 대해 동일 slug의 MDX와 생성된 상세 HTML을 확인했다. 홈과 상세 14개의 본문 텍스트에서도 보류 수치를 검색했다.
 
 검증 결과 — `pnpm build` 통과(기존 이미지 관련 경고 6건), `npx tsc --noEmit` 통과.
+
+### 4차 보완 (2026-12-01)
+
+- 사용자 확인(포트폴리오 파이프라인 방, 2026-12-01): admin-typescript-migration 수치는 Lighthouse 측정값, mr-dog-ms-cat 정확도는 학습 후 모델이 출력한 정확도.
+- 시트 `기타프로젝트_경험정리` 탭에 먼저 추가하고 스냅샷(docs/experience-master.md)에 같은 탭을 내보냄.
+- 복원: admin-typescript-migration.mdx 구현 내용에 「Lighthouse 측정값」 FCP 79% 감소(1.0초), LCP 60% 감소(4.2초), TBT 31% 감소(150밀리초), Speed Index 67% 감소(1.9초). mr-dog-ms-cat.mdx 레슨런에 「학습 후 모델이 출력한 품종 분류 정확도는 목표였던 90%를 넘었습니다.」
+- 남은 [ ]: 두 프로젝트의 회사명·기간, 괄호 안 값이 개선 후 값인지 감소폭인지, 정확도 정확한 수치.
+- 검증: pnpm build, npx tsc --noEmit 통과.
