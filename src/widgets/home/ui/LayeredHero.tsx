@@ -18,6 +18,12 @@ import { primaryButtonClass, textLinkClass } from "./link-styles";
 const HeroPlatesCanvas = dynamic(() => import("./canvas/HeroPlatesCanvas"), {
   ssr: false,
 });
+// 유리 라벨의 굴절 지도: 가운데는 중립(변위 없음), 가장자리로 갈수록 안쪽 화소를 끌어온다.
+// R 채널이 가로, G 채널이 세로 변위다.
+const LIQUID_MAP = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="x" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".16" stop-color="#800000"/><stop offset=".84" stop-color="#800000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".28" stop-color="#008000"/><stop offset=".72" stop-color="#008000"/><stop offset="1" stop-color="#0f0"/></linearGradient></defs><rect width="100" height="100" fill="url(#x)"/><rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/></svg>`,
+)}`;
+
 const InkGradientCanvas = dynamic(() => import("./canvas/InkGradientCanvas"), {
   ssr: false,
 });
@@ -40,6 +46,16 @@ export function LayeredHero() {
   const [gradientAllowed, setGradientAllowed] = useState(false);
   const [near, setNear] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
+  const [refract, setRefract] = useState(false);
+
+  // SVG 필터를 backdrop-filter로 쓸 수 있는 것은 Chromium 계열뿐이다. 그 밖에서는 CSS 블러 유리(폴백)로 둔다
+  useEffect(() => {
+    const isChromium =
+      "chrome" in window &&
+      typeof CSS !== "undefined" &&
+      CSS.supports("backdrop-filter", "url(#lh-liquid)");
+    setRefract(isChromium);
+  }, []);
 
   const handleCanvasReady = useCallback(() => setCanvasReady(true), []);
 
@@ -205,7 +221,41 @@ export function LayeredHero() {
           <div
             className="lh-layers"
             data-anchored={anchored ? "" : undefined}
+            data-refract={refract ? "" : undefined}
           >
+            {/* 유리 라벨의 굴절 필터 */}
+            <svg
+              aria-hidden="true"
+              width="0"
+              height="0"
+              style={{ position: "absolute" }}
+            >
+              <filter
+                id="lh-liquid"
+                x="0"
+                y="0"
+                width="100%"
+                height="100%"
+                colorInterpolationFilters="sRGB"
+              >
+                <feImage
+                  href={LIQUID_MAP}
+                  x="0"
+                  y="0"
+                  width="100%"
+                  height="100%"
+                  preserveAspectRatio="none"
+                  result="map"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="map"
+                  scale="26"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </svg>
             {/* 캔버스가 없을 때(모바일, reduced-motion, WebGL 실패) 보이는 CSS 판 */}
             <div className="lh-plates" aria-hidden="true">
               {heroLayers.map((layer, index) => (

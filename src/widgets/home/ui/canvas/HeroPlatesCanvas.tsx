@@ -15,7 +15,7 @@ const STACK_GAP = 0.034;
 const SPREAD_GAP = 0.4;
 const PLATE_COUNT = heroLayers.length;
 /** 라벨 사이 최소 세로 간격(px). 라벨은 최대 3줄 */
-const LABEL_MIN_GAP = 80;
+const LABEL_MIN_GAP = 104;
 
 interface Part {
   x: number;
@@ -169,7 +169,7 @@ function PlateStack({
       if (!plate || !label) return;
       anchor.set(PLATE_W / 2, -PLATE_H / 2, 0);
       plate.localToWorld(anchor).project(camera);
-      const x = (anchor.x * 0.5 + 0.5) * size.width + 20;
+      const x = (anchor.x * 0.5 + 0.5) * size.width + 28;
       const y = Math.max(
         (-anchor.y * 0.5 + 0.5) * size.height,
         previousY + LABEL_MIN_GAP,

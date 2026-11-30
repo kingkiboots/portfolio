@@ -9,10 +9,18 @@ import {
   lerp,
   MOTION_QUERY,
 } from "@/shared/lib/motion";
+import {
+  backdropSettled,
+  clearBackdrop,
+  paintBackdrop,
+} from "../model/backdrop-stage";
 import { skillGroups, splitList } from "../model/project-highlights";
 
 const COUNT = skillGroups.length;
 // 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .fo 높이 식과 같은 값이다.
+/** 배경 글자가 한가운데에 섰다가 제자리로 내려가는 구간 */
+const TYPE = 0.9;
+/** 첫 폴더가 열리는 구간 */
 const INTRO = 0.3;
 const TAIL = 0.5;
 /** 열린 폴더 하나가 아래 폴더들을 밀어 내리는 거리(px) */
@@ -61,13 +69,29 @@ export function ToolkitSection() {
       const itemSets = groups.map((group) =>
         Array.from(group.querySelectorAll<HTMLElement>(".fo-item")),
       );
-      const total = INTRO + (COUNT - 1) + TAIL;
-      const stops = skillGroups.map((_, index) => (INTRO + index) / total);
+      const backdrop = section.querySelector<HTMLElement>(".fo-backdrop");
+      const stage = section.querySelector<HTMLElement>(".fo-stage");
+      const content = section.querySelector<HTMLElement>(".fo-groups");
+      const total = TYPE + INTRO + (COUNT - 1) + TAIL;
+      const stops = skillGroups.map(
+        (_, index) => (TYPE + INTRO + index) / total,
+      );
       const state = { p: 0 };
 
       const render = () => {
-        const f = Math.min(COUNT - 1, Math.max(0, state.p * total - INTRO));
-        const intro = clamp01((state.p * total) / INTRO);
+        const pos = state.p * total;
+        const typeProgress = Math.min(1, pos / TYPE);
+        const f = Math.min(COUNT - 1, Math.max(0, pos - TYPE - INTRO));
+        const intro = clamp01((pos - TYPE) / INTRO);
+
+        // 1) 글자가 한가운데에 선다 → 2) 제자리로 내려가며 작아진다 → 3) 폴더가 떠오른다
+        if (backdrop && stage) paintBackdrop(backdrop, stage, typeProgress);
+        if (content) {
+          const rise = easeOut(backdropSettled(typeProgress));
+          content.style.opacity = rise.toFixed(3);
+          content.style.transform = `translate3d(0, ${((1 - rise) * 64).toFixed(1)}px, 0)`;
+          content.style.visibility = rise < 0.01 ? "hidden" : "visible";
+        }
 
         let pushed = 0;
         groups.forEach((group, index) => {
@@ -120,7 +144,8 @@ export function ToolkitSection() {
           snap: {
             // 폴더가 반쯤 열린 채 멈추지 않도록, 멈춘 자리에서 가장 가까운 폴더로 붙인다
             snapTo: (value: number) => {
-              if (value < stops[0] * 0.5) return value;
+              // 타이포 구간은 붙이지 않고 자유롭게 스크롤한다
+              if (value < (TYPE * 0.92) / total) return value;
               if (value > stops[COUNT - 1] + (TAIL * 0.4) / total) return value;
               return stops.reduce((closest, stop) =>
                 Math.abs(stop - value) < Math.abs(closest - value)
@@ -154,6 +179,8 @@ export function ToolkitSection() {
       return () => {
         scrollToIndexRef.current = null;
         groups.forEach((group) => group.style.removeProperty("--open"));
+        if (backdrop) clearBackdrop(backdrop);
+        if (content) content.removeAttribute("style");
         gsap.set(
           [...folders, ...panels, ...itemSets.flat()].filter(Boolean),
           { clearProps: "transform,opacity,visibility" },
@@ -187,11 +214,10 @@ export function ToolkitSection() {
         </p>
 
         <div className="fo-inner">
-          <div className="fo-head">
-            <h2 id="skills-heading" className="sec-title">
-              기술
-            </h2>
-          </div>
+          {/* 보이는 제목은 두지 않는다. 배경 글자 TECH STACK이 그 일을 하고, 랜드마크 이름만 남긴다 */}
+          <h2 id="skills-heading" className="sr-only">
+            기술
+          </h2>
 
           <div className="fo-groups">
             {skillGroups.map((group, index) => {

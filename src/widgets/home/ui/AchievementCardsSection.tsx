@@ -6,6 +6,10 @@ import { projects } from "@/features/project-card";
 import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
 import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
 import { keyResults, type KeyResult } from "../model/project-highlights";
+import {
+  clearBackdrop,
+  paintBackdrop,
+} from "../model/backdrop-stage";
 import { resultCharts } from "../model/result-charts";
 import { ResultChart } from "./ResultChart";
 import { textLinkClass } from "./link-styles";
@@ -19,6 +23,9 @@ function projectNameOf(result: KeyResult) {
 
 const COUNT = keyResults.length;
 // 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .kp 높이 식과 같은 값이다.
+/** 배경 글자가 한가운데에 섰다가 제자리로 내려가는 구간 */
+const TYPE = 0.9;
+/** 첫 카드가 올라오는 구간 */
 const INTRO = 0.4;
 const TAIL = 0.5;
 /** 가운데에서 또렷하게 멈춰 있는 구간(카드 간격 대비 비율) */
@@ -47,7 +54,8 @@ export function AchievementCardsSection() {
     mm.add(`${MOTION_QUERY} and (min-width: 768px)`, () => {
       const slots = Array.from(section.querySelectorAll<HTMLElement>(".kp-slot"));
       const backdrop = section.querySelector<HTMLElement>(".kp-backdrop");
-      const total = INTRO + (COUNT - 1) + TAIL;
+      const stage = section.querySelector<HTMLElement>(".kp-stage");
+      const total = TYPE + INTRO + (COUNT - 1) + TAIL;
       const state = { p: 0 };
 
       // 카드마다 차트 타임라인을 만들어 두고, 카드가 가운데로 오는 정도에 맞춰 진행도를 준다.
@@ -104,7 +112,7 @@ export function AchievementCardsSection() {
       const render = () => {
         const pos = state.p * total;
         // 마지막 카드는 날아가지 않고 가운데에 남는다
-        const f = Math.min(COUNT - 1, pos - INTRO);
+        const f = Math.min(COUNT - 1, pos - TYPE - INTRO);
         const vh = window.innerHeight;
         const vw = window.innerWidth;
 
@@ -126,8 +134,9 @@ export function AchievementCardsSection() {
           );
         });
 
-        if (backdrop) {
-          backdrop.style.transform = `translate3d(${((state.p - 0.5) * -80).toFixed(1)}px, 0, 0)`;
+        // 1) 글자가 한가운데에 선다 → 2) 제자리로 내려가며 작아진다 → 3) 그 뒤에 카드가 올라온다
+        if (backdrop && stage) {
+          paintBackdrop(backdrop, stage, Math.min(1, pos / TYPE));
         }
       };
 
@@ -150,9 +159,10 @@ export function AchievementCardsSection() {
         gsap.set(section.querySelectorAll(".kp-chart svg g > rect"), {
           clearProps: "transform",
         });
-        gsap.set([...slots, backdrop].filter(Boolean), {
+        gsap.set(slots, {
           clearProps: "transform,opacity,visibility,filter,pointerEvents,zIndex",
         });
+        if (backdrop) clearBackdrop(backdrop);
       };
     });
     return () => mm.revert();
@@ -172,11 +182,10 @@ export function AchievementCardsSection() {
           Performances
         </p>
 
-        <div className="kp-head container md:px-0">
-          <h2 id="summary-heading" className="sec-title">
-            핵심 성과
-          </h2>
-        </div>
+        {/* 보이는 제목은 두지 않는다. 배경 글자가 그 일을 하고, 랜드마크 이름만 남긴다 */}
+        <h2 id="summary-heading" className="sr-only">
+          핵심 성과
+        </h2>
 
         <ul className="kp-cards">
           {keyResults.map((result) => (
@@ -186,12 +195,12 @@ export function AchievementCardsSection() {
                 data-has-chart={resultCharts[result.value] ? "" : undefined}
               >
                 <div className="kp-card-text">
-                  <p className="text-subtle text-base">
-                    {projectNameOf(result)}
-                  </p>
-                  <p className="kp-value mt-3">{result.value}</p>
+                  <p className="kp-value">{result.value}</p>
                   <p className="mt-5 max-w-xl text-lg text-pretty sm:text-xl">
                     {result.label}
+                  </p>
+                  <p className="text-subtle mt-1 text-base">
+                    {projectNameOf(result)}
                   </p>
                   {/* 차트가 없는 카드의 주석은 설명 아래에 둔다 */}
                   {result.note && !resultCharts[result.value] ? (
