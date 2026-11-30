@@ -149,7 +149,7 @@ subtitle: "글로벌 체인 호텔 예약 채널 리뉴얼"
 &nbsp;코드 스플리팅과 terser 압축을 적용하고 인프라팀과 CloudFront 캐싱 정책을 협의했습니다. FCP 수치는 측정 조건 확인 전까지 표기를 보류합니다.
 
 - #### <strong className="text-secondary font-semibold">프리로딩 적용 화면의 전환 시간</strong>
-&nbsp;링크 호버 시 대상 페이지 청크를 미리 불러오는 프리로딩으로, 프리로딩을 적용한 화면의 전환 시간이 2초에서 200ms로 줄었습니다. 측정 환경은 [ ]입니다.
+&nbsp;링크 호버 시 대상 페이지 청크를 미리 불러오는 프리로딩으로, 프리로딩을 적용한 화면의 전환 시간이 2초에서 200ms로 줄었습니다. 측정 환경은 브라우저 개발자 도구 네트워크 탭입니다.
 
 - #### <strong className="text-secondary font-semibold">배포 시 구버전 리소스·청크 로드 실패 대응</strong>
 &nbsp;빌드 타임스탬프 기반 캐시 갱신과 청크 로드 실패 시 새로고침 처리를 구현했습니다.
@@ -161,7 +161,7 @@ subtitle: "글로벌 체인 호텔 예약 채널 리뉴얼"
   type="warning"
   title="화면 전환 시간 (프리로딩 적용 화면)"
   value="2s → 200ms"
-  description="측정 환경 [ ]"
+  description="측정 환경: 브라우저 개발자 도구 네트워크 탭"
 />
 
 ### 아쉬웠던 점 및 보완 방향

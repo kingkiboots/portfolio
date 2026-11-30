@@ -114,6 +114,7 @@ export const projects: Project[] = [
       "SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 이때의 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기가 됐습니다.",
     detail:
       "SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 개인 구현 범위와 기술 스택은 [ ]입니다.",
+    period: "2023.01 - 2023.07",
     role: "관리자 페이지 · 웹뷰 · MDI",
     thumbnail:
       "https://front.happypointcard.com/ha/resources/api/images_renewal/event/event-share-default.png",

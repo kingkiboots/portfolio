@@ -36,7 +36,7 @@ export const projectHighlights: Record<string, ProjectHighlight> = {
     shortName: "롯데호텔",
     bullets: [
       "Puppeteer 프리렌더링으로 기존 React·S3 정적 호스팅에서 검색용 HTML 제공, 처리량 250→2,000페이지/시간",
-      "링크 호버 시 청크를 미리 불러와 적용 화면 전환 2s→200ms(측정 환경 [ ])",
+      "링크 호버 시 청크를 미리 불러와 적용 화면 전환 2s→200ms(측정 환경: 브라우저 개발자 도구 네트워크 탭)",
       "호텔·언어별 쿼리 키와 갱신 주기 관리, Storybook에 사용 예제와 오류·빈 데이터 상태 제공",
     ],
   },
@@ -50,9 +50,8 @@ export const projectHighlights: Record<string, ProjectHighlight> = {
     ],
   },
   "sectanine-pay2": {
-    organization: "[ ]",
+    organization: "Sect9ine",
     shortName: "Pay2.0",
-    periodFallback: "기간 [ ]",
     bullets: [
       "SPC 관리자 페이지·웹뷰·MDI 개발 경험",
       "업무·공통 코드가 섞인 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기",
@@ -102,7 +101,7 @@ export const keyResults: KeyResult[] = [
   {
     value: "2s → 200ms",
     label: "롯데호텔 링크 호버 청크 프리로딩 적용 화면의 전환 시간",
-    note: "측정 환경 [ ]",
+    note: "측정 환경: 브라우저 개발자 도구 네트워크 탭",
     href: "/projects/lotte-hotel-renewal/",
     linkLabel: "롯데호텔 사례 보기",
   },
@@ -209,7 +208,7 @@ export const timelineItems: TimelineItem[] = [
     role: "프론트엔드 구조·개발 환경 담당",
   },
   {
-    period: "기간 [ ]",
+    period: "2023.01 – 2023.07",
     slug: "sectanine-pay2",
     title: "Pay2.0",
     role: "관리자 페이지 · 웹뷰 · MDI",
