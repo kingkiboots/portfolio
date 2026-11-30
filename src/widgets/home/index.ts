@@ -22,3 +22,7 @@ export { ProjectShowcaseSection } from "./ui/ProjectShowcaseSection";
 export { AchievementCardsSection } from "./ui/AchievementCardsSection";
 export { ToolkitSection } from "./ui/ToolkitSection";
 export { ContactBandSection } from "./ui/ContactBandSection";
+
+// 리디자인 3차 (편집적 레이아웃, 타임라인·연락 재디자인)
+export { CareerTimelineSection } from "./ui/CareerTimelineSection";
+export { ContactLinksSection } from "./ui/ContactLinksSection";

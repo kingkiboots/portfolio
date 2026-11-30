@@ -76,6 +76,8 @@ export default tseslint.config(
       "out/**",
       "node_modules/**",
       "*.config.*",
+      // Bklit UI 차트: shadcn 레지스트리에서 받은 외부 소스 그대로라 프로젝트 규칙으로 검사하지 않는다
+      "src/shared/ui/bklit-charts/**",
     ],
   },
 

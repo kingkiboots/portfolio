@@ -4,91 +4,207 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { projects } from "@/features/project-card";
 import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
-import { MOTION_QUERY } from "@/shared/lib/motion";
-import { keyResults } from "../model/project-highlights";
+import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
+import { keyResults, type KeyResult } from "../model/project-highlights";
+import { resultCharts } from "../model/result-charts";
+import { ResultChart } from "./ResultChart";
 import { textLinkClass } from "./link-styles";
 
-/** "/projects/lotte-hotel-renewal/" → 해당 프로젝트 */
-function findProjectByHref(href: string) {
-  const slug = href.split("/").filter(Boolean).pop();
-  return projects.find((project) => project.slug === slug);
+/** "/projects/lotte-hotel-renewal/" → 해당 프로젝트 이름 (개인 프로젝트는 묶어서 표기) */
+function projectNameOf(result: KeyResult) {
+  const slug = result.href.split("/").filter(Boolean).pop();
+  const project = projects.find((item) => item.slug === slug);
+  return project?.category === "personal" ? "개인 프로젝트" : project?.title;
+}
+
+const COUNT = keyResults.length;
+// 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .kp 높이 식과 같은 값이다.
+const INTRO = 0.4;
+const TAIL = 0.5;
+/** 가운데에서 또렷하게 멈춰 있는 구간(카드 간격 대비 비율) */
+const HOLD = 0.22;
+
+/** 멈춤 구간을 뺀 진행 거리: 가운데 근처에서는 0, 벗어나면 -1~1로 */
+function travel(d: number) {
+  const magnitude = clamp01((Math.abs(d) - HOLD) / (1 - HOLD));
+  return Math.sign(d) * magnitude * magnitude * (3 - 2 * magnitude);
 }
 
 /**
- * 소개와 핵심 성과. 어두운 둥근 카드가 부채꼴로 놓이고 스크롤에 맞춰 미끄러져 들어온다.
- * 카드 하나에 성과 하나. 문구와 수치는 project-highlights.ts의 keyResults 그대로다.
+ * 핵심 성과 (reelfolio Comet 템플릿의 연출을 스크롤로 옮긴 것).
+ * 카드가 아래에서 기울고 흐린 채 휘어 들어와 가운데에서 또렷하게 멈췄다가 위로 날아간다. 한 번에 한 장.
+ * 문구와 수치는 project-highlights.ts의 keyResults 그대로다. 정적 모드에서는 카드가 세로로 쌓인다.
  */
 export function AchievementCardsSection() {
-  const fanRef = useRef<HTMLUListElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const fan = fanRef.current;
-    if (!fan) return;
+    const section = sectionRef.current;
+    if (!section) return;
     registerGsapPlugins();
 
     const mm = gsap.matchMedia();
-    mm.add(MOTION_QUERY, () => {
-      const slots = Array.from(fan.children) as HTMLElement[];
-      const middle = (slots.length - 1) / 2;
-      // 바깥 카드일수록 멀리서, 조금 늦게 들어온다
-      slots.forEach((slot, index) => {
-        gsap.from(slot, {
-          x: (index - middle) * 90,
-          y: 140 + Math.abs(index - middle) * 40,
-          opacity: 0,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: fan,
-            start: "top 92%",
-            end: "top 45%",
-            scrub: 0.8,
-          },
+    mm.add(`${MOTION_QUERY} and (min-width: 768px)`, () => {
+      const slots = Array.from(section.querySelectorAll<HTMLElement>(".kp-slot"));
+      const backdrop = section.querySelector<HTMLElement>(".kp-backdrop");
+      const total = INTRO + (COUNT - 1) + TAIL;
+      const state = { p: 0 };
+
+      // 카드마다 차트 타임라인을 만들어 두고, 카드가 가운데로 오는 정도에 맞춰 진행도를 준다.
+      // (Bklit 자체 애니메이션은 꺼 두었다. 막대가 자라고 숫자가 올라가는 것은 전부 GSAP이다.)
+      const chartTimelines = slots.map((slot) => {
+        const chart = slot.querySelector<HTMLElement>(".kp-chart");
+        if (!chart) return null;
+        const horizontal = chart.dataset.chart === "range";
+        const bars = chart.querySelectorAll("svg g > rect");
+        const counters = Array.from(
+          chart.querySelectorAll<HTMLElement>("[data-count]"),
+        );
+        const timeline = gsap.timeline({ paused: true });
+        if (bars.length > 0) {
+          timeline.fromTo(
+            bars,
+            horizontal
+              ? { scaleX: 0, transformOrigin: "0% 50%" }
+              : { scaleY: 0, transformOrigin: "50% 100%" },
+            {
+              scaleX: 1,
+              scaleY: 1,
+              duration: 0.7,
+              ease: "power3.out",
+              stagger: 0.15,
+            },
+            0,
+          );
+        }
+        counters.forEach((counter, index) => {
+          const target = Number(counter.dataset.count);
+          const count = { value: 0 };
+          timeline.to(
+            count,
+            {
+              value: target,
+              duration: 0.7,
+              ease: "power2.out",
+              onUpdate: () => {
+                counter.textContent = Math.round(count.value).toLocaleString("ko-KR");
+              },
+            },
+            index * 0.15,
+          );
         });
+        return timeline;
       });
+
+      const render = () => {
+        const pos = state.p * total;
+        // 마지막 카드는 날아가지 않고 가운데에 남는다
+        const f = Math.min(COUNT - 1, pos - INTRO);
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+
+        slots.forEach((slot, index) => {
+          const t = travel(f - index); // -1: 아래에서 오는 중, 0: 가운데, 1: 위로 떠남
+          const away = Math.abs(t);
+          const x = -t * away * vw * 0.1; // 살짝 휘는 궤적
+          const y = -t * vh * 0.95;
+          slot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateX(${(t * 38).toFixed(2)}deg) rotateZ(${(t * -7).toFixed(2)}deg) scale(${lerp(1, 0.86, away).toFixed(3)})`;
+          slot.style.filter = away > 0.02 ? `blur(${(away * 9).toFixed(1)}px)` : "";
+          slot.style.opacity = clamp01(1.15 - away).toFixed(3);
+          slot.style.visibility = away >= 1 ? "hidden" : "visible";
+          slot.style.pointerEvents = away < 0.3 ? "auto" : "none";
+          slot.style.zIndex = String(10 - Math.round(away * 5));
+          // 가운데에 다다르는 동안 막대가 자라고 숫자가 올라간다
+          chartTimelines[index]?.progress(clamp01(1 - away / 0.4));
+        });
+
+        if (backdrop) {
+          backdrop.style.transform = `translate3d(0, calc(-50% + ${((state.p - 0.5) * -60).toFixed(1)}px), 0)`;
+        }
+      };
+
+      gsap.to(state, {
+        p: 1,
+        ease: "none",
+        onUpdate: render,
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.9,
+        },
+      });
+      render();
+
+      return () => {
+        // 정적 모드로 돌아가면 차트와 숫자를 최종 값으로 되돌린다
+        chartTimelines.forEach((timeline) => timeline?.progress(1).kill());
+        gsap.set(section.querySelectorAll(".kp-chart svg g > rect"), {
+          clearProps: "transform",
+        });
+        gsap.set([...slots, backdrop].filter(Boolean), {
+          clearProps: "transform,opacity,visibility,filter,pointerEvents,zIndex",
+        });
+      };
     });
     return () => mm.revert();
   }, []);
 
   return (
-    <section id="summary" className="ac" aria-labelledby="summary-heading">
-      <div className="container">
-        <div className="grid grid-cols-1 gap-6 *:min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end lg:gap-16">
-          <h2
-            id="summary-heading"
-            className="text-4xl leading-tight font-bold tracking-[-0.03em] text-balance sm:text-5xl"
-          >
+    <section
+      id="summary"
+      ref={sectionRef}
+      className="kp"
+      aria-labelledby="summary-heading"
+      style={{ "--kp-n": COUNT } as React.CSSProperties}
+    >
+      <div className="kp-stage">
+        <p className="kp-backdrop backdrop-type" aria-hidden="true">
+          Key
+          <br />
+          Performances
+        </p>
+
+        <div className="kp-head container md:px-0">
+          <h2 id="summary-heading" className="sec-title">
             핵심 성과
           </h2>
-          <p className="max-w-prose text-lg text-pretty sm:text-xl sm:leading-relaxed">
+          <p className="mt-4 text-base text-pretty">
             롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 프론트엔드 공통
             담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을
             맡았습니다.
           </p>
         </div>
 
-        <ul ref={fanRef} className="ac-fan">
-          {keyResults.map((result) => {
-            const project = findProjectByHref(result.href);
-            const isPersonal = project?.category === "personal";
-            return (
-              <li key={result.value} className="ac-slot min-w-0">
-                <article className="ac-card on-slate">
-                  <div className="ac-orb" aria-hidden="true" />
-                  <p className="ac-value">{result.value}</p>
-                  <p className="mt-3 text-base text-pretty">{result.label}</p>
-                  {result.note ? (
-                    <p className="text-subtle mt-1 text-sm">※ {result.note}</p>
-                  ) : null}
-                  <p className="text-subtle mt-4 text-sm">
-                    {isPersonal ? "개인 프로젝트" : project?.title}
-                  </p>
-                  <Link href={result.href} className={textLinkClass}>
-                    {result.linkLabel}
-                  </Link>
-                </article>
-              </li>
-            );
-          })}
+        <ul className="kp-cards">
+          {keyResults.map((result) => (
+            <li key={result.value} className="kp-slot">
+              <article className="kp-card on-slate">
+                <p className="text-subtle text-base">{projectNameOf(result)}</p>
+                <p className="kp-value mt-3">{result.value}</p>
+                <p className="mt-4 text-lg text-pretty">{result.label}</p>
+                {resultCharts[result.value] ? (
+                  <figure className="mt-5">
+                    <ResultChart spec={resultCharts[result.value]} />
+                    {/* 주석(측정 환경 [ ] 등)은 차트 바로 아래에 둔다 */}
+                    {result.note ? (
+                      <figcaption className="text-subtle mt-2 text-sm">
+                        ※ {result.note}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                ) : result.note ? (
+                  <p className="text-subtle mt-1 text-sm">※ {result.note}</p>
+                ) : null}
+                <Link
+                  href={result.href}
+                  className={`${textLinkClass} mt-2 self-start`}
+                >
+                  {result.linkLabel}
+                </Link>
+              </article>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

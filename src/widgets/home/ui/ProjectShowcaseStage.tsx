@@ -278,6 +278,7 @@ export function ProjectShowcaseStage({
       id="projects"
       ref={sectionRef}
       className="pj on-slate"
+      data-nav-tone="dark"
       aria-labelledby="projects-heading"
       style={{ "--pj-n": COUNT } as React.CSSProperties}
     >

@@ -132,16 +132,16 @@ function PlateStack({
     const tilt = heroTilt(p);
 
     // 정면일 때는 크게(화면 한 장), 눕힌 뒤에는 라벨 자리를 남기려고 조금 작게
-    const widthShare = lerp(0.29, 0.27, tilt);
+    const widthShare = lerp(0.31, 0.27, tilt);
     const scale = Math.min(
       (viewport.width * widthShare) / PLATE_W,
-      (viewport.height * lerp(0.3, 0.5, tilt)) / PLATE_H,
+      (viewport.height * lerp(0.36, 0.5, tilt)) / PLATE_H,
     );
     group.scale.setScalar(scale);
-    // 정면일 때는 거대 이름 앞(위쪽 가운데), 눕힌 뒤에는 가운데에서 조금 왼쪽
+    // 정면일 때는 오른쪽 위(그라디언트 한가운데), 눕힌 뒤에는 가운데 쪽으로 온다
     group.position.set(
-      viewport.width * lerp(0, -0.09, tilt),
-      viewport.height * lerp(0.15, -0.03, tilt),
+      viewport.width * lerp(0.17, 0.03, tilt),
+      viewport.height * lerp(0.13, 0.03, tilt),
       0,
     );
     group.rotation.set(-1.0 * tilt, 0, 0.52 * tilt);

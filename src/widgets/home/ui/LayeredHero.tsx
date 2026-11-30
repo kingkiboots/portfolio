@@ -12,11 +12,7 @@ import {
   heroLabelOpacity,
   heroLayers,
 } from "../model/hero-layers";
-import {
-  outlineButtonClass,
-  primaryButtonClass,
-  textLinkClass,
-} from "./link-styles";
+import { primaryButtonClass, textLinkClass } from "./link-styles";
 
 // WebGL은 클라이언트에서만, 필요할 때 불러온다(정적 export라 서버 렌더가 없다).
 const HeroPlatesCanvas = dynamic(() => import("./canvas/HeroPlatesCanvas"), {
@@ -36,7 +32,7 @@ export function LayeredHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const labelEls = useRef<(HTMLElement | null)[]>([]);
   const copyRef = useRef<HTMLDivElement>(null);
-  const giantRef = useRef<HTMLParagraphElement>(null);
+  const giantRef = useRef<HTMLHeadingElement>(null);
   const progressRef = useRef(0);
   const invalidateRef = useRef<(() => void) | null>(null);
 
@@ -85,16 +81,16 @@ export function LayeredHero() {
             label.style.opacity = heroLabelOpacity(state.p, index).toFixed(3);
           }
         });
-        // 시차: 뒤의 거대 이름은 거의 그대로, 앞의 문단은 더 빨리 올라가며 사라진다
+        // 시차: 큰 이름은 조금만, 오른쪽 문단은 더 빨리 올라가며 사라진다
         const copy = copyRef.current;
         if (copy) {
           const fade = heroCopyFade(state.p);
           copy.style.opacity = fade.toFixed(3);
-          copy.style.transform = `translate3d(0, ${(-state.p * 520).toFixed(1)}px, 0)`;
+          copy.style.transform = `translate3d(0, ${(-state.p * 420).toFixed(1)}px, 0)`;
           copy.style.visibility = fade < 0.01 ? "hidden" : "visible";
         }
         if (giantRef.current) {
-          giantRef.current.style.transform = `translate3d(0, ${(state.p * 48).toFixed(1)}px, 0)`;
+          giantRef.current.style.transform = `translate3d(0, ${(-state.p * 36).toFixed(1)}px, 0)`;
         }
         invalidateRef.current?.();
       };
@@ -150,12 +146,8 @@ export function LayeredHero() {
               </CanvasBoundary>
             </div>
           ) : null}
+          <div className="lh-scrim" />
         </div>
-
-        {/* 뒤에 고정되는 거대 이름 (장식). 실제 이름은 아래 h1 */}
-        <p ref={giantRef} className="lh-giant giant-type" aria-hidden="true">
-          Kihyeon Kim
-        </p>
 
         {showPlates ? (
           <div className="lh-canvas" aria-hidden="true">
@@ -170,52 +162,43 @@ export function LayeredHero() {
           </div>
         ) : null}
 
-        <div className="lh-copy-wrap">
-          <div ref={copyRef} className="lh-copy">
-            <h1 id="hero-heading" className="lh-heading">
-              <span className="lh-name">김기현</span>
-              <span lang="en" className="lh-role">
-                Web Frontend Developer
-              </span>
-            </h1>
-            <p className="lh-lead">
-              화면 한 장 뒤의 구조를 만드는 프론트엔드 개발자입니다.
-            </p>
+        {/* 이름이 곧 큰 타이포다. 왼쪽 아래에 놓고, 유리판은 그 앞을 지나간다 */}
+        <h1 id="hero-heading" ref={giantRef} className="lh-heading">
+          김기현
+        </h1>
 
-            <div
-              className="mt-6 flex flex-wrap items-center justify-center gap-3"
-              role="group"
-              aria-label="주요 링크"
-            >
-              {hasResume ? (
-                <>
-                  <a
-                    href={resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={primaryButtonClass}
-                  >
-                    이력서 보기
-                    <span className="sr-only">(새 창)</span>
-                  </a>
-                  <a href="#projects" className={outlineButtonClass}>
-                    프로젝트 보기
-                  </a>
-                </>
-              ) : (
-                <a href="#projects" className={primaryButtonClass}>
-                  프로젝트 보기
-                </a>
-              )}
-              {ENV.EMAIL ? (
-                <a
-                  href={`mailto:${ENV.EMAIL}`}
-                  className={`${textLinkClass} px-2`}
-                >
-                  이메일 보내기
-                </a>
-              ) : null}
-            </div>
+        <div ref={copyRef} className="lh-copy">
+          <p lang="en" className="lh-role">
+            Web Frontend Developer
+          </p>
+          <p className="lh-lead">
+            화면 한 장 뒤의 구조를 만드는 프론트엔드 개발자입니다.
+          </p>
+
+          <div
+            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"
+            role="group"
+            aria-label="주요 링크"
+          >
+            {hasResume ? (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={primaryButtonClass}
+              >
+                이력서 보기
+                <span className="sr-only">(새 창)</span>
+              </a>
+            ) : null}
+            <a href="#projects" className={textLinkClass}>
+              프로젝트 보기
+            </a>
+            {ENV.EMAIL ? (
+              <a href={`mailto:${ENV.EMAIL}`} className={textLinkClass}>
+                이메일 보내기
+              </a>
+            ) : null}
           </div>
         </div>
 

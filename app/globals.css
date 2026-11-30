@@ -37,6 +37,7 @@
   --color-accent-ink: #2447d6; /* 밝은 배경 위 링크 글자 (대비 약 6:1) */
   --color-accent-soft: #a9b9ff; /* 어두운 면 위 링크·강조 (대비 약 7:1) */
   --color-cloud: #f6f5f1; /* 어두운 면 위 글자, 밝은 표면 */
+  --color-aqua: #6fd3e6; /* 액센트의 인접색. 히어로 그라디언트에만 쓴다(글자·버튼에는 쓰지 않음) */
 
   /* Background & Foreground */
   --color-background: #ecebe6;
@@ -100,6 +101,41 @@
    =================== */
 :root {
   --color-background-rgb: 236 235 230;
+  --chart-1: oklch(0.585 0.233 277.117);
+  --chart-2: oklch(0.852 0.199 91.936);
+  --chart-3: oklch(0.459 0.156 302.679);
+  --chart-4: oklch(0.56 0.021 213.5);
+  --chart-5: oklch(0 0 0);
+  --chart-positive: oklch(0.696 0.17 162.48);
+  --chart-negative: oklch(0.637 0.237 25.331);
+  --chart-background: oklch(1 0 0);
+  --chart-foreground: oklch(0.145 0.004 285);
+  --chart-foreground-muted: oklch(0.55 0.014 260);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: oklch(0.4 0.1828 274.34);
+  --chart-grid: oklch(0.9 0 0);
+  --chart-brush-border: var(--chart-grid);
+  --chart-tooltip-background: var(--popover);
+  --chart-tooltip-foreground: var(--popover-foreground);
+  --chart-tooltip-muted: var(--muted-foreground);
+  --chart-marker-background: oklch(0.97 0.005 260);
+  --chart-marker-border: oklch(0.85 0.01 260);
+  --chart-marker-foreground: oklch(0.3 0.01 260);
+  --chart-label: oklch(0.45 0.01 260);
+  --chart-scale-mix: oklch(1 0 0);
+  --chart-scale-01: oklch(0.922 0 0);
+  --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+  --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+  --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+  --chart-scale-05: var(--chart-1);
+  --chart-scale-pattern-color: oklch(1 0 0);
+  --chart-indicator-color: oklch(0.21 0.006 285);
+  --chart-indicator-secondary-color: oklch(0.913 0 0);
+  --chart-marker-badge-background: oklch(0 0 0);
+  --chart-marker-badge-foreground: oklch(0.84 0 0);
+  --chart-segment-background: oklch(0.756 0 0 / 0.06);
+  --chart-segment-line: oklch(0.5 0 0 / 0.25);
 }
 
 /* ===================
@@ -558,7 +594,6 @@ code[data-theme] span {
   }
 }
 
-
 /* ============================================
    MAIN REDESIGN - 메인 리디자인 2차 (밝은 톤, 알약 내비, 거대 타이포)
    모션 모드 미디어 쿼리는 src/shared/lib/motion.ts와 일치시킨다.
@@ -591,19 +626,13 @@ code[data-theme] span {
   color: var(--color-cloud);
 }
 
-/* 거대 배경 글자 공통 (장식, aria-hidden) */
-.giant-type {
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  text-transform: uppercase;
-  user-select: none;
-  pointer-events: none;
+/* 프로그램으로 포커스를 옮기는 섹션(내비 클릭 후)은 링을 그리지 않는다 */
+section[tabindex="-1"]:focus {
+  outline: none;
 }
 
-/* ---------- 알약 내비 ---------- */
-.pill-nav {
+/* ---------- 글래스 내비 + 리퀴드 인디케이터 ---------- */
+.glass-nav {
   position: fixed;
   z-index: 50;
   top: 1rem;
@@ -615,20 +644,51 @@ code[data-theme] span {
   pointer-events: none;
 }
 
-.pill-nav-bar {
+.glass-nav-bar {
+  --nav-ink: var(--color-slate);
+  --nav-fill: color-mix(in oklab, var(--color-canvas) 72%, transparent);
+  --nav-edge: color-mix(in oklab, #ffffff 70%, transparent);
   position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  border: 1px solid color-mix(in oklab, var(--color-cloud) 18%, transparent);
+  border: 1px solid var(--nav-edge);
   border-radius: 9999px;
   padding: 0.375rem;
-  background: var(--color-slate);
-  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--color-slate) 60%, transparent);
+  color: var(--nav-ink);
+  background: var(--nav-fill);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #ffffff 55%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--color-slate) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
   pointer-events: auto;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
 
-.pill-nav-link {
+/* 어두운 면이나 액센트 면 위를 지날 때 */
+.glass-nav-bar[data-tone="dark"] {
+  --nav-ink: var(--color-cloud);
+  --nav-fill: color-mix(in oklab, var(--color-slate) 70%, transparent);
+  --nav-edge: color-mix(in oklab, #ffffff 22%, transparent);
+}
+
+.glass-nav-list {
+  display: none;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--color-slate);
+}
+
+.glass-nav-list[data-tone="dark"] {
+  color: var(--color-cloud);
+}
+
+.glass-nav-link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -636,15 +696,62 @@ code[data-theme] span {
   padding-inline: 1rem;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--color-cloud);
-  transition: background-color 150ms ease;
+  color: inherit;
+  cursor: pointer;
 }
 
-.pill-nav-link:hover {
-  background: color-mix(in oklab, var(--color-cloud) 14%, transparent);
+.glass-nav-link[aria-current="true"] {
+  font-weight: 700;
 }
 
-.pill-nav-cta {
+.glass-nav-link:focus-visible,
+.glass-nav-cta:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 2px;
+}
+
+.glass-nav-bar[data-tone="dark"] .glass-nav-link:focus-visible,
+.glass-nav-bar[data-tone="dark"] .glass-nav-cta:focus-visible {
+  outline-color: var(--color-accent-soft);
+}
+
+/* 활성 항목 표시. 바 전체를 덮고 clip-path로 잘라 보이므로 layout 속성을 움직이지 않는다 */
+.glass-nav-indicator {
+  --l: 0px;
+  --r: 0px;
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, #ffffff 85%, transparent),
+      color-mix(in oklab, #ffffff 38%, transparent) 45%,
+      color-mix(in oklab, #ffffff 62%, transparent)
+    );
+  clip-path: inset(0.375rem var(--r) 0.375rem var(--l) round 9999px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.glass-nav-bar[data-tone="dark"] .glass-nav-indicator {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, #ffffff 34%, transparent),
+      color-mix(in oklab, #ffffff 12%, transparent) 45%,
+      color-mix(in oklab, #ffffff 24%, transparent)
+    );
+}
+
+.glass-nav-indicator[data-visible] {
+  opacity: 1;
+}
+
+.glass-nav-cta {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -657,23 +764,57 @@ code[data-theme] span {
   transition: background-color 150ms ease;
 }
 
-.pill-nav-cta:hover {
+.glass-nav-cta:hover {
   background: var(--color-accent-ink);
 }
 
-.pill-nav-panel {
+.glass-nav-cta[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--nav-fill), 0 0 0 4px var(--color-accent);
+}
+
+.glass-nav-panel {
   position: absolute;
   top: calc(100% + 0.5rem);
   right: 0;
   left: 0;
   display: grid;
-  border: 1px solid color-mix(in oklab, var(--color-cloud) 18%, transparent);
-  border-radius: 1.5rem;
+  border: 1px solid var(--nav-edge);
+  border-radius: 1.25rem;
   padding: 0.5rem;
-  background: var(--color-slate);
+  background: color-mix(in oklab, var(--color-canvas) 94%, transparent);
+  color: var(--color-slate);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 
-/* ---------- 히어로: 거대 이름 뒤, 유리판 앞 ---------- */
+.glass-nav-panel .glass-nav-link {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+.glass-nav-panel .glass-nav-link[aria-current="true"] {
+  background: color-mix(in oklab, var(--color-accent) 14%, transparent);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .glass-nav-list {
+    display: flex;
+  }
+
+  .glass-nav-menu {
+    display: none;
+  }
+}
+
+/* liquid-glass-js 렌즈: 복제된 링크 목록을 굴절시킨다. 아래 실제 글자가 겹쳐 보이지 않게 뒤를 흐린다 */
+.lqg-lens.glass-nav-lens {
+  border-radius: 9999px;
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(180%);
+}
+
+/* ---------- 히어로: 왼쪽 아래 큰 이름, 오른쪽 위 유리판 ---------- */
 .lh {
   position: relative;
   background: var(--color-canvas);
@@ -681,47 +822,60 @@ code[data-theme] span {
 
 .lh-stage {
   position: relative;
-  display: flex;
+  display: grid;
   min-height: 100svh;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
+  align-content: end;
+  gap: 2rem;
   overflow: clip;
-  padding: 8rem 1.5rem 4rem;
+  padding: 7rem 1.5rem 3rem;
 }
 
-/* 캔버스가 없어도 같은 팔레트의 정적 배경이 깔린다 */
+/* 캔버스가 없을 때도 같은 색의 강한 정적 그라디언트가 깔린다 */
 .lh-bg {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(
-      60% 50% at 82% 12%,
-      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      55% 55% at 78% 22%,
+      var(--color-accent),
+      transparent 72%
+    ),
+    radial-gradient(
+      38% 42% at 96% 58%,
+      var(--color-aqua),
       transparent 70%
     ),
     radial-gradient(
-      50% 45% at 10% 90%,
-      color-mix(in oklab, var(--color-accent-soft) 30%, transparent),
-      transparent 70%
+      45% 40% at 48% 4%,
+      var(--color-accent-soft),
+      transparent 72%
     ),
     var(--color-canvas);
 }
 
+/* shader gradient는 오른쪽 위에 몰고, 글자가 놓이는 왼쪽과 아래는 바탕색으로 풀어 준다 */
 .lh-bg-canvas {
   position: absolute;
   inset: 0;
-  opacity: 0.55;
+  background: var(--color-canvas);
+  -webkit-mask-image: radial-gradient(
+    78% 78% at 74% 24%,
+    #000 42%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(78% 78% at 74% 24%, #000 42%, transparent 100%);
 }
 
-.lh-giant {
+/* 글자 영역 대비를 지키는 바탕색 막. 정적 레이아웃(모바일, reduced-motion)은 글자가 전체에 놓이므로 넓게 덮는다 */
+.lh-scrim {
   position: absolute;
-  top: 5.5rem;
-  right: 0;
-  left: 0;
-  font-size: clamp(3.5rem, 13.4vw, 15rem);
-  text-align: center;
-  color: color-mix(in oklab, var(--color-slate) 9%, transparent);
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--color-canvas) 94%, transparent) 0%,
+    color-mix(in oklab, var(--color-canvas) 80%, transparent) 55%,
+    color-mix(in oklab, var(--color-canvas) 45%, transparent) 100%
+  );
 }
 
 .lh-canvas {
@@ -731,45 +885,32 @@ code[data-theme] span {
   pointer-events: none;
 }
 
-.lh-copy-wrap {
+.lh-heading {
   position: relative;
   z-index: 2;
-  display: grid;
-  justify-items: center;
-  margin-top: clamp(2rem, 14vw, 9rem);
-}
-
-.lh-copy {
-  display: grid;
-  max-width: 34rem;
-  justify-items: center;
-  text-align: center;
-}
-
-.lh-heading {
   min-width: 0;
+  font-size: clamp(5.5rem, 27vw, 9rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
   overflow-wrap: break-word;
 }
 
-.lh-name {
-  display: block;
-  font-size: clamp(2.75rem, 5vw, 4.25rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+.lh-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 24rem;
 }
 
 .lh-role {
-  display: block;
-  margin-top: 0.5rem;
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .lh-lead {
-  margin-top: 0.875rem;
+  margin-top: 0.5rem;
   font-size: 1.0625rem;
   text-wrap: pretty;
 }
@@ -778,14 +919,13 @@ code[data-theme] span {
   position: relative;
   z-index: 2;
   display: grid;
-  width: 100%;
-  max-width: 34rem;
   gap: 1.5rem;
+  margin-top: 1rem;
 }
 
 .lh-plates {
   position: relative;
-  height: 13rem;
+  height: 12rem;
   perspective: 900px;
 }
 
@@ -796,12 +936,12 @@ code[data-theme] span {
   width: 12rem;
   aspect-ratio: 16 / 10;
   margin: -1.5rem 0 0 -6rem;
-  border: 1px solid color-mix(in oklab, var(--color-slate) 35%, transparent);
-  border-radius: 0.875rem;
+  border: 1px solid color-mix(in oklab, var(--color-slate) 40%, transparent);
+  border-radius: 0.75rem;
   background: linear-gradient(
     135deg,
-    color-mix(in oklab, var(--color-accent) 26%, transparent),
-    color-mix(in oklab, var(--color-cloud) 70%, transparent)
+    color-mix(in oklab, var(--color-accent) 30%, transparent),
+    color-mix(in oklab, var(--color-cloud) 78%, transparent)
   );
   transform: rotateX(58deg) rotateZ(-30deg)
     translateZ(calc(var(--i) * 2.25rem));
@@ -809,12 +949,15 @@ code[data-theme] span {
 
 .lh-layer-list {
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
+/* 레이어 주석: 그라디언트 위에서도 읽히도록 종이색 바탕을 댄다 */
 .lh-layer {
-  border-left: 2px solid var(--color-accent);
-  padding-left: 0.875rem;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 0.375rem 0.375rem 0;
+  padding: 0.5rem 0.875rem;
+  background: color-mix(in oklab, var(--color-cloud) 92%, transparent);
 }
 
 .lh-layer-title {
@@ -831,8 +974,7 @@ code[data-theme] span {
 
 @media (min-width: 768px) {
   .lh-layers {
-    max-width: 46rem;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 14rem) minmax(0, 28rem);
     align-items: center;
   }
 }
@@ -852,20 +994,31 @@ code[data-theme] span {
     padding: 0;
   }
 
-  .lh-giant {
-    top: 11svh;
+  /* 글자는 왼쪽 아래와 아래 띠에만 있으므로 그쪽만 바탕색으로 덮고 오른쪽 위는 그대로 둔다 */
+  .lh-scrim {
+    background:
+      linear-gradient(
+        0deg,
+        var(--color-canvas) 0%,
+        color-mix(in oklab, var(--color-canvas) 86%, transparent) 26%,
+        transparent 52%
+      ),
+      radial-gradient(60% 70% at 0% 100%, var(--color-canvas), transparent 75%);
+  }
+
+  .lh-heading {
+    position: absolute;
+    bottom: 5svh;
+    left: max(1.5rem, calc((100% - 1320px) / 2 + 1.5rem));
+    font-size: clamp(8rem, 17vw, 17rem);
     will-change: transform;
   }
 
-  .lh-copy-wrap {
-    position: absolute;
-    top: 55%;
-    right: 0;
-    left: 0;
-    margin: 0;
-  }
-
   .lh-copy {
+    position: absolute;
+    right: max(1.5rem, calc((100% - 1320px) / 2 + 1.5rem));
+    bottom: 7svh;
+    width: 22rem;
     will-change: transform, opacity;
   }
 
@@ -873,7 +1026,7 @@ code[data-theme] span {
   .lh-layers {
     position: static;
     display: block;
-    max-width: none;
+    margin: 0;
   }
 
   .lh-layer-list {
@@ -884,10 +1037,12 @@ code[data-theme] span {
   .lh-layer {
     position: absolute;
     z-index: 2;
-    top: calc(32% + var(--i) * 5.75rem);
-    right: max(1.5rem, calc((100% - 1200px) / 2 + 1.5rem));
-    width: 15rem;
+    top: calc(26% + var(--i) * 6rem);
+    right: max(1.5rem, calc((100% - 1320px) / 2 + 1.5rem));
+    width: 16rem;
     opacity: 0;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 
   /* 캔버스가 판의 화면 좌표를 transform으로 써 준다 */
@@ -901,8 +1056,8 @@ code[data-theme] span {
   .lh-plates {
     position: absolute;
     z-index: 1;
-    top: 34%;
-    left: 50%;
+    top: 36%;
+    left: 66%;
     width: 0;
     height: 0;
   }
@@ -912,217 +1067,546 @@ code[data-theme] span {
   }
 }
 
-/* ---------- 소개와 핵심 성과: 부채꼴 카드 ---------- */
-.ac {
+/* ---------- 섹션 제목 공통 (큰 글자, 왼쪽 정렬이 기본) ---------- */
+.sec-title {
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* 섹션 뒤에 깔리는 거대 영문 글자 (장식, aria-hidden) */
+.backdrop-type {
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-slate) 9%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- 핵심 성과: Comet (카드가 한 장씩 스쳐 지나간다) ---------- */
+.kp {
+  --kp-n: 4;
   position: relative;
   overflow: clip;
+}
+
+/* 정적 모드(기본): 모바일, reduced-motion, JS 꺼짐. 카드가 세로로 쌓인다 */
+.kp-stage {
+  position: relative;
   padding-block: var(--spacing-section);
 }
 
-.ac-fan {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
+.kp-backdrop {
+  position: absolute;
+  top: 3rem;
+  right: 0;
+  left: 0;
+  font-size: clamp(2.5rem, 12vw, 14rem);
+  text-align: center;
 }
 
-.ac-card {
+.kp-head {
   position: relative;
+  z-index: 2;
+}
+
+.kp-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  max-width: 1200px;
+  gap: 1.25rem;
+  margin: 2.5rem auto 0;
+  padding-inline: 1.5rem;
+}
+
+.kp-card {
   display: flex;
-  height: 100%;
-  min-height: 19rem;
   flex-direction: column;
-  overflow: hidden;
-  border-radius: 2rem;
-  padding: 1.75rem;
+  border-radius: 0.75rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
   background: var(--color-slate);
-  box-shadow: 0 30px 50px -30px color-mix(in oklab, var(--color-slate) 70%, transparent);
+  box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--color-slate) 80%, transparent);
 }
 
-.ac-orb {
-  width: 4.5rem;
-  height: 4.5rem;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle at 30% 30%,
-    var(--color-cloud),
-    var(--color-accent-soft) 35%,
-    var(--color-accent) 75%
-  );
-}
-
-.ac-slot:nth-child(even) .ac-orb {
-  background: conic-gradient(
-    from 210deg,
-    var(--color-accent),
-    var(--color-accent-soft),
-    var(--color-cloud),
-    var(--color-accent)
-  );
-}
-
-.ac-value {
-  margin-top: auto;
-  padding-top: 2rem;
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+.kp-value {
+  font-size: clamp(2.75rem, 7vw, 6rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 640px) {
-  .ac-fan {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* 성과 카드 안의 차트 (그림은 Bklit UI BarChart, 숫자·이름은 DOM) */
+.kp-chart {
+  max-width: 16rem;
 }
 
-@media (min-width: 1100px) {
-  .ac-fan {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    perspective: 1400px;
-  }
-
-  /* 부채꼴: 바깥 카드일수록 더 기울고 조금 내려간다 */
-  .ac-slot:nth-child(1) .ac-card {
-    transform: translateY(1.75rem) rotateY(14deg) rotateZ(-4deg);
-  }
-
-  .ac-slot:nth-child(2) .ac-card {
-    transform: rotateY(5deg) rotateZ(-1.25deg);
-  }
-
-  .ac-slot:nth-child(3) .ac-card {
-    transform: rotateY(-5deg) rotateZ(1.25deg);
-  }
-
-  .ac-slot:nth-child(4) .ac-card {
-    transform: translateY(1.75rem) rotateY(-14deg) rotateZ(4deg);
-  }
-}
-
-/* ---------- 기술: TOOLKIT 거대 글자 위로 떠오르는 알약 ---------- */
-.tk {
-  position: relative;
-  overflow: clip;
-  padding-block: var(--spacing-section);
-}
-
-.tk-giant {
-  position: absolute;
-  top: 4rem;
-  right: 0;
-  left: 0;
-  font-size: clamp(4rem, 19vw, 21rem);
-  text-align: center;
-  color: color-mix(in oklab, var(--color-slate) 7%, transparent);
-}
-
-.tk-groups {
-  position: relative;
+.kp-chart-legend {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.5rem;
+  text-align: center;
 }
 
-.tk-pill {
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  border-radius: 9999px;
-  padding-inline: 1rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  background: #ffffff;
-  box-shadow:
-    0 1px 1px color-mix(in oklab, var(--color-slate) 8%, transparent),
-    0 14px 24px -14px color-mix(in oklab, var(--color-slate) 45%, transparent);
+.kp-chart-legend dt {
+  font-size: 0.8125rem;
+  color: #c3c6cd;
 }
 
-@media (min-width: 768px) {
-  .tk-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem 5rem;
-  }
+.kp-chart-legend dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kp-chart-unit {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: #c3c6cd;
+}
+
+.kp-chart-range {
+  max-width: 22rem;
+}
+
+/* 범위 막대 아래 눈금: 양 끝 값만 적는다 */
+.kp-chart-scale {
+  position: relative;
+  height: 1.75rem;
+  margin-top: 0.375rem;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kp-chart-scale > span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+  transform: translateX(-100%);
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 768px) {
-  .tk {
-    padding-bottom: calc(var(--spacing-section) + 6rem);
+  /* 도착 0.4 + 카드 사이 (n-1) + 마지막 유지 0.5 화면 */
+  .kp {
+    height: calc((1 + 0.4 + var(--kp-n) - 1 + 0.5) * 100svh);
   }
 
-  /* 글자는 화면에 붙어 있고 그룹이 그 위로 지나간다 */
-  .tk-giant {
+  .kp-stage {
     position: sticky;
-    top: 30svh;
-    height: 0;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    padding: 0;
   }
 
-  .tk-group {
-    will-change: transform;
+  /* 가운데 카드에 가리지 않도록 첫 줄(KEY)은 왼쪽으로 붙인다 */
+  .kp-backdrop {
+    top: 54%;
+    padding-inline: 3vw;
+    text-align: left;
+    transform: translateY(-50%);
   }
 
-  .tk-group:nth-child(even) {
-    margin-top: 7rem;
+  .kp-head {
+    position: absolute;
+    top: 6.5rem;
+    left: max(1.5rem, calc((100% - 1200px) / 2 + 1.5rem));
+    max-width: 17rem;
+  }
+
+  .kp-cards {
+    position: absolute;
+    inset: 0;
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    perspective: 1200px;
+  }
+
+  .kp-slot {
+    position: absolute;
+    top: 54%;
+    left: 57%;
+    width: min(36rem, 46vw);
+    opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+
+  .kp-card {
+    min-height: 24rem;
+    justify-content: flex-end;
+    /* 가운데 기준으로 놓는다 (JS는 바깥 slot만 움직인다) */
+    transform: translate(-50%, -50%);
   }
 }
 
-/* ---------- 연락 띠 ---------- */
-.cb {
-  border-radius: 2.5rem;
-  padding: clamp(2.5rem, 6vw, 5rem);
+/* ---------- 기술: Folio (폴더를 하나씩 열면 기술이 쏟아진다) ---------- */
+.fo {
+  --fo-n: 4;
+  position: relative;
+  overflow: clip;
+}
+
+.fo-stage {
+  position: relative;
+  padding-block: var(--spacing-section);
+}
+
+.fo-backdrop {
+  position: absolute;
+  right: 0;
+  bottom: 1rem;
+  left: 0;
+  font-size: clamp(3rem, 16.5vw, 17rem);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fo-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.fo-groups {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: 2.5rem;
+}
+
+.fo-group {
+  --open: 1;
+  display: grid;
+  gap: 1.5rem;
+  scroll-margin-top: 6rem;
+}
+
+/* 폴더: 뒤판 + 탭(묶음 이름) + 삐져나온 종이 + 앞판 */
+.fo-folder {
+  position: relative;
+  width: min(100%, 19rem);
+  height: 11.5rem;
+  perspective: 700px;
+}
+
+.fo-tab {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  border-radius: 0.5rem 0.75rem 0 0;
+  padding-inline: 1rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-cloud);
+  background: #1f2228;
+  cursor: pointer;
+}
+
+.fo-tab:focus-visible {
+  outline: 2px solid var(--color-accent-ink);
+  outline-offset: 2px;
+}
+
+.fo-back {
+  position: absolute;
+  inset: 2.5rem 0 0;
+  border-radius: 0 0.75rem 0.75rem 0.75rem;
+  background: #1f2228;
+}
+
+.fo-paper {
+  position: absolute;
+  top: 3.25rem;
+  right: 1rem;
+  left: 1rem;
+  height: 6rem;
+  border-radius: 0.25rem;
+  background: var(--color-cloud);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--color-slate) 20%, transparent);
+  transform: translateY(calc(var(--open) * -1.5rem)) rotate(-2deg);
+}
+
+.fo-paper + .fo-paper {
+  right: 1.75rem;
+  left: 1.75rem;
+  background: #ffffff;
+  transform: translateY(calc(var(--open) * -2.5rem)) rotate(3deg);
+}
+
+/* 앞판: 열리면 아래 변을 축으로 앞으로 젖혀지고 액센트 색이 된다 */
+.fo-front {
+  position: absolute;
+  inset: 4.25rem 0 0;
+  border-radius: 0.75rem;
+  background: color-mix(
+    in oklab,
+    var(--color-accent) calc(var(--open) * 100%),
+    var(--color-slate)
+  );
+  box-shadow: 0 -1px 0 color-mix(in oklab, #ffffff 18%, transparent);
+  transform: rotateX(calc(var(--open) * -32deg));
+  transform-origin: 50% 100%;
+}
+
+.fo-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 1.25rem 0.75rem;
+}
+
+.fo-item {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+/* 로고 대신 이니셜을 넣은 원 */
+.fo-disc {
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--color-slate) 16%, transparent);
+  border-radius: 9999px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: #ffffff;
+  box-shadow: 0 14px 22px -14px color-mix(in oklab, var(--color-slate) 55%, transparent);
+}
+
+.fo-item:nth-child(3n + 1) .fo-disc {
+  color: #ffffff;
+  border-color: transparent;
+  background: var(--color-slate);
+}
+
+.fo-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .fo-group {
+    grid-template-columns: 19rem minmax(0, 1fr);
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) {
+  /* 도착 0.3 + 폴더 사이 (n-1) + 마지막 유지 0.5 화면 */
+  .fo {
+    height: calc((1 + 0.3 + var(--fo-n) - 1 + 0.5) * 100svh);
+  }
+
+  .fo-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    padding: 0;
+  }
+
+  .fo-inner {
+    height: 100%;
+  }
+
+  .fo-head {
+    position: absolute;
+    top: 6.5rem;
+    left: 1.5rem;
+  }
+
+  .fo-groups,
+  .fo-group {
+    display: block;
+    margin: 0;
+  }
+
+  .fo-group {
+    --open: 0;
+  }
+
+  /* 폴더는 왼쪽에 서류철처럼 겹쳐 쌓인다. 아래 폴더가 위 폴더의 몸통을 가리고 탭만 보인다 */
+  .fo-folder {
+    position: absolute;
+    z-index: calc(1 + var(--i));
+    top: calc(27% + var(--i) * 3.5rem);
+    left: 1.5rem;
+    width: 19rem;
+    will-change: transform;
+  }
+
+  .fo-panel {
+    position: absolute;
+    top: 30%;
+    right: 1.5rem;
+    left: calc(1.5rem + 19rem + 6rem);
+    opacity: 0;
+  }
+
+  .fo-item {
+    will-change: transform, opacity;
+  }
+}
+
+/* ---------- 타임라인 ---------- */
+.tl {
+  padding-block: var(--spacing-section);
+}
+
+.tl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  border-top: 1px solid var(--color-slate);
+  padding-block: 1.5rem;
+}
+
+.tl-item[data-current] {
+  border-top: 3px solid var(--color-accent);
+}
+
+.tl-period {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-title {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.25rem;
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-underline-offset: 0.3rem;
+  text-decoration-thickness: 2px;
+}
+
+.tl-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+}
+
+.tl-item[data-current] .tl-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+}
+
+@media (min-width: 1024px) {
+  .tl-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 4rem;
+  }
+
+  .tl-head {
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .tl-item {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  }
+}
+
+/* ---------- 연락: 액센트 면 ---------- */
+.ct {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
   color: #ffffff;
   background: var(--color-accent);
 }
 
-.cb-button {
+.ct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.ct-primary {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
-  border-radius: 9999px;
-  padding-inline: 1.75rem;
-  font-size: 1rem;
+  border-radius: 0.25rem;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4rem;
+}
+
+.ct-primary:hover {
+  text-decoration-color: var(--color-slate);
+}
+
+.ct-link {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  border-top: 1px solid color-mix(in oklab, #ffffff 55%, transparent);
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--color-slate);
-  background: #ffffff;
-  transition: transform 150ms ease;
+  transition: padding-left 0s;
 }
 
-.cb-button:hover {
-  transform: translateY(-2px);
+.ct-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
 }
 
-.cb-button:active {
-  transform: scale(0.97);
-}
-
-.cb-button:focus-visible {
+.ct :focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
-/* ---------- 푸터 ---------- */
-.ft {
-  position: relative;
-  overflow: clip;
-  background: var(--color-slate);
+@media (min-width: 1024px) {
+  .ct-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 4rem;
+  }
 }
 
-.ft-giant {
-  margin-top: 3rem;
-  margin-bottom: -0.12em;
-  font-size: clamp(3rem, 14vw, 16rem);
-  text-align: center;
-  color: color-mix(in oklab, var(--color-cloud) 7%, transparent);
+/* ---------- 푸터 (짧게) ---------- */
+.ft {
+  background: var(--color-slate);
 }
 
 .ft-link {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  border-radius: 0.375rem;
+  border-radius: 0.25rem;
   text-underline-offset: 0.25rem;
 }
 
@@ -1137,8 +1621,6 @@ code[data-theme] span {
   --pj-card-w: min(66vw, 17rem, calc((100svh - 22rem) * 0.8));
   position: relative;
   overflow: clip;
-  /* 밝은 본문에서 어두운 면으로 넘어가는 경계를 둥글게 */
-  border-radius: 2.5rem 2.5rem 0 0;
   background: var(--color-slate);
 }
 
@@ -1202,7 +1684,7 @@ code[data-theme] span {
   place-items: center;
   overflow: hidden;
   border: 1px solid color-mix(in oklab, var(--color-cloud) 16%, transparent);
-  border-radius: 2rem;
+  border-radius: 0.875rem;
   background: linear-gradient(
     160deg,
     color-mix(in oklab, var(--color-accent) 38%, var(--color-slate)),
@@ -1283,7 +1765,7 @@ code[data-theme] span {
   min-width: 2.75rem;
   min-height: 2.75rem;
   align-items: center;
-  border-radius: 9999px;
+  border-radius: 0.25rem;
   font-size: 0.875rem;
   /* 어두운 면(#2a2d34) 위 대비 약 7:1 */
   color: #b9bcc4;
@@ -1458,7 +1940,7 @@ code[data-theme] span {
     place-items: center;
     overflow: hidden;
     border: 1px solid color-mix(in oklab, var(--color-cloud) 16%, transparent);
-    border-radius: 1rem;
+    border-radius: 0.5rem;
     background: linear-gradient(
       160deg,
       color-mix(in oklab, var(--color-accent) 38%, var(--color-slate)),
@@ -1539,4 +2021,85 @@ code[data-theme] span {
     justify-content: flex-end;
     text-align: right;
   }
+}
+
+@theme inline {
+  --color-chart-line-primary: var(--chart-line-primary);
+  --color-chart-line-secondary: var(--chart-line-secondary);
+  --color-chart-brush-border: var(--chart-brush-border);
+  --color-chart-tooltip-background: var(--chart-tooltip-background);
+  --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-03: var(--chart-scale-03);
+  --color-chart-scale-04: var(--chart-scale-04);
+  --color-chart-scale-05: var(--chart-scale-05);
+  --color-chart-segment-line: var(--chart-segment-line);
+  --color-chart-segment-background: var(--chart-segment-background);
+  --color-chart-marker-badge-foreground: var(--chart-marker-badge-foreground);
+  --color-chart-marker-badge-background: var(--chart-marker-badge-background);
+  --color-chart-indicator-secondary-color: var(--chart-indicator-secondary-color);
+  --color-chart-indicator-color: var(--chart-indicator-color);
+  --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+  --chart-scale-05: var(--chart-scale-05);
+  --chart-scale-04: var(--chart-scale-04);
+  --chart-scale-03: var(--chart-scale-03);
+  --chart-scale-02: var(--chart-scale-02);
+  --color-chart-scale-01: var(--chart-scale-01);
+  --color-chart-scale-mix: var(--chart-scale-mix);
+  --color-chart-label: var(--chart-label);
+  --color-chart-marker-foreground: var(--chart-marker-foreground);
+  --color-chart-marker-border: var(--chart-marker-border);
+  --color-chart-marker-background: var(--chart-marker-background);
+  --chart-tooltip-muted: var(--chart-tooltip-muted);
+  --chart-tooltip-foreground: var(--chart-tooltip-foreground);
+  --chart-tooltip-background: var(--chart-tooltip-background);
+  --chart-brush-border: var(--chart-brush-border);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-crosshair: var(--chart-crosshair);
+  --chart-line-secondary: var(--chart-line-secondary);
+  --chart-line-primary: var(--chart-line-primary);
+  --color-chart-foreground-muted: var(--chart-foreground-muted);
+  --color-chart-foreground: var(--chart-foreground);
+  --color-chart-background: var(--chart-background);
+  --color-chart-negative: var(--chart-negative);
+  --color-chart-positive: var(--chart-positive);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+}
+
+.dark {
+  --chart-1: oklch(0.585 0.233 277.117);
+  --chart-2: oklch(0.852 0.199 91.936);
+  --chart-3: oklch(0.459 0.156 302.679);
+  --chart-4: oklch(0.56 0.021 213.5);
+  --chart-5: oklch(1 0 0);
+  --chart-positive: oklch(0.765 0.177 163.223);
+  --chart-negative: oklch(0.704 0.191 22.216);
+  --chart-background: oklch(0.145 0 0);
+  --chart-foreground: oklch(0.45 0 0);
+  --chart-foreground-muted: oklch(0.65 0.01 260);
+  --chart-crosshair: oklch(0.45 0 0);
+  --chart-grid: oklch(0.25 0 0);
+  --chart-brush-border: var(--chart-grid);
+  --chart-marker-background: oklch(0.25 0.01 260);
+  --chart-marker-border: oklch(0.4 0.01 260);
+  --chart-marker-foreground: oklch(0.9 0 0);
+  --chart-label: oklch(0.75 0.01 260);
+  --chart-scale-mix: oklch(0.25 0 0);
+  --chart-scale-01: oklch(0.3 0 0);
+  --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+  --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+  --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+  --chart-scale-05: var(--chart-1);
+  --chart-scale-pattern-color: oklch(0.145 0 0);
+  --chart-indicator-color: oklch(1 0 0);
+  --chart-indicator-secondary-color: oklch(0.145 0 0);
+  --chart-marker-badge-background: oklch(1 0 0);
+  --chart-marker-badge-foreground: oklch(0.15 0 0);
+  --chart-segment-background: oklch(0.41 0.0127 248.14 / 0.25);
+  --chart-segment-line: oklch(1 0 0 / 0.25);
 }

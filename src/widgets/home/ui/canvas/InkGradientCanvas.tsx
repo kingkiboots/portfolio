@@ -20,7 +20,7 @@ for (const name of LEGACY_CHUNKS) {
   if (!(name in shaderChunks)) shaderChunks[name] = "";
 }
 
-/** 히어로 배경용 shader gradient. 밝은 바탕에 옅은 액센트 블루. 장식이라 포인터를 받지 않는다. */
+/** 히어로 배경용 shader gradient. 액센트 블루와 인접색(aqua)의 강한 그라디언트. 보라·분홍 쪽으로 섞이는 색은 쓰지 않는다. 글자 영역은 CSS 마스크와 막으로 가린다. 장식이라 포인터를 받지 않는다. */
 export default function InkGradientCanvas() {
   return (
     <ShaderGradientCanvas
@@ -34,15 +34,15 @@ export default function InkGradientCanvas() {
         control="props"
         type="plane"
         animate="on"
-        uSpeed={0.15}
-        uStrength={1.6}
+        uSpeed={0.2}
+        uStrength={2.8}
         uDensity={1.3}
         uFrequency={5.5}
         uAmplitude={1}
-        color1={PALETTE.canvas}
-        color2={PALETTE.accentSoft}
-        color3={PALETTE.cloud}
-        brightness={1.5}
+        color1={PALETTE.accent}
+        color2={PALETTE.aqua}
+        color3={PALETTE.canvas}
+        brightness={1.35}
         reflection={0.1}
         grain="off"
         lightType="3d"
