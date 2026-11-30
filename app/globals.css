@@ -1831,95 +1831,114 @@ section[tabindex="-1"]:focus {
   }
 }
 
-/* ---------- 연락: 페이지를 닫는 어두운 면 ----------
-   (taste close-type: 큰 제목 하나와 큰 기본 버튼 하나, 버튼이 곧 그림 / hallmark craft §2: 액센트는 면이 아니라 신호) */
+/* ---------- 연락: 액센트 블루가 가득 찬 닫는 장면 ----------
+   큰 두 줄 제목은 배경보다 어두운 같은 계열(#0b1445, 액센트 위 대비 3.38:1 → 큰 글자 AA),
+   작은 글자와 링크는 흰색(5.17:1), 기본 버튼은 밝은 알약 하나다 */
 .ct {
+  --ct-ink: #0b1445;
   display: grid;
   /* 연락 + 푸터가 화면 하나를 채워, 페이지 끝에서 위 섹션(타임라인)이 함께 보이지 않게 한다 */
-  min-height: max(30rem, calc(100svh - 11rem));
-  align-content: end;
-  padding-block: clamp(4.5rem, 10vw, 8.5rem) clamp(3.5rem, 7vw, 6rem);
-  background: var(--color-slate);
+  min-height: max(32rem, calc(100svh - 11rem));
+  align-content: center;
+  /* 위쪽은 떠 있는 내비만큼 더 비운다 */
+  padding-block: clamp(6.5rem, 11vw, 8.5rem) clamp(3.5rem, 6vw, 5rem);
+  color: #ffffff;
+  background: var(--color-accent);
 }
 
-.ct-grid {
+.ct-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
+  justify-items: center;
+  text-align: center;
 }
 
 .ct-title {
-  font-size: clamp(3.5rem, 11vw, 9rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  max-width: 100%;
+  font-family: var(--font-project);
+  font-size: clamp(2.75rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  color: var(--ct-ink);
 }
 
-/* 기본 버튼: 넓고 높은 판. 이 섹션에서 액센트 색은 여기에만 쓴다 */
+.ct-sub {
+  max-width: 26rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* 기본 버튼: 밝은 알약 하나 */
 .ct-primary {
-  display: flex;
-  width: min(100%, 40rem);
-  min-height: 4.5rem;
+  display: inline-flex;
+  min-height: 3.25rem;
   align-items: center;
-  justify-content: space-between;
-  border-radius: 0.5rem;
-  padding-inline: 1.75rem;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  gap: 0.5rem;
+  margin-top: 2rem;
+  border-radius: 9999px;
+  padding-inline: 1.75rem 1.5rem;
+  font-size: 1.0625rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  background: var(--color-accent);
-  transition:
-    background-color 150ms ease,
-    transform 120ms ease;
+  letter-spacing: -0.01em;
+  color: var(--ct-ink);
+  background: #ffffff;
+  transition: transform 150ms ease;
+}
+
+.ct-arrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 150ms ease;
 }
 
 .ct-primary:hover {
-  background: var(--color-accent-ink);
+  transform: translateY(-2px);
+}
+
+.ct-primary:hover .ct-arrow {
+  transform: translate(2px, -2px);
 }
 
 .ct-primary:active {
-  transform: scale(0.985);
+  transform: scale(0.97);
 }
 
+/* 나머지 링크: 버튼 아래에 작게 */
 .ct-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 2.25rem;
-  margin-top: 1.25rem;
+  justify-content: center;
+  gap: 0 1.5rem;
+  margin-top: 1.5rem;
 }
 
 .ct-link {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  font-size: 1.125rem;
-  font-weight: 600;
-  background: linear-gradient(currentColor, currentColor) 0 82% / 0 2px
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 78% / 0 1px
     no-repeat;
   transition: background-size 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .ct-link:hover,
 .ct-link:focus-visible {
-  background-size: 100% 2px;
+  background-size: 100% 1px;
 }
 
 .ct :focus-visible {
-  outline: 2px solid var(--color-accent-soft);
+  outline: 2px solid #ffffff;
   outline-offset: 4px;
-}
-
-@media (min-width: 1024px) {
-  .ct-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: end;
-    gap: 4rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ct-primary,
+  .ct-arrow,
   .ct-link {
     transition: none;
   }
@@ -1930,10 +1949,7 @@ section[tabindex="-1"]:focus {
   background: var(--color-slate);
 }
 
-/* 연락 면과 한 덩어리로 이어지므로 가는 선으로만 나눈다 */
-.ft > .container {
-  border-top: 1px solid color-mix(in oklab, var(--color-cloud) 22%, transparent);
-}
+
 
 .ft-link {
   display: inline-flex;

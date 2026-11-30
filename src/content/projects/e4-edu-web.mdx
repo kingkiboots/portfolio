@@ -19,7 +19,7 @@ Git
 
 ## 구현 특징
 * JPA는 엔터티 간의 연관관계와 이해하고 생명주기를 이해하며 코드를 짜는데 중점을 뒀습니다.
-* React.js는 컴포넌트의 생명 주기를 이해하고 불필요한 렌더링을 최소화해보려는 데에 중점을 뒀습니다.
+* React.js는 컴포넌트의 생명 주기를 이해하고 불필요한 렌더링을 줄이는 데에 중점을 뒀습니다.
 
 ## 구현 기능
 ### 회원가입
@@ -45,7 +45,7 @@ Git
 
 ## 트러블슈팅 및 핵심 구현
 ### 1. [Frontend] 회원가입 폼 UX 개선 : 실시간 유효성 검사
-사용자가 폼 제출 버튼을 누르기 전에, 포커스가 인풋 창을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주어 UX를 개선하고자 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
+사용자가 폼 제출 버튼을 누르기 전에, 포커스가 인풋 창을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
 
 <ArchitectureImage 
   src="/resources/img/projects/e4-edu-web/join_scr.png"
@@ -192,13 +192,13 @@ public class TbGoods extends TbParent{
 	@Column(name = "goods_no", length = 15, updatable = false, nullable = false)
 	// 시퀀스를 하나 만들어 줍니다.
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_goods")
-	// 그리고 위에서 만든 시퀀스를 사용하려 custom sequence를 만들 것입니다.
+	// 위에서 만든 시퀀스를 사용하는 custom sequence를 만든다.
 	@GenericGenerator(
 			name = "seq_goods",
 			//시퀀스 전략을 아까 만들어준 CustomSequence의 클래스 경로로 설정해줍니다.
 			strategy = "net.e4net.demo.config.DatePrefixedSequenceIdGenerator",
 			parameters = {
-					// INCREMENT_PARAM은 sql에서 increment by 입니다. 한번에 얼마나 증가할 것인가!
+					// INCREMENT_PARAM은 sql의 increment by(한 번에 증가하는 값)이다.
 					@Parameter(name = DatePrefixedSequenceIdGenerator.INCREMENT_PARAM, value = "1")
 			})
 	private String goodsNo; // 상품번호  pk(yyyymmdd(8) + sequence(7)), nn
@@ -207,7 +207,7 @@ public class TbGoods extends TbParent{
 }
 ```
 
-날짜와 시퀀스를 합친 시퀀스를 만드는 것은 가능하지만 매일매일 시퀀스가 초기화 되는 것은 id generator에서 할 수가 없다고 합니다. 그래서 가장 최신의 pk 를 가져와 앞 8자리를 비교 후 다르다면 sequence를 초기화 하도록 하였습니다.
+날짜와 시퀀스를 합친 값은 id generator에서 만들고, 매일 시퀀스를 초기화하는 동작은 따로 구현했습니다. 가장 최신의 pk를 가져와 앞 8자리를 비교한 뒤 다르면 sequence를 초기화하도록 했습니다.
 
 <ArchitectureImage
   src="/resources/img/projects/e4-edu-web/tbgoods-custom-sequence_code.png"

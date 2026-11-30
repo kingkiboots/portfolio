@@ -8,8 +8,8 @@ title: "E4.카드결제시스템실습프로젝트-AOS"
 선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다.
 
 ## 구현 특징
-- 안드로이드 Activity와 Fragment의 생명주기를 이용하고 이를 활용해보려 했습니다.
-- `Nav-graph FragmentActivity`를 이용하여 `Activity Stack`에 Activity를 쌓아두기보다 `Fragment Backstack`에서 Fragment를 관리하였음 -> 메모리의 효율성, 화면 전환시에 Activity보다 더 순조롭다고 합니다.
+- 안드로이드 Activity와 Fragment의 생명주기를 활용했습니다.
+- `Nav-graph FragmentActivity`를 이용하여 `Activity Stack`에 Activity를 쌓아두는 대신 `Fragment Backstack`에서 Fragment를 관리했습니다.
 
 
 ## 구현 기능
@@ -176,7 +176,7 @@ public class FcmService {
             // insert
             tbFcmToken = fcmTokenRepository.save(tbFcmToken);
         }else {
-            // 이미 db에 도큰 정보가 담겨 있다느 것이다. Update
+            // 이미 db에 토큰 정보가 있는 경우: Update
             // 변경감지로 수정 
             tbFcmToken = tbFcmTokenRes.get();
             tbFcmToken.setUseYn(alertOn);
@@ -220,7 +220,7 @@ public class FcmService extends FirebaseMessagingService {
                     .setDefaults(Notification.DEFAULT_SOUND | Notification.DEFAULT_VIBRATE)
                     .setContentIntent(pendingIntent);
             // 알림을 보낸다!
-            // 저 16 즉 첫번째 인자는 노티피케이션의 id인데, 이거가 같으면 하나의 알림만 생성된다. 이거 알면 등록된 알림을 취소도 가능!
+            // 첫번째 인자(16)는 노티피케이션의 id다. id가 같으면 하나의 알림만 생성된다. 이 id로 등록된 알림을 취소할 수도 있다.
             // 알림의 여러 설정과 종류 https://codechacha.com/ko/notifications-in-android/
 
             // 알림을 그룹으로 묶어줄 것이다.
@@ -231,7 +231,7 @@ public class FcmService extends FirebaseMessagingService {
                     .setSmallIcon(R.drawable.logo)
                     .setStyle(new NotificationCompat.InboxStyle())
                     .setGroup(GROUP_KEY)
-                    // setGroupSummary얘 에다가 묶어주는 것이다.
+                    // setGroupSummary에 묶어 준다.
                     .setGroupSummary(true)
                     .setAutoCancel(true)
                     .build();

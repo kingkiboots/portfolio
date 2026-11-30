@@ -168,7 +168,8 @@ export const projects: Project[] = [
   // ---- 아래 7개는 src/content/projects/*.mdx에 적힌 값만 옮긴 것이다 (추가 순서: 파일명 순).
   // MDX에 기간이 없어 period는 넣지 않았다(화면에는 "기간 [ ]"). 역할도 MDX에 명시된 것만 넣었다.
   // category는 MDX에 없는 필드라 본문의 표현으로 정했다: "관리자 페이지 템플릿"·"사내 수습 기간 실습"은 work,
-  // 나머지(부트캠프 프로젝트 등)는 personal. 확인이 필요하다.
+  // 나머지(부트캠프 프로젝트 등)는 personal.
+  // admin-typescript-migration은 회사 프로젝트(work)라고 사용자가 확인했다(2026-12-01). 나머지 6개는 추론 그대로다.
   {
     slug: "admin-typescript-migration",
     category: "work",
