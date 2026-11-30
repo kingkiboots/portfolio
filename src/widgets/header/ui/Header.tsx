@@ -1,203 +1,95 @@
 "use client";
 
-import { memo, useState, useCallback } from "react";
-import Link from "next/link";
-import * as NavigationMenu from "@radix-ui/react-navigation-menu";
-import * as Dialog from "@radix-ui/react-dialog";
-import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
-import { useResume } from "@/features/resume";
+import { memo, useCallback, useEffect, useId, useState } from "react";
 import { getAssetPath } from "@/shared/lib";
-import { useMainHeaderScroll } from "../lib/use-main-header-scroll";
 
 const navItems = [
+  { label: "홈", href: "/#about" },
   { label: "요약", href: "/#summary" },
   { label: "프로젝트", href: "/#projects" },
   { label: "기술", href: "/#skills" },
   { label: "타임라인", href: "/#timeline" },
-  { label: "연락", href: "/#contact" },
 ];
 
-export const Header = memo(() => {
-  const { resumeUrl, hasResume } = useResume();
-  const { isVisible, bgOpacity } = useMainHeaderScroll();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const CONTACT_HREF = "/#contact";
 
-  const handleMobileMenuClose = useCallback(() => {
-    setIsMobileMenuOpen(false);
-  }, []);
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-soft)]";
+
+/**
+ * 메인 전용 내비: 화면 위 가운데에 떠 있는 알약.
+ * 왼쪽에 풀폭 로고 바를 두지 않고, 섹션 링크와 액센트 "연락하기"만 둔다.
+ * 좁은 화면에서는 링크가 "메뉴" 버튼 뒤로 접힌다.
+ */
+export const Header = memo(() => {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  const close = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-[transform,background-color] duration-300 motion-reduce:transition-none ${
-        isVisible ? "translate-y-0" : "-translate-y-full"
-      }`}
-      style={{
-        backgroundColor: `rgb(var(--color-background-rgb) / ${0.6 + bgOpacity * 0.3})`,
-        backdropFilter: "blur(20px)",
-        borderBottom:
-          bgOpacity > 0.2 ? "1px solid var(--color-border)" : "none",
-        boxShadow: bgOpacity > 0.2 ? "0 2px 8px rgba(0,0,0,0.15)" : "none",
-      }}
-      role="banner"
-    >
-      <nav
-        className="container mx-auto flex h-16 items-center justify-between px-6"
-        aria-label="메인 네비게이션"
-      >
-        {/* Logo */}
-        <Link
-          href="/"
-          className="text-foreground hover:text-primary duration-fast focus-visible:ring-primary focus-visible:ring-offset-background rounded-sm text-xl font-semibold tracking-tight transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-          aria-label="홈으로 이동"
-        >
-          Kihyeon Kim
-        </Link>
-
-        {/* Desktop: 이름 + 오른쪽 한 묶음의 텍스트 링크 (가운데 링크·우측 버튼 3분할 대신) */}
-        <NavigationMenu.Root className="hidden md:flex">
-          <NavigationMenu.List className="flex items-center gap-5">
-            {navItems.map((item) => (
-              <NavigationMenu.Item key={item.href}>
-                <NavigationMenu.Link
-                  href={getAssetPath(item.href)}
-                  className={`focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-11 items-center rounded-sm text-sm font-medium underline-offset-4 transition-colors duration-150 hover:underline active:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
-                    bgOpacity > 0.5
-                      ? "text-foreground/80 hover:text-foreground"
-                      : "text-subtle hover:text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </NavigationMenu.Link>
-              </NavigationMenu.Item>
-            ))}
-            {hasResume ? (
-              <NavigationMenu.Item>
-                <NavigationMenu.Link
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-11 items-center rounded-sm text-sm font-semibold underline decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-2 active:opacity-70 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
-                >
-                  이력서
-                  <span className="sr-only">(새 창)</span>
-                </NavigationMenu.Link>
-              </NavigationMenu.Item>
-            ) : null}
-          </NavigationMenu.List>
-        </NavigationMenu.Root>
-
-        {/* Mobile Menu */}
-        <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-          <Dialog.Trigger asChild>
-            <button
-              className="text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary focus-visible:ring-offset-background flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:hidden"
-              aria-label={isMobileMenuOpen ? "메뉴 닫기" : "메뉴 열기"}
-            >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
+    <header className="pill-nav">
+      <nav className="pill-nav-bar" aria-label="메인 네비게이션">
+        <ul className="hidden items-center gap-0.5 md:flex">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={getAssetPath(item.href)}
+                className={`pill-nav-link ${focusRing}`}
               >
-                {isMobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </Dialog.Trigger>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          <Dialog.Portal>
-            <Dialog.Overlay className="bg-background/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-40 backdrop-blur-sm md:hidden" />
-            <Dialog.Content
-              className="bg-background border-border data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right fixed top-0 right-0 z-50 h-full w-[280px] border-l p-6 shadow-lg duration-300 focus:outline-none md:hidden"
-              aria-describedby={undefined}
-            >
-              <VisuallyHidden.Root>
-                <Dialog.Title>네비게이션 메뉴</Dialog.Title>
-              </VisuallyHidden.Root>
+        {/* 좁은 화면: 링크를 메뉴 버튼 뒤로 접는다 */}
+        <div className="md:hidden">
+          <button
+            type="button"
+            className={`pill-nav-link ${focusRing}`}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "메뉴 닫기" : "메뉴"}
+          </button>
+        </div>
 
-              <Dialog.Close asChild>
-                <button
-                  className="text-foreground hover:bg-surface-elevated duration-fast focus-visible:ring-primary absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                  aria-label="메뉴 닫기"
-                >
-                  <svg
-                    className="h-5 w-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
+        <a
+          href={getAssetPath(CONTACT_HREF)}
+          className={`pill-nav-cta ${focusRing}`}
+          onClick={close}
+        >
+          연락하기
+        </a>
+
+        <div id={panelId} className="md:hidden">
+          {open ? (
+            <ul className="pill-nav-panel">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={getAssetPath(item.href)}
+                    className={`pill-nav-link w-full ${focusRing}`}
+                    onClick={close}
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </Dialog.Close>
-
-              <nav className="mt-12" aria-label="모바일 네비게이션">
-                <ul className="flex flex-col gap-1" role="menu">
-                  {navItems.map((item) => (
-                    <li key={item.href} role="none">
-                      <a
-                        href={getAssetPath(item.href)}
-                        onClick={handleMobileMenuClose}
-                        className="text-subtle hover:text-foreground hover:bg-surface-elevated focus-visible:ring-primary block rounded-md px-4 py-3 text-base font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:outline-none active:opacity-70"
-                        role="menuitem"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-col gap-2">
-                  {hasResume ? (
-                    <a
-                      href={resumeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={handleMobileMenuClose}
-                      className="border-border text-foreground hover:bg-surface-elevated hover:border-primary focus-visible:ring-primary flex h-11 w-full items-center justify-center gap-1.5 rounded-md border text-base font-medium transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:opacity-70"
-                    >
-                      <svg
-                        className="h-4 w-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                        />
-                      </svg>
-                      이력서
-                      <span className="sr-only">(새 창)</span>
-                    </a>
-                  ) : null}
-                </div>
-              </nav>
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </nav>
     </header>
   );

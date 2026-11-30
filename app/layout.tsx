@@ -49,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className="bg-white scheme-light dark:bg-gray-950 dark:scheme-dark"
+      className="bg-background scheme-light dark:bg-gray-950 dark:scheme-dark"
     >
       <body className={`${inter.variable} ${pretendard.variable} antialiased`}>
         <SkipLink />

@@ -23,7 +23,8 @@ export const heroLayers: HeroLayer[] = [
   {
     key: "routing",
     title: "라우팅과 탭",
-    work: "MDI 탭, 탭 내부 MemoryRouter로 라우팅 분리",
+    // IsolatedRouter: 사용자가 직접 붙인 설계 이름
+    work: "MDI 탭, IsolatedRouter로 탭별 라우팅 격리",
   },
   {
     key: "shell",
@@ -44,3 +45,6 @@ export const heroSpread = (p: number, index: number) =>
 /** index번째 레이어 라벨의 불투명도 */
 export const heroLabelOpacity = (p: number, index: number) =>
   range(p, 0.42 + 0.09 * index, 0.56 + 0.09 * index);
+
+/** 가운데 문단과 버튼: 판이 눕기 시작하면 위로 빠르게 빠지며 사라진다 */
+export const heroCopyFade = (p: number) => 1 - range(p, 0.04, 0.22);

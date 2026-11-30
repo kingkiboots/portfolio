@@ -7,8 +7,8 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    // 메인은 먹색(ink) 테마로 고정한다. 토큰 재정의는 globals.css의 .theme-ink
-    <div className="theme-ink bg-background text-foreground">
+    // 메인은 OS 다크 모드와 무관하게 밝은 팔레트로 고정한다(globals.css의 .theme-main)
+    <div className="theme-main bg-background text-foreground">
       <Header />
       {children}
       <Footer />

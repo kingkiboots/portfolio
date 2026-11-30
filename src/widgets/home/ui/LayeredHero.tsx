@@ -7,7 +7,11 @@ import { ENV } from "@/shared/env";
 import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
 import { HERO_MOTION_QUERY, MOTION_QUERY } from "@/shared/lib/motion";
 import { CanvasBoundary } from "./canvas/CanvasBoundary";
-import { heroLabelOpacity, heroLayers } from "../model/hero-layers";
+import {
+  heroCopyFade,
+  heroLabelOpacity,
+  heroLayers,
+} from "../model/hero-layers";
 import {
   outlineButtonClass,
   primaryButtonClass,
@@ -31,6 +35,8 @@ export function LayeredHero() {
   const { resumeUrl, hasResume } = useResume();
   const sectionRef = useRef<HTMLElement>(null);
   const labelEls = useRef<(HTMLElement | null)[]>([]);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const giantRef = useRef<HTMLParagraphElement>(null);
   const progressRef = useRef(0);
   const invalidateRef = useRef<(() => void) | null>(null);
 
@@ -79,6 +85,17 @@ export function LayeredHero() {
             label.style.opacity = heroLabelOpacity(state.p, index).toFixed(3);
           }
         });
+        // 시차: 뒤의 거대 이름은 거의 그대로, 앞의 문단은 더 빨리 올라가며 사라진다
+        const copy = copyRef.current;
+        if (copy) {
+          const fade = heroCopyFade(state.p);
+          copy.style.opacity = fade.toFixed(3);
+          copy.style.transform = `translate3d(0, ${(-state.p * 520).toFixed(1)}px, 0)`;
+          copy.style.visibility = fade < 0.01 ? "hidden" : "visible";
+        }
+        if (giantRef.current) {
+          giantRef.current.style.transform = `translate3d(0, ${(state.p * 48).toFixed(1)}px, 0)`;
+        }
         invalidateRef.current?.();
       };
 
@@ -105,6 +122,8 @@ export function LayeredHero() {
             label.style.transform = "";
           }
         });
+        copyRef.current?.removeAttribute("style");
+        giantRef.current?.removeAttribute("style");
       };
     });
 
@@ -131,8 +150,12 @@ export function LayeredHero() {
               </CanvasBoundary>
             </div>
           ) : null}
-          <div className="lh-scrim" />
         </div>
+
+        {/* 뒤에 고정되는 거대 이름 (장식). 실제 이름은 아래 h1 */}
+        <p ref={giantRef} className="lh-giant giant-type" aria-hidden="true">
+          Kihyeon Kim
+        </p>
 
         {showPlates ? (
           <div className="lh-canvas" aria-hidden="true">
@@ -147,8 +170,8 @@ export function LayeredHero() {
           </div>
         ) : null}
 
-        <div className="lh-grid container">
-          <div className="lh-copy">
+        <div className="lh-copy-wrap">
+          <div ref={copyRef} className="lh-copy">
             <h1 id="hero-heading" className="lh-heading">
               <span className="lh-name">김기현</span>
               <span lang="en" className="lh-role">
@@ -160,7 +183,7 @@ export function LayeredHero() {
             </p>
 
             <div
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-6 flex flex-wrap items-center justify-center gap-3"
               role="group"
               aria-label="주요 링크"
             >
@@ -194,6 +217,7 @@ export function LayeredHero() {
               ) : null}
             </div>
           </div>
+        </div>
 
           <div
             className="lh-layers"
@@ -228,7 +252,6 @@ export function LayeredHero() {
               ))}
             </ol>
           </div>
-        </div>
       </div>
     </section>
   );

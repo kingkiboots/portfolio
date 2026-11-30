@@ -17,3 +17,8 @@ export { ContactSection } from "./ui/ContactSection";
 export { LayeredHero } from "./ui/LayeredHero";
 export { IntroResultsSection } from "./ui/IntroResultsSection";
 export { ProjectShowcaseSection } from "./ui/ProjectShowcaseSection";
+
+// 리디자인 2차 (밝은 톤, Pratham 레이아웃 모티프)
+export { AchievementCardsSection } from "./ui/AchievementCardsSection";
+export { ToolkitSection } from "./ui/ToolkitSection";
+export { ContactBandSection } from "./ui/ContactBandSection";
