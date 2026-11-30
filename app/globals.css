@@ -638,6 +638,107 @@ body {
     var(--font-black-han), var(--font-pretendard), system-ui, sans-serif;
 }
 
+/* ---------- 로딩(부트) 오버레이 ----------
+   첫 화면은 멈춘 히어로이고 그 위에 반투명 막이 뜬다. 무거운 JS를 다 불러오면 BootShell이 걷는다.
+   JS가 꺼진 환경에서는 아예 뜨지 않고, JS가 죽어도 12초 뒤에는 CSS만으로 걷히고 스크롤이 풀린다 */
+.boot-overlay {
+  display: none;
+}
+
+@media (scripting: enabled) {
+  .boot-overlay {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: end center;
+    padding-bottom: 12svh;
+    background: color-mix(in oklab, var(--color-canvas) 62%, transparent);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    transition: opacity 350ms ease;
+    animation: boot-failsafe 12s step-end forwards;
+  }
+
+  .boot-overlay[data-state="leaving"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 진행 표시: 가는 선 위를 액센트 조각이 오간다 */
+  .boot-overlay-bar {
+    position: relative;
+    width: min(14rem, 50vw);
+    height: 3px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--color-slate) 16%, transparent);
+  }
+
+  .boot-overlay-bar::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-accent);
+    content: "";
+    transform: translateX(-70%);
+    animation: boot-bar 1.1s ease-in-out infinite alternate;
+  }
+
+  /* 불러오는 동안에는 스크롤을 잠근다 (고정 섹션이 빈 채로 보이지 않게) */
+  :root:has([data-boot="loading"]) {
+    animation: boot-scroll-lock 12s step-end forwards;
+  }
+}
+
+@keyframes boot-bar {
+  to {
+    transform: translateX(70%);
+  }
+}
+
+@keyframes boot-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes boot-scroll-lock {
+  from {
+    overflow-y: hidden;
+  }
+
+  to {
+    overflow-y: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-overlay {
+    transition: none;
+  }
+
+  .boot-overlay-bar::after {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Lenis(스무스 스크롤)가 켜져 있을 때: CSS의 부드러운 앵커 스크롤과 겹치지 않게 한다 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 /* SplitText 글자 마스크: 줄 높이가 빡빡한 큰 제목에서 글자 위아래가 잘리지 않게 여유를 준다 */
 .title-reveal .char-mask {
   margin-block: -0.14em;
@@ -1519,19 +1620,24 @@ section[tabindex="-1"]:focus {
   text-align: center;
 }
 
-/* 로고 대신 이니셜을 넣은 원. 테두리에 묶음 색을 쓴다 */
+/* 아이콘 타일: 흰 둥근 사각형에 로고(브랜드 색) 또는 대체 선 아이콘. 테두리에 묶음 색을 쓴다 */
 .fo-disc {
   display: grid;
   width: 3.75rem;
   height: 3.75rem;
   place-items: center;
   border: 2px solid var(--tone-edge, var(--tone));
-  border-radius: 9999px;
+  border-radius: 1rem;
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   background: #ffffff;
   box-shadow: 0 14px 22px -14px color-mix(in oklab, var(--color-slate) 55%, transparent);
+}
+
+.fo-glyph {
+  width: 54%;
+  height: 54%;
 }
 
 .fo-name {
@@ -1572,7 +1678,8 @@ section[tabindex="-1"]:focus {
     padding: 0;
   }
 
-  /* 배경 글자의 제자리는 부채 위쪽(아이콘이 올라오는 자리 뒤)이다 */
+  /* 배경 글자의 제자리는 부채 위쪽이다. 3D 아이콘은 이 글자 앞에서 위아래 두 높이로 엇갈려 떠,
+     윗줄은 글자 위에 걸치고 아랫줄은 글자 아래 여백에 놓인다 */
   .fo-backdrop {
     --ink: 0.09;
     top: 13svh;
@@ -1608,7 +1715,25 @@ section[tabindex="-1"]:focus {
     will-change: transform;
   }
 
-  /* 열린 폴더의 아이콘은 카드 위 가운데에 네 칸씩 놓인다(한 번에 한 묶음만 보인다) */
+  /* 3D 아이콘 층: 무대 전체를 덮고, 배경 글자 위·폴더 아래에 놓인다 */
+  .fo-canvas {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* 3D가 켜지면 DOM 목록은 화면에서만 숨긴다(보조기술은 계속 읽는다) */
+  .fo[data-3d] .fo-items {
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* 열린 폴더의 아이콘은 카드 위 가운데에 네 칸씩 놓인다(한 번에 한 묶음만 보인다). 3D가 없을 때의 대체다 */
   .fo-items {
     position: absolute;
     bottom: calc(100% + var(--fo-card) * 0.42);
@@ -1913,6 +2038,7 @@ section[tabindex="-1"]:focus {
 
 .pj-meta {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .pj-index,
@@ -1929,6 +2055,8 @@ section[tabindex="-1"]:focus {
   font-weight: 400;
   line-height: 1.25;
   text-wrap: balance;
+  /* 띄어쓰기 없는 긴 이름도 칸 안에서 줄을 바꾼다 */
+  overflow-wrap: anywhere;
 }
 
 .pj-roles {
@@ -2199,7 +2327,12 @@ section[tabindex="-1"]:focus {
     height: var(--pj-title-size);
     align-items: flex-end;
     justify-content: center;
-    font-size: min(clamp(3rem, 6.2vw, 6.75rem), var(--pj-title-size));
+    /* 아주 긴 이름은 화면 폭의 86% 안에 한 줄로 들어오도록 글자를 더 줄인다 */
+    font-size: min(
+      clamp(3rem, 6.2vw, 6.75rem),
+      var(--pj-title-size),
+      calc(86vw / var(--pj-len, 8))
+    );
   }
 
   .pj-card {
@@ -2241,14 +2374,26 @@ section[tabindex="-1"]:focus {
     transform: translateY(-50%);
   }
 
+  /* 항목이 많아도 화면 안에 들어오게: 폭을 제한해 긴 이름은 두 줄로 접고, 그래도 넘치면 목록 안에서 스크롤한다 */
   .pj-list ol {
     display: block;
+    /* 좁은 데스크톱에서는 카드 오른쪽 메타와 겹치지 않게 더 좁힌다 */
+    max-width: clamp(9rem, 100vw - 55.5rem, 12rem);
+    max-height: calc(100svh - 11rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding-block: 0.25rem;
+    padding-inline: 0.25rem;
   }
 
   .pj-list-button {
     width: 100%;
     justify-content: flex-end;
+    font-size: 0.8125rem;
+    line-height: 1.25;
     text-align: right;
+    overflow-wrap: anywhere;
   }
 }
 

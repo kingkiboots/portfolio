@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { useRowsReveal } from "@/shared/lib/use-rows-reveal";
-import { RevealTitle } from "@/shared/ui";
+import { RevealTitle } from "@/shared/ui/RevealTitle";
 import {
   getProjectDetailHref,
   splitMeta,

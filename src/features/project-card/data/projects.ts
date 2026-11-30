@@ -165,6 +165,99 @@ export const projects: Project[] = [
       github: "https://github.com/kingkiboots/glimpse-of-epiphany",
     },
   },
+  // ---- 아래 7개는 src/content/projects/*.mdx에 적힌 값만 옮긴 것이다 (추가 순서: 파일명 순).
+  // MDX에 기간이 없어 period는 넣지 않았다(화면에는 "기간 [ ]"). 역할도 MDX에 명시된 것만 넣었다.
+  // category는 MDX에 없는 필드라 본문의 표현으로 정했다: "관리자 페이지 템플릿"·"사내 수습 기간 실습"은 work,
+  // 나머지(부트캠프 프로젝트 등)는 personal. 확인이 필요하다.
+  {
+    slug: "admin-typescript-migration",
+    category: "work",
+    title: "관리자 페이지 Typescript 마이그레이션",
+    description:
+      "프로젝트마다 사용되는 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트 및 유틸리티를 TypeScript로 마이그레이션하여 코드 품질과 유지보수성을 향상시킨 프로젝트입니다.",
+    size: "sm",
+    tags: ["TypeScript", "React"],
+    links: {},
+  },
+  {
+    slug: "e4-edu-aos",
+    category: "work",
+    title: "E4.카드결제시스템실습프로젝트-AOS",
+    description:
+      "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.",
+    thumbnail: "/resources/img/projects/e4-edu-aos/join_scr.png",
+    size: "sm",
+    tags: ["Android", "Retrofit2", "Room Database", "FCM"],
+    links: {},
+  },
+  {
+    slug: "e4-edu-ios",
+    category: "work",
+    title: "E4.카드결제시스템실습프로젝트-IOS",
+    description:
+      "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.",
+    thumbnail: "/resources/img/projects/e4-edu-ios/join_scr.png",
+    size: "sm",
+    tags: ["SwiftUI", "Alamofire", "Codable", "MVVM"],
+    links: {},
+  },
+  {
+    slug: "e4-edu-web",
+    category: "work",
+    title: "E4.카드결제시스템실습프로젝트-web",
+    description:
+      "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.",
+    thumbnail: "/resources/img/projects/e4-edu-web/join_scr.png",
+    size: "sm",
+    tags: [
+      "React.js",
+      "React Hooks",
+      "Router",
+      "Axios",
+      "Bootstrap",
+      "Spring Boot",
+      "PostgresSql",
+      "Docker",
+      "JPA",
+      "Querydsl",
+    ],
+    links: {},
+  },
+  {
+    slug: "game-matching-site",
+    category: "personal",
+    title: "Game Matching Site",
+    description:
+      "사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 밀 설문조사 기능을 제공하는 플랫폼",
+    thumbnail:
+      "/resources/img/projects/game-matching-site/new-chat-room_scr.png",
+    size: "sm",
+    tags: ["웹소켓", "Spring"],
+    links: {},
+  },
+  {
+    slug: "ho-eat",
+    category: "personal",
+    title: "Ho Eat",
+    description:
+      "사람들이 자신의 음식레시피를 공유하고, 소통하며, 인기 순위를 확인할 수 있는 플랫폼입니다.",
+    thumbnail: "/resources/img/projects/ho-eat/main-ranking_scr.png",
+    size: "sm",
+    tags: ["RPA(uipath)", "c3.js"],
+    links: {},
+  },
+  {
+    slug: "mr-dog-ms-cat",
+    category: "personal",
+    title: "Mr.강 & Ms.고",
+    description:
+      "부트캠프의 파이널 프로젝트로서, 머신러닝(svm, tf-idf, knn), 딥러닝(cnn)을 활용한 반려동물 친구 추천, 반려동물 추천, 반려동물 품종 분석 기능이 포함된 반려동물 종합 플랫폼을 개발했습니다.",
+    role: "머신러닝 및 딥러닝 총괄",
+    thumbnail: "/resources/img/projects/mr-dog-ms-cat/recommendation_scr.png",
+    size: "sm",
+    tags: ["svm", "tf-idf", "knn", "cnn", "Spring", "Django"],
+    links: {},
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

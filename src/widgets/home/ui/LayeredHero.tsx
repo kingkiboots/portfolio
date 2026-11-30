@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useResume } from "@/features/resume";
 import { ENV } from "@/shared/env";
-import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
+import {
+  registerPreload,
+  useBoot,
+} from "@/shared/lib/motion-runtime";
 import { HERO_MOTION_QUERY, MOTION_QUERY } from "@/shared/lib/motion";
 import { CanvasBoundary } from "./canvas/CanvasBoundary";
 import {
@@ -27,6 +30,10 @@ const LIQUID_MAP = `data:image/svg+xml,${encodeURIComponent(
 const InkGradientCanvas = dynamic(() => import("./canvas/InkGradientCanvas"), {
   ssr: false,
 });
+
+// 로딩 오버레이 동안 three/R3F와 shader gradient 청크를 미리 받아 둔다
+registerPreload(() => import("./canvas/HeroPlatesCanvas"));
+registerPreload(() => import("./canvas/InkGradientCanvas"));
 
 /**
  * 히어로: "화면 한 장을 레이어로 뜯어 보기".
@@ -57,6 +64,9 @@ export function LayeredHero() {
     setRefract(isChromium);
   }, []);
 
+  const { ready: bootReady, runtime } = useBoot();
+  const motion = bootReady ? runtime : null;
+
   const handleCanvasReady = useCallback(() => setCanvasReady(true), []);
 
   // 화면 근처에 있을 때만 캔버스를 올린다(멀어지면 내려서 GPU를 쉬게 한다)
@@ -81,8 +91,8 @@ export function LayeredHero() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    registerGsapPlugins();
+    if (!section || !motion) return;
+    const { gsap } = motion;
 
     const mm = gsap.matchMedia();
     mm.add(HERO_MOTION_QUERY, () => {
@@ -140,10 +150,11 @@ export function LayeredHero() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [motion]);
 
-  const showPlates = pinned && near;
-  const showGradient = gradientAllowed && near;
+  // 부트가 끝나기 전에는 캔버스를 올리지 않는다(멈춘 히어로: CSS 배경과 정적 판 그림)
+  const showPlates = bootReady && pinned && near;
+  const showGradient = bootReady && gradientAllowed && near;
   const anchored = showPlates && canvasReady;
 
   return (

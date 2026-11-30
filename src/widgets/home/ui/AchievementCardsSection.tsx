@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { projects } from "@/features/project-card";
-import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
+import { useMotion } from "@/shared/lib/motion-runtime";
 import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
 import { keyResults, type KeyResult } from "../model/project-highlights";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
@@ -42,6 +42,7 @@ function travel(d: number) {
  */
 export function AchievementCardsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const motion = useMotion();
   const backdropRef = useRef<HTMLParagraphElement>(null);
   useTitleReveal(backdropRef, {
     trigger: sectionRef,
@@ -51,8 +52,8 @@ export function AchievementCardsSection() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    registerGsapPlugins();
+    if (!section || !motion) return;
+    const { gsap } = motion;
 
     const mm = gsap.matchMedia();
     mm.add(`${MOTION_QUERY} and (min-width: 768px)`, () => {
@@ -64,35 +65,19 @@ export function AchievementCardsSection() {
 
       // 배경 글자는 카드와 다른 타임라인(더 긴 scrub, 느린 패럴랙스)으로 따로 움직인다
       const resetBackdrop =
-        backdrop && stage ? animateBackdrop(backdrop, stage, section) : null;
+        backdrop && stage ? animateBackdrop(gsap, backdrop, stage, section) : null;
 
-      // 카드마다 차트 타임라인을 만들어 두고, 카드가 가운데로 오는 정도에 맞춰 진행도를 준다.
-      // (Bklit 자체 애니메이션은 꺼 두었다. 막대가 자라고 숫자가 올라가는 것은 전부 GSAP이다.)
-      const chartTimelines = slots.map((slot) => {
-        const chart = slot.querySelector<HTMLElement>(".kp-chart");
+      // 카드마다 숫자 카운트업 타임라인을 만들어 두고, 카드가 가운데로 오는 정도에 맞춰 진행도를 준다.
+      // 막대는 지연 로딩되는 그림이라 타임라인에 묶지 않고, 매 프레임 그 자리에 있는 rect를 직접 키운다.
+      const charts = slots.map((slot) =>
+        slot.querySelector<HTMLElement>(".kp-chart"),
+      );
+      const chartTimelines = charts.map((chart) => {
         if (!chart) return null;
-        const horizontal = chart.dataset.chart === "range";
-        const bars = chart.querySelectorAll("svg g > rect");
         const counters = Array.from(
           chart.querySelectorAll<HTMLElement>("[data-count]"),
         );
         const timeline = gsap.timeline({ paused: true });
-        if (bars.length > 0) {
-          timeline.fromTo(
-            bars,
-            horizontal
-              ? { scaleX: 0, transformOrigin: "0% 50%" }
-              : { scaleY: 0, transformOrigin: "50% 100%" },
-            {
-              scaleX: 1,
-              scaleY: 1,
-              duration: 0.7,
-              ease: "power3.out",
-              stagger: 0.15,
-            },
-            0,
-          );
-        }
         counters.forEach((counter, index) => {
           const target = Number(counter.dataset.count);
           const finalText = target.toLocaleString("ko-KR");
@@ -117,6 +102,22 @@ export function AchievementCardsSection() {
         return timeline;
       });
 
+      /** 막대가 자란 정도(0~1)를 그 차트의 rect에 적용한다. 둘째 막대는 조금 늦게 따라온다 */
+      const growBars = (chart: HTMLElement, progress: number) => {
+        const horizontal = chart.dataset.chart === "range";
+        chart
+          .querySelectorAll<SVGRectElement>("svg g > rect")
+          .forEach((bar, barIndex) => {
+            const t = clamp01((progress - barIndex * 0.18) / 0.82);
+            const grown = 1 - Math.pow(1 - t, 3);
+            bar.style.transformBox = "fill-box";
+            bar.style.transformOrigin = horizontal ? "0% 50%" : "50% 100%";
+            bar.style.transform = horizontal
+              ? `scaleX(${grown.toFixed(4)})`
+              : `scaleY(${grown.toFixed(4)})`;
+          });
+      };
+
       const render = () => {
         const pos = state.p * total;
         // 마지막 카드는 날아가지 않고 가운데에 남는다
@@ -137,9 +138,11 @@ export function AchievementCardsSection() {
           slot.style.zIndex = String(10 - Math.round(away * 5));
           // 가운데에 다다르는 동안 막대가 자라고 숫자가 올라간다
           // 멈춤 구간에 들어오면(거의 가운데) 반드시 끝까지 간다. 스크럽이 덜 따라와 0.99에서 멈추는 일이 없게 한다
-          chartTimelines[index]?.progress(
-            away < 0.04 ? 1 : clamp01((1 - away / 0.4) * 0.98),
-          );
+          const chartProgress =
+            away < 0.04 ? 1 : clamp01((1 - away / 0.4) * 0.98);
+          chartTimelines[index]?.progress(chartProgress);
+          const chart = charts[index];
+          if (chart) growBars(chart, chartProgress);
         });
 
       };
@@ -161,7 +164,7 @@ export function AchievementCardsSection() {
         // 정적 모드로 돌아가면 차트와 숫자를 최종 값으로 되돌린다
         chartTimelines.forEach((timeline) => timeline?.progress(1).kill());
         gsap.set(section.querySelectorAll(".kp-chart svg g > rect"), {
-          clearProps: "transform",
+          clearProps: "transform,transformOrigin,transformBox",
         });
         gsap.set(slots, {
           clearProps: "transform,opacity,visibility,filter,pointerEvents,zIndex",
@@ -170,7 +173,7 @@ export function AchievementCardsSection() {
       };
     });
     return () => mm.revert();
-  }, []);
+  }, [motion]);
 
   return (
     <section

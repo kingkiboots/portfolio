@@ -2,7 +2,7 @@
 
 import { useResume } from "@/features/resume";
 import { ENV } from "@/shared/env";
-import { RevealTitle } from "@/shared/ui";
+import { RevealTitle } from "@/shared/ui/RevealTitle";
 
 interface ContactLink {
   key: string;

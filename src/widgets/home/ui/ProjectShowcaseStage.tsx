@@ -2,12 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CommonImage } from "@/shared/ui";
-import {
-  gsap,
-  registerGsapPlugins,
-  ScrollTrigger,
-} from "@/shared/lib/gsap-plugins";
+import { CommonImage } from "@/shared/ui/CommonImage";
+import { useMotion } from "@/shared/lib/motion-runtime";
 import {
   clamp01,
   DESKTOP_QUERY,
@@ -22,6 +18,18 @@ import { textLinkClass } from "./link-styles";
 
 /** 거대 제목이 한 줄에 들어가도록 긴 이름은 작게 */
 const LONG_NAME_LENGTH = 8;
+
+/** 제목 한 줄의 대략적인 폭(em). 한글은 넓고 라틴·숫자·기호는 좁다. 아주 긴 이름을 화면 폭에 맞춰 줄이는 데 쓴다 */
+function titleWidthEm(text: string) {
+  let width = 0;
+  for (const char of text) {
+    if (/[\u3131-\uD7A3]/.test(char)) width += 0.96;
+    else if (char === " ") width += 0.3;
+    else if (/[A-Z&]/.test(char)) width += 0.72;
+    else width += 0.6;
+  }
+  return Number(width.toFixed(2));
+}
 
 // 스크롤 구간(뷰포트 높이 단위). app/globals.css의 --pj-intro, --pj-tail과 같은 값이다.
 const INTRO_DESKTOP = 1.2;
@@ -43,6 +51,7 @@ export function ProjectShowcaseStage({
 }) {
   const COUNT = showcaseProjects.length;
   const sectionRef = useRef<HTMLElement>(null);
+  const motion = useMotion();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useTitleReveal(headingRef, { trigger: sectionRef, start: "top 55%" });
   const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
@@ -51,8 +60,8 @@ export function ProjectShowcaseStage({
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    registerGsapPlugins();
+    if (!section || !motion) return;
+    const { gsap, ScrollTrigger, scrollToY } = motion;
 
     const all = <T extends HTMLElement>(selector: string) =>
       Array.from(section.querySelectorAll<T>(selector));
@@ -79,6 +88,8 @@ export function ProjectShowcaseStage({
       const total = intro + (COUNT - 1) + TAIL;
       const stops = showcaseProjects.map((_, index) => (intro + index) / total);
       const state = { p: 0 };
+      // 활성 항목을 따라 목록이 움직이는 폭. 항목이 많아도 전체 이동이 60px을 넘지 않게 한다
+      const listStep = Math.min(10, 60 / Math.max(1, COUNT - 1));
 
       // CSS의 scroll-behavior: smooth 는 scrub·snap·ScrollTo와 겹쳐 버벅이므로 모션 중에는 끈다
       const root = document.documentElement;
@@ -178,7 +189,7 @@ export function ProjectShowcaseStage({
         // 5) 우측 목록: 활성 항목이 세로 중앙 쪽에 오도록 조금씩 이동
         if (list) {
           list.style.opacity = introReveal.toFixed(3);
-          list.style.transform = `translate3d(0, calc(-50% + ${(-(f0 - (COUNT - 1) / 2) * 10).toFixed(1)}px), 0)`;
+          list.style.transform = `translate3d(0, calc(-50% + ${(-(f0 - (COUNT - 1) / 2) * listStep).toFixed(1)}px), 0)`;
         }
 
         // 6) 배경 글로우: 프로젝트마다 청록과 황동 쪽으로 번갈아 기운다
@@ -190,6 +201,13 @@ export function ProjectShowcaseStage({
         if (nextActive !== activeRef.current) {
           activeRef.current = nextActive;
           setActive(nextActive);
+          // 목록이 화면보다 길어 안에서 스크롤될 때는 활성 항목이 보이게 목록만 움직인다
+          const button = list?.querySelectorAll<HTMLElement>("li")[nextActive];
+          const scroller = list?.querySelector<HTMLElement>("ol");
+          if (button && scroller && scroller.scrollHeight > scroller.clientHeight) {
+            scroller.scrollTop =
+              button.offsetTop - scroller.clientHeight / 2 + button.offsetHeight / 2;
+          }
         }
       };
 
@@ -202,45 +220,43 @@ export function ProjectShowcaseStage({
           start: "top top",
           end: "bottom bottom",
           scrub: 1,
-          snap: {
-            // 인트로 앞부분과 마지막 프로젝트 뒤는 자유 스크롤, 그 사이는 프로젝트 위치로 붙는다
-            snapTo: (value: number) => {
-              const first = stops[0];
-              const last = stops[COUNT - 1];
-              if (value < first * 0.6) return value;
-              if (value > last + (TAIL * 0.4) / total) return value;
-              return stops.reduce((closest, stop) =>
-                Math.abs(stop - value) < Math.abs(closest - value)
-                  ? stop
-                  : closest,
-              );
-            },
-            // 속도를 반영하면 빠른 스크롤에서 여러 프로젝트를 건너뛰므로, 멈춘 자리에서 가장 가까운 곳으로만 붙인다
-            inertia: false,
-            duration: { min: 0.2, max: 0.6 },
-            delay: 0.08,
-            ease: "power2.inOut",
-          },
         },
       });
+
+      // 프로젝트 위치로 붙이기. 스크롤이 멈춘 뒤 Lenis로 가장 가까운 프로젝트까지 옮긴다
+      // (ScrollTrigger의 snap은 Lenis와 서로 스크롤을 잡아당겨서 쓰지 않는다)
+      const snapToNearest = () => {
+        const trigger = tween.scrollTrigger;
+        if (!trigger) return;
+        // 트리거가 기억하는 상태가 아니라 지금의 스크롤 위치로 판단한다(멀리 건너뛴 직후에는 상태가 한 박자 늦다)
+        const value =
+          (window.scrollY - trigger.start) / (trigger.end - trigger.start);
+        if (value < 0 || value > 1) return;
+        const first = stops[0];
+        const last = stops[COUNT - 1];
+        // 인트로 앞부분과 마지막 프로젝트 뒤는 자유 스크롤
+        if (value < first * 0.6) return;
+        if (value > last + (TAIL * 0.4) / total) return;
+        const nearest = stops.reduce((closest, stop) =>
+          Math.abs(stop - value) < Math.abs(closest - value) ? stop : closest,
+        );
+        const y = trigger.start + nearest * (trigger.end - trigger.start);
+        if (Math.abs(y - window.scrollY) > 2) scrollToY(y, 0.5);
+      };
+      ScrollTrigger.addEventListener("scrollEnd", snapToNearest);
       render();
 
       scrollToIndexRef.current = (index: number) => {
         const trigger = tween.scrollTrigger;
         if (!trigger) return;
         const y = trigger.start + stops[index] * (trigger.end - trigger.start);
-        gsap.to(window, {
-          scrollTo: { y, autoKill: true },
-          duration: 0.9,
-          ease: "power2.inOut",
-          overwrite: true,
-        });
+        scrollToY(y, 0.9);
       };
 
       return () => {
         scrollToIndexRef.current = null;
+        ScrollTrigger.removeEventListener("scrollEnd", snapToNearest);
         root.style.scrollBehavior = previousScrollBehavior;
-        gsap.killTweensOf(window);
         gsap.set(
           [heading, list, glowA, glowB, ...ringItems, ...titles, ...cards, ...metas, ...lefts].filter(Boolean),
           { clearProps: "transform,opacity,visibility,pointerEvents" },
@@ -251,12 +267,14 @@ export function ProjectShowcaseStage({
     // 폰트·이미지가 늦게 들어와 위쪽 높이가 바뀌어도 구간이 맞도록
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
+    // 모션 엔진은 load 뒤에 도착할 수 있으므로 한 번 더 맞춘다
+    refresh();
 
     return () => {
       window.removeEventListener("load", refresh);
       mm.revert();
     };
-  }, [showcaseProjects, COUNT]);
+  }, [motion, showcaseProjects, COUNT]);
 
   /** 목록 클릭·패널 포커스: 해당 프로젝트 위치로 스크롤 */
   const goToProject = useCallback((index: number) => {
@@ -329,6 +347,9 @@ export function ProjectShowcaseStage({
                     aria-hidden="true"
                     data-long={
                       project.shortName.length > LONG_NAME_LENGTH ? "" : undefined
+                    }
+                    style={
+                      { "--pj-len": titleWidthEm(project.shortName) } as React.CSSProperties
                     }
                   >
                     {project.shortName}

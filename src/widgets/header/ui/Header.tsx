@@ -10,11 +10,7 @@ import {
   type MouseEvent,
 } from "react";
 import { getAssetPath } from "@/shared/lib";
-import {
-  gsap,
-  registerGsapPlugins,
-  ScrollTrigger,
-} from "@/shared/lib/gsap-plugins";
+import { registerPreload, useMotion } from "@/shared/lib/motion-runtime";
 import { MOTION_QUERY } from "@/shared/lib/motion";
 
 const NAV_ITEMS = [
@@ -51,6 +47,9 @@ interface GlassLens {
   destroy(): void;
 }
 
+// 로딩 오버레이 동안 리퀴드 글래스 청크를 미리 받아 둔다
+registerPreload(() => import("liquid-glass-js"));
+
 const hrefOf = (id: string) => getAssetPath(`/#${id}`);
 
 /**
@@ -71,6 +70,9 @@ export const Header = memo(() => {
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const lensRef = useRef<GlassLens | null>(null);
   const edges = useRef({ l: 0, r: 0, placed: false });
+  const motion = useMotion();
+  const motionRef = useRef(motion);
+  motionRef.current = motion;
   const activeRef = useRef(active);
   activeRef.current = active;
 
@@ -127,9 +129,10 @@ export const Header = memo(() => {
         r: barRect.right - linkRect.right,
       };
       const state = edges.current;
-      gsap.killTweensOf(state);
+      const gsap = motionRef.current?.gsap;
+      gsap?.killTweensOf(state);
 
-      if (!animate || !state.placed) {
+      if (!gsap || !animate || !state.placed) {
         state.l = target.l;
         state.r = target.r;
         state.placed = true;
@@ -157,7 +160,8 @@ export const Header = memo(() => {
 
   // 스크롤 스파이 + 내비가 지나는 면의 밝기
   useEffect(() => {
-    registerGsapPlugins();
+    if (!motion) return;
+    const { ScrollTrigger } = motion;
     const triggers = SPY_IDS.map((id) =>
       ScrollTrigger.create({
         trigger: `#${id}`,
@@ -189,7 +193,7 @@ export const Header = memo(() => {
       triggers.forEach((trigger) => trigger.kill());
       toneObserver.disconnect();
     };
-  }, []);
+  }, [motion]);
 
   // liquid-glass-js 렌즈: 링크 목록을 복제해 활성 항목 위에서 굴절시킨다. 실패하면 CSS 인디케이터만 남는다
   useEffect(() => {
@@ -277,10 +281,13 @@ export const Header = memo(() => {
   const handleNavigate = useCallback(
     (event: MouseEvent<HTMLAnchorElement>, id: string) => {
       const target = document.getElementById(id);
+      const runtime = motionRef.current;
       setOpen(false);
       // 수식 키 클릭(새 탭 등)과 섹션이 없는 경우는 브라우저 기본 동작에 맡긴다
       if (
         !target ||
+        // 모션 엔진을 불러오기 전에는 브라우저의 앵커 이동을 그대로 쓴다
+        !runtime ||
         event.metaKey ||
         event.ctrlKey ||
         event.shiftKey ||
@@ -297,17 +304,9 @@ export const Header = memo(() => {
         target.getBoundingClientRect().top + window.scrollY - offset,
       );
 
-      if (window.matchMedia(MOTION_QUERY).matches) {
-        const distance = Math.abs(y - window.scrollY);
-        gsap.to(window, {
-          scrollTo: { y, autoKill: true },
-          duration: Math.min(1.4, 0.5 + distance / 6000),
-          ease: "power3.inOut",
-          overwrite: true,
-        });
-      } else {
-        window.scrollTo({ top: y, behavior: "instant" });
-      }
+      // Lenis가 켜져 있으면 lenis.scrollTo로 부드럽게, reduced-motion이면 즉시 이동한다
+      const distance = Math.abs(y - window.scrollY);
+      runtime.scrollToY(y, Math.min(1.6, 0.7 + distance / 6000));
 
       window.history.replaceState(null, "", `#${id}`);
       // 키보드·스크린리더 사용자의 위치도 섹션으로 옮긴다

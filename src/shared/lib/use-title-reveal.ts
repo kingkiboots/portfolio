@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { gsap, registerGsapPlugins, SplitText } from "./gsap-plugins";
 import { MOTION_QUERY } from "./motion";
+import { useMotion } from "./motion-runtime";
 
 interface TitleRevealOptions {
   /** 이 요소가 화면에 들어올 때 글자가 올라온다. 없으면 제목 자신 */
@@ -22,10 +22,12 @@ export function useTitleReveal(
   ref: RefObject<HTMLElement | null>,
   { trigger, decorative = false, start = "top 72%" }: TitleRevealOptions = {},
 ) {
+  const motion = useMotion();
+
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    registerGsapPlugins();
+    if (!el || !motion) return;
+    const { gsap, SplitText } = motion;
 
     const mm = gsap.matchMedia();
     mm.add(MOTION_QUERY, () => {
@@ -56,5 +58,5 @@ export function useTitleReveal(
       };
     });
     return () => mm.revert();
-  }, [ref, trigger, decorative, start]);
+  }, [motion, ref, trigger, decorative, start]);
 }

@@ -1,7 +1,7 @@
 // 섹션 배경 글자(KEY PERFORMANCES, TECH STACK)의 안무.
 // 콘텐츠와는 별개의 스크롤 타임라인으로 움직인다: 더 느린 패럴랙스로 들어오고, 긴 scrub으로 질질 따라오며
 // 화면 한가운데에서 제자리(CSS가 정한 배경 자리)로 옮겨 가면서 작아지고 옅어진다. 단계 경계나 스냅은 없다.
-import { gsap } from "@/shared/lib/gsap-plugins";
+import type { MotionRuntime } from "@/shared/lib/motion-runtime";
 import { lerp } from "@/shared/lib/motion";
 
 /** 제자리에서의 글자 농도와 크기 (한가운데 = 1) */
@@ -14,6 +14,7 @@ const PARALLAX = 0.25;
 
 /** matchMedia 콜백 안에서 부른다(되돌리기는 matchMedia가 한다). 반환한 함수는 인라인 스타일을 지운다 */
 export function animateBackdrop(
+  gsap: MotionRuntime["gsap"],
   el: HTMLElement,
   stage: HTMLElement,
   section: HTMLElement,

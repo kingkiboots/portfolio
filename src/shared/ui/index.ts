@@ -11,3 +11,4 @@ export { SkipLink } from "./SkipLink";
 export { ScrollReveal } from "./ScrollReveal";
 
 export { RevealTitle } from "./RevealTitle";
+export { BootShell } from "./BootShell";

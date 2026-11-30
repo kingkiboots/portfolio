@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
-import { gsap, registerGsapPlugins, SplitText } from "./gsap-plugins";
 import { MOTION_QUERY } from "./motion";
+import { useMotion } from "./motion-runtime";
 
 /**
  * 목록의 각 행이 화면에 들어올 때, 그 행 안의 글 덩어리([data-reveal])가 줄 단위로 마스크 안에서 올라온다.
@@ -11,14 +11,16 @@ import { MOTION_QUERY } from "./motion";
  * 읽는 순서와 글자는 그대로이므로 aria는 건드리지 않는다. reduced-motion에서는 나누지 않는다.
  */
 export function useRowsReveal(listRef: RefObject<HTMLElement | null>) {
+  const motion = useMotion();
+
   useEffect(() => {
     const list = listRef.current;
-    if (!list) return;
-    registerGsapPlugins();
+    if (!list || !motion) return;
+    const { gsap, SplitText } = motion;
 
     const mm = gsap.matchMedia();
     mm.add(MOTION_QUERY, () => {
-      const splits: SplitText[] = [];
+      const splits: Array<InstanceType<typeof SplitText>> = [];
       Array.from(list.children).forEach((row) => {
         const cells = Array.from(row.querySelectorAll<HTMLElement>("[data-reveal]"));
         if (cells.length === 0) return;
@@ -43,5 +45,5 @@ export function useRowsReveal(listRef: RefObject<HTMLElement | null>) {
       return () => splits.forEach((split) => split.revert());
     });
     return () => mm.revert();
-  }, [listRef]);
+  }, [motion, listRef]);
 }
