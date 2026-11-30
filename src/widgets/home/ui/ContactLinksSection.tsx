@@ -10,8 +10,9 @@ interface ContactLink {
 }
 
 /**
- * 연락. 페이지의 유일한 액센트 면이다(예전 연락 띠와 본문 연락 섹션을 하나로 합쳤다).
- * 이메일을 가장 크게 두고, 나머지 링크는 선으로 나눈 목록으로 둔다. 링크는 기존 ContactSection과 같다.
+ * 연락. 페이지를 닫는 어두운 면이고, 바로 아래 푸터와 한 덩어리로 이어진다.
+ * 큰 제목 하나와 큰 기본 버튼 하나(이메일)를 두고, 나머지 링크는 그 아래 한 줄로 둔다.
+ * 액센트 색은 기본 버튼에만 쓴다. 링크는 기존 ContactSection과 같다.
  */
 export function ContactLinksSection() {
   const { resumeUrl, hasResume } = useResume();
@@ -28,39 +29,40 @@ export function ContactLinksSection() {
   return (
     <section
       id="contact"
-      className="ct"
+      className="ct on-slate"
       aria-labelledby="contact-heading"
       data-nav-tone="dark"
     >
       <div className="ct-grid container">
+        <h2 id="contact-heading" className="ct-title">
+          연락
+        </h2>
+
         <div className="min-w-0">
-          <h2 id="contact-heading" className="sec-title">
-            연락
-          </h2>
           {ENV.EMAIL ? (
-            <a href={`mailto:${ENV.EMAIL}`} className="ct-primary mt-8">
+            <a href={`mailto:${ENV.EMAIL}`} className="ct-primary">
               이메일 보내기
             </a>
           ) : null}
-        </div>
 
-        {links.length > 0 ? (
-          <ul>
-            {links.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ct-link"
-                >
-                  {link.label}
-                  <span className="sr-only">(새 창)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          {links.length > 0 ? (
+            <ul className="ct-links">
+              {links.map((link) => (
+                <li key={link.key}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ct-link"
+                  >
+                    {link.label}
+                    <span className="sr-only">(새 창)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </section>
   );

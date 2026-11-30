@@ -1,9 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap, registerGsapPlugins } from "@/shared/lib/gsap-plugins";
-import { MOTION_QUERY } from "@/shared/lib/motion";
 import {
   getProjectDetailHref,
   splitMeta,
@@ -11,41 +6,19 @@ import {
 } from "../model/project-highlights";
 
 /**
- * 경력 타임라인. 제목은 왼쪽에 붙어 있고 오른쪽에 기간·프로젝트·역할 행이 이어진다.
- * 진행 중인 항목은 액센트 선과 큰 제목으로 구분한다. 데이터는 timelineItems 그대로다.
+ * 경력 타임라인. 선으로 나눈 전체 폭 행 하나에 기간 / 프로젝트 / 역할을 놓는다.
+ * 카드도, 스크롤에 따라 행이 떠오르는 모션도 없다(읽는 표다). 움직이는 것은 제목 링크의 밑줄뿐이다.
+ * 진행 중인 항목은 기간만 액센트 색이다. 데이터는 timelineItems 그대로다.
  */
 export function CareerTimelineSection() {
-  const listRef = useRef<HTMLOListElement>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    registerGsapPlugins();
-
-    const mm = gsap.matchMedia();
-    mm.add(MOTION_QUERY, () => {
-      gsap.from(list.children, {
-        y: 32,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power2.out",
-        stagger: 0.08,
-        scrollTrigger: { trigger: list, start: "top 78%", once: true },
-      });
-    });
-    return () => mm.revert();
-  }, []);
-
   return (
     <section id="timeline" className="tl" aria-labelledby="timeline-heading">
-      <div className="tl-grid container">
-        <div className="tl-head">
-          <h2 id="timeline-heading" className="sec-title">
-            타임라인
-          </h2>
-        </div>
+      <div className="container">
+        <h2 id="timeline-heading" className="sec-title">
+          타임라인
+        </h2>
 
-        <ol ref={listRef}>
+        <ol className="tl-list">
           {timelineItems.map((item) => (
             <li
               key={item.slug}
@@ -60,14 +33,14 @@ export function CareerTimelineSection() {
                 >
                   {item.title}
                 </Link>
-                <p className="mt-1 text-base">
-                  {splitMeta(item.role).map((part) => (
-                    <span key={part} className="block">
-                      {part}
-                    </span>
-                  ))}
-                </p>
               </div>
+              <p className="tl-role">
+                {splitMeta(item.role).map((part) => (
+                  <span key={part} className="block">
+                    {part}
+                  </span>
+                ))}
+              </p>
             </li>
           ))}
         </ol>

@@ -843,51 +843,50 @@ section[tabindex="-1"]:focus {
   padding: 7rem 1.5rem 3rem;
 }
 
-/* 캔버스가 없을 때도 같은 색의 강한 정적 그라디언트가 깔린다 */
+/* 캔버스가 없을 때도 같은 방향의 정적 그라디언트가 깔린다: 이름이 있는 왼쪽 아래에서 시작해 바깥으로 퍼진다.
+   이름 바로 밑은 밝은 aqua, 그 바깥이 진한 블루다 (어두운 글자의 대비를 위해) */
 .lh-bg {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(
-      55% 55% at 78% 22%,
-      var(--color-accent),
-      transparent 72%
+      58% 62% at 14% 86%,
+      var(--color-aqua) 0%,
+      color-mix(in oklab, var(--color-aqua) 70%, transparent) 38%,
+      transparent 74%
     ),
     radial-gradient(
-      38% 42% at 96% 58%,
-      var(--color-aqua),
-      transparent 70%
-    ),
-    radial-gradient(
-      45% 40% at 48% 4%,
-      var(--color-accent-soft),
-      transparent 72%
+      115% 120% at 8% 96%,
+      color-mix(in oklab, var(--color-accent) 82%, transparent) 30%,
+      color-mix(in oklab, var(--color-accent) 30%, transparent) 62%,
+      transparent 88%
     ),
     var(--color-canvas);
 }
 
-/* shader gradient는 오른쪽 위에 몰고, 글자가 놓이는 왼쪽과 아래는 바탕색으로 풀어 준다 */
+/* shader gradient도 왼쪽 아래(이름 자리)를 원점으로 두고 바깥으로 갈수록 바탕색으로 풀린다 */
 .lh-bg-canvas {
   position: absolute;
   inset: 0;
   background: var(--color-canvas);
   -webkit-mask-image: radial-gradient(
-    78% 78% at 74% 24%,
-    #000 42%,
+    125% 130% at 8% 96%,
+    #000 34%,
     transparent 100%
   );
-  mask-image: radial-gradient(78% 78% at 74% 24%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(125% 130% at 8% 96%, #000 34%, transparent 100%);
 }
 
-/* 글자 영역 대비를 지키는 바탕색 막. 정적 레이아웃(모바일, reduced-motion)은 글자가 전체에 놓이므로 넓게 덮는다 */
+/* 글자 대비를 지키는 막. 그라디언트를 치우지 않고, 글자 바로 밑에만 바탕색을 얇게 깐다.
+   정적 레이아웃(모바일, reduced-motion)은 글자가 왼쪽 열 전체에 놓이므로 넓게 덮는다 */
 .lh-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     100deg,
-    color-mix(in oklab, var(--color-canvas) 94%, transparent) 0%,
-    color-mix(in oklab, var(--color-canvas) 80%, transparent) 55%,
-    color-mix(in oklab, var(--color-canvas) 45%, transparent) 100%
+    color-mix(in oklab, var(--color-canvas) 78%, transparent) 0%,
+    color-mix(in oklab, var(--color-canvas) 62%, transparent) 55%,
+    color-mix(in oklab, var(--color-canvas) 30%, transparent) 100%
   );
 }
 
@@ -1050,16 +1049,21 @@ section[tabindex="-1"]:focus {
     padding: 0;
   }
 
-  /* 글자는 왼쪽 아래와 아래 띠에만 있으므로 그쪽만 바탕색으로 덮고 오른쪽 위는 그대로 둔다 */
+  /* 이름(왼쪽 아래)과 직함·문장(오른쪽 아래) 밑에만 바탕색을 얇게 깐다. 색은 그 밑에서 그대로 비쳐 나온다 */
   .lh-scrim {
     background:
-      linear-gradient(
-        0deg,
-        var(--color-canvas) 0%,
-        color-mix(in oklab, var(--color-canvas) 86%, transparent) 26%,
-        transparent 52%
+      radial-gradient(
+        46% 30% at 25% 84%,
+        color-mix(in oklab, var(--color-canvas) 58%, transparent) 0%,
+        color-mix(in oklab, var(--color-canvas) 46%, transparent) 55%,
+        transparent 100%
       ),
-      radial-gradient(60% 70% at 0% 100%, var(--color-canvas), transparent 75%);
+      radial-gradient(
+        30% 26% at 84% 86%,
+        color-mix(in oklab, var(--color-canvas) 88%, transparent) 0%,
+        color-mix(in oklab, var(--color-canvas) 70%, transparent) 60%,
+        transparent 100%
+      );
   }
 
   .lh-heading {
@@ -1583,135 +1587,183 @@ section[tabindex="-1"]:focus {
   }
 }
 
-/* ---------- 타임라인 ---------- */
+/* ---------- 타임라인: 전체 폭 장부 행 ----------
+   (hallmark layout §Rows: 선으로 나눈 전체 폭 행, 제목은 왼쪽 열 / craft §3: 여백 → 가는 선, 카드는 쓰지 않는다) */
 .tl {
   padding-block: var(--spacing-section);
 }
 
-.tl-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
+.tl-list {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--color-slate);
 }
 
 .tl-item {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.25rem 2rem;
+  gap: 0.375rem 2rem;
   border-top: 1px solid var(--color-slate);
   padding-block: 1.5rem;
 }
 
-.tl-item[data-current] {
-  border-top: 3px solid var(--color-accent);
-}
-
+/* 기간은 견줘 읽는 숫자라 수치 글꼴과 고정 폭 숫자로 적는다 */
 .tl-period {
-  font-size: 0.9375rem;
+  /* 숫자만 수치 글꼴로. 기간에 섞인 한글("진행 중", "예정")은 본문 글꼴로 받아 굵기가 튀지 않게 한다 */
+  font-family: var(--font-bricolage), var(--font-pretendard), system-ui,
+    sans-serif;
+  font-size: 1.125rem;
   font-weight: 600;
+  font-synthesis: none;
   font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
 .tl-title {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  border-radius: 0.25rem;
-  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  text-underline-offset: 0.3rem;
-  text-decoration-thickness: 2px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  /* 밑줄이 왼쪽에서 그어진다 */
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 92% /
+    0 3px no-repeat;
+  transition: background-size 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.tl-title:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+.tl-title:hover,
+.tl-title:focus-visible {
+  background-size: 100% 3px;
 }
 
-.tl-item[data-current] .tl-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+.tl-role {
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-@media (min-width: 1024px) {
-  .tl-grid {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 4rem;
-  }
+/* 진행 중인 항목: 기간만 액센트 색으로 (액센트는 신호로만 쓴다) */
+.tl-item[data-current] .tl-period {
+  color: var(--color-accent-ink);
+}
 
-  /* 제목은 붙여 두지 않는다 (연락 섹션으로 넘어갈 때 남아 보이지 않게) */
-  .tl-head {
-    align-self: start;
-  }
-
+@media (min-width: 900px) {
   .tl-item {
-    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    align-items: baseline;
+    padding-block: 2rem;
+  }
+
+  .tl-role {
+    text-align: right;
   }
 }
 
-/* ---------- 연락: 액센트 면 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tl-title {
+    transition: none;
+  }
+}
+
+/* ---------- 연락: 페이지를 닫는 어두운 면 ----------
+   (taste close-type: 큰 제목 하나와 큰 기본 버튼 하나, 버튼이 곧 그림 / hallmark craft §2: 액센트는 면이 아니라 신호) */
 .ct {
-  padding-block: clamp(4rem, 9vw, 7.5rem);
-  color: #ffffff;
-  background: var(--color-accent);
+  padding-block: clamp(4.5rem, 10vw, 8.5rem) clamp(3.5rem, 7vw, 6rem);
+  background: var(--color-slate);
 }
 
 .ct-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 3rem;
+  gap: 2.5rem;
 }
 
-.ct-primary {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  border-radius: 0.25rem;
-  font-size: clamp(1.75rem, 4vw, 3rem);
+.ct-title {
+  font-size: clamp(3.5rem, 11vw, 9rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.4rem;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* 기본 버튼: 넓고 높은 판. 이 섹션에서 액센트 색은 여기에만 쓴다 */
+.ct-primary {
+  display: flex;
+  width: min(100%, 40rem);
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0.5rem;
+  padding-inline: 1.75rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  background: var(--color-accent);
+  transition:
+    background-color 150ms ease,
+    transform 120ms ease;
 }
 
 .ct-primary:hover {
-  text-decoration-color: var(--color-slate);
+  background: var(--color-accent-ink);
+}
+
+.ct-primary:active {
+  transform: scale(0.985);
+}
+
+.ct-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.25rem;
+  margin-top: 1.25rem;
 }
 
 .ct-link {
-  display: flex;
-  min-height: 3.75rem;
+  display: inline-flex;
+  min-height: 2.75rem;
   align-items: center;
-  border-top: 1px solid color-mix(in oklab, #ffffff 55%, transparent);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  transition: padding-left 0s;
+  background: linear-gradient(currentColor, currentColor) 0 82% / 0 2px
+    no-repeat;
+  transition: background-size 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.ct-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+.ct-link:hover,
+.ct-link:focus-visible {
+  background-size: 100% 2px;
 }
 
 .ct :focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 4px;
 }
 
 @media (min-width: 1024px) {
   .ct-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: end;
     gap: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-primary,
+  .ct-link {
+    transition: none;
   }
 }
 
 /* ---------- 푸터 (짧게) ---------- */
 .ft {
   background: var(--color-slate);
+}
+
+/* 연락 면과 한 덩어리로 이어지므로 가는 선으로만 나눈다 */
+.ft > .container {
+  border-top: 1px solid color-mix(in oklab, var(--color-cloud) 22%, transparent);
 }
 
 .ft-link {

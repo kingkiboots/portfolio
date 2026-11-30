@@ -30,17 +30,18 @@ export default function InkGradientCanvas() {
       pointerEvents="none"
       lazyLoad={false}
     >
+      {/* 평면을 왼쪽 아래로 당기고 반대로 기울여, 밝은 aqua가 이름 밑에 오고 진한 블루가 바깥으로 흐르게 한다 */}
       <ShaderGradient
         control="props"
         type="plane"
         animate="on"
         uSpeed={0.2}
-        uStrength={2.8}
-        uDensity={1.3}
+        uStrength={2.6}
+        uDensity={1.2}
         uFrequency={5.5}
         uAmplitude={1}
-        color1={PALETTE.accent}
-        color2={PALETTE.aqua}
+        color1={PALETTE.aqua}
+        color2={PALETTE.accent}
         color3={PALETTE.canvas}
         brightness={1.35}
         reflection={0.1}
@@ -51,12 +52,12 @@ export default function InkGradientCanvas() {
         cPolarAngle={90}
         cDistance={2.4}
         cameraZoom={1}
-        positionX={-1.4}
-        positionY={0}
+        positionX={1.2}
+        positionY={0.5}
         positionZ={0}
         rotationX={0}
-        rotationY={10}
-        rotationZ={50}
+        rotationY={-10}
+        rotationZ={230}
         enableTransition={false}
       />
     </ShaderGradientCanvas>

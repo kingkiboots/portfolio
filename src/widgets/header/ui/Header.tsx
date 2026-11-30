@@ -116,7 +116,8 @@ export const Header = memo(() => {
       // 렌즈는 굴절 층(lensEl)과 하이라이트 층(glassEl) 둘 다 숨겨야 한다
       const lens = lensRef.current;
       [lens?.lensEl, lens?.glassEl].forEach((el) => {
-        if (el) el.style.visibility = visible ? "visible" : "hidden";
+        // visibility로는 안쪽 층이 남아 보여서 display로 끈다
+        if (el) el.style.display = visible ? "" : "none";
       });
       if (!visible || !linkRect) return;
 
