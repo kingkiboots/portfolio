@@ -30,14 +30,13 @@ export default function InkGradientCanvas() {
       pointerEvents="none"
       lazyLoad={false}
     >
-      {/* 액센트 블루가 주색이고 aqua는 보조다. 이름 밑의 진한 블루는 CSS(.lh-heading::before)가 받치고, 셰이더는 그 둘레에서 흐른다 */}
       <ShaderGradient
         control="props"
         type="plane"
         animate="on"
         uSpeed={0.2}
-        uStrength={2.6}
-        uDensity={1.2}
+        uStrength={2.8}
+        uDensity={1.3}
         uFrequency={5.5}
         uAmplitude={1}
         color1={PALETTE.accent}
@@ -52,12 +51,12 @@ export default function InkGradientCanvas() {
         cPolarAngle={90}
         cDistance={2.4}
         cameraZoom={1}
-        positionX={1.2}
-        positionY={0.5}
+        positionX={-1.4}
+        positionY={0}
         positionZ={0}
         rotationX={0}
-        rotationY={-10}
-        rotationZ={230}
+        rotationY={10}
+        rotationZ={50}
         enableTransition={false}
       />
     </ShaderGradientCanvas>
