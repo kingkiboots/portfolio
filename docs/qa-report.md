@@ -1373,3 +1373,57 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 게시된 홈과 프로젝트 상세 HTML에서 위 보류 성과의 확정 표기 및 ‘2세대’ 표기는 발견되지 않았다.
 
 검증 결과 — `pnpm build` 통과(기존 img 경고 6건), `npx tsc --noEmit` 통과.
+
+## 4단계 최종 QA (리디자인, 2026-11-30 23:20 KST, 기준 커밋 2521594)
+
+### 환경
+- 브랜치 `pipeline/20261130-redesign`, 워크트리 `/workspace/portfolio-redesign`, HEAD `2521594`
+- `GITHUB_ACTIONS=true pnpm build`로 basePath `/portfolio` 정적 출력(`out`)을 `http://127.0.0.1:8080/portfolio/`로 서빙
+- Playwright(Chromium headless), 뷰포트 390×844, 1024×768, 1440×900
+- 원본 결과: `/workspace/portfolio-qa/redesign-2521594/qa-results.json`, 스크린샷 같은 폴더
+
+### 빌드 / 타입 / lint
+| 항목 | 결과 |
+| --- | --- |
+| build | 통과. `/` First Load JS 306 kB, `/projects/[slug]` 197 kB |
+| tsc --noEmit | 오류 0 |
+| lint | 오류 0, 경고 6(기존 no-img-element) |
+
+### 페이지별 결과 (10개 경로 × 3개 뷰포트)
+대상: `/`, `/404.html`, `/404/`, 상세 7개(lotte-hotel-renewal, woori-samsung-wallet-money, kbank-admin-portal, e4net-homepage-renewal, sectanine-pay2, worth-it-auction, glimpse-of-epiphany)
+
+| 항목 | 결과 |
+| --- | --- |
+| 콘솔 에러 / pageerror | 0 |
+| 실패한 네트워크 요청 | 0 |
+| 가로 스크롤 / 뷰포트 밖 요소 | 0 |
+| 본문 바로가기와 `main` | 전 페이지 있음 |
+| 내부 링크 10개 | 모두 200 |
+| 삭제된 상세 경로 7개 | 모두 404(의도대로) |
+| 콘솔 경고 | 메인만. `THREE.Clock` deprecated 경고, WebGL 드라이버 성능 메시지(모바일) |
+
+### 앵커 이동
+- 1024와 1440의 글래스 내비, 390의 메뉴에서 요약·프로젝트·기술·타임라인, 그리고 연락하기 버튼으로 이동하면 해당 섹션 상단에 도착하고 스크롤 스파이 표시가 맞게 바뀜(3.5초 대기 후 측정).
+- 자동 측정(0.8초 대기)에서는 부드러운 스크롤이 끝나기 전에 재서 차이가 크게 나왔으며, 재측정으로 오탐 확인.
+- 상세 페이지 헤더의 홈 링크와 390의 「프로젝트 목록으로」는 `/portfolio/` 기준으로 정상 이동.
+
+### 외부 링크
+| 링크 | 결과 |
+| --- | --- |
+| 이력서 Google Drive | 통과. 로그인 없는 브라우저에서 `drive.google.com/file/d/.../view`로 열리고 제목 「Frontend Developer_김기현_이력서.pdf」. Google 로그인 화면으로 리다이렉트되지 않음(오전 실행에서는 로그인 화면으로 넘어갔음) |
+| GitHub 프로필, 저장소 2개, 블로그, 롯데호텔, 해피포인트, worth-it-auction 데모 | 200 |
+| LinkedIn | 999(봇 차단, 확인 불가) |
+| 이포넷 | 요청 403, 브라우저 재확인 200 |
+
+### 겹침 검사 판정
+- 메인: 글래스 내비 링크와 히어로 캔버스, 내비 링크끼리 같은 위치로 잡힌 항목은 리퀴드 글래스용 장식 복제본(`aria-hidden`, `inert`)과 배경 캔버스라 문제 아님.
+- 상세: 하단 sticky 내비가 `translate-y-full`로 화면 밖에 있는 상태가 카드와 겹친 것으로 잡힘. 실제로는 보이지 않으므로 오탐.
+
+### 판정
+막는 이슈 없음. 디자인·개발 봇과 경험 정리 봇에 되돌릴 항목 없음.
+
+### 관찰 (막는 이슈 아님)
+- 메인 First Load JS 306 kB(이전 원페이지 대비 큼).
+- `THREE.Clock` deprecated 경고는 라이브러리 내부 경고.
+- 굴절 효과는 Chromium 전용이라는 2단계 메모는 이번 점검(Chromium)으로는 확인 범위 밖.
+- 빈 이미지 카드 4개(우리은행, 케이뱅크, Pay2.0, glimpse-of-epiphany)는 사용자 이미지 대기.
