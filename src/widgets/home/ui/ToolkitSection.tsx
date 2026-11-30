@@ -21,33 +21,39 @@ type Tone = (typeof TONES)[number];
 const COUNT = skillGroups.length;
 
 // 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .fo 높이 식과 같은 값이다.
-/** 앞머리: 배경 글자가 제자리로 가는 동안 카드 더미가 아래에서 올라온다 */
+/** 앞머리: 배경 글자가 제자리로 가는 동안 카드가 아래에서 올라오기 시작한다 */
 const LEAD = 0.5;
-/** 카드가 한 장씩 놓이는 구간 전체 */
-const BODY = 2.8;
-const TAIL = 0.4;
+/** 네 장이 함께 올라와 부채로 자리 잡는 구간 */
+const RISE = 0.55;
+/** 폴더 한 장이 열려 있는 구간 */
+const OPEN = 0.6;
+const TAIL = 0.35;
+const TOTAL = LEAD + RISE + COUNT * OPEN + TAIL;
 
-// 앞머리 뒤의 위치(q) 기준
-/** 더미가 하단에서 올라오는 구간 */
-const PILE_RISE = [-0.4, 0.05] as const;
-/** 카드 한 장이 다음 장보다 앞서 출발하는 간격 */
-const PLACE_GAP = 0.6;
-/** 카드 한 장이 더미에서 제자리까지 가는 데 쓰는 길이 */
-const PLACE_SPAN = 0.5;
-/** 카드가 자리에 닿을 무렵부터 그 묶음의 아이콘이 올라온다 */
-const ICON_LEAD = 0.1;
-const ICON_ITEM_LAG = 0.045;
-const ICON_SPAN = 0.3;
+// 함께 올라오되 장마다 출발 시점·걸리는 길이·처음 기울기가 조금씩 다르다 (앞머리 뒤의 위치 q 기준)
+const RISE_DELAY = [0, 0.07, 0.03, 0.11];
+const RISE_SPAN = [0.5, 0.56, 0.47, 0.6];
+const RISE_TILT = [-26, 14, -18, 24];
+/** 부채로 앉았을 때의 기울기(도)와 높이(카드 크기 대비). 둘째 장이 가장 높고 오른쪽이 왼쪽을 덮는다 */
+const FAN_TILT = [-9, -3, 4, 9];
+const FAN_LIFT = [0, -0.16, -0.05, -0.11];
+/** 열리고 닫히는 데 쓰는 길이. 이웃 폴더와 겹쳐서, 하나가 닫히는 동안 다음이 열린다 */
+const OPEN_RAMP = 0.2;
 
-/** k번째 카드가 놓이기 시작하는 위치 */
-const placeStart = (index: number) => index * PLACE_GAP + 0.05;
-/** k번째 카드가 놓이고 아이콘까지 다 올라온 위치 (클릭하면 여기로 간다) */
-const settledAt = (index: number, itemCount: number) =>
-  placeStart(index) +
-  PLACE_SPAN -
-  ICON_LEAD +
-  itemCount * ICON_ITEM_LAG +
-  ICON_SPAN;
+/** k번째 폴더가 완전히 열려 있는 위치(q). 클릭하면 여기로 간다 */
+const openCenter = (index: number) => RISE + index * OPEN + OPEN / 2;
+
+/** k번째 폴더가 열린 정도(0~1). 첫 장은 부채가 앉은 뒤 열리고, 마지막 장은 끝까지 열려 있다 */
+function openAmount(q: number, index: number) {
+  const begin = RISE + index * OPEN;
+  const end = begin + OPEN;
+  const rising = range(q, begin - OPEN_RAMP * 0.25, begin + OPEN_RAMP * 0.75);
+  const falling =
+    index === COUNT - 1
+      ? 0
+      : range(q, end - OPEN_RAMP * 0.25, end + OPEN_RAMP * 0.75);
+  return clamp01(rising - falling);
+}
 
 /** 살짝 넘쳤다가 돌아오는 이징 (스프링 느낌). 스크롤 위치에 묶여 있어 되감아도 같은 모양이다 */
 function backOut(t: number, overshoot = 1.70158) {
@@ -119,19 +125,20 @@ function ToneIcon({ tone }: { tone: Tone }) {
 }
 
 /**
- * 기술. 묶음 네 개가 색이 다른 카드다.
- * 스크롤하면 하단의 더미에서 한 장씩 나와 그 위의 가로 줄에 차례로 놓이고,
- * 한 장이 자리에 닿을 때 그 묶음의 기술 아이콘이 위로 튀어 올라온다.
- * 카드를 누르면 그 카드가 놓인 스크롤 위치로 간다(스크롤과 클릭이 같은 위치를 가리킨다).
- * 묶음 이름·항목·쓴 프로젝트는 skillGroups 그대로다. 정적 모드에서는 카드와 아이콘이 순서대로 바로 놓인다.
+ * 기술. 묶음 네 개가 색이 다른 카드(폴더)다.
+ * 1) 네 장이 한꺼번에 아래에서 올라온다. 장마다 각도와 속도가 조금씩 달라, 넘쳤다 돌아오며 겹친 부채로 앉는다.
+ * 2) 이어서 스크롤하면 한 장씩 차례로 열린다. 열린 폴더는 들리고 커지며 그 묶음의 아이콘이 위로 튀어 올라오고,
+ *    앞의 폴더는 닫히며 아이콘이 들어간다.
+ * 폴더를 누르면 그 폴더가 열려 있는 스크롤 위치로 간다(스크롤과 클릭이 같은 상태를 가리킨다).
+ * 묶음 이름·항목·쓴 프로젝트는 skillGroups 그대로다. 정적 모드에서는 모든 카드와 아이콘이 바로 놓인다.
  */
 export function ToolkitSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const backdropRef = useRef<HTMLParagraphElement>(null);
   const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
-  const placedRef = useRef<number | null>(null);
-  /** 줄에 놓인 카드 수. 정적 모드(안무 없음)에서는 null */
-  const [placed, setPlaced] = useState<number | null>(null);
+  const openRef = useRef<number | null>(null);
+  /** 열려 있는 폴더 번호. 아직 아무것도 안 열렸으면 -1, 정적 모드(안무 없음)에서는 null */
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useTitleReveal(backdropRef, {
     trigger: sectionRef,
@@ -155,7 +162,6 @@ export function ToolkitSection() {
       );
       const backdrop = section.querySelector<HTMLElement>(".fo-backdrop");
       const stage = section.querySelector<HTMLElement>(".fo-stage");
-      const total = LEAD + BODY + TAIL;
       const state = { p: 0 };
 
       // 배경 글자는 카드와 다른 타임라인(더 긴 scrub, 느린 패럴랙스)으로 따로 움직인다
@@ -163,49 +169,57 @@ export function ToolkitSection() {
         backdrop && stage ? animateBackdrop(backdrop, stage, section) : null;
 
       const render = () => {
-        const q = state.p * total - LEAD;
-        const stageWidth = stage?.clientWidth ?? window.innerWidth;
+        const q = state.p * TOTAL - LEAD;
         const stageHeight = stage?.clientHeight ?? window.innerHeight;
-        const pileRise = easeOut(range(q, PILE_RISE[0], PILE_RISE[1]));
-        let placedCount = 0;
+        let mostOpen = -1;
+        let mostOpenAmount = 0.5;
 
         cards.forEach((card, index) => {
           const group = groups[index];
           if (!card) return;
           const size = card.offsetWidth;
-          // 더미 자리: 하단 가운데. 카드가 화면 아래로 조금 잠기고, 뒤 장일수록 조금씩 어긋난다
-          const pileX = stageWidth / 2 - size / 2 + (index - 1.5) * 10;
-          const pileY = stageHeight - size * 0.56 + index * 7;
-          const dx = pileX - group.offsetLeft;
-          const dy = pileY - group.offsetTop + (1 - pileRise) * size * 1.2;
-          const pileTilt = (index - 1.5) * 3.5;
 
-          const raw = range(q, placeStart(index), placeStart(index) + PLACE_SPAN);
-          const t = backOut(raw, 1.4);
-          if (raw > 0.85) placedCount += 1;
-          // 가는 길에 살짝 위로 솟았다 내려앉는다
-          const hop = Math.sin(raw * Math.PI) * -size * 0.16;
-          card.style.transform = `translate3d(${(dx * (1 - t)).toFixed(1)}px, ${(dy * (1 - t) + hop).toFixed(1)}px, 0) rotate(${(pileTilt * (1 - t)).toFixed(2)}deg) scale(${lerp(0.94, 1, clamp01(t)).toFixed(3)})`;
-          // 더미에서는 먼저 나갈 카드가 위에 온다
-          group.style.zIndex = String(raw > 0 ? 20 : COUNT - index);
+          // 1) 함께 올라와 부채로 앉는다
+          const riseRaw = range(
+            q,
+            RISE_DELAY[index] - 0.3,
+            RISE_DELAY[index] - 0.3 + RISE_SPAN[index],
+          );
+          const rise = backOut(riseRaw, 1.9);
+          // 2) 차례가 오면 열린다: 똑바로 서며 들리고 커진다
+          const open = openAmount(q, index);
+          const lift = easeOut(open);
+          if (open > mostOpenAmount) {
+            mostOpen = index;
+            mostOpenAmount = open;
+          }
 
-          // 아이콘: 카드가 자리에 닿을 무렵, 카드에 가까운(아래쪽) 것부터 넘쳤다 돌아오며 튀어 올라온다
+          const y =
+            (1 - rise) * stageHeight * 0.9 +
+            FAN_LIFT[index] * size * (1 - lift) -
+            lift * size * 0.34;
+          const tilt =
+            lerp(RISE_TILT[index], FAN_TILT[index], clamp01(rise)) * (1 - lift);
+          const scale = lerp(lerp(0.86, 1, clamp01(rise)), 1.1, lift);
+          card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          // 열린 폴더가 맨 위로 온다. 닫혀 있을 때는 오른쪽이 왼쪽을 덮는다
+          group.style.zIndex = String(open > 0.3 ? 30 : 1 + index);
+
+          // 아이콘: 폴더가 열리는 정도에 맞춰, 카드에 가까운(아래쪽) 것부터 넘쳤다 돌아오며 튀어 올라온다
           const items = itemSets[index];
-          const iconStart = placeStart(index) + PLACE_SPAN - ICON_LEAD;
           items.forEach((item, itemIndex) => {
             const order = items.length - 1 - itemIndex;
-            const begin = iconStart + order * ICON_ITEM_LAG;
-            const rawPop = range(q, begin, begin + ICON_SPAN);
+            const rawPop = clamp01((open * 1.7 - order * 0.09) / 0.75);
             const pop = backOut(rawPop, 2.6);
-            item.style.transform = `translate3d(0, ${((1 - pop) * 64).toFixed(1)}px, 0) scale(${Math.max(0, pop).toFixed(3)})`;
+            item.style.transform = `translate3d(0, ${((1 - pop) * 70).toFixed(1)}px, 0) scale(${Math.max(0, pop).toFixed(3)})`;
             item.style.opacity = clamp01(rawPop * 3).toFixed(3);
             item.style.visibility = rawPop <= 0 ? "hidden" : "visible";
           });
         });
 
-        if (placedCount !== placedRef.current) {
-          placedRef.current = placedCount;
-          setPlaced(placedCount);
+        if (mostOpen !== openRef.current) {
+          openRef.current = mostOpen;
+          setOpenIndex(mostOpen);
         }
       };
 
@@ -225,8 +239,7 @@ export function ToolkitSection() {
       scrollToIndexRef.current = (index: number) => {
         const trigger = tween.scrollTrigger;
         if (!trigger) return;
-        const q = settledAt(index, skillGroups[index].items.length);
-        const progress = clamp01((LEAD + q) / total);
+        const progress = clamp01((LEAD + openCenter(index)) / TOTAL);
         gsap.to(window, {
           scrollTo: {
             y: trigger.start + progress * (trigger.end - trigger.start),
@@ -240,8 +253,8 @@ export function ToolkitSection() {
 
       return () => {
         scrollToIndexRef.current = null;
-        placedRef.current = null;
-        setPlaced(null);
+        openRef.current = null;
+        setOpenIndex(null);
         resetBackdrop?.();
         groups.forEach((group) => {
           group.style.zIndex = "";
@@ -254,7 +267,7 @@ export function ToolkitSection() {
     return () => mm.revert();
   }, []);
 
-  /** 카드를 누르면 그 카드가 놓인 스크롤 위치로 간다 (정적 모드에서는 그 묶음으로 이동) */
+  /** 폴더를 누르면 그 폴더가 열려 있는 스크롤 위치로 간다 (정적 모드에서는 그 묶음으로 이동) */
   const goToGroup = useCallback((index: number) => {
     if (scrollToIndexRef.current) {
       scrollToIndexRef.current(index);
@@ -302,7 +315,11 @@ export function ToolkitSection() {
                       <button
                         type="button"
                         className="fo-pill fo-hit"
-                        aria-pressed={placed === null ? undefined : index < placed}
+                        // 정적 모드에서는 모든 묶음이 펼쳐져 있으므로 상태를 붙이지 않는다
+                        aria-expanded={
+                          openIndex === null ? undefined : index === openIndex
+                        }
+                        aria-controls={`skills-items-${index}`}
                         onClick={() => goToGroup(index)}
                       >
                         {group.title}
@@ -319,7 +336,11 @@ export function ToolkitSection() {
                     </ul>
                   </div>
 
-                  <ul className="fo-items" aria-label={`${group.title} 기술`}>
+                  <ul
+                    id={`skills-items-${index}`}
+                    className="fo-items"
+                    aria-label={`${group.title} 기술`}
+                  >
                     {group.items.map((item) => (
                       <li key={item} className="fo-item">
                         <span className="fo-disc" aria-hidden="true">

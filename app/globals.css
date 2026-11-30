@@ -1416,6 +1416,8 @@ section[tabindex="-1"]:focus {
 .fo-group[data-tone="etc"] {
   --tone: #d9d6cc;
   --tone-ink: var(--color-slate);
+  /* 돌색은 흰 원 위에서 보이지 않아, 이니셜 원 테두리에는 같은 계열의 진한 색을 쓴다 */
+  --tone-edge: #8b877a;
 }
 
 /* 카드: 두툼한 비닐 슬리브. 어두운 바탕에 색 원반, 알약 라벨, 아래에 쓴 프로젝트 */
@@ -1523,7 +1525,7 @@ section[tabindex="-1"]:focus {
   width: 3.75rem;
   height: 3.75rem;
   place-items: center;
-  border: 2px solid var(--tone);
+  border: 2px solid var(--tone-edge, var(--tone));
   border-radius: 9999px;
   font-size: 1.0625rem;
   font-weight: 700;
@@ -1548,11 +1550,12 @@ section[tabindex="-1"]:focus {
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) {
-  /* 앞머리 0.5 + 카드가 한 장씩 놓이는 구간 2.8 + 마지막 유지 0.4 화면 */
+  /* 앞머리 0.5 + 부채로 올라옴 0.55 + 폴더 네 장이 차례로 열림 4 × 0.6 + 마지막 유지 0.35 화면 */
   .fo {
-    --fo-card: min(11.5rem, 17vw, 21svh);
-    --fo-gap: clamp(1.25rem, 3vw, 2.75rem);
-    height: calc((1 + 0.5 + 2.8 + 0.4) * 100svh);
+    --fo-card: min(16rem, 21vw, 30svh);
+    /* 부채꼴에서 이웃 카드와의 간격. 카드 폭보다 좁아 오른쪽이 왼쪽을 덮는다 */
+    --fo-step: calc(var(--fo-card) * 0.74);
+    height: calc((1 + 0.5 + 0.55 + 4 * 0.6 + 0.35) * 100svh);
   }
 
   .fo-stage {
@@ -1569,10 +1572,10 @@ section[tabindex="-1"]:focus {
     padding: 0;
   }
 
-  /* 배경 글자의 제자리는 카드 줄 뒤(화면 가운데)다 */
+  /* 배경 글자의 제자리는 부채 위쪽(아이콘이 올라오는 자리 뒤)이다 */
   .fo-backdrop {
     --ink: 0.09;
-    top: 34svh;
+    top: 13svh;
     font-size: clamp(3rem, 15vw, 16rem);
     color: color-mix(
       in oklab,
@@ -1590,14 +1593,12 @@ section[tabindex="-1"]:focus {
     margin: 0;
   }
 
-  /* 각 묶음의 제자리는 화면 가운데의 가로 한 줄이다. JS가 카드를 하단의 더미에서 여기로 한 장씩 옮긴다 */
+  /* 네 장의 제자리는 화면 아래쪽의 겹친 부채다. 기울기와 높이는 JS가 준다 */
   .fo-group {
     position: absolute;
-    top: 41svh;
-    left: calc(
-      50% + (var(--i) - 1.5) * (var(--fo-card) + var(--fo-gap)) -
-        var(--fo-card) / 2
-    );
+    z-index: calc(1 + var(--i));
+    bottom: 7svh;
+    left: calc(50% + (var(--i) - 1.5) * var(--fo-step) - var(--fo-card) / 2);
     display: block;
     width: var(--fo-card);
   }
@@ -1607,37 +1608,21 @@ section[tabindex="-1"]:focus {
     will-change: transform;
   }
 
-  /* 아이콘은 카드 위로 세 칸씩 쌓여 올라간다. 칸 폭은 카드 + 간격의 일부까지 써서 이름이 겹치지 않게 한다 */
+  /* 열린 폴더의 아이콘은 카드 위 가운데에 네 칸씩 놓인다(한 번에 한 묶음만 보인다) */
   .fo-items {
     position: absolute;
-    right: calc(var(--fo-gap) / -2 + 0.25rem);
-    bottom: calc(100% + 1rem);
-    left: calc(var(--fo-gap) / -2 + 0.25rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    bottom: calc(100% + var(--fo-card) * 0.42);
+    left: 50%;
+    width: 25rem;
+    margin-left: -12.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
-    gap: 0.625rem 0.25rem;
+    gap: 1rem 0.5rem;
   }
 
   .fo-item {
     will-change: transform, opacity;
   }
-
-  .fo-disc {
-    width: 2.75rem;
-    height: 2.75rem;
-    font-size: 0.875rem;
-  }
-
-  .fo-name {
-    font-size: 0.6875rem;
-    line-height: 1.15;
-  }
-}
-
-/* ---------- 타임라인: 전체 폭 장부 행 ----------
-   (hallmark layout §Rows: 선으로 나눈 전체 폭 행, 제목은 왼쪽 열 / craft §3: 여백 → 가는 선, 카드는 쓰지 않는다) */
-.tl {
-  padding-block: var(--spacing-section);
 }
 
 /* 행 글자 마스크(SplitText 줄 단위): 글자 위아래가 잘리지 않게 여유를 준다 */
@@ -2047,6 +2032,7 @@ section[tabindex="-1"]:focus {
     top: 0;
     height: 100svh;
     overflow: clip;
+    isolation: isolate;
     padding: 0;
   }
 
@@ -2089,9 +2075,12 @@ section[tabindex="-1"]:focus {
     margin: 0;
   }
 
+  /* 거대 제목은 전환 중에도 썸네일(카드 z 2~8) 위에 보인다. 왼쪽 성과·메타(20)와 목록(25)보다는 아래다.
+     무대(.pj-stage)가 자체 쌓임 맥락이라 다른 섹션이나 내비 위로 올라가지 않는다 */
   .pj-title {
     position: absolute;
-    z-index: 1;
+    z-index: 12;
+    pointer-events: none;
     top: 6rem;
     right: 1.25rem;
     left: 1.25rem;
