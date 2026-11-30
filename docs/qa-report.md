@@ -1684,3 +1684,16 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 복원: admin-typescript-migration.mdx 구현 내용에 「Lighthouse 측정값」 FCP 79% 감소(1.0초), LCP 60% 감소(4.2초), TBT 31% 감소(150밀리초), Speed Index 67% 감소(1.9초). mr-dog-ms-cat.mdx 레슨런에 「학습 후 모델이 출력한 품종 분류 정확도는 목표였던 90%를 넘었습니다.」
 - 남은 [ ]: 두 프로젝트의 회사명·기간, 괄호 안 값이 개선 후 값인지 감소폭인지, 정확도 정확한 수치.
 - 검증: pnpm build, npx tsc --noEmit 통과.
+
+## 4단계 최종 QA (리디자인 재점검, 2026-12-01 08:35 KST, 기준 커밋 000edc9)
+
+- 빌드(`GITHUB_ACTIONS=true pnpm build`), `tsc --noEmit`, `pnpm lint` 모두 종료 코드 0이었습니다. lint 경고는 기존 no-img-element 6건입니다.
+- 점검 범위는 17개 경로입니다(홈, 상세 14개, `/404.html`, `/404/`). 각 경로를 390×844, 1024×768, 1440×900 세 크기로 확인해 51개 화면을 점검했습니다.
+- 콘솔 error, pageerror, 실패한 요청은 모두 0건입니다. 경고는 `THREE.Clock` deprecated, WebGL GPU stall, `SplitText called before fonts loaded`이며 동작에는 영향이 없습니다.
+- 가로 스크롤과 overflow 요소는 0건입니다. 감지된 겹침은 모두 의도된 디자인으로 분류했습니다. 글래스 내비 링크가 canvas 위에 있는 경우, aria-hidden inert 복제 링크, 상세 페이지 하단 sticky 내비(화면 밖, translate-y-full), 히어로 레이어가 여기에 해당합니다.
+- 내부 링크 17개는 모두 200입니다. 상세 페이지 헤더의 "프로젝트 목록으로"는 basePath를 유지한 채 `/portfolio/#projects`로 이동합니다.
+- 외부 링크 10개 중 8개가 200입니다. Drive 이력서 링크는 Google 로그인으로 리다이렉트되지 않았고, 브라우저에서 바로 열렸습니다(제목 "Frontend Developer_김기현_이력서.pdf"). 그래서 통과로 판정했습니다. LinkedIn(999)과 e4net(403)은 봇 차단 응답이라 자동 점검으로 확인할 수 없었습니다.
+- 메인 앵커 5개(요약, 프로젝트, 기술, 타임라인, 연락처)는 클릭 후 3.5초가 지나 다시 측정했습니다. 세 크기 모두 해당 섹션이 화면 상단에 위치했습니다(타임라인은 98px 아래). 클릭 후 800ms 시점의 측정값은 스크롤이 끝나기 전 값이어서 판정에서 제외했습니다.
+- 복원된 텍스트를 확인했습니다. admin-typescript-migration의 Lighthouse 측정값(FCP 79% 감소(1.0초), LCP 60% 감소(4.2초), TBT 31% 감소(150밀리초), Speed Index 67% 감소(1.9초))과 mr-dog-ms-cat의 「학습 후 모델이 출력한 품종 분류 정확도는 목표였던 90%를 넘었습니다.」가 빌드 결과물에 반영되어 있습니다.
+- 결론적으로 차단 이슈는 없습니다. 디자인·개발이나 경험 정리 봇에 되돌려 보낼 항목도 없습니다.
+- 산출물은 `/workspace/portfolio-qa/redesign-000edc9/`에 있습니다(`qa-results.json`, 스크린샷 90여 장, `anchor2-*.png`, `drive-link.png`).
