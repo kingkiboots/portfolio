@@ -9,7 +9,7 @@ title: "E4.카드결제시스템실습프로젝트-web"
 
 ## 사용 기술
 ### Backend
-Spring Boot, PostgresSql, Docker, Security, JWT, AOP, JPA, JPQL, Querydsl, CoolSms API, Iamport API, Junit Test
+Spring Boot, PostgreSQL, Docker, Security, JWT, AOP, JPA, JPQL, Querydsl, CoolSms API, Iamport API, Junit Test
 
 ### Frontend
 React.js, React Hooks, Router, Axios, env, Bootstrap, DaumPostCdAPI
@@ -44,7 +44,7 @@ Git
 
 
 ## 트러블슈팅 및 핵심 구현
-### 1. [Frontend] 회원가입 폼 UX 개선 : 실시간 유효성 검사
+### 1. [Frontend] 회원가입 폼의 onBlur 유효성 검사
 사용자가 폼 제출 버튼을 누르기 전에, 포커스가 인풋 창을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
 
 <ArchitectureImage 
@@ -85,7 +85,7 @@ return (
 ```
 
 
-### 2. [Backend] 결제 시스템 안정화 : 커스텀 예외 처리 (`@RestControllerAdvice`)
+### 2. [Backend] 잔액 부족 시 커스텀 예외 처리 (`@RestControllerAdvice`)
 선불 머니 결제 시, 잔고가 부족하면 예외를 발생시키도록 한 후 이를 클라이언트에게 전송했습니다.
 
 <ArchitectureImage 
@@ -215,13 +215,13 @@ public class TbGoods extends TbParent{
   caption="커스텀 시퀀스 일일 초기화 로직"
 />
 
-
 ## 레슨런
-### Docker 기반 DB 마이그레이션 트러블슈팅  
-&nbsp;개발 환경이 변경될 때마다 Docker 컨테이너 내부의 PostgreSQL 데이터가 제대로 연동되지 않는 문제를 경험한 적이 있습니다. 이 문제를 해결하고자 pg_dump 명령어로 데이터를 백업한 후, **Docker Hub를 활용해 이미지를 공유**하는 방식을 도입했습니다. 이러한 실전 과정을 통해 Docker 생태계와 데이터베이스 구조에 대한 이해를 한층 더 넓힐 수 있었으며, 실제 현업 환경에서 발생하는 마이그레이션 이슈를 능동적으로 해결하는 역량을 키웠습니다.
 
-### React 렌더링 최적화 및 UX 개선  
-&nbsp;회원가입 과정에서 타이핑할 때마다 불필요한 리렌더링이 반복되는 문제를 발견하고, 기존의 onChange 이벤트 대신 onBlur 이벤트를 적용해 효율적으로 유효성 검증이 이루어지도록 개선했습니다. 이 과정에서 React의 컴포넌트 생명주기와 useMemo, useCallback 등 **다양한 Hook을 상황에 맞게 활용**하는 법을 몸소 익혔습니다. 그 결과 사용자 경험을 해치지 않으면서도 성능을 최적화하는 방법에 대해 실질적인 노하우를 얻게 되었습니다.
+### 개발용 데이터베이스 공유
+pg_dump로 데이터를 백업하고 Docker Hub에서 이미지를 공유했습니다.
 
-### JPA 영속성 및 RESTful 아키텍처 이해  
-&nbsp;프론트엔드와 백엔드를 완전히 분리한 구조를 직접 설계하고 개발하면서, 각 계층 간의 네트워크 통신 흐름을 체계적으로 이해할 수 있었습니다. 특히 JPA를 적용하는 과정에서는 단순히 쿼리를 작성하는 수준을 넘어, 엔티티 간 연관관계와 생명주기(영속성 컨텍스트)까지 고려하여 더욱 견고하고 효율적인 데이터베이스를 설계하는 경험을 쌓았습니다. 이러한 경험은 RESTful 아키텍처 원칙에 기반해 유연하고 확장성 있는 백엔드 시스템을 구축하는 밑거름이 되었습니다.
+### 회원가입 폼 검증
+회원가입 입력 검사를 onChange에서 onBlur로 옮겼습니다.
+
+### 프론트엔드와 백엔드
+React 화면에서 Spring Boot API를 호출하고 서버에서 JPA로 데이터를 관리했습니다.

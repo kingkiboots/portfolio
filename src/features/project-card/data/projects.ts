@@ -175,7 +175,7 @@ export const projects: Project[] = [
     category: "work",
     title: "관리자 페이지 Typescript 마이그레이션",
     description:
-      "프로젝트마다 사용되는 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트 및 유틸리티를 TypeScript로 마이그레이션하여 코드 품질과 유지보수성을 향상시킨 프로젝트입니다.",
+      "관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다.",
     size: "sm",
     tags: ["TypeScript", "React"],
     links: {},
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     category: "work",
     title: "E4.카드결제시스템실습프로젝트-AOS",
     description:
-      "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.",
+      "사내 카드결제 실습에서 Android 로그인·회원가입 화면과 FCM 거래 알림을 구현했습니다.",
     thumbnail: "/resources/img/projects/e4-edu-aos/join_scr.png",
     size: "sm",
     tags: ["Android", "Retrofit2", "Room Database", "FCM"],
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     category: "work",
     title: "E4.카드결제시스템실습프로젝트-IOS",
     description:
-      "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.",
+      "사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라·갤러리 연동을 구현했습니다.",
     thumbnail: "/resources/img/projects/e4-edu-ios/join_scr.png",
     size: "sm",
     tags: ["SwiftUI", "Alamofire", "Codable", "MVVM"],
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       "Axios",
       "Bootstrap",
       "Spring Boot",
-      "PostgresSql",
+      "PostgreSQL",
       "Docker",
       "JPA",
       "Querydsl",
@@ -229,7 +229,7 @@ export const projects: Project[] = [
     category: "personal",
     title: "Game Matching Site",
     description:
-      "사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 밀 설문조사 기능을 제공하는 플랫폼",
+      "사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼",
     thumbnail:
       "/resources/img/projects/game-matching-site/new-chat-room_scr.png",
     size: "sm",

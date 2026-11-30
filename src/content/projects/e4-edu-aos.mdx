@@ -252,7 +252,7 @@ public class FcmService extends FirebaseMessagingService {
   caption="service - 푸쉬 메시지를 보내는 로직"
 />
 
-
 ## 레슨런
-### Single Activity Architecture 도입을 통한 메모리 최적화
-기존에는 여러 개의 Activity를 연속적으로 쌓는 구조를 사용했으나, 이를 하나의 Activity에서 Nav-Graph를 활용해 Fragment Backstack을 관리하는 방식으로 전환하였습니다. 이 과정에서 Activity 생성과 생명주기 관리로 인해 발생하던 불필요한 리소스 소모를 크게 줄였으며, 결과적으로 앱 전체의 메모리 오버헤드를 현저히 낮출 수 있었습니다. 또한, 화면 전환이 훨씬 부드러워져 사용자 경험(UX) 측면에서도 한층 완성도 높은 결과를 얻을 수 있었습니다.
+
+### 화면 전환
+하나의 Activity에서 Nav Graph로 Fragment Backstack을 관리했습니다.
