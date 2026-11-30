@@ -92,6 +92,16 @@ export const Header = memo(() => {
     }
   }, []);
 
+  /** 렌즈의 복제본을 새로 뜬다. 복제된 링크에는 aria-current가 남지 않게 지운다(aria-current는 실제 내비 링크에만) */
+  const refreshLens = useCallback(() => {
+    const lens = lensRef.current;
+    if (!lens) return;
+    lens.refresh();
+    lens.lensEl
+      ?.querySelectorAll("[aria-current]")
+      .forEach((el) => el.removeAttribute("aria-current"));
+  }, []);
+
   /** 활성 링크 위치로 인디케이터를 옮긴다. animate가 false면 즉시 */
   const place = useCallback(
     (id: string, animate: boolean) => {
@@ -212,6 +222,7 @@ export const Header = memo(() => {
         lensRef.current = lens;
         // 렌즈는 화면 가운데에서 생기므로 바로 현재 항목 위로 옮긴다
         edges.current.placed = false;
+        refreshLens();
         place(activeRef.current, false);
       } catch {
         lensRef.current = null;
@@ -233,25 +244,25 @@ export const Header = memo(() => {
       mql.removeEventListener("change", sync);
       unmount();
     };
-  }, [place]);
+  }, [place, refreshLens]);
 
   // 활성 항목이나 톤이 바뀌면 인디케이터를 옮기고, 렌즈의 복제본을 새로 뜬다
   useEffect(() => {
     const reduced = !window.matchMedia(MOTION_QUERY).matches;
-    lensRef.current?.refresh();
+    refreshLens();
     place(active, !reduced);
-  }, [active, tone, place]);
+  }, [active, tone, place, refreshLens]);
 
   useEffect(() => {
     const onResize = () => {
-      lensRef.current?.refresh();
+      refreshLens();
       place(active, false);
     };
     window.addEventListener("resize", onResize);
     // 폰트가 늦게 들어오면 링크 폭이 바뀐다
     void document.fonts?.ready.then(onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, [active, place]);
+  }, [active, place, refreshLens]);
 
   useEffect(() => {
     if (!open) return;
@@ -329,6 +340,7 @@ export const Header = memo(() => {
                 href={hrefOf(item.id)}
                 className="glass-nav-link"
                 aria-current={active === item.id ? "true" : undefined}
+                data-active={active === item.id ? "" : undefined}
                 onClick={(event) => handleNavigate(event, item.id)}
               >
                 {item.label}
@@ -370,6 +382,7 @@ export const Header = memo(() => {
                     href={hrefOf(item.id)}
                     className="glass-nav-link"
                     aria-current={active === item.id ? "true" : undefined}
+                data-active={active === item.id ? "" : undefined}
                     onClick={(event) => handleNavigate(event, item.id)}
                   >
                     {item.label}

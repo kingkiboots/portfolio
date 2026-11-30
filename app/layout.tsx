@@ -36,6 +36,26 @@ const pretendard = localFont({
   display: "swap", // 폰트 로딩 최적화
 });
 
+// 강조용 디스플레이 폰트 (둘 다 SIL OFL 1.1, 저장소에 파일과 라이선스를 함께 둔다. docs/design/display-fonts.md)
+// 숫자·라틴: 정량 수치에 쓴다
+const bricolage = localFont({
+  src: "../public/resources/fonts/display/BricolageGrotesque-Variable.woff",
+  weight: "200 800",
+  style: "normal",
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+// 한글: 프로젝트 이름에 쓴다 (굵기는 하나뿐이다)
+const blackHanSans = localFont({
+  src: "../public/resources/fonts/display/BlackHanSans-Regular.woff",
+  weight: "400",
+  style: "normal",
+  variable: "--font-black-han",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "김기현 - Web Frontend Developer",
   description: "롯데호텔 채널시스템과 케이뱅크 관리자 포털의 프론트엔드 공통 개발을 담당한 김기현의 포트폴리오",
@@ -51,7 +71,9 @@ export default function RootLayout({
       lang="ko"
       className="bg-background scheme-light dark:bg-gray-950 dark:scheme-dark"
     >
-      <body className={`${inter.variable} ${pretendard.variable} antialiased`}>
+      <body
+        className={`${inter.variable} ${pretendard.variable} ${bricolage.variable} ${blackHanSans.variable} antialiased`}
+      >
         <SkipLink />
         {children}
       </body>

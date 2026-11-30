@@ -209,7 +209,7 @@ export function ToolkitSection() {
                       <button
                         type="button"
                         className="fo-tab"
-                        aria-current={index === active ? "true" : undefined}
+                        aria-pressed={index === active}
                         onClick={() => openFolder(index)}
                       >
                         {group.title}

@@ -626,6 +626,18 @@ code[data-theme] span {
   color: var(--color-cloud);
 }
 
+/* 강조용 글꼴 묶음.
+   --font-metric: 정량 수치. 숫자·라틴은 Bricolage Grotesque, 한글("약", "명")은 Black Han Sans로 받는다.
+   --font-project: 프로젝트 이름. 한글·라틴 모두 Black Han Sans (굵기가 하나라 font-weight는 400으로 둔다)
+   next/font 변수가 body에 붙으므로 여기서도 body에 정의한다 */
+body {
+  --font-metric:
+    var(--font-bricolage), var(--font-black-han), var(--font-pretendard),
+    system-ui, sans-serif;
+  --font-project:
+    var(--font-black-han), var(--font-pretendard), system-ui, sans-serif;
+}
+
 /* 프로그램으로 포커스를 옮기는 섹션(내비 클릭 후)은 링을 그리지 않는다 */
 section[tabindex="-1"]:focus {
   outline: none;
@@ -700,7 +712,8 @@ section[tabindex="-1"]:focus {
   cursor: pointer;
 }
 
-.glass-nav-link[aria-current="true"] {
+/* 굵기는 data-active로 준다. 렌즈가 뜨는 복제본에서는 aria-current를 지우기 때문이다 */
+.glass-nav-link[data-active] {
   font-weight: 700;
 }
 
@@ -792,7 +805,7 @@ section[tabindex="-1"]:focus {
   border-radius: 0.75rem;
 }
 
-.glass-nav-panel .glass-nav-link[aria-current="true"] {
+.glass-nav-panel .glass-nav-link[data-active] {
   background: color-mix(in oklab, var(--color-accent) 14%, transparent);
   box-shadow: inset 3px 0 0 var(--color-accent);
 }
@@ -1124,25 +1137,43 @@ section[tabindex="-1"]:focus {
 }
 
 .kp-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
   border-radius: 0.75rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
   background: var(--color-slate);
   box-shadow: 0 40px 60px -40px color-mix(in oklab, var(--color-slate) 80%, transparent);
 }
 
+/* 한글 받침 글꼴(Black Han Sans)은 굵기가 하나라, 브라우저가 가짜 굵기를 만들지 않게 한다 */
+.kp-value,
+.kp-chart-legend dd,
+.kp-chart-scale {
+  font-synthesis: none;
+}
+
 .kp-value {
-  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-family: var(--font-metric);
+  font-size: clamp(3rem, 8.2vw, 8rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.kp-card-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.kp-card-figure {
+  min-width: 0;
 }
 
 /* 성과 카드 안의 차트 (그림은 Bklit UI BarChart, 숫자·이름은 DOM) */
 .kp-chart {
-  max-width: 16rem;
+  max-width: 24rem;
 }
 
 .kp-chart-legend {
@@ -1158,9 +1189,11 @@ section[tabindex="-1"]:focus {
 }
 
 .kp-chart-legend dd {
-  font-size: 1.125rem;
+  font-family: var(--font-metric);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .kp-chart-unit {
@@ -1170,18 +1203,20 @@ section[tabindex="-1"]:focus {
   color: #c3c6cd;
 }
 
+/* 최댓값 글자가 막대 오른쪽 바깥에 놓이므로 그만큼 자리를 남긴다 */
 .kp-chart-range {
-  max-width: 22rem;
+  max-width: min(24rem, calc(100% - 5.5rem));
 }
 
 /* 범위 막대 아래 눈금: 양 끝 값만 적는다 */
 .kp-chart-scale {
   position: relative;
-  height: 1.75rem;
-  margin-top: 0.375rem;
-  font-size: 1rem;
+  height: 2.75rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-metric);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
 .kp-chart-scale > span {
@@ -1189,6 +1224,20 @@ section[tabindex="-1"]:focus {
   top: 0;
   white-space: nowrap;
   transform: translateX(-100%);
+}
+
+/* 두 값이 붙어 있어 겹치지 않게, 최댓값은 막대 끝에서 오른쪽으로 적는다 */
+.kp-chart-scale > span:last-child {
+  padding-left: 0.5rem;
+  transform: none;
+}
+
+@media (min-width: 900px) {
+  /* 왼쪽에 수치와 설명, 오른쪽에 차트 */
+  .kp-card[data-has-chart] {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 768px) {
@@ -1205,19 +1254,24 @@ section[tabindex="-1"]:focus {
     padding: 0;
   }
 
-  /* 가운데 카드에 가리지 않도록 첫 줄(KEY)은 왼쪽으로 붙인다 */
+  /* 카드가 화면을 거의 채우므로 배경 글자는 카드 아래에 한 줄로 두고, 카드가 그 위를 지나간다 */
   .kp-backdrop {
-    top: 54%;
-    padding-inline: 3vw;
-    text-align: left;
-    transform: translateY(-50%);
+    top: auto;
+    bottom: 0.25rem;
+    font-size: clamp(2.5rem, 9.7vw, 11.5rem);
+    white-space: nowrap;
   }
 
+  .kp-backdrop br {
+    display: none;
+  }
+
+  /* 제목은 카드 위쪽 왼편에 한 줄로 둔다 (카드와 겹치지 않는다) */
   .kp-head {
     position: absolute;
-    top: 6.5rem;
-    left: max(1.5rem, calc((100% - 1200px) / 2 + 1.5rem));
-    max-width: 17rem;
+    top: 5.75rem;
+    left: max(1.5rem, calc((100% - 1320px) / 2 + 1.5rem));
+    white-space: nowrap;
   }
 
   .kp-cards {
@@ -1232,16 +1286,16 @@ section[tabindex="-1"]:focus {
 
   .kp-slot {
     position: absolute;
-    top: 54%;
-    left: 57%;
-    width: min(36rem, 46vw);
+    top: 51%;
+    left: 50%;
+    width: min(72rem, calc(100% - 3rem));
     opacity: 0;
     will-change: transform, opacity, filter;
   }
 
   .kp-card {
-    min-height: 24rem;
-    justify-content: flex-end;
+    min-height: min(33rem, calc(100svh - 22rem));
+    align-items: end;
     /* 가운데 기준으로 놓는다 (JS는 바깥 slot만 움직인다) */
     transform: translate(-50%, -50%);
   }
@@ -1527,9 +1581,8 @@ section[tabindex="-1"]:focus {
     gap: 4rem;
   }
 
+  /* 제목은 붙여 두지 않는다 (연락 섹션으로 넘어갈 때 남아 보이지 않게) */
   .tl-head {
-    position: sticky;
-    top: 7rem;
     align-self: start;
   }
 
@@ -1694,10 +1747,11 @@ section[tabindex="-1"]:focus {
 
 .pj-card-name {
   padding: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--font-project);
+  font-size: 2rem;
+  font-weight: 400;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -1715,9 +1769,10 @@ section[tabindex="-1"]:focus {
 
 .pj-name {
   margin-top: 0.25rem;
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.35;
+  font-family: var(--font-project);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
@@ -1777,7 +1832,7 @@ section[tabindex="-1"]:focus {
   color: #ffffff;
 }
 
-.pj-list-button[aria-current="true"] {
+.pj-list-button[aria-pressed="true"] {
   font-weight: 700;
   color: #ffffff;
   text-decoration: underline;
@@ -1875,10 +1930,11 @@ section[tabindex="-1"]:focus {
     left: 1.25rem;
     display: block;
     min-width: 0;
-    font-size: 12vw;
-    font-weight: 700;
+    font-family: var(--font-project);
+    font-size: 13vw;
+    font-weight: 400;
     line-height: 1.04;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.01em;
     overflow-wrap: break-word;
     opacity: 0;
     will-change: transform, opacity;

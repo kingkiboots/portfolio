@@ -408,7 +408,7 @@ export function ProjectShowcaseStage({
                   <button
                     type="button"
                     className="pj-list-button"
-                    aria-current={index === active ? "true" : undefined}
+                    aria-pressed={index === active}
                     onClick={() => goToProject(index)}
                   >
                     {project.shortName}

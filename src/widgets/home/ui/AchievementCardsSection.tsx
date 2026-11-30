@@ -79,6 +79,7 @@ export function AchievementCardsSection() {
         }
         counters.forEach((counter, index) => {
           const target = Number(counter.dataset.count);
+          const finalText = target.toLocaleString("ko-KR");
           const count = { value: 0 };
           timeline.to(
             count,
@@ -88,6 +89,10 @@ export function AchievementCardsSection() {
               ease: "power2.out",
               onUpdate: () => {
                 counter.textContent = Math.round(count.value).toLocaleString("ko-KR");
+              },
+              // 끝에서는 계산값이 아니라 원래 적힌 최종 값을 그대로 쓴다
+              onComplete: () => {
+                counter.textContent = finalText;
               },
             },
             index * 0.15,
@@ -115,11 +120,14 @@ export function AchievementCardsSection() {
           slot.style.pointerEvents = away < 0.3 ? "auto" : "none";
           slot.style.zIndex = String(10 - Math.round(away * 5));
           // 가운데에 다다르는 동안 막대가 자라고 숫자가 올라간다
-          chartTimelines[index]?.progress(clamp01(1 - away / 0.4));
+          // 멈춤 구간에 들어오면(거의 가운데) 반드시 끝까지 간다. 스크럽이 덜 따라와 0.99에서 멈추는 일이 없게 한다
+          chartTimelines[index]?.progress(
+            away < 0.04 ? 1 : clamp01((1 - away / 0.4) * 0.98),
+          );
         });
 
         if (backdrop) {
-          backdrop.style.transform = `translate3d(0, calc(-50% + ${((state.p - 0.5) * -60).toFixed(1)}px), 0)`;
+          backdrop.style.transform = `translate3d(${((state.p - 0.5) * -80).toFixed(1)}px, 0, 0)`;
         }
       };
 
@@ -160,8 +168,7 @@ export function AchievementCardsSection() {
     >
       <div className="kp-stage">
         <p className="kp-backdrop backdrop-type" aria-hidden="true">
-          Key
-          <br />
+          Key <br />
           Performances
         </p>
 
@@ -169,39 +176,46 @@ export function AchievementCardsSection() {
           <h2 id="summary-heading" className="sec-title">
             핵심 성과
           </h2>
-          <p className="mt-4 text-base text-pretty">
-            롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 프론트엔드 공통
-            담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을
-            맡았습니다.
-          </p>
         </div>
 
         <ul className="kp-cards">
           {keyResults.map((result) => (
             <li key={result.value} className="kp-slot">
-              <article className="kp-card on-slate">
-                <p className="text-subtle text-base">{projectNameOf(result)}</p>
-                <p className="kp-value mt-3">{result.value}</p>
-                <p className="mt-4 text-lg text-pretty">{result.label}</p>
+              <article
+                className="kp-card on-slate"
+                data-has-chart={resultCharts[result.value] ? "" : undefined}
+              >
+                <div className="kp-card-text">
+                  <p className="text-subtle text-base">
+                    {projectNameOf(result)}
+                  </p>
+                  <p className="kp-value mt-3">{result.value}</p>
+                  <p className="mt-5 max-w-xl text-lg text-pretty sm:text-xl">
+                    {result.label}
+                  </p>
+                  {/* 차트가 없는 카드의 주석은 설명 아래에 둔다 */}
+                  {result.note && !resultCharts[result.value] ? (
+                    <p className="text-subtle mt-1 text-sm">※ {result.note}</p>
+                  ) : null}
+                  <Link
+                    href={result.href}
+                    className={`${textLinkClass} mt-3 self-start`}
+                  >
+                    {result.linkLabel}
+                  </Link>
+                </div>
+
                 {resultCharts[result.value] ? (
-                  <figure className="mt-5">
+                  <figure className="kp-card-figure">
                     <ResultChart spec={resultCharts[result.value]} />
                     {/* 주석(측정 환경 [ ] 등)은 차트 바로 아래에 둔다 */}
                     {result.note ? (
-                      <figcaption className="text-subtle mt-2 text-sm">
+                      <figcaption className="text-subtle mt-3 text-sm">
                         ※ {result.note}
                       </figcaption>
                     ) : null}
                   </figure>
-                ) : result.note ? (
-                  <p className="text-subtle mt-1 text-sm">※ {result.note}</p>
                 ) : null}
-                <Link
-                  href={result.href}
-                  className={`${textLinkClass} mt-2 self-start`}
-                >
-                  {result.linkLabel}
-                </Link>
               </article>
             </li>
           ))}
