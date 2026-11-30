@@ -2170,25 +2170,42 @@ section[tabindex="-1"]:focus {
     overflow-wrap: anywhere;
   }
 
+  /* 제목과 카드의 세로 자리를 한 식으로 묶는다: 카드는 항상 제목 줄 바로 아래에서 시작하므로,
+     화면 높이가 달라져도 제목이 활성 카드의 윗부분을 덮지 않는다 */
+  .pj {
+    --pj-title-top: 11svh;
+    --pj-title-size: clamp(4rem, min(10vw, 16svh), 10.5rem);
+    --pj-card-top: calc(var(--pj-title-top) + var(--pj-title-size) + 0.5rem);
+    --pj-card-w: min(
+      clamp(15rem, 27vw, 25rem),
+      calc((100svh - var(--pj-card-top) - 2.5rem) * 0.8)
+    );
+    --pj-card-mid: calc(var(--pj-card-top) + var(--pj-card-w) * 0.625);
+  }
+
   .pj-title {
-    top: 14svh;
+    top: var(--pj-title-top);
     right: 0;
     left: 0;
-    font-size: clamp(4rem, 10vw, 10.5rem);
+    font-size: var(--pj-title-size);
     line-height: 1;
     text-align: center;
     white-space: nowrap;
   }
 
+  /* 긴 이름은 작게 쓰되 같은 제목 줄의 아래쪽에 맞춘다 */
   .pj-title[data-long] {
-    top: 17svh;
-    font-size: clamp(3rem, 6.2vw, 6.75rem);
+    display: flex;
+    height: var(--pj-title-size);
+    align-items: flex-end;
+    justify-content: center;
+    font-size: min(clamp(3rem, 6.2vw, 6.75rem), var(--pj-title-size));
   }
 
   .pj-card {
-    top: 58%;
+    top: var(--pj-card-top);
     left: 50%;
-    margin-top: calc(var(--pj-card-w) * -0.625);
+    margin-top: 0;
     margin-left: calc(var(--pj-card-w) / -2);
   }
 
@@ -2197,7 +2214,7 @@ section[tabindex="-1"]:focus {
   }
 
   .pj-meta {
-    top: 58%;
+    top: var(--pj-card-mid);
     right: auto;
     left: calc(50% + var(--pj-card-w) / 2 + 2rem);
     width: clamp(10rem, 14vw, 14rem);
@@ -2207,7 +2224,7 @@ section[tabindex="-1"]:focus {
   .pj-left {
     position: absolute;
     z-index: 20;
-    top: 58%;
+    top: var(--pj-card-mid);
     left: 1.5rem;
     width: calc(50% - var(--pj-card-w) / 2 - 4.5rem);
     max-width: 22rem;

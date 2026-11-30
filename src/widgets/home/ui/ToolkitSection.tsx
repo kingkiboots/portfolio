@@ -39,6 +39,9 @@ const FAN_TILT = [-9, -3, 4, 9];
 const FAN_LIFT = [0, -0.16, -0.05, -0.11];
 /** 열리고 닫히는 데 쓰는 길이. 이웃 폴더와 겹쳐서, 하나가 닫히는 동안 다음이 열린다 */
 const OPEN_RAMP = 0.2;
+/** 폴더가 열릴 때 오른쪽/왼쪽 이웃이 비켜나는 거리 (카드 크기 대비) */
+const OPEN_SHIFT_RIGHT = 0.32;
+const OPEN_SHIFT_LEFT = 0.06;
 
 /** k번째 폴더가 완전히 열려 있는 위치(q). 클릭하면 여기로 간다 */
 const openCenter = (index: number) => RISE + index * OPEN + OPEN / 2;
@@ -173,6 +176,7 @@ export function ToolkitSection() {
         const stageHeight = stage?.clientHeight ?? window.innerHeight;
         let mostOpen = -1;
         let mostOpenAmount = 0.5;
+        const opens = cards.map((_, index) => easeOut(openAmount(q, index)));
 
         cards.forEach((card, index) => {
           const group = groups[index];
@@ -200,8 +204,14 @@ export function ToolkitSection() {
             lift * size * 0.34;
           const tilt =
             lerp(RISE_TILT[index], FAN_TILT[index], clamp01(rise)) * (1 - lift);
-          const scale = lerp(lerp(0.86, 1, clamp01(rise)), 1.1, lift);
-          card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          const scale = lerp(lerp(0.86, 1, clamp01(rise)), 1.06, lift);
+          // 열린 폴더가 이웃의 알약 라벨을 덮지 않게, 오른쪽 장들은 옆으로 비켜 주고 왼쪽 장들은 조금만 물러난다
+          let x = 0;
+          opens.forEach((amount, other) => {
+            if (other < index) x += amount * size * OPEN_SHIFT_RIGHT;
+            if (other > index) x -= amount * size * OPEN_SHIFT_LEFT;
+          });
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
           // 열린 폴더가 맨 위로 온다. 닫혀 있을 때는 오른쪽이 왼쪽을 덮는다
           group.style.zIndex = String(open > 0.3 ? 30 : 1 + index);
 
