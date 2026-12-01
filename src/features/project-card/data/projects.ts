@@ -13,6 +13,13 @@ export const projects: Project[] = [
       "텐페이 해외 QR 결제 연동에서 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 진행 중인 모바일 웹뷰 리뉴얼에 합류해 카드번호 조회와 FAQ를 담당했습니다.",
     period: "2026.06 - 2026.12.04 (예정, 진행 중)",
     role: "계정계 연동 개발 · 모바일 웹뷰 기능 개발",
+    organization: "우리은행",
+    shortName: "우리은행",
+    highlights: [
+      "텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발, 2026.10.26 오픈 후 안정화",
+      "국내 팀과 텐페이 간 기술 질의응답을 한영 양방향으로 통역",
+      "진행 중인 모바일 웹뷰 리뉴얼에서 카드번호 조회와 FAQ 개발",
+    ],
     size: "md",
     tags: ["C", "SQL", "Next.JS", "Spring Boot", "JSP"],
     links: {},
@@ -29,6 +36,13 @@ export const projects: Project[] = [
     role: "프론트엔드 공통 담당",
     thumbnail:
       "https://www.kbanknow.com/resource/img/bim/adm_kbank_og_default_2025.png",
+    organization: "케이뱅크",
+    shortName: "케이뱅크",
+    highlights: [
+      "Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합",
+      "MDI 탭 전환 시 기존 화면을 마운트한 채 숨겨 입력값과 조회 상태 유지",
+      "Confluence 가이드와 실습으로 운영 개발자를 교육했습니다. MR에서 구조와 훅 사용을 검토하고 승인했습니다.",
+    ],
     size: "sm",
     tags: [
       "React",
@@ -63,6 +77,13 @@ export const projects: Project[] = [
     thumbnail:
       "https://img.lottehotel.com/cms/asset/2025/04/16/26521/link_img.webp",
     gif: "/resources/img/projects/lotte-hotel-renewal/pc1.gif",
+    organization: "롯데호텔",
+    shortName: "롯데호텔",
+    highlights: [
+      "S3에 정적 호스팅한 React 앱에서 Puppeteer로 검색용 HTML을 만들었습니다. 시간당 처리량은 250페이지에서 2,000페이지로 늘었습니다.",
+      "브라우저 개발자 도구의 네트워크 탭에서 측정한 화면 전환 시간은 링크 호버 프리로딩 적용 전 2s, 적용 후 200ms였습니다.",
+      "호텔과 언어에 따라 쿼리 키를 나누고 갱신 주기를 관리했습니다. Storybook에는 사용 예제와 오류 화면, 데이터가 없을 때의 화면을 담았습니다.",
+    ],
     size: "md",
     tags: [
       "React",
@@ -90,6 +111,13 @@ export const projects: Project[] = [
       "Express.js 기반 홈페이지를 React와 Spring Boot로 개편하면서 프론트엔드 구조와 TypeScript와 Vite 개발 환경을 담당했습니다. 한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리하고, Maven 통합 빌드와 GitLab CI/CD 자동 배포를 구성했습니다.",
     period: "2023.10 - 2023.11",
     role: "프론트엔드 구조·개발 환경 담당",
+    organization: "이포넷",
+    shortName: "이포넷",
+    highlights: [
+      "한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리",
+      "Maven 통합 빌드와 GitLab CI/CD 자동 배포 구성",
+      "헤더와 푸터 담당",
+    ],
     size: "sm",
     tags: [
       "React",
@@ -118,6 +146,12 @@ export const projects: Project[] = [
     role: "관리자 페이지 · 웹뷰 · MDI",
     thumbnail:
       "https://front.happypointcard.com/ha/resources/api/images_renewal/event/event-share-default.png",
+    organization: "Sect9ine",
+    shortName: "Pay2.0",
+    highlights: [
+      "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여",
+      "업무 코드와 공통 코드가 흩어져 파일을 찾기 어려웠습니다. 이후 롯데호텔에서 FSD를 도입했습니다.",
+    ],
     size: "sm",
     // 기술 스택은 확인 전까지 게시 보류 (site-content-plan: 기술 스택 [ ])
     tags: [],
@@ -138,6 +172,12 @@ export const projects: Project[] = [
     thumbnail: "/resources/img/projects/worth-it-auction/onboarding-1.webp",
     gif: "/resources/img/projects/worth-it-auction/onboarding-2.gif",
     images: ["/resources/img/projects/worth-it-auction/onboarding-3.webp"],
+    shortName: "실시간 경매 시스템",
+    highlights: [
+      "참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황 표시",
+      "기획, 아키텍처, 스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩",
+      "실제 행사 이용자 약 150~200명(사용자 진술)",
+    ],
     size: "sm",
     tags: [
       "Next.JS",
@@ -159,6 +199,12 @@ export const projects: Project[] = [
     detail:
       "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획, 구조, 스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃과 컴포넌트의 CSS는 직접 작업했습니다.",
     role: "기획·설계(AI와 논의) · CSS 작업 · 검증",
+    shortName: "glimpse-of-epiphany",
+    highlights: [
+      "휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리",
+      "레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤 iOS 카카오톡에서 사진을 다시 올려 확인했습니다.",
+      "실제 행사 이용자 약 150~200명(사용자 진술)",
+    ],
     size: "sm",
     tags: ["Vite", "Turborepo", "Supabase", "Storybook", "Figma"],
     links: {
@@ -176,6 +222,7 @@ export const projects: Project[] = [
       "관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다.",
     period: "2023.10",
     role: "프론트엔드 개발",
+    organization: "이포넷",
     size: "sm",
     tags: ["TypeScript", "React"],
     links: {},

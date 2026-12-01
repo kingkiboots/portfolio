@@ -2057,3 +2057,11 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 
 - admin-typescript-migration 회사명: 이포넷(사용자 확인). 시트 기타프로젝트_경험정리 B2에 먼저 넣고 스냅샷을 갱신했습니다.
 - 사이트 반영: 현재 `Project` 타입에 회사명 필드가 없습니다. 사용자가 프로젝트 정보를 `projects.ts` 하나로 모으기로 정해(2026-12-01) 회사명 필드는 그 구조 변경에서 추가하고 값을 넣습니다.
+
+## 프로젝트 데이터 단일화 1단계 (2026-12-01 13:45 KST)
+
+- `Project` 타입에 `organization`, `shortName`, `highlights` 필드를 추가했습니다.
+- `project-highlights.ts`에 있던 8개 프로젝트의 회사명, 짧은 이름, 성과 문구를 글자 그대로 `projects.ts`로 옮겼습니다(문구 변경 없음).
+- admin-typescript-migration의 `organization`은 이포넷(시트 B2, 사용자 확인 2026-12-01)입니다.
+- 기존 호출부가 깨지지 않도록 `projectHighlights`는 `projects.ts`에서 만들어지게 바꿨습니다. 하드코딩된 값은 이제 남아 있지 않습니다. 호출부를 정리하고 `timelineItems`를 자동으로 만드는 일은 디자인·개발 봇이 맡습니다.
+- tsc, eslint, build를 통과했습니다.
