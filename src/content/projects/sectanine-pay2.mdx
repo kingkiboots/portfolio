@@ -7,16 +7,25 @@ subtitle: "SPC 관리자 페이지와 웹뷰, MDI 개발"
 
 Sect9ine의 Pay2.0 프로젝트에서 SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 참여 기간은 2023.01 – 2023.07입니다.
 
-<HighlightBox type="warning" title="확인 중인 정보">
-- 개인 구현 범위: [ ]
-- 기술 스택: [ ]
-</HighlightBox>
+## 개인 구현 범위
 
-## 경험 범위
+### 공통
+- 헤더, 사이드바 등 공통 UI와 모달, 다이얼로그, 테이블 같은 공통 컴포넌트를 만들었습니다.
+- 빌드와 배포 프로세스를 관리하고, 프론트엔드 개발을 지원했습니다.
 
-- 관리자 페이지 개발
-- 웹뷰 개발
-- MDI(Multi Document Interface) 개발
+### 관리자 페이지
+- Recoil로 MDI를 구현했습니다.
+- sheet-js와 xlsx-populate로 클라이언트에서 엑셀로 변환하는 기능을 만들었습니다.
+
+### 모바일 웹뷰
+- iOS와 Android 인앱 웹뷰에서 개발하고 디버깅했습니다. Chrome과 Safari를 대응했습니다.
+- 웹뷰와 앱 사이의 브릿지 함수(홈 버튼, 뒤로가기 등)를 만들었습니다.
+- Webpack 설정으로 React SPA를 MPA로 바꿨습니다.
+- Gulp로 정적 자원을 최적화했습니다.
+
+## 기술 스택
+
+- React, Javascript, Webpack, Recoil, Gulp, Bootstrap, Styled-Component, Git, Figma
 
 ## 구조 회고: 롯데호텔 FSD 도입의 계기
 
@@ -32,4 +41,3 @@ Sect9ine의 Pay2.0 프로젝트에서 SPC 관리자 페이지와 웹뷰, MDI 개
 ## 결과
 
 - 파일 탐색과 초기 렌더링 문제에 대한 회고를 남겼고, 후속 프로젝트의 구조 선택으로 이어졌습니다.
-- Pay2.0 자체의 개선 수치: [ ]
