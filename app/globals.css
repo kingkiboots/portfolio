@@ -2308,6 +2308,70 @@ section[tabindex="-1"]:focus {
   }
 }
 
+/* 모션 모드, 모바일·태블릿: 제목 → 카드 → 메타를 흐름 배치로 쌓는다.
+   제목이 몇 줄이 되든 카드가 그만큼 아래로 밀리므로 제목이 카드를 덮지 않는다.
+   항목끼리는 같은 자리에 포개지고(.pj-item이 무대를 채움), 쌓임 순서는 기존 z-index 그대로다 */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 1023.98px) {
+  .pj-item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 6rem 1.25rem 1rem;
+    pointer-events: none;
+  }
+
+  .pj-title {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    order: 0;
+    flex: none;
+    max-width: 100%;
+    /* 한 줄 제목일 때 카드가 예전 자리(10.5rem)에서 시작하도록 최소 높이를 둔다 */
+    min-height: 4rem;
+    margin-bottom: 0.5rem;
+    /* 한글은 어절 단위로, 띄어쓰기 없는 긴 영문·하이픈 이름은 칸 끝에서 줄을 바꾼다 */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* 긴 이름은 두 줄 안팎에 들어오도록 글자 폭 추정(--pj-len)에 맞춰 줄인다 */
+  .pj-title[data-long] {
+    font-size: clamp(
+      1.5rem,
+      calc((100vw - 2.5rem) * 1.6 / var(--pj-len, 8)),
+      9vw
+    );
+  }
+
+  /* 제목이 길어 세로가 모자라면 카드가 비율을 지키며 줄어든다 */
+  .pj-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 1;
+    flex: 0 1 auto;
+    width: auto;
+    height: calc(var(--pj-card-w) * 1.25);
+    min-height: 0;
+    pointer-events: auto;
+  }
+
+  .pj-meta {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    order: 2;
+    flex: none;
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) {
   .pj-heading-wrap {
     inset: 0;

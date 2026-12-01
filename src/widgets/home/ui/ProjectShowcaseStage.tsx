@@ -149,6 +149,8 @@ export function ProjectShowcaseStage({
         const introReveal = inIntro ? range(u, desktop ? 0.85 : 0.6, 1) : 1;
 
         // 2) 카드: 지난 카드는 위로 물러나며 작아지고, 다음 카드는 아래에서 올라온다
+        /** 카드 윗변이 제자리에서 움직인 거리(px). 제목이 카드를 덮지 않게 제목 이동의 상한으로 쓴다 */
+        const cardTopShift: number[] = [];
         cards.forEach((card, index) => {
           const d = f0 - index;
           let y = 0;
@@ -171,6 +173,8 @@ export function ProjectShowcaseStage({
             scale = 1 - 0.13 * Math.min(d, 2);
             opacity = d < 1 ? 1 - 0.6 * d : clamp01(0.4 * (2 - d));
           }
+          // 축소는 카드 중심 기준이라 윗변이 (1 - scale) * 높이 / 2 만큼 내려온다
+          cardTopShift[index] = y + ((1 - scale) * card.offsetHeight) / 2;
           card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
           card.style.opacity = opacity.toFixed(3);
           card.style.visibility = opacity < 0.01 ? "hidden" : "visible";
@@ -185,7 +189,12 @@ export function ProjectShowcaseStage({
             opacity = range(u, desktop ? 0.8 : 0.4, desktop ? 1 : 0.85);
             shift = (1 - opacity) * 40;
           }
-          title.style.transform = `translate3d(0, ${shift.toFixed(1)}%, 0)`;
+          // 제목은 자기 카드의 윗변보다 더 내려가지 않는다(전환 중에도 겹침 0)
+          const shiftPx = Math.min(
+            (shift / 100) * title.offsetHeight,
+            cardTopShift[index] ?? Infinity,
+          );
+          title.style.transform = `translate3d(0, ${shiftPx.toFixed(1)}px, 0)`;
           title.style.opacity = opacity.toFixed(3);
         });
 
