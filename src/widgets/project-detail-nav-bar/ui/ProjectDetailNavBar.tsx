@@ -27,10 +27,15 @@ export function ProjectDetailNavBar() {
     <Tooltip.Provider delayDuration={500}>
       <nav
         data-header-chrome
-        // fixed 대신 문서 흐름 안의 sticky: 문서 끝에서는 자기 높이만큼 자리를 차지해
-        // 본문 마지막 내용을 가리지 않는다 (뷰포트 폭과 무관)
-        className={`sticky bottom-0 z-50 pb-[env(safe-area-inset-bottom)] transition-all duration-300 ${
-          isVisible ? "translate-y-0" : "pointer-events-none translate-y-full"
+        // 뷰포트 하단에 고정한다(body 바로 아래라 transform·filter 조상이 없다).
+        // 예전의 sticky는 문서 끝(본문 아래)이 제자리라, 숨김 상태(translate-y-full)에서
+        // 불투명한 막대가 화면 바로 아래 본문 위에 그대로 그려졌다.
+        // 숨길 때는 투명하게도 만들어 화면 밖에 남지 않게 한다.
+        // 막대 높이만큼의 하단 여백은 ProjectDetailPage의 <main>이 갖는다.
+        className={`fixed inset-x-0 bottom-0 z-50 pb-[env(safe-area-inset-bottom)] transition-all duration-300 ${
+          isVisible
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-full opacity-0"
         }`}
         // 숨김 상태에서 키보드 포커스가 들어오면 노출
         onFocusCapture={show}

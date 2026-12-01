@@ -202,7 +202,7 @@
 
 html,
 body {
-  /* hidden 대신 clip: 가로 넘침만 자르고 sticky(상세 하단 내비바)를 깨지 않는다 */
+  /* hidden 대신 clip: 가로 넘침만 자르고 스크롤 컨테이너를 만들지 않아 sticky(상세 사이드바 등)를 깨지 않는다 */
   overflow-x: clip;
 }
 
@@ -1645,6 +1645,22 @@ section[tabindex="-1"]:focus {
   font-weight: 600;
   line-height: 1.25;
   overflow-wrap: anywhere;
+}
+
+/* 좁은 화면(한 줄 쌓기): 폴더 카드를 가운데에 두고, 배경 글자는 위에 떠 있는 내비 알약
+   (top 1rem + 높이 약 3.6rem) 아래로 내려 가려지지 않게 한다. 카드는 그만큼 더 내려 글자와 겹치지 않는다 */
+@media (max-width: 639.98px) {
+  .fo-backdrop {
+    top: 6rem;
+  }
+
+  .fo-groups {
+    margin-top: 5.5rem;
+  }
+
+  .fo-card {
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 640px) {

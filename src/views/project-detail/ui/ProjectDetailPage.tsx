@@ -84,7 +84,9 @@ export default function ProjectDetailPage({
     <main
       id="main-content"
       tabIndex={-1}
-      className="min-h-screen pt-28 pb-16 focus:outline-none"
+      // 하단 여백: 기본 4rem + 고정 하단 내비바(h-14 = 3.5rem) + 홈 인디케이터 영역.
+      // 문서 끝에서 내비바가 떠도 마지막 본문을 가리지 않는다
+      className="min-h-screen pt-28 pb-[calc(7.5rem+env(safe-area-inset-bottom))] focus:outline-none"
     >
       <article className="container mx-auto px-6">
         {/* Hero: 2장 이상이면 슬라이더, 1장이면 단일 이미지 */}
