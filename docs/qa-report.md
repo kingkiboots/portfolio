@@ -2042,3 +2042,13 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 | 6개 프로젝트 기간·역할 | e4-edu-web 2022.11, e4-edu-aos 2022.12, e4-edu-ios 2022.12 - 2023.01, game-matching-site 2022.07, ho-eat 2022.08, mr-dog-ms-cat 2022.08 - 2022.09. 역할은 모두 풀스택 개발(mr-dog-ms-cat은 MDX의 "머신러닝 및 딥러닝 총괄"을 함께 표기) | 리디자인 전 projects.ts |
 
 시트 기타프로젝트_경험정리 탭(행 2~8)에 먼저 넣고 experience-master.md 해당 탭을 다시 내보냈습니다. tsc 통과, 빌드는 QA 점검과 겹치지 않도록 실행하지 않았습니다.
+
+## 4단계 재점검 (하단 내비 수정 + 말투 + 분류 반영, 2026-12-01 13:30 KST, 기준 커밋 6581b1c)
+
+- `GITHUB_ACTIONS=true pnpm build`, `tsc --noEmit`, `pnpm lint` 모두 종료 코드 0입니다(lint 경고는 기존 no-img-element 6건).
+- 상세 페이지 하단 내비(`45df89a`): 상세 14개를 390, 1024, 1440 세 크기에서 맨 위, 중간, 맨 끝 위치로 확인해 126건을 측정했습니다. 내비가 보이는 상태에서 화면 아래 남는 간격은 모두 0px이고, 본문 요소를 가린 경우도 0건입니다. 숨김 상태에서는 화면 밖으로 완전히 빠집니다(-57px). 맨 끝 위치에서는 14개 모두 내비가 표시됩니다. 지연 로딩 이미지로 길어지는 4개 페이지(e4-edu-ios, game-matching-site, ho-eat, mr-dog-ms-cat)는 끝까지 반복 스크롤해 다시 측정했고, 모두 간격 0px이었습니다. 이 수정으로 `b259ee6`에서 놓친 57px 빈 공간은 해결됐습니다.
+- 콘솔 error, pageerror, 실패한 요청, 가로 스크롤은 홈과 상세 14개를 세 크기에서 확인한 결과 모두 0건입니다.
+- `6581b1c` 데이터 반영 확인: 홈의 상세 링크는 14개입니다. 분류는 work 6개(우리은행, 케이뱅크, 롯데호텔, 이포넷 리뉴얼, Pay2.0, admin-typescript-migration)와 personal 8개입니다. 빌드된 상세 페이지의 기간과 역할은 e4-edu-web 2022.11, e4-edu-aos 2022.12, e4-edu-ios 2022.12 - 2023.01, game-matching-site 2022.07, ho-eat 2022.08, mr-dog-ms-cat 2022.08 - 2022.09(풀스택 개발, 머신러닝 및 딥러닝 총괄), admin-typescript-migration 2023.10(프론트엔드 개발)입니다. 본문에 보이는 `[]`는 코드 예시 안의 배열이며 빈칸 표시가 아닙니다.
+- 확인된 기능 누락(사용자 지적, 차단 이슈 아님, 진행 여부는 사용자 결정 대기): 메인 쇼케이스에 접속 페이지 썸네일 대체(`useOgImage`)와 PC 호버 시 gif 재생이 빠져 있습니다. 이 기능은 이제 쓰이지 않는 `ProjectCard`에만 남아 있습니다. 카드 성과 3줄과 짧은 이름은 `project-highlights.ts`에 하드코딩되어 있습니다.
+- 남은 텍스트 반영: admin-typescript-migration 회사명 "이포넷"(시트 반영 완료, 사이트 반영 전).
+- 산출물: `/workspace/portfolio-qa/r-955bbe6/`, `/workspace/portfolio-qa/r-6581b1c/`(`nav.json`, `home.json`, `nav-*.png`).
