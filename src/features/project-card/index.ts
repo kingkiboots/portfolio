@@ -1,8 +1,6 @@
 // features/project-card — Public API
+// 프로젝트 데이터의 단일 출처(data/projects.ts)와 거기서 파생하는 함수들.
 export type { Project, ProjectCategory } from "./types/project.types";
 export { getProjectUrl } from "./model/get-project-url";
-export { useOgImage } from "./lib/use-og-image";
-export { useTextClamp } from "./lib/use-text-clamp";
+export { getProjectThumbnail } from "./model/get-project-thumbnail";
 export { projects, getProjectBySlug, getAllProjectSlugs } from "./data/projects";
-
-export { ProjectCard } from "./ui/ProjectCard";

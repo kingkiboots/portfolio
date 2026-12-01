@@ -2,7 +2,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { type Project } from "@/features/project-card";
+import { getProjectThumbnail, type Project } from "@/features/project-card";
 import { type MdxPost } from "@/shared/lib/mdx";
 import { CommonImage, ImageSlider, Tag, type SliderImage } from "@/shared/ui";
 import { mdxComponents } from "@/shared/ui/mdx-components";
@@ -54,11 +54,11 @@ interface ProjectDetailPageProps {
 }
 
 // thumbnail → gif → images 순서로 갤러리 구성 (중복 src 제거)
+// thumbnail은 저장소 안의 파일만 쓴다(외부 URL·OG 이미지는 빌드 전에 내려받은 파일). 쇼케이스 전용 card 파일은 쓰지 않는다
 function buildGallery(project: Project): SliderImage[] {
+  const thumbnail = getProjectThumbnail(project, { card: false });
   const candidates: SliderImage[] = [
-    ...(project.thumbnail
-      ? [{ src: project.thumbnail, alt: project.title }]
-      : []),
+    ...(thumbnail ? [{ src: thumbnail, alt: project.title }] : []),
     ...(project.gif ? [{ src: project.gif, alt: `${project.title} 데모` }] : []),
     ...(project.images ?? []).map((src, i) => ({
       src,

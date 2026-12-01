@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ProjectMedia } from "@/entities/project";
 import { CommonImage } from "@/shared/ui/CommonImage";
 import { useMotion } from "@/shared/lib/motion-runtime";
 import {
@@ -35,6 +36,8 @@ function titleWidthEm(text: string) {
 const INTRO_DESKTOP = 1.2;
 const INTRO_MOBILE = 0.6;
 const TAIL = 0.3;
+/** 인트로(확대)가 끝났다고 보는 여유. 첫 프로젝트 위치에 멈췄을 때의 소수 오차를 흡수한다 */
+const EXPANDED_SLACK = 0.05;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -43,6 +46,8 @@ const pad = (value: number) => String(value).padStart(2, "0");
  * - 모션 모드: 무대가 고정되고, 스크롤 진행도로 링 인트로 → 카드 스택 전환을 그린다.
  * - 정적 모드(reduced-motion, JS 꺼짐): 같은 DOM이 세로 목록으로 보인다.
  * 텍스트는 전부 DOM이고, 여기에는 WebGL이 없다(배경 글로우는 CSS).
+ * gif: 확대 전이거나 현재 슬라이드가 아닌 카드는 정지 썸네일이고, 확대된 뒤 현재 슬라이드가 된 카드만
+ * gif를 불러와 재생한다(호버와 무관, 모바일도 같다). 정적 모드에서는 썸네일만 보인다.
  */
 export function ProjectShowcaseStage({
   projects: showcaseProjects,
@@ -57,6 +62,9 @@ export function ProjectShowcaseStage({
   const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
+  /** gif를 재생할 카드. 확대 전·섹션 밖·정적 모드에서는 -1 */
+  const playingRef = useRef(-1);
+  const [playing, setPlaying] = useState(-1);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -88,6 +96,8 @@ export function ProjectShowcaseStage({
       const total = intro + (COUNT - 1) + TAIL;
       const stops = showcaseProjects.map((_, index) => (intro + index) / total);
       const state = { p: 0 };
+      /** 무대가 화면에 고정되어 있는 동안만 true (섹션을 지나가면 gif를 멈춘다) */
+      let onStage = false;
       // 활성 항목을 따라 목록이 움직이는 폭. 항목이 많아도 전체 이동이 60px을 넘지 않게 한다
       const listStep = Math.min(10, 60 / Math.max(1, COUNT - 1));
 
@@ -209,6 +219,13 @@ export function ProjectShowcaseStage({
               button.offsetTop - scroller.clientHeight / 2 + button.offsetHeight / 2;
           }
         }
+
+        // 7) gif: 확대가 끝나고 무대에 있는 동안, 현재 슬라이드 한 장만 재생
+        const nextPlaying = onStage && f > -EXPANDED_SLACK ? nextActive : -1;
+        if (nextPlaying !== playingRef.current) {
+          playingRef.current = nextPlaying;
+          setPlaying(nextPlaying);
+        }
       };
 
       const tween = gsap.to(state, {
@@ -220,8 +237,13 @@ export function ProjectShowcaseStage({
           start: "top top",
           end: "bottom bottom",
           scrub: 1,
+          onToggle: (self) => {
+            onStage = self.isActive;
+            render();
+          },
         },
       });
+      onStage = Boolean(tween.scrollTrigger?.isActive);
 
       // 프로젝트 위치로 붙이기. 스크롤이 멈춘 뒤 Lenis로 가장 가까운 프로젝트까지 옮긴다
       // (ScrollTrigger의 snap은 Lenis와 서로 스크롤을 잡아당겨서 쓰지 않는다)
@@ -255,6 +277,8 @@ export function ProjectShowcaseStage({
 
       return () => {
         scrollToIndexRef.current = null;
+        playingRef.current = -1;
+        setPlaying(-1);
         ScrollTrigger.removeEventListener("scrollEnd", snapToNearest);
         root.style.scrollBehavior = previousScrollBehavior;
         gsap.set(
@@ -406,18 +430,17 @@ export function ProjectShowcaseStage({
                     className="pj-card"
                     style={{ "--i": index } as React.CSSProperties}
                   >
-                    {project.image ? (
-                      <CommonImage
-                        src={project.image}
-                        alt={`${project.title} 화면`}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      // 로컬 이미지가 없는 프로젝트: 가짜 이미지를 만들지 않고 이름만 둔다
+                    <ProjectMedia
+                      thumbnail={project.image}
+                      gif={project.gif}
+                      playing={index === playing}
+                      alt={`${project.title} 화면`}
+                    >
+                      {/* 썸네일이 없는 프로젝트: 가짜 이미지를 만들지 않고 이름만 둔다 */}
                       <span className="pj-card-name" aria-hidden="true">
                         {project.shortName}
                       </span>
-                    )}
+                    </ProjectMedia>
                   </div>
                 </article>
               );

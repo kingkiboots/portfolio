@@ -1,0 +1,26 @@
+{
+  "kbank-admin-portal": {
+    "thumbnail": {
+      "source": "https://www.kbanknow.com/resource/img/bim/adm_kbank_og_default_2025.png",
+      "file": "/resources/img/projects/kbank-admin-portal/thumbnail-remote.png"
+    }
+  },
+  "lotte-hotel-renewal": {
+    "thumbnail": {
+      "source": "https://img.lottehotel.com/cms/asset/2025/04/16/26521/link_img.webp",
+      "file": "/resources/img/projects/lotte-hotel-renewal/thumbnail-remote.webp"
+    }
+  },
+  "e4net-homepage-renewal": {
+    "thumbnail": {
+      "source": "https://www.e4net.net/assets/img/custom/E4NET-CI.png",
+      "file": "/resources/img/projects/e4net-homepage-renewal/thumbnail-remote.png"
+    }
+  },
+  "sectanine-pay2": {
+    "thumbnail": {
+      "source": "https://front.happypointcard.com/ha/resources/api/images_renewal/event/event-share-default.png",
+      "file": "/resources/img/projects/sectanine-pay2/thumbnail-remote.png"
+    }
+  }
+}

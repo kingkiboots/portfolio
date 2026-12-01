@@ -5,17 +5,16 @@ import Link from "next/link";
 import { projects } from "@/features/project-card";
 import { useMotion } from "@/shared/lib/motion-runtime";
 import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
-import { keyResults, type KeyResult } from "../model/project-highlights";
+import { keyResults, type KeyResult } from "../model/key-results";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
 import { animateBackdrop } from "../model/backdrop-stage";
 import { resultCharts } from "../model/result-charts";
 import { ResultChart } from "./ResultChart";
 import { textLinkClass } from "./link-styles";
 
-/** "/projects/lotte-hotel-renewal/" → 해당 프로젝트 이름 (개인 프로젝트는 묶어서 표기) */
+/** 성과가 속한 프로젝트 이름 (개인 프로젝트는 묶어서 표기) */
 function projectNameOf(result: KeyResult) {
-  const slug = result.href.split("/").filter(Boolean).pop();
-  const project = projects.find((item) => item.slug === slug);
+  const project = projects.find((item) => item.slug === result.slug);
   return project?.category === "personal" ? "개인 프로젝트" : project?.title;
 }
 
@@ -38,7 +37,7 @@ function travel(d: number) {
 /**
  * 핵심 성과 (reelfolio Comet 템플릿의 연출을 스크롤로 옮긴 것).
  * 카드가 아래에서 기울고 흐린 채 휘어 들어와 가운데에서 또렷하게 멈췄다가 위로 날아간다. 한 번에 한 장.
- * 문구와 수치는 project-highlights.ts의 keyResults 그대로다. 정적 모드에서는 카드가 세로로 쌓인다.
+ * 문구와 수치는 key-results.ts의 keyResults 그대로다. 정적 모드에서는 카드가 세로로 쌓인다.
  */
 export function AchievementCardsSection() {
   const sectionRef = useRef<HTMLElement>(null);

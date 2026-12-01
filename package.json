@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "thumbnails": "node scripts/fetch-og-thumbnails.mjs",
+    "predev": "node scripts/fetch-og-thumbnails.mjs --offline",
     "dev": "next dev --turbo",
+    "prebuild": "node scripts/fetch-og-thumbnails.mjs",
     "build": "next build",
     "preview": "pnpm dlx serve out",
     "lint": "eslint src/"

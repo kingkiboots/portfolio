@@ -12,17 +12,22 @@ const breakpoints = {
 
 type Breakpoint = keyof typeof breakpoints;
 
-export function useBreakpoint(breakpoint: Breakpoint): boolean {
+/** 미디어 쿼리 일치 여부. 서버와 첫 렌더에서는 false */
+export function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(false);
 
   useEffect(() => {
-    const mql = window.matchMedia(`(min-width: ${breakpoints[breakpoint]})`);
+    const mql = window.matchMedia(query);
     setMatches(mql.matches);
 
     const handler = (e: MediaQueryListEvent) => setMatches(e.matches);
     mql.addEventListener("change", handler);
     return () => mql.removeEventListener("change", handler);
-  }, [breakpoint]);
+  }, [query]);
 
   return matches;
+}
+
+export function useBreakpoint(breakpoint: Breakpoint): boolean {
+  return useMediaQuery(`(min-width: ${breakpoints[breakpoint]})`);
 }
