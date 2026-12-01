@@ -1,4 +1,7 @@
 {
+  "woori-samsung-wallet-money": {
+    "card": "/resources/img/projects/woori-samsung-wallet-money/card.webp"
+  },
   "kbank-admin-portal": {
     "thumbnail": {
       "source": "https://www.kbanknow.com/resource/img/bim/adm_kbank_og_default_2025.png",
@@ -22,5 +25,11 @@
       "source": "https://front.happypointcard.com/ha/resources/api/images_renewal/event/event-share-default.png",
       "file": "/resources/img/projects/sectanine-pay2/thumbnail-remote.png"
     }
+  },
+  "glimpse-of-epiphany": {
+    "card": "/resources/img/projects/glimpse-of-epiphany/card.webp"
+  },
+  "admin-typescript-migration": {
+    "card": "/resources/img/projects/admin-typescript-migration/card.webp"
   }
 }
