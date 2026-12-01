@@ -2052,3 +2052,8 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 확인된 기능 누락(사용자 지적, 차단 이슈 아님, 진행 여부는 사용자 결정 대기): 메인 쇼케이스에 접속 페이지 썸네일 대체(`useOgImage`)와 PC 호버 시 gif 재생이 빠져 있습니다. 이 기능은 이제 쓰이지 않는 `ProjectCard`에만 남아 있습니다. 카드 성과 3줄과 짧은 이름은 `project-highlights.ts`에 하드코딩되어 있습니다.
 - 남은 텍스트 반영: admin-typescript-migration 회사명 "이포넷"(시트 반영 완료, 사이트 반영 전).
 - 산출물: `/workspace/portfolio-qa/r-955bbe6/`, `/workspace/portfolio-qa/r-6581b1c/`(`nav.json`, `home.json`, `nav-*.png`).
+
+## 사용자 답변 반영 2 (2026-12-01 13:35 KST)
+
+- admin-typescript-migration 회사명: 이포넷(사용자 확인). 시트 기타프로젝트_경험정리 B2에 먼저 넣고 스냅샷을 갱신했습니다.
+- 사이트 반영: 현재 `Project` 타입에 회사명 필드가 없습니다. 사용자가 프로젝트 정보를 `projects.ts` 하나로 모으기로 정해(2026-12-01) 회사명 필드는 그 구조 변경에서 추가하고 값을 넣습니다.
