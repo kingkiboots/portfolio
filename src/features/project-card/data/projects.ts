@@ -166,49 +166,55 @@ export const projects: Project[] = [
     },
   },
   // ---- 아래 7개는 src/content/projects/*.mdx에 적힌 값만 옮긴 것이다 (추가 순서: 파일명 순).
-  // MDX에 기간이 없어 period는 넣지 않았다(화면에는 "기간 [ ]"). 역할도 MDX에 명시된 것만 넣었다.
-  // category는 MDX에 없는 필드라 본문의 표현으로 정했다: "관리자 페이지 템플릿"·"사내 수습 기간 실습"은 work,
-  // 나머지(부트캠프 프로젝트 등)는 personal.
-  // admin-typescript-migration은 회사 프로젝트(work)라고 사용자가 확인했다(2026-12-01). 나머지 6개는 추론 그대로다.
+  // 기간·역할은 리디자인 전 projects.ts(fa1dde6 이전)의 값이다. 시트 기타프로젝트_경험정리 탭에 먼저 반영했다(2026-12-01).
+  // category: admin-typescript-migration은 회사 프로젝트(work), 나머지 6개는 개인 프로젝트(personal)라고 사용자가 확인했다(2026-12-01).
   {
     slug: "admin-typescript-migration",
     category: "work",
     title: "관리자 페이지 Typescript 마이그레이션",
     description:
       "관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다.",
+    period: "2023.10",
+    role: "프론트엔드 개발",
     size: "sm",
     tags: ["TypeScript", "React"],
     links: {},
   },
   {
     slug: "e4-edu-aos",
-    category: "work",
+    category: "personal",
     title: "E4.카드결제시스템실습프로젝트-AOS",
     description:
       "사내 카드결제 실습에서 Android 로그인 화면과 회원가입 화면을 만들고, FCM으로 거래 알림을 보냈습니다.",
     thumbnail: "/resources/img/projects/e4-edu-aos/join_scr.png",
+    period: "2022.12",
+    role: "풀스택 개발",
     size: "sm",
     tags: ["Android", "Retrofit2", "Room Database", "FCM"],
     links: {},
   },
   {
     slug: "e4-edu-ios",
-    category: "work",
+    category: "personal",
     title: "E4.카드결제시스템실습프로젝트-IOS",
     description:
       "사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라와 갤러리 연동을 구현했습니다.",
     thumbnail: "/resources/img/projects/e4-edu-ios/join_scr.png",
+    period: "2022.12 - 2023.01",
+    role: "풀스택 개발",
     size: "sm",
     tags: ["SwiftUI", "Alamofire", "Codable", "MVVM"],
     links: {},
   },
   {
     slug: "e4-edu-web",
-    category: "work",
+    category: "personal",
     title: "E4.카드결제시스템실습프로젝트-web",
     description:
       "사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다.",
     thumbnail: "/resources/img/projects/e4-edu-web/join_scr.png",
+    period: "2022.11",
+    role: "풀스택 개발",
     size: "sm",
     tags: [
       "React.js",
@@ -232,6 +238,8 @@ export const projects: Project[] = [
       "함께 게임할 사람을 찾는 서비스입니다. 카테고리 필터와 추천으로 파티를 찾고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다.",
     thumbnail:
       "/resources/img/projects/game-matching-site/new-chat-room_scr.png",
+    period: "2022.07",
+    role: "풀스택 개발",
     size: "sm",
     tags: ["웹소켓", "Spring"],
     links: {},
@@ -243,6 +251,8 @@ export const projects: Project[] = [
     description:
       "레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다.",
     thumbnail: "/resources/img/projects/ho-eat/main-ranking_scr.png",
+    period: "2022.08",
+    role: "풀스택 개발",
     size: "sm",
     tags: ["RPA(uipath)", "c3.js"],
     links: {},
@@ -253,8 +263,9 @@ export const projects: Project[] = [
     title: "Mr.강 & Ms.고",
     description:
       "부트캠프 최종 프로젝트에서 머신러닝(svm, tf-idf, knn)으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지와 고양이 중 하나를 추천하고, 반려동물 소개글로 비슷한 성향의 친구를 찾았습니다. 사진 속 품종 분석에는 딥러닝(cnn)을 사용했습니다.",
-    role: "머신러닝 및 딥러닝 총괄",
     thumbnail: "/resources/img/projects/mr-dog-ms-cat/recommendation_scr.png",
+    period: "2022.08 - 2022.09",
+    role: "풀스택 개발 · 머신러닝 및 딥러닝 총괄",
     size: "sm",
     tags: ["svm", "tf-idf", "knn", "cnn", "Spring", "Django"],
     links: {},

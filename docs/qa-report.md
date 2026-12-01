@@ -2030,3 +2030,15 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 홈 성과 카드의 두 전후 수치 문자열은 차트 조회 키로도 사용됩니다. 키 보존 조건에 따라 해당 값의 화살표는 유지했습니다.
 
 검증 결과: `npx tsc --noEmit` 통과 (종료 코드 0).
+
+## 사용자 답변 반영 (2026-12-01 11:20 KST)
+
+| 항목 | 반영 내용 | 근거 |
+| --- | --- | --- |
+| admin-typescript-migration 괄호 값 | "Lighthouse 측정값(괄호 안은 개선 후 값)"으로 표기 | 사용자 확인 |
+| admin-typescript-migration 기간·역할 | 2023.10, 프론트엔드 개발 | 리디자인 전 projects.ts |
+| admin-typescript-migration 회사명 | 미반영, [ ] 유지 | 기존 코드·시트에 없음 |
+| 6개 프로젝트 분류 | e4-edu 3개를 work에서 personal로 변경, 나머지 3개는 personal 유지 | 사용자 확인 |
+| 6개 프로젝트 기간·역할 | e4-edu-web 2022.11, e4-edu-aos 2022.12, e4-edu-ios 2022.12 - 2023.01, game-matching-site 2022.07, ho-eat 2022.08, mr-dog-ms-cat 2022.08 - 2022.09. 역할은 모두 풀스택 개발(mr-dog-ms-cat은 MDX의 "머신러닝 및 딥러닝 총괄"을 함께 표기) | 리디자인 전 projects.ts |
+
+시트 기타프로젝트_경험정리 탭(행 2~8)에 먼저 넣고 experience-master.md 해당 탭을 다시 내보냈습니다. tsc 통과, 빌드는 QA 점검과 겹치지 않도록 실행하지 않았습니다.
