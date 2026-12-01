@@ -263,7 +263,7 @@ export function ProjectOverviewSection() {
             개인 프로젝트
           </p>
           <p className="text-subtle mt-1 text-sm">
-            AI와 설계를 결정·논의하고 구현 대부분은 바이브 코딩으로 진행했습니다.
+            AI와 설계를 논의하고 구현 대부분은 바이브 코딩으로 진행했습니다.
           </p>
         </div>
         <ul

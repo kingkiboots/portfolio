@@ -49,17 +49,17 @@ export const HeroSection = memo(() => {
             role="doc-subtitle"
           >
             <span className="text-gradient-primary capitalize">
-              who makes better Experiences!
+              a frontend developer who builds shared components and routing for web apps.
             </span>
           </p>
 
           {/* Achievement Stats - 부가 설명 */}
           <p className="text-subtle lg:text-md mb-12 text-sm tracking-wide sm:text-base">
-            Lotte Hotel · Reported page transition{" "}
-            <span className="text-secondary font-semibold">2s → 200ms</span>{" "}
-            with hover preloading • Prerendering throughput{" "}
-            <span className="text-secondary font-semibold">250 → 2,000</span>{" "}
-            pages/hour • Query keys &amp; refresh policies per hotel·language
+            At Lotte Hotel, page transitions on screens with hover preloading went from{" "}
+            <span className="text-secondary font-semibold">2s to 200ms</span>{" "}
+            in the browser network panel. Prerendering throughput rose from{" "}
+            <span className="text-secondary font-semibold">250 to 2,000</span>{" "}
+            pages per hour. I also managed query keys and refresh policies by hotel and language.
           </p>
 
           {/* CTA Buttons */}

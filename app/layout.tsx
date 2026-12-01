@@ -58,7 +58,7 @@ const blackHanSans = localFont({
 
 export const metadata: Metadata = {
   title: "김기현 - Web Frontend Developer",
-  description: "롯데호텔 채널시스템과 케이뱅크 관리자 포털의 프론트엔드 공통 개발을 담당한 김기현의 포트폴리오",
+  description: "프론트엔드 개발자 김기현의 포트폴리오입니다. 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 공통 컴포넌트와 개발 환경을 맡았습니다.",
 };
 
 export default function RootLayout({

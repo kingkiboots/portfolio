@@ -29,7 +29,7 @@ export const heroLayers: HeroLayer[] = [
   {
     key: "shell",
     title: "앱 셸",
-    work: "Module Federation 관리자 포털, Turborepo·pnpm 모노레포",
+    work: "Module Federation 관리자 포털, Turborepo와 pnpm 모노레포",
   },
 ];
 

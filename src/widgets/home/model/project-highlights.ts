@@ -28,40 +28,40 @@ export const projectHighlights: Record<string, ProjectHighlight> = {
     bullets: [
       "Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합",
       "MDI 탭 전환 시 기존 화면을 마운트한 채 숨겨 입력값과 조회 상태 유지",
-      "Confluence 가이드·실습으로 운영 개발자 교육, MR에서 구조와 훅 사용을 리뷰하고 승인",
+      "Confluence 가이드와 실습으로 운영 개발자를 교육했습니다. MR에서 구조와 훅 사용을 검토하고 승인했습니다.",
     ],
   },
   "lotte-hotel-renewal": {
     organization: "롯데호텔",
     shortName: "롯데호텔",
     bullets: [
-      "Puppeteer 프리렌더링으로 기존 React·S3 정적 호스팅에서 검색용 HTML 제공, 처리량 250→2,000페이지/시간",
-      "링크 호버 시 청크를 미리 불러와 적용 화면 전환 2s→200ms(측정 환경: 브라우저 개발자 도구 네트워크 탭)",
-      "호텔·언어별 쿼리 키와 갱신 주기 관리, Storybook에 사용 예제와 오류·빈 데이터 상태 제공",
+      "S3에 정적 호스팅한 React 앱에서 Puppeteer로 검색용 HTML을 만들었습니다. 시간당 처리량은 250페이지에서 2,000페이지로 늘었습니다.",
+      "브라우저 개발자 도구의 네트워크 탭에서 측정한 화면 전환 시간은 링크 호버 프리로딩 적용 전 2s, 적용 후 200ms였습니다.",
+      "호텔과 언어에 따라 쿼리 키를 나누고 갱신 주기를 관리했습니다. Storybook에는 사용 예제와 오류 화면, 데이터가 없을 때의 화면을 담았습니다.",
     ],
   },
   "e4net-homepage-renewal": {
     organization: "이포넷",
     shortName: "이포넷",
     bullets: [
-      "한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리",
+      "한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리",
       "Maven 통합 빌드와 GitLab CI/CD 자동 배포 구성",
-      "헤더·푸터 담당",
+      "헤더와 푸터 담당",
     ],
   },
   "sectanine-pay2": {
     organization: "Sect9ine",
     shortName: "Pay2.0",
     bullets: [
-      "SPC 관리자 페이지·웹뷰·MDI 개발 경험",
-      "업무·공통 코드가 섞인 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기",
+      "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여",
+      "업무 코드와 공통 코드가 흩어져 파일을 찾기 어려웠습니다. 이후 롯데호텔에서 FSD를 도입했습니다.",
     ],
   },
   "worth-it-auction": {
     shortName: "실시간 경매 시스템",
     bullets: [
       "참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황 표시",
-      "기획·아키텍처·스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩",
+      "기획, 아키텍처, 스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩",
       "실제 행사 이용자 약 150~200명(사용자 진술)",
     ],
   },
@@ -69,7 +69,7 @@ export const projectHighlights: Record<string, ProjectHighlight> = {
     shortName: "glimpse-of-epiphany",
     bullets: [
       "휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리",
-      "레이아웃·컴포넌트 CSS를 직접 작성하고, iOS 카카오톡 업로드 실패 수정을 재업로드로 검증",
+      "레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤 iOS 카카오톡에서 사진을 다시 올려 확인했습니다.",
       "실제 행사 이용자 약 150~200명(사용자 진술)",
     ],
   },
@@ -141,7 +141,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "구조·빌드",
+    title: "구조와 빌드",
     evidence: "케이뱅크·롯데호텔·이포넷",
     items: [
       "Turborepo",
@@ -154,7 +154,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "품질·문서",
+    title: "품질과 문서",
     evidence: "케이뱅크·롯데호텔",
     items: ["Storybook", "Vitest", "Axios-Mock-Adapter", "Confluence"],
   },
@@ -205,7 +205,7 @@ export const timelineItems: TimelineItem[] = [
     period: "2023.10 – 2023.11",
     slug: "e4net-homepage-renewal",
     title: "이포넷 홈페이지 리뉴얼",
-    role: "프론트엔드 구조·개발 환경 담당",
+    role: "프론트엔드 구조와 개발 환경 담당",
   },
   {
     period: "2023.01 – 2023.07",

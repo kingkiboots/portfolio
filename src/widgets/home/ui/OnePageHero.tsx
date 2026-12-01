@@ -48,7 +48,7 @@ export function OnePageHero() {
           </h1>
           <p className="text-foreground/80 mt-5 max-w-prose text-base text-pretty sm:text-lg">
             롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 프론트엔드 공통
-            담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을
+            담당으로 아키텍처, 개발 환경, 공통 UI와 모듈, 가이드와 교육을
             맡았습니다.
           </p>
 

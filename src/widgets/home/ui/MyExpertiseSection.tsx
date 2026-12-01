@@ -75,7 +75,7 @@ const expertiseItems = [
     subtitle: "Developer Experience",
     underlineColor: "bg-warning/60",
     description:
-      "Skilled in enhancing developer experience through build tools, testing frameworks, and clear documentation.",
+      "Wrote Confluence guides and ran hands-on sessions for developers maintaining the Kbank portal.",
   },
 ];
 

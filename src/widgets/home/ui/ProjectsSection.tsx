@@ -54,11 +54,11 @@ export function ProjectsSection() {
     <div className="container mx-auto px-6">
       <SectionTitle
         title="Projects"
-        subtitle="직접 참여하고 개발한 프로젝트들입니다."
+        subtitle="업무 프로젝트와 개인 프로젝트"
       />
       <p className="text-subtle -mt-6 mb-8 max-w-2xl text-sm leading-relaxed">
-        Personal의 두 행사 프로젝트는 기획·설계를 AI와 함께 결정하고 구현
-        대부분을 바이브 코딩으로 진행했습니다. 경매 프로젝트에서는 설계를 함께 결정했고, 사진 프로젝트에서는 레이아웃과 컴포넌트 CSS를 직접 작성하고 업로드 수정을 검증했습니다.
+        두 행사 프로젝트의 기획과 설계는 AI와 함께 결정했습니다. 구현
+        대부분은 바이브 코딩으로 진행했습니다. 사진 프로젝트에서는 레이아웃과 컴포넌트 CSS를 직접 작성하고 업로드 오류 수정 결과를 확인했습니다.
       </p>
 
       <Tabs.Root

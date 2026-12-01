@@ -22,12 +22,12 @@ const careerItems: CareerItem[] = [
     id: "1",
     type: "work",
     title: "Frontend Core Developer",
-    organization: "참여 프로젝트 · 롯데호텔 채널시스템 / 케이뱅크 관리자 포털",
+    organization: "롯데호텔 채널시스템과 케이뱅크 관리자 포털",
     responsibilities: [
       "프론트엔드 아키텍처 설계",
       "개발 환경 및 빌드 스크립트 구성",
       "공통 UI 및 컴포넌트, 공통 모듈 및 커스텀훅 개발",
-      "프론트엔드 성능 최적화",
+      "롯데호텔 페이지 청크 프리로딩",
       "컴포넌트 문서화, 개발 가이드 작성 및 교육",
     ],
     skills: [
@@ -218,7 +218,7 @@ export function CareerSection() {
 
   return (
     <div className="container mx-auto px-6">
-      <SectionTitle title="Career" subtitle="저의 경력 사항입니다." />
+      <SectionTitle title="Career" subtitle="참여 프로젝트와 담당 업무" />
 
       <div
         ref={listRef}

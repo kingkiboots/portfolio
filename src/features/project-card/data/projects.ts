@@ -24,7 +24,7 @@ export const projects: Project[] = [
     description:
       "여러 업무 도메인을 통합하는 케이뱅크 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다.",
     detail:
-      "여러 업무 도메인을 하나의 관리자 포털로 통합하는 프로젝트에서 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합했습니다.",
+      "여러 업무 도메인을 하나의 관리자 포털로 통합하는 프로젝트에서 프론트엔드 구조와 공통 개발 환경을 설계했습니다. Turborepo와 Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합했습니다.",
     period: "2025.12 - 2026.05",
     role: "프론트엔드 공통 담당",
     thumbnail:
@@ -55,9 +55,9 @@ export const projects: Project[] = [
     category: "work",
     title: "롯데호텔 채널시스템 리뉴얼",
     description:
-      "롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI·모듈, 앱 브릿지, 가이드와 교육을 맡았습니다.",
+      "롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다.",
     detail:
-      "롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI·모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. Puppeteer 기반 프리렌더링으로 기존 React·S3 정적 호스팅 환경에서 검색용 HTML을 제공했습니다.",
+      "롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. Puppeteer 기반 프리렌더링으로 기존 S3에 정적 호스팅한 React 앱에서 검색용 HTML을 제공했습니다.",
     period: "2024.04 - 2025.05",
     role: "프론트엔드 공통 담당",
     thumbnail:
@@ -85,9 +85,9 @@ export const projects: Project[] = [
     category: "work",
     title: "이포넷 홈페이지 리뉴얼",
     description:
-      "Express.js 기반 홈페이지를 React·Spring Boot로 개편하며 프론트엔드 구조와 개발 환경을 담당했습니다.",
+      "Express.js 기반 홈페이지를 React와 Spring Boot로 개편하면서 프론트엔드 구조와 개발 환경을 담당했습니다.",
     detail:
-      "Express.js 기반 홈페이지를 React·Spring Boot로 개편하며 프론트엔드 구조와 TypeScript·Vite 개발 환경을 담당했습니다. 한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리하고, Maven 통합 빌드와 GitLab CI/CD 자동 배포를 구성했습니다.",
+      "Express.js 기반 홈페이지를 React와 Spring Boot로 개편하면서 프론트엔드 구조와 TypeScript와 Vite 개발 환경을 담당했습니다. 한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리하고, Maven 통합 빌드와 GitLab CI/CD 자동 배포를 구성했습니다.",
     period: "2023.10 - 2023.11",
     role: "프론트엔드 구조·개발 환경 담당",
     size: "sm",
@@ -111,9 +111,9 @@ export const projects: Project[] = [
     category: "work",
     title: "Pay2.0",
     description:
-      "SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 이때의 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기가 됐습니다.",
+      "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 같은 업무의 파일을 여러 폴더에서 찾아야 했습니다. 이후 롯데호텔에서 FSD를 도입한 계기였습니다.",
     detail:
-      "SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 개인 구현 범위와 기술 스택은 [ ]입니다.",
+      "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 개인 구현 범위와 기술 스택은 [ ]입니다.",
     period: "2023.01 - 2023.07",
     role: "관리자 페이지 · 웹뷰 · MDI",
     thumbnail:
@@ -131,9 +131,9 @@ export const projects: Project[] = [
     category: "personal",
     title: "실시간 경매 시스템",
     description:
-      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획·아키텍처·스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다.",
+      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다.",
     detail:
-      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획·아키텍처·기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다.",
+      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다.",
     role: "기획·설계(AI와 공동 결정) · 바이브 코딩",
     thumbnail: "/resources/img/projects/worth-it-auction/onboarding-1.webp",
     gif: "/resources/img/projects/worth-it-auction/onboarding-2.gif",
@@ -155,9 +155,9 @@ export const projects: Project[] = [
     category: "personal",
     title: "glimpse-of-epiphany",
     description:
-      "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃·컴포넌트 CSS와 업로드 오류 검증은 직접 했습니다.",
+      "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤에는 사진을 다시 올려 확인했습니다.",
     detail:
-      "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획·구조·스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃·컴포넌트 CSS는 직접 작업했습니다.",
+      "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획, 구조, 스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃과 컴포넌트의 CSS는 직접 작업했습니다.",
     role: "기획·설계(AI와 논의) · CSS 작업 · 검증",
     size: "sm",
     tags: ["Vite", "Turborepo", "Supabase", "Storybook", "Figma"],
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     category: "work",
     title: "관리자 페이지 Typescript 마이그레이션",
     description:
-      "관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다.",
+      "관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다.",
     size: "sm",
     tags: ["TypeScript", "React"],
     links: {},
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     category: "work",
     title: "E4.카드결제시스템실습프로젝트-AOS",
     description:
-      "사내 카드결제 실습에서 Android 로그인·회원가입 화면과 FCM 거래 알림을 구현했습니다.",
+      "사내 카드결제 실습에서 Android 로그인 화면과 회원가입 화면을 만들고, FCM으로 거래 알림을 보냈습니다.",
     thumbnail: "/resources/img/projects/e4-edu-aos/join_scr.png",
     size: "sm",
     tags: ["Android", "Retrofit2", "Room Database", "FCM"],
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     category: "work",
     title: "E4.카드결제시스템실습프로젝트-IOS",
     description:
-      "사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라·갤러리 연동을 구현했습니다.",
+      "사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라와 갤러리 연동을 구현했습니다.",
     thumbnail: "/resources/img/projects/e4-edu-ios/join_scr.png",
     size: "sm",
     tags: ["SwiftUI", "Alamofire", "Codable", "MVVM"],
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     category: "work",
     title: "E4.카드결제시스템실습프로젝트-web",
     description:
-      "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.",
+      "사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다.",
     thumbnail: "/resources/img/projects/e4-edu-web/join_scr.png",
     size: "sm",
     tags: [
@@ -229,7 +229,7 @@ export const projects: Project[] = [
     category: "personal",
     title: "Game Matching Site",
     description:
-      "사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼",
+      "함께 게임할 사람을 찾는 서비스입니다. 카테고리 필터와 추천으로 파티를 찾고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다.",
     thumbnail:
       "/resources/img/projects/game-matching-site/new-chat-room_scr.png",
     size: "sm",
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     category: "personal",
     title: "Ho Eat",
     description:
-      "사람들이 자신의 음식레시피를 공유하고, 소통하며, 인기 순위를 확인할 수 있는 플랫폼입니다.",
+      "레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다.",
     thumbnail: "/resources/img/projects/ho-eat/main-ranking_scr.png",
     size: "sm",
     tags: ["RPA(uipath)", "c3.js"],
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     category: "personal",
     title: "Mr.강 & Ms.고",
     description:
-      "부트캠프의 파이널 프로젝트로서, 머신러닝(svm, tf-idf, knn), 딥러닝(cnn)을 활용한 반려동물 친구 추천, 반려동물 추천, 반려동물 품종 분석 기능이 포함된 반려동물 종합 플랫폼을 개발했습니다.",
+      "부트캠프 최종 프로젝트에서 머신러닝(svm, tf-idf, knn)으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지와 고양이 중 하나를 추천하고, 반려동물 소개글로 비슷한 성향의 친구를 찾았습니다. 사진 속 품종 분석에는 딥러닝(cnn)을 사용했습니다.",
     role: "머신러닝 및 딥러닝 총괄",
     thumbnail: "/resources/img/projects/mr-dog-ms-cat/recommendation_scr.png",
     size: "sm",

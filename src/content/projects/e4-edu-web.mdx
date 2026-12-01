@@ -3,9 +3,9 @@ title: "E4.카드결제시스템실습프로젝트-web"
 ---
 
 ## 프로젝트 개요
-사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. 
+사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다.
 
-선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다.
+선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. 로그인과 회원가입은 Android와 SwiftUI로 구현했습니다.
 
 ## 사용 기술
 ### Backend
@@ -18,34 +18,34 @@ React.js, React Hooks, Router, Axios, env, Bootstrap, DaumPostCdAPI
 Git
 
 ## 구현 특징
-* JPA는 엔터티 간의 연관관계와 이해하고 생명주기를 이해하며 코드를 짜는데 중점을 뒀습니다.
-* React.js는 컴포넌트의 생명 주기를 이해하고 불필요한 렌더링을 줄이는 데에 중점을 뒀습니다.
+- JPA 실습에서는 엔터티 간 연관관계와 생명주기를 살펴봤습니다.
+- React.js에서는 컴포넌트 생명주기를 살펴보고 불필요한 렌더링을 줄이는 데 집중했습니다.
 
 ## 구현 기능
 ### 회원가입
-* Cool Sms API를 이용한 휴대폰 인증
-* DaumPostCdAPI 를 사용한 우편번호 검색
-* Password encoder를 활용한 비밀번호 암호화
-* 정규표현식을 이용한 아이디, 비밀번호 검사
+- Cool Sms API를 이용한 휴대폰 인증
+- DaumPostCdAPI 를 사용한 우편번호 검색
+- Password encoder를 활용한 비밀번호 암호화
+- 정규표현식을 이용한 아이디, 비밀번호 검사
 
 ### 로그인/로그아웃
-* JWT, Spring Security 활용
+- JWT, Spring Security 활용
 
 ### 머니충전, 상품 결제
-* Iamport 결제 API 이용
-* 잔액부족 시 AOP를 이용하여 Errorsend
+- Iamport 결제 API 이용
+- 잔액부족 시 AOP를 이용하여 Errorsend
 
 ### 머니 거래 이력
-* 페이징처리
-* 날짜, 결제수단 기반 검색 
+- 페이징처리
+- 날짜, 결제수단 기반 검색
 
 ### 가맹점 등록, 상품 등록
-* SequenceStyleGenerator를 상속한 SequenceGenerator를 만들어 상품 등록 시 년월일+sequence 로 구성된 시퀀스를 생성하여 매일 시퀀스 초기화 
+- SequenceStyleGenerator를 상속한 SequenceGenerator를 만들어 상품 등록 시 날짜와 sequence를 조합한 번호를 생성하고 매일 시퀀스를 초기화
 
 
 ## 트러블슈팅 및 핵심 구현
 ### 1. [Frontend] 회원가입 폼의 onBlur 유효성 검사
-사용자가 폼 제출 버튼을 누르기 전에, 포커스가 인풋 창을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
+사용자가 폼 제출 버튼을 누르기 전에, 포커스가 입력란을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
 
 <ArchitectureImage 
   src="/resources/img/projects/e4-edu-web/join_scr.png"
@@ -127,7 +127,7 @@ return (
 
 
 ### 3. [Database] 식별성 강화를 위한 커스텀 시퀀스 제너레이터
-상품 번호(PK)를 단순 숫자가 아닌, 날짜 정보를 포함하는 형식(YYYYMMDD + 7자리 시퀀스)으로 자동 생성하기 위해 `SequenceStyleGenerator`를 커스텀했습니다.
+상품 번호(PK)를 단순 숫자가 아닌, 날짜 정보를 포함하는 형식(YYYYMMDD 뒤에 7자리 시퀀스)으로 자동 생성하기 위해 `SequenceStyleGenerator`를 커스텀했습니다.
 
 <ArchitectureImage 
   src="/resources/img/projects/e4-edu-web/seq-style-generator_scr.png"

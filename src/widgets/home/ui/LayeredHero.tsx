@@ -199,7 +199,7 @@ export function LayeredHero() {
             Web Frontend Developer
           </p>
           <p className="lh-lead">
-            화면 한 장 뒤의 구조를 만드는 프론트엔드 개발자입니다.
+            프론트엔드 개발자로서 여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발했습니다.
           </p>
 
           <div

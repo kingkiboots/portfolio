@@ -147,7 +147,7 @@ export function SkillsSection() {
     <div className="container mx-auto px-6">
       <SectionTitle
         title="Skills"
-        subtitle="주로 사용하는 기술 스택입니다. 새로운 기술을 배우는 것을 즐깁니다."
+        subtitle="프로젝트에서 사용한 기술"
       />
 
       <div

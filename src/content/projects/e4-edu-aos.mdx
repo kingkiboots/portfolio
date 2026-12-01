@@ -3,9 +3,9 @@ title: "E4.카드결제시스템실습프로젝트-AOS"
 ---
 
 ## 프로젝트 개요
-사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. 
+사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다.
 
-선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다.
+선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. 로그인과 회원가입은 Android와 SwiftUI로 구현했습니다.
 
 ## 구현 특징
 - 안드로이드 Activity와 Fragment의 생명주기를 활용했습니다.
@@ -14,26 +14,26 @@ title: "E4.카드결제시스템실습프로젝트-AOS"
 
 ## 구현 기능
 ### 네트워크 통신
-* Retrofit2를 이용한 서버 통신
+- Retrofit2를 이용한 서버 통신
 
 ### 화면 전환 및 네비게이션
-* Splash Activity를 이용한 오프닝 화면
-* Nav Graph – Fragment Activity
-* 로그인 회원가입 화면 간의 transition 애니메이션
+- Splash Activity를 이용한 오프닝 화면
+- Nav Graph를 사용한 Fragment Activity 화면 전환
+- 로그인 회원가입 화면 간의 transition 애니메이션
 
 ### 앱 세션관리
-* Room Database를 활용한 로그인 정보 저장, 조회
+- Room Database를 활용한 로그인 정보 저장, 조회
 
-### 앱 푸쉬
-* 충전, 거래 발생 시 FCM을 이용한 푸쉬 알림
+### 앱 푸시
+- 충전, 거래 발생 시 FCM을 이용한 푸시 알림
 
 ### 웹뷰
-* css 미디어쿼리를 활용한 반응형 웹 설계
+- css 미디어쿼리를 활용한 반응형 웹 설계
 
 
 ## 트러블슈팅 및 핵심 구현
 ### 회원가입
-setOnFocusChangeListener와 setError속성을 사용하여 사용자가 focus를 다른 곳을 옮길 때 정규표현식을 이용하여 유효성 검사를 실시하도록 했습니다.
+setOnFocusChangeListener로 입력란에서 포커스가 빠지는 시점을 확인했습니다. 입력값이 정규표현식과 맞지 않으면 setError로 오류를 표시했습니다.
 
 <ArchitectureImage 
   src="/resources/img/projects/e4-edu-aos/join_scr.png"
@@ -82,13 +82,13 @@ public class SignupFragment extends Fragment {
 
 
 ### 디바이스에서 첫 로그인 시 fcm토큰 서버에 저장
-디바이스에서 첫 로그인 한 유저는 로그인 시 푸시알림 수신 동의 확인 알림 출력 후 이를 서버에 저장합니다.
+기기에서 처음 로그인하면 푸시 알림 수신 여부를 묻고, 응답과 FCM 토큰을 서버에 저장했습니다.
 
 <ArchitectureImage
   isFullWidthString="false"
   src="/resources/img/projects/e4-edu-aos/fcm-push-agree_scr.png"
-  alt="푸쉬 동의 여부 UI"
-  caption="푸쉬 동의 여부 UI"
+  alt="푸시 동의 여부 UI"
+  caption="푸시 동의 여부 UI"
 />
 
 ```java caption="android - 로그인 성공 시 푸쉬 동의 여부 dialog 코드"
@@ -187,14 +187,14 @@ public class FcmService {
 ```
 
 
-### 거래 발생 시 푸쉬 동의한 유저에게 푸쉬 알림 전송
-거래 이력 발생 시 푸쉬 수신 동의한 유저에게 멀티쓰레드로 알림을 전송합니다. Notification이 여러 일 때 Group으로 처리하도록 했습니다.
+### 거래 발생 시 푸시 동의한 유저에게 푸시 알림 전송
+거래가 발생하면 멀티스레드로 수신에 동의한 사용자에게 알림을 보냈습니다. 기기에서는 여러 알림을 그룹으로 묶어 표시했습니다.
 
 <ArchitectureImage
   isFullWidthString="false"
   src="/resources/img/projects/e4-edu-aos/push_scr.png"
-  alt="푸쉬 메시지 예시"
-  caption="푸쉬 메시지 예시"
+  alt="푸시 메시지 예시"
+  caption="푸시 메시지 예시"
 />
 
 ```java caption="android - 서버로부터 fcm 메세지를 받을 경우 알람을 띄우는 로직"
@@ -248,8 +248,8 @@ public class FcmService extends FirebaseMessagingService {
 <ArchitectureImage
   isFullWidthString="false"
   src="/resources/img/projects/e4-edu-aos/fcm-fervice_code.png"
-  alt="푸쉬 메시지를 보내는 로직"
-  caption="service - 푸쉬 메시지를 보내는 로직"
+  alt="푸시 메시지를 보내는 로직"
+  caption="service - 푸시 메시지를 보내는 로직"
 />
 
 ## 레슨런
