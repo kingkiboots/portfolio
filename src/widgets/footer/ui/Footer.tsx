@@ -1,66 +1,50 @@
-"use client";
+import { getAssetPath } from "@/shared/lib/get-asset-path";
 
-import React, { memo } from "react";
-import { SocialIcon } from "@/shared/ui";
-import { ENV } from "@/shared/env";
+// 연락 링크는 바로 위 연락 섹션(id="contact")에 있으므로 푸터에서 되풀이하지 않는다.
+const quickLinks = [
+  { label: "요약", href: "/#summary" },
+  { label: "프로젝트", href: "/#projects" },
+  { label: "기술", href: "/#skills" },
+  { label: "타임라인", href: "/#timeline" },
+];
 
-// 연락 섹션(id="contact")은 메인 원페이지의 ContactSection이 담당한다.
-// 푸터는 사이트 정보와 소셜 링크만 둔다(중복 id 방지).
-const socialLinks = [
-  { type: "github", href: ENV.URL_GITHUB },
-  { type: "linkedin", href: ENV.URL_LINKEDIN },
-  { type: "blog", href: ENV.URL_BLOG },
-] as const;
-
-export const Footer = memo(() => {
+/** 짧은 푸터: 이름과 한 문장, 바로가기, 저작권 표기 */
+export function Footer() {
   const currentYear = new Date().getFullYear();
-  const visibleSocials = socialLinks.filter((link) => Boolean(link.href));
 
   return (
     <footer
-      className="bg-surface-elevated border-border border-t"
-      role="contentinfo"
+      className="ft on-slate"
       aria-label="사이트 정보"
+      data-nav-tone="dark"
     >
-      <div className="container mx-auto px-6 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          {/* Logo */}
-          <div className="text-foreground text-lg font-semibold tracking-tight">
-            Kihyeon Kim
-          </div>
-
-          {/* Credits */}
-          <p className="text-foreground text-center text-sm leading-relaxed">
-            Roughly designed in <span className="text-secondary">Freeform</span>{" "}
-            and coded in <span className="text-secondary">Cursor</span>.
-            <br className="sm:hidden" />
-            <span className="hidden sm:inline"> </span>
-            Built with <span className="text-secondary">Next.js</span> and{" "}
-            <span className="text-secondary">Tailwind CSS</span>.
+      <div className="container flex flex-col gap-6 py-10 *:min-w-0 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="text-lg font-bold tracking-[-0.02em]">김기현</p>
+          <p className="mt-1 max-w-sm text-sm text-pretty">
+            롯데호텔 채널시스템과 케이뱅크 관리자 포털의 프론트엔드 공통 개발을
+            담당했습니다.
           </p>
-
-          <div className="flex items-center gap-3">
-            {visibleSocials.length > 0 ? (
-              <nav aria-label="소셜 미디어 링크">
-                <ul className="flex items-center gap-1">
-                  {visibleSocials.map((link) => (
-                    <li key={link.type}>
-                      <SocialIcon type={link.type} href={link.href} />
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ) : null}
-
-            {/* Copyright */}
-            <p className="text-subtle text-sm">
-              <small>© {currentYear} Kihyeon Kim</small>
-            </p>
-          </div>
+          <p className="text-subtle mt-3 text-sm">
+            <small>© {currentYear} Kihyeon Kim</small>
+          </p>
         </div>
+
+        <nav aria-label="바로가기">
+          <ul className="flex flex-wrap gap-x-6">
+            {quickLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={getAssetPath(link.href)}
+                  className="ft-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-soft)]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );
-});
-
-Footer.displayName = "Footer";
+}

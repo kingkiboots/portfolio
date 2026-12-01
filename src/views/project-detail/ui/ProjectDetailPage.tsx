@@ -2,7 +2,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { type Project } from "@/features/project-card";
+import { getProjectThumbnail, type Project } from "@/features/project-card";
 import { type MdxPost } from "@/shared/lib/mdx";
 import { CommonImage, ImageSlider, Tag, type SliderImage } from "@/shared/ui";
 import { mdxComponents } from "@/shared/ui/mdx-components";
@@ -54,11 +54,11 @@ interface ProjectDetailPageProps {
 }
 
 // thumbnail → gif → images 순서로 갤러리 구성 (중복 src 제거)
+// thumbnail은 저장소 안의 파일만 쓴다(외부 URL·OG 이미지는 빌드 전에 내려받은 파일). 쇼케이스 전용 card 파일은 쓰지 않는다
 function buildGallery(project: Project): SliderImage[] {
+  const thumbnail = getProjectThumbnail(project, { card: false });
   const candidates: SliderImage[] = [
-    ...(project.thumbnail
-      ? [{ src: project.thumbnail, alt: project.title }]
-      : []),
+    ...(thumbnail ? [{ src: thumbnail, alt: project.title }] : []),
     ...(project.gif ? [{ src: project.gif, alt: `${project.title} 데모` }] : []),
     ...(project.images ?? []).map((src, i) => ({
       src,
@@ -84,7 +84,9 @@ export default function ProjectDetailPage({
     <main
       id="main-content"
       tabIndex={-1}
-      className="min-h-screen pt-28 pb-16 focus:outline-none"
+      // 하단 여백: 기본 4rem + 고정 하단 내비바(h-14 = 3.5rem) + 홈 인디케이터 영역.
+      // 문서 끝에서 내비바가 떠도 마지막 본문을 가리지 않는다
+      className="min-h-screen pt-28 pb-[calc(7.5rem+env(safe-area-inset-bottom))] focus:outline-none"
     >
       <article className="container mx-auto px-6">
         {/* Hero: 2장 이상이면 슬라이더, 1장이면 단일 이미지 */}

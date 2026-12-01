@@ -9,6 +9,12 @@ export interface Project {
   /** 확인되지 않은 기간은 생략 (상세 페이지에서 표기 보류) */
   period?: string;
   role?: string;
+  /** 대상 조직(회사 프로젝트만). 시트 값만 쓴다 */
+  organization?: string;
+  /** 링크 문구용 짧은 이름 ("{shortName} 사례 보기"). 없으면 title */
+  shortName?: string;
+  /** 메인 쇼케이스 카드의 성과 요약(최대 3줄). 시트 값만 쓴다 */
+  highlights?: string[];
   tags: string[];
   thumbnail?: string;
   gif?: string;

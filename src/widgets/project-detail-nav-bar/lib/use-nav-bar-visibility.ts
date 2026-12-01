@@ -11,7 +11,7 @@ const isAtDocumentEnd = () =>
   document.documentElement.scrollHeight - 2;
 
 // 하단 내비바 노출 규칙
-// - 문서 끝: 노출 (sticky로 자기 자리를 차지하므로 본문을 가리지 않음)
+// - 문서 끝: 노출 (본문 <main>의 하단 여백 위에 놓이므로 본문을 가리지 않음)
 // - 문서 최상단: 숨김 (첫 화면 하단 본문을 가리지 않음)
 // - 스크롤 다운: 숨김 / 스크롤 업: 노출
 const onScroll: NonNullable<UseHeaderVisibilityOptions["onScroll"]> = ({

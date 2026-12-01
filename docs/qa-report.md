@@ -1024,3 +1024,1077 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 결과: 통과. 막는 이슈 없음.
 - 사용자 확인 필요(비차단): 연락 섹션 문구 「연락처와 프로필 링크는 등록된 항목만 표시합니다.」가 시스템 안내처럼 읽힘. 스크롤 업 중에만 sticky 하단 내비가 본문 하단을 약 14px 덮음(kbank 모바일).
 - 원자료: `/workspace/portfolio-qa/final-2026-11-30/reverify-837ffd6.json`, 스크린샷 `home-mobile.png`, `home-desktop.png`.
+
+
+## 3단계 대조 2차 (2026-11-30, 기준 커밋 b2872a3)
+
+`git diff a7cf49e b2872a3 -- src app` 기준. ff366ec와 b2872a3에서 위치나 표시 방식이 바뀐 문구도 포함했다. 사이트 표기는 수정 전 기준이며, 줄바꿈된 항목은 /로 구분했다. 사실 주장은 experience-master.md의 시트 행과, 탐색·접근성 문구는 실제 표시 조건 및 목적지와 대조했다.
+
+| 파일 | 항목 | 사이트 표기 | 원본 근거 | 판정 | 조치 |
+|---|---|---|---|---|---|
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | 우리은행 사례 보기 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 · `/projects/woori-samsung-wallet-money/` |
+| project-highlights.ts · ProjectOverviewSection.tsx | 대상 조직 | 우리은행 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 프로젝트명 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 기간 | 2026.06 – 2026.12.04 (예정, 진행 중) | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 역할 | 계정계 연동 개발 / 모바일 웹뷰 기능 개발 | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 기술 태그 | C | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 기술 태그 | SQL | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 기술 태그 | Next.js | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 기술 태그 | Spring Boot | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 우리은행 · 기술 태그 | JSP | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 우리은행 · 프로젝트명 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 · `/projects/woori-samsung-wallet-money/` |
+| project-highlights.ts · ProjectTimelineSection.tsx | 우리은행 · 역할 | 계정계 연동 개발 / 모바일 웹뷰 기능 개발 | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 우리은행 · 기간 | 2026.06 – 진행 중(2026.12.04 예정) | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 우리은행 · 수행 내용 | 텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발, 2026.10.26 오픈 후 안정화 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 우리은행 · 수행 내용 | 국내 팀과 텐페이 간 기술 질의응답을 한영 양방향으로 통역 | 우리은행_경험정리 4행 「기술 질의·응답과 합의 과정의 양방향 통번역 담당」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 우리은행 · 수행 내용 | 진행 중인 모바일 웹뷰 리뉴얼에서 카드번호 조회와 FAQ 개발 | 우리은행_경험정리 6·8·11행 「카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | 케이뱅크 사례 보기 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 · `/projects/kbank-admin-portal/` |
+| project-highlights.ts · ProjectOverviewSection.tsx | 대상 조직 | 케이뱅크 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 프로젝트명 | 케이뱅크 서비스 관리자 포털 구축 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기간 | 2025.12 – 2026.05 | 케이뱅크_경험정리 2행 「2025.12~2026.05」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 역할 | 프론트엔드 공통 담당 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기술 태그 | React | 케이뱅크_경험정리 19행 「React」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기술 태그 | TypeScript | 케이뱅크_경험정리 19행 「TypeScript」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기술 태그 | Turborepo | 케이뱅크_경험정리 19행 「Turborepo」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기술 태그 | Module Federation | 케이뱅크_경험정리 19행 「Module Federation」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기술 태그 | Vite | 케이뱅크_경험정리 19행 「Vite」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 기술 태그 | FSD | 케이뱅크_경험정리 19행 「FSD」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 케이뱅크 · 추가 태그 | +10 / 외 10개 | projects.ts 기술 태그 16개 중 앞 6개 표시 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 케이뱅크 · 프로젝트명 | 케이뱅크 서비스 관리자 포털 구축 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 · `/projects/kbank-admin-portal/` |
+| project-highlights.ts · ProjectTimelineSection.tsx | 케이뱅크 · 역할 | 프론트엔드 공통 담당 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 케이뱅크 · 기간 | 2025.12 – 2026.05 | 케이뱅크_경험정리 2행 「2025.12~2026.05」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 케이뱅크 · 구조 | Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합 | 케이뱅크_경험정리 3·26·28행 「공통 packages 분리」「업무별로 나눈 앱을 하나의 포털 레이아웃에서 통합」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 케이뱅크 · 수행 내용 | MDI 탭 전환 시 기존 화면을 마운트한 채 숨겨 입력값과 조회 상태 유지 | 케이뱅크_경험정리 5행 「열린 화면을 계속 마운트하고 비활성 화면은 CSS display:none으로 숨김」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 케이뱅크 · 수행 내용 | Confluence 가이드·실습으로 운영 개발자 교육, MR에서 구조와 훅 사용을 리뷰하고 승인 | 케이뱅크_경험정리 10~12행 「실습을 위한 Confluence 자료」「MR 코드 리뷰와 승인」「구조 위반 및 … React 훅 오사용」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | 롯데호텔 사례 보기 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| project-highlights.ts · ProjectOverviewSection.tsx | 대상 조직 | 롯데호텔 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 프로젝트명 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기간 | 2024.04 – 2025.05 | 롯데호텔_경험정리 6행 「2024.04.08~2025.05.13 (노션 기재)」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 역할 | 프론트엔드 공통 담당 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기술 태그 | React | 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기술 태그 | TypeScript | 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기술 태그 | Vite | 롯데호텔_경험정리 19행 「Vite 개발 서버와 빌드 스크립트, 환경 변수, Axios HTTP 클라이언트와 인터셉터, API 모킹 환경 구성」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기술 태그 | TanStack Query | 롯데호텔_경험정리 15행 「createQueryKeys로 호텔 코드, 상세 ID, 언어별 쿼리 키 관리」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기술 태그 | Zustand | 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 기술 태그 | Storybook | 롯데호텔_경험정리 18행 「Storybook에 props Controls, 적용 코드 스니펫, 지연과 오류 및 빈 데이터 상태의 story 제공」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 롯데호텔 · 추가 태그 | +4 / 외 4개 | projects.ts 기술 태그 10개 중 앞 6개 표시 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 롯데호텔 · 프로젝트명 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| project-highlights.ts · ProjectTimelineSection.tsx | 롯데호텔 · 역할 | 프론트엔드 공통 담당 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 롯데호텔 · 기간 | 2024.04 – 2025.05 | 롯데호텔_경험정리 6행 「2024.04.08~2025.05.13 (노션 기재)」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 롯데호텔 · 수행 내용 | Puppeteer 프리렌더링으로 기존 React·S3 정적 호스팅에서 검색용 HTML 제공, 처리량 250→2,000페이지/시간 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 롯데호텔 · 수행 내용 | 링크 호버 시 청크를 미리 불러와 적용 화면 전환 2s→200ms(측정 환경 [ ]) | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 롯데호텔 · 수행 내용 | 호텔·언어별 쿼리 키와 갱신 주기 관리, Storybook에 사용 예제와 오류·빈 데이터 상태 제공 | 롯데호텔_경험정리 15·18행 「호텔 코드, 상세 ID, 언어별 쿼리 키」「staleTime과 폴링 정책」「지연과 오류 및 빈 데이터 상태」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | 이포넷 사례 보기 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 · `/projects/e4net-homepage-renewal/` |
+| project-highlights.ts · ProjectOverviewSection.tsx | 대상 조직 | 이포넷 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 프로젝트명 | 이포넷 홈페이지 리뉴얼 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기간 | 2023.10 – 2023.11 | 이포넷_경험정리 2행 「2023.10 ~ 2023.11」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 역할 | 프론트엔드 구조·개발 환경 담당 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기술 태그 | React | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기술 태그 | TypeScript | 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기술 태그 | Vite | 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기술 태그 | i18n | 이포넷_경험정리 3행 「다국어 페이지 관리 방식 개선」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기술 태그 | Spring Boot | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 기술 태그 | Maven | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 이포넷 · 추가 태그 | +1 / 외 1개 | projects.ts 기술 태그 7개 중 앞 6개 표시 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 이포넷 · 프로젝트명 | 이포넷 홈페이지 리뉴얼 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 · `/projects/e4net-homepage-renewal/` |
+| project-highlights.ts · ProjectTimelineSection.tsx | 이포넷 · 역할 | 프론트엔드 구조·개발 환경 담당 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | 이포넷 · 기간 | 2023.10 – 2023.11 | 이포넷_경험정리 2행 「2023.10 ~ 2023.11」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 이포넷 · 수행 내용 | 한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리 | 이포넷_경험정리 3행 「한국어, 영어, 중국어」「공통 React 컴포넌트와 언어별 Properties 파일로 분리」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 이포넷 · 수행 내용 | Maven 통합 빌드와 GitLab CI/CD 자동 배포 구성 | 이포넷_경험정리 5행 「Maven으로 … 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 이포넷 · 수행 내용 | 헤더·푸터 담당 | 이포넷_경험정리 4행 「헤더와 푸터 등 공통 영역을 담당」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | Pay2.0 사례 보기 | 롯데호텔_경험정리 28행 「Pay2.0 폴더 구조 경험과 FSD 도입 계기」 · 경험 리스트업 12행 「계약직/파견직」 | 일치 | 유지 · `/projects/sectanine-pay2/` |
+| project-highlights.ts · ProjectOverviewSection.tsx | Pay2.0 조직명 | [ ] | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」에 업무 맥락만 기재. 회사명 미확인 | 보류 | 유지 |
+| ProjectOverviewSection.tsx | Pay2.0 · 프로젝트명 | Pay2.0 | 롯데호텔_경험정리 28행 「Pay2.0 폴더 구조 경험과 FSD 도입 계기」 · 경험 리스트업 12행 「계약직/파견직」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | Pay2.0 · 역할 | 관리자 페이지 / 웹뷰 / MDI | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx | Pay2.0 · 프로젝트명 | Pay2.0 | 롯데호텔_경험정리 28행 「Pay2.0 폴더 구조 경험과 FSD 도입 계기」 · 경험 리스트업 12행 「계약직/파견직」 | 일치 | 유지 · `/projects/sectanine-pay2/` |
+| project-highlights.ts · ProjectTimelineSection.tsx | Pay2.0 · 역할 | 관리자 페이지 / 웹뷰 / MDI | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」 | 일치 | 유지 |
+| project-highlights.ts · ProjectTimelineSection.tsx · ProjectOverviewSection.tsx | Pay2.0 · 기간 | 기간 [ ] | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」에 기간 없음 | 보류 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | Pay2.0 · 수행 내용 | SPC 관리자 페이지·웹뷰·MDI 개발 경험 | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | Pay2.0 · 수행 내용 | 업무·공통 코드가 섞인 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기 | 롯데호텔_경험정리 28행 「업무 코드와 공통 코드가 섞이고」「이를 개선하려 롯데호텔에서 FSD 도입」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | 실시간 경매 시스템 사례 보기 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」 | 일치 | 유지 · `/projects/worth-it-auction/` |
+| ProjectOverviewSection.tsx | 실시간 경매 시스템 · 프로젝트명 | 실시간 경매 시스템 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 실시간 경매 시스템 · 역할 | 기획·설계(AI와 공동 결정) / 바이브 코딩 | 사이드프로젝트_경험정리 2행 「구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 실시간 경매 시스템 · 기술 태그 | Next.js | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 실시간 경매 시스템 · 기술 태그 | TypeScript | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 실시간 경매 시스템 · 기술 태그 | Supabase | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 실시간 경매 시스템 · 기술 태그 | FSD | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 실시간 경매 시스템 · 수행 내용 | 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황 표시 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「각자 휴대폰, 현장 대형 TV 활용」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 실시간 경매 시스템 · 수행 내용 | 기획·아키텍처·스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩 | 사이드프로젝트_경험정리 2행 「기획·아키텍처·기술 스택을 AI와 대화하며 결정. 구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 실시간 경매 시스템 · 수행 내용 | 실제 행사 이용자 약 150~200명(사용자 진술) | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용(사용자 진술, 2026-11-05)」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | 사례 링크 | glimpse-of-epiphany 사례 보기 | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 · `/projects/glimpse-of-epiphany/` |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 프로젝트명 | glimpse-of-epiphany | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 역할 | 기획·설계(AI와 논의) / CSS 작업 / 검증 | 사이드프로젝트_경험정리 3행 「사용자: 기획·아키텍처·스택을 AI와 논의해 결정, 구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 기술 태그 | Vite | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 기술 태그 | Turborepo | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 기술 태그 | Supabase | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 기술 태그 | Storybook | 사이드프로젝트_경험정리 3행 「대상 컴포넌트 수와 일정 제약을 고려하여 테스트 코드 없이 Storybook에서 직접 UI 확인」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | glimpse-of-epiphany · 기술 태그 | Figma | 사이드프로젝트_경험정리 3행 「Figma MCP로 UI 기본 틀 구성 후 레이아웃·컴포넌트 CSS 직접 작업」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | glimpse-of-epiphany · 수행 내용 | 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리 | 사이드프로젝트_경험정리 3행 「각자 휴대폰으로 사진 업로드, 프로젝터에 사진 표시, 관리자는 노트북 사용」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | glimpse-of-epiphany · 수행 내용 | 레이아웃·컴포넌트 CSS를 직접 작성하고, iOS 카카오톡 업로드 실패 수정을 재업로드로 검증 | 사이드프로젝트_경험정리 3·4행 「레이아웃·컴포넌트 CSS 직접 작업」「Claude가 원인 분석 및 코드 수정 → 본인이 다시 업로드하여 동작 확인」 | 일치 | 유지 |
+| project-highlights.ts · ProjectOverviewSection.tsx | glimpse-of-epiphany · 수행 내용 | 실제 행사 이용자 약 150~200명(사용자 진술) | 사이드프로젝트_경험정리 3행 「실제 행사에서 약150~200명 이용(사용자 진술, 2026-11-05)」 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 값 | 250 → 2,000 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 대상·단위 | 롯데호텔 Puppeteer 프리렌더링 처리량(페이지/시간, 약 8배) | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 근거 한계 | 상세 자료 기재 기준 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 사례 링크 | 롯데호텔 사례 보기 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| project-highlights.ts · KeyResultsSection.tsx | 값 | 2s → 200ms | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 대상·단위 | 롯데호텔 링크 호버 청크 프리로딩 적용 화면의 전환 시간 | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 근거 한계 | 측정 환경 [ ] | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 보류 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 사례 링크 | 롯데호텔 사례 보기 | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| project-highlights.ts · KeyResultsSection.tsx | 값 | 2026.10.26 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 대상·단위 | 우리은행 텐페이 해외 QR 결제 연동 오픈 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 사례 링크 | 우리은행 사례 보기 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 · `/projects/woori-samsung-wallet-money/` |
+| project-highlights.ts · KeyResultsSection.tsx | 값 | 약 150~200명 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 대상·단위 | 개인 프로젝트별 실제 행사 이용자 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 왜곡 | 실시간 경매 시스템의 실제 행사 이용자로 한정 |
+| project-highlights.ts · KeyResultsSection.tsx | 근거 한계 | 사용자 진술 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 유지 |
+| project-highlights.ts · KeyResultsSection.tsx | 사례 링크 | 실시간 경매 시스템 사례 보기 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 유지 · `/projects/worth-it-auction/` |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | React | 케이뱅크_경험정리 19행 「React」 / 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 / 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | TypeScript | 케이뱅크_경험정리 19행 「TypeScript」 / 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 / 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | Next.js | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | Vite | 케이뱅크_경험정리 19행 「Vite」 / 롯데호텔_경험정리 19행 「Vite 개발 서버와 빌드 스크립트, 환경 변수, Axios HTTP 클라이언트와 인터셉터, API 모킹 환경 구성」 / 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | TanStack Query | 케이뱅크_경험정리 19행 「TanStack Query」 / 롯데호텔_경험정리 15행 「createQueryKeys로 호텔 코드, 상세 ID, 언어별 쿼리 키 관리」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | Zustand | 케이뱅크_경험정리 19행 「Zustand」 / 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | Frontend · 기술 | MUI | 케이뱅크_경험정리 19행 「MUI」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 기술 그룹과 근거 프로젝트 | Frontend / 케이뱅크 / 롯데호텔 / 이포넷 / 우리은행 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | Turborepo | 케이뱅크_경험정리 19행 「Turborepo」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | Module Federation | 케이뱅크_경험정리 19행 「Module Federation」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | FSD | 케이뱅크_경험정리 19행 「FSD」 / 롯데호텔_경험정리 16행 「FSD 자체로 해시 안정성이나 순환 참조 완전 방지가 보장된다고 쓰지 않음」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | pnpm | 케이뱅크_경험정리 19행 「pnpm」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | Maven | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | GitLab CI/CD | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 구조·빌드 · 기술 | Docker | 케이뱅크_경험정리 19행 「Docker」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 기술 그룹과 근거 프로젝트 | 구조·빌드 / 케이뱅크 / 롯데호텔 / 이포넷 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 품질·문서 · 기술 | Storybook | 케이뱅크_경험정리 19행 「Storybook」 / 롯데호텔_경험정리 18행 「Storybook에 props Controls, 적용 코드 스니펫, 지연과 오류 및 빈 데이터 상태의 story 제공」 / 사이드프로젝트_경험정리 3행 「대상 컴포넌트 수와 일정 제약을 고려하여 테스트 코드 없이 Storybook에서 직접 UI 확인」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 품질·문서 · 기술 | Vitest | 케이뱅크_경험정리 19행 「Vitest」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 품질·문서 · 기술 | Axios-Mock-Adapter | 케이뱅크_경험정리 19행 「Axios-Mock-Adapter」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 품질·문서 · 기술 | Confluence | 케이뱅크_경험정리 19행 「Confluence」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 기술 그룹과 근거 프로젝트 | 품질·문서 / 케이뱅크 / 롯데호텔 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | Puppeteer | 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | i18n | 롯데호텔_경험정리 23행 「i18n 다국어 체계, moment 기반 날짜 표시, 환율 계산 모듈, 암복호화 유틸리티, SNS 공유 기능 구현」 / 이포넷_경험정리 3행 「다국어 페이지 관리 방식 개선」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | Google Analytics | 롯데호텔_경험정리 4행 「웹에서는 GTM dataLayer, 앱 웹뷰에서는 Android와 iOS 네이티브 브릿지로 이벤트를 전달하도록 공통 함수 구현」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | Supabase | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | Spring Boot | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 / 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | C | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 그 외 · 기술 | SQL | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| project-highlights.ts · SkillGroupsSection.tsx | 기술 그룹과 근거 프로젝트 | 그 외 / 롯데호텔 / 우리은행 / 이포넷 / 개인 프로젝트 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| OnePageHero.tsx | 직무 | Web Frontend Developer | 롯데호텔_경험정리 6행 「프론트엔드 공통 담당」 | 일치 | 유지 |
+| OnePageHero.tsx | 담당 범위 | 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 프론트엔드 공통 담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을 맡았습니다. | 롯데호텔_경험정리 6행 「공통 모듈과 UI … 개발 가이드와 교육」 / 케이뱅크_경험정리 2·3·10~12·15행 「프론트엔드 공통 담당」「MUI 공통 UI」 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 목록 건수 | 업무 5 · 개인 2 | 승인 계획의 게시 프로젝트 7건과 projects.ts 분류별 길이 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 개인 프로젝트 공통 기여 | AI와 설계를 결정·논의하고 구현 대부분은 바이브 코딩으로 진행했습니다. | 사이드프로젝트_경험정리 2행 「기획·아키텍처·기술 스택을 AI와 대화하며 결정. 구현 대부분은 바이브 코딩」 / 사이드프로젝트_경험정리 3행 「기획·아키텍처·스택을 AI와 논의해 결정, 구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| OnePageHero.tsx | 탐색 | 주요 링크 / 이력서 보기 / 프로젝트 보기 / 이메일 보내기 / 소셜 미디어 링크 / (새 창) | 이력서·연락처 조건과 프로젝트 앵커 | 일치 | 유지 |
+| Header.tsx | 데스크톱·모바일 | 요약 / 프로젝트 / 기술 / 타임라인 / 연락 / 이력서 / (새 창) | 섹션 앵커 5개와 이력서 링크 | 일치 | 유지 |
+| ProjectOverviewSection.tsx | 제목·탐색 | 프로젝트 / 업무 프로젝트 / 업무 프로젝트 (계속) / 개인 프로젝트 / 개인 / 내 역할 / 사용 기술 / 사이트 열기 / GitHub / (새 창) / (저장소, 새 창) | 업무·개인 분류, 각 카드의 제목과 상세·외부 링크 | 일치 | 유지 |
+| KeyResultsSection.tsx · ProjectTimelineSection.tsx · SkillGroupsSection.tsx | 섹션·목록 이름 | 핵심 성과 / 타임라인 / 기술 / {그룹명} 기술 | 각 섹션의 제목과 기술 그룹 접근성 이름 | 일치 | 유지 |
+| OnePageHero.tsx | 작성자 | 김기현 / Kihyeon Kim | 기존 사이트의 작성자 표기(app/layout.tsx 및 Header.tsx), 경험 수치와 별개 | 일치 | 유지 |
+| KeyResultsSection.tsx | 성과 묶음 제목 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당」 | 일치 | 유지 |
+| KeyResultsSection.tsx | 롯데호텔 채널시스템 리뉴얼 · 내 역할 | 프론트엔드 공통 담당 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당」 | 일치 | 유지 |
+| KeyResultsSection.tsx | 성과 묶음 제목 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2·6행 「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」「카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| KeyResultsSection.tsx | 우리은행 삼성월렛머니 고도화 · 내 역할 | 계정계 연동 개발 / 모바일 웹뷰 기능 개발 | 우리은행_경험정리 2·6행 「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」「카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| KeyResultsSection.tsx | 행사 성과 묶음 제목 | 개인 프로젝트 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」. worth-it-auction의 personal 분류. 개인 성과 묶음에는 내 역할 행이 없음 | 일치 | 유지 |
+
+정적 출력에서 히어로 사례 링크 3개, 프로젝트 목록 사례 링크 7개, 타임라인 제목 링크 5개의 라벨·슬러그·상세 페이지를 확인했다. 롯데호텔의 두 성과는 같은 사례로 연결된다. project-highlights.ts의 groupKeyResults는 같은 href를 묶고, splitMeta와 splitList는 기존 역할과 기술 근거의 표시 단위만 나눈다. HomePage.tsx는 성과 블록의 위치가 바뀌었고, globals.css·Footer.tsx·ContactSection.tsx에는 새 화면 문구가 없다.
+
+### 고친 항목
+
+- src/widgets/home/model/project-highlights.ts — 개인 프로젝트별 실제 행사 이용자 → 실시간 경매 시스템의 실제 행사 이용자. 단일 사례로 묶인 히어로 성과에만 적용했다. 두 프로젝트 카드에서는 각각의 행사 규모와 사용자 진술 표기를 유지한다.
+
+### 남은 [ ] / 보류
+
+- 우리은행 — 웹뷰 오픈일 / 개선 후 TBT / 업무 메신저 제품명 / FAQ 공통 훅 근본 원인
+- 케이뱅크 — 교육 전후 소요 시간 / 빌드 시간 변화 / 참여 인원(6명·미확인) / 열린 탭 상한(20개·30개)
+- 롯데호텔 — 전환 시간 측정 환경 / 전환 배수(9배·10배) / 중복 호출 감소율(80%·약 6분의 1) / 프리렌더링 총 대상(9,000·10,000) / 온보딩·첫 PR 단축률(60%·75%) / FCP(2.7초·3초) / 체인 규모(30·36개) / 개인 기여도(45%)
+- 이포넷 — SEO 후 검색 노출 변화
+- Pay2.0 — 정확한 회사명 / 참여 기간 / 개인 구현 범위 / 기술 스택 / 개선 수치
+- 실시간 경매 — 개발 기간 / 최대 동시 접속자 수 / 초당 요청 수
+- glimpse-of-epiphany — 개발 기간 / 동시 접속자 수 / 업로드 실패율 / 작은 화면·Safari·크론 사례 개인 수정 범위
+
+홈의 10x/80%/60% 카피는 미게시 상태다. 새로 [ ]로 대체한 배열 항목은 없다.
+
+검증 결과 — `pnpm build` 통과(기존 img 린트 경고 6건), `npx tsc --noEmit` 통과.
+
+## 3단계 대조 3차 — 리디자인 (2026-11-30, 기준 커밋 ed639c8)
+
+비교 범위는 `git diff a9f5184 HEAD -- src app`이다. 승인 계획과 기존 3단계 결정을 기준으로 빌드한 홈의 본문·차트 라벨·프로젝트 링크를 확인했다. 쇼케이스는 showcase-projects.ts가 projects.ts 및 project-highlights.ts에서 조합한 값이다. 조직 전용 필드는 화면에 전달되지 않으며 네 업무 프로젝트는 짧은 이름과 제목으로 조직을 식별한다. 개인 프로젝트 두 건은 조직 표기가 없다.
+
+| 파일 | 항목 | 사이트 표기 | 원본 근거 | 판정 | 조치 |
+|---|---|---|---|---|---|
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | 우리은행 사례 보기 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 · `/projects/woori-samsung-wallet-money/` |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 대상 조직 | 우리은행 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 우리은행 · 프로젝트명 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 우리은행 · 기간 | 2026.06 – 2026.12.04 (예정, 진행 중) | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 우리은행 · 역할 | 계정계 연동 개발 / 모바일 웹뷰 기능 개발 | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 우리은행 · 프로젝트명 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2행 「우리은행 삼성월렛머니 고도화. C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 · `/projects/woori-samsung-wallet-money/` |
+| project-highlights.ts · CareerTimelineSection.tsx | 우리은행 · 역할 | 계정계 연동 개발 / 모바일 웹뷰 기능 개발 | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 우리은행 · 기간 | 2026.06 – 진행 중(2026.12.04 예정) | 우리은행_경험정리 2행 「2026.06~2026.12.04 예정 / 진행 중」·「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 우리은행 · 수행 내용 | 텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발, 2026.10.26 오픈 후 안정화 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 우리은행 · 수행 내용 | 국내 팀과 텐페이 간 기술 질의응답을 한영 양방향으로 통역 | 우리은행_경험정리 4행 「기술 질의·응답과 합의 과정의 양방향 통번역 담당」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 우리은행 · 수행 내용 | 진행 중인 모바일 웹뷰 리뉴얼에서 카드번호 조회와 FAQ 개발 | 우리은행_경험정리 6·8·11행 「카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | 케이뱅크 사례 보기 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 · `/projects/kbank-admin-portal/` |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 대상 조직 | 케이뱅크 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 케이뱅크 · 프로젝트명 | 케이뱅크 서비스 관리자 포털 구축 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 케이뱅크 · 기간 | 2025.12 – 2026.05 | 케이뱅크_경험정리 2행 「2025.12~2026.05」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 케이뱅크 · 역할 | 프론트엔드 공통 담당 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 케이뱅크 · 프로젝트명 | 케이뱅크 서비스 관리자 포털 구축 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 · `/projects/kbank-admin-portal/` |
+| project-highlights.ts · CareerTimelineSection.tsx | 케이뱅크 · 역할 | 프론트엔드 공통 담당 | 케이뱅크_경험정리 2행 「케이뱅크 서비스 관리자 포털 구축. 프론트엔드 공통 담당. 아키텍처·개발 환경·MDI·교육·개발 가이드·MR 코드 리뷰 및 승인 수행.」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 케이뱅크 · 기간 | 2025.12 – 2026.05 | 케이뱅크_경험정리 2행 「2025.12~2026.05」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 케이뱅크 · 구조 | Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합 | 케이뱅크_경험정리 3·26·28행 「공통 packages 분리」「업무별로 나눈 앱을 하나의 포털 레이아웃에서 통합」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 케이뱅크 · 수행 내용 | MDI 탭 전환 시 기존 화면을 마운트한 채 숨겨 입력값과 조회 상태 유지 | 케이뱅크_경험정리 5행 「열린 화면을 계속 마운트하고 비활성 화면은 CSS display:none으로 숨김」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 케이뱅크 · 수행 내용 | Confluence 가이드·실습으로 운영 개발자 교육, MR에서 구조와 훅 사용을 리뷰하고 승인 | 케이뱅크_경험정리 10~12행 「실습을 위한 Confluence 자료」「MR 코드 리뷰와 승인」「구조 위반 및 … React 훅 오사용」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | 롯데호텔 사례 보기 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 대상 조직 | 롯데호텔 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 롯데호텔 · 프로젝트명 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 롯데호텔 · 기간 | 2024.04 – 2025.05 | 롯데호텔_경험정리 6행 「2024.04.08~2025.05.13 (노션 기재)」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 롯데호텔 · 역할 | 프론트엔드 공통 담당 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 롯데호텔 · 프로젝트명 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| project-highlights.ts · CareerTimelineSection.tsx | 롯데호텔 · 역할 | 프론트엔드 공통 담당 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당. 아키텍처, 개발 및 빌드 환경, 공통 모듈과 UI, 앱 브릿지, 개발 가이드와 교육 수행」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 롯데호텔 · 기간 | 2024.04 – 2025.05 | 롯데호텔_경험정리 6행 「2024.04.08~2025.05.13 (노션 기재)」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 롯데호텔 · 수행 내용 | Puppeteer 프리렌더링으로 기존 React·S3 정적 호스팅에서 검색용 HTML 제공, 처리량 250→2,000페이지/시간 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 롯데호텔 · 수행 내용 | 링크 호버 시 청크를 미리 불러와 적용 화면 전환 2s→200ms(측정 환경 [ ]) | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 롯데호텔 · 수행 내용 | 호텔·언어별 쿼리 키와 갱신 주기 관리, Storybook에 사용 예제와 오류·빈 데이터 상태 제공 | 롯데호텔_경험정리 15·18행 「호텔 코드, 상세 ID, 언어별 쿼리 키」「staleTime과 폴링 정책」「지연과 오류 및 빈 데이터 상태」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | 이포넷 사례 보기 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 · `/projects/e4net-homepage-renewal/` |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 대상 조직 | 이포넷 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 이포넷 · 프로젝트명 | 이포넷 홈페이지 리뉴얼 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 이포넷 · 기간 | 2023.10 – 2023.11 | 이포넷_경험정리 2행 「2023.10 ~ 2023.11」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 이포넷 · 역할 | 프론트엔드 구조·개발 환경 담당 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 이포넷 · 프로젝트명 | 이포넷 홈페이지 리뉴얼 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 · `/projects/e4net-homepage-renewal/` |
+| project-highlights.ts · CareerTimelineSection.tsx | 이포넷 · 역할 | 프론트엔드 구조·개발 환경 담당 | 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | 이포넷 · 기간 | 2023.10 – 2023.11 | 이포넷_경험정리 2행 「2023.10 ~ 2023.11」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 이포넷 · 수행 내용 | 한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리 | 이포넷_경험정리 3행 「한국어, 영어, 중국어」「공통 React 컴포넌트와 언어별 Properties 파일로 분리」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 이포넷 · 수행 내용 | Maven 통합 빌드와 GitLab CI/CD 자동 배포 구성 | 이포넷_경험정리 5행 「Maven으로 … 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 이포넷 · 수행 내용 | 헤더·푸터 담당 | 이포넷_경험정리 4행 「헤더와 푸터 등 공통 영역을 담당」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | Pay2.0 사례 보기 | 롯데호텔_경험정리 28행 「Pay2.0 폴더 구조 경험과 FSD 도입 계기」 · 경험 리스트업 12행 「계약직/파견직」 | 일치 | 유지 · `/projects/sectanine-pay2/` |
+| project-highlights.ts · ProjectShowcaseStage.tsx | Pay2.0 조직명 | 화면 생략 (모델 [ ]) | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」에 업무 맥락만 기재. 회사명 미확인 | 보류 | SPC는 불릿의 업무 맥락에만 사용 |
+| ProjectShowcaseStage.tsx | Pay2.0 · 프로젝트명 | Pay2.0 | 롯데호텔_경험정리 28행 「Pay2.0 폴더 구조 경험과 FSD 도입 계기」 · 경험 리스트업 12행 「계약직/파견직」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | Pay2.0 · 역할 | 관리자 페이지 / 웹뷰 / MDI | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx | Pay2.0 · 프로젝트명 | Pay2.0 | 롯데호텔_경험정리 28행 「Pay2.0 폴더 구조 경험과 FSD 도입 계기」 · 경험 리스트업 12행 「계약직/파견직」 | 일치 | 유지 · `/projects/sectanine-pay2/` |
+| project-highlights.ts · CareerTimelineSection.tsx | Pay2.0 · 역할 | 관리자 페이지 / 웹뷰 / MDI | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」 | 일치 | 유지 |
+| project-highlights.ts · CareerTimelineSection.tsx · ProjectShowcaseStage.tsx | Pay2.0 · 기간 | 기간 [ ] | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」에 기간 없음 | 보류 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | Pay2.0 · 수행 내용 | SPC 관리자 페이지·웹뷰·MDI 개발 경험 | 경험 리스트업 12행 「spc 관리자페이지, 웹뷰, mdi」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | Pay2.0 · 수행 내용 | 업무·공통 코드가 섞인 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기 | 롯데호텔_경험정리 28행 「업무 코드와 공통 코드가 섞이고」「이를 개선하려 롯데호텔에서 FSD 도입」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | 실시간 경매 시스템 사례 보기 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」 | 일치 | 유지 · `/projects/worth-it-auction/` |
+| ProjectShowcaseStage.tsx | 실시간 경매 시스템 · 프로젝트명 | 실시간 경매 시스템 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 실시간 경매 시스템 · 역할 | 기획·설계(AI와 공동 결정) / 바이브 코딩 | 사이드프로젝트_경험정리 2행 「구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 실시간 경매 시스템 · 수행 내용 | 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황 표시 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「각자 휴대폰, 현장 대형 TV 활용」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 실시간 경매 시스템 · 수행 내용 | 기획·아키텍처·스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩 | 사이드프로젝트_경험정리 2행 「기획·아키텍처·기술 스택을 AI와 대화하며 결정. 구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 실시간 경매 시스템 · 수행 내용 | 실제 행사 이용자 약 150~200명(사용자 진술) | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용(사용자 진술, 2026-11-05)」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | 사례 링크 | glimpse-of-epiphany 사례 보기 | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 · `/projects/glimpse-of-epiphany/` |
+| ProjectShowcaseStage.tsx | glimpse-of-epiphany · 프로젝트명 | glimpse-of-epiphany | 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | glimpse-of-epiphany · 역할 | 기획·설계(AI와 논의) / CSS 작업 / 검증 | 사이드프로젝트_경험정리 3행 「사용자: 기획·아키텍처·스택을 AI와 논의해 결정, 구현 대부분은 바이브 코딩」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | glimpse-of-epiphany · 수행 내용 | 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리 | 사이드프로젝트_경험정리 3행 「각자 휴대폰으로 사진 업로드, 프로젝터에 사진 표시, 관리자는 노트북 사용」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | glimpse-of-epiphany · 수행 내용 | 레이아웃·컴포넌트 CSS를 직접 작성하고, iOS 카카오톡 업로드 실패 수정을 재업로드로 검증 | 사이드프로젝트_경험정리 3·4행 「레이아웃·컴포넌트 CSS 직접 작업」「Claude가 원인 분석 및 코드 수정 → 본인이 다시 업로드하여 동작 확인」 | 일치 | 유지 |
+| project-highlights.ts · ProjectShowcaseStage.tsx | glimpse-of-epiphany · 수행 내용 | 실제 행사 이용자 약 150~200명(사용자 진술) | 사이드프로젝트_경험정리 3행 「실제 행사에서 약150~200명 이용(사용자 진술, 2026-11-05)」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 값 | 250 → 2,000 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 대상·단위 | 롯데호텔 Puppeteer 프리렌더링 처리량(페이지/시간, 약 8배) | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 근거 한계 | 상세 자료 기재 기준 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 사례 링크 | 롯데호텔 사례 보기 | 롯데호텔_경험정리 11·12행 「기존 React와 S3 정적 호스팅」「Puppeteer 기반 정적 HTML」「시간당 250페이지에서 2,000페이지」 · 두 자료의 처리량 약 8배, 실행 로그 미확인 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| AchievementCardsSection.tsx | 값 | 2s → 200ms | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 대상·단위 | 롯데호텔 링크 호버 청크 프리로딩 적용 화면의 전환 시간 | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 근거 한계 | 측정 환경 [ ] | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 보류 | 유지 |
+| AchievementCardsSection.tsx | 사례 링크 | 롯데호텔 사례 보기 | 롯데호텔_경험정리 8행 「링크 호버 시 대상 페이지 청크」「2초에서 200ms」「측정 환경과 반복 횟수 미확인」 | 일치 | 유지 · `/projects/lotte-hotel-renewal/` |
+| AchievementCardsSection.tsx | 값 | 2026.10.26 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 대상·단위 | 우리은행 텐페이 해외 QR 결제 연동 오픈 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 사례 링크 | 우리은행 사례 보기 | 우리은행_경험정리 2·3·5행 「텐페이 연동 2026.10.26 오픈」「SQL 작성, C 프로그램 개발」「담당 계정계 프로그램 안정화」 | 일치 | 유지 · `/projects/woori-samsung-wallet-money/` |
+| AchievementCardsSection.tsx | 값 | 약 150~200명 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 유지 |
+| AchievementCardsSection.tsx | 대상·단위 | 실시간 경매 시스템의 실제 행사 이용자 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 2차 수정값 유지 |
+| AchievementCardsSection.tsx | 근거 한계 | 사용자 진술 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 유지 |
+| AchievementCardsSection.tsx | 사례 링크 | 실시간 경매 시스템 사례 보기 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」(사용자 진술). 성과 묶음의 href는 실시간 경매 1건. | 일치 | 유지 · `/projects/worth-it-auction/` |
+| ToolkitSection.tsx | Frontend · 기술 | React | 케이뱅크_경험정리 19행 「React」 / 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 / 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ToolkitSection.tsx | Frontend · 기술 | TypeScript | 케이뱅크_경험정리 19행 「TypeScript」 / 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 / 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ToolkitSection.tsx | Frontend · 기술 | Next.js | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ToolkitSection.tsx | Frontend · 기술 | Vite | 케이뱅크_경험정리 19행 「Vite」 / 롯데호텔_경험정리 19행 「Vite 개발 서버와 빌드 스크립트, 환경 변수, Axios HTTP 클라이언트와 인터셉터, API 모킹 환경 구성」 / 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ToolkitSection.tsx | Frontend · 기술 | TanStack Query | 케이뱅크_경험정리 19행 「TanStack Query」 / 롯데호텔_경험정리 15행 「createQueryKeys로 호텔 코드, 상세 ID, 언어별 쿼리 키 관리」 | 일치 | 유지 |
+| ToolkitSection.tsx | Frontend · 기술 | Zustand | 케이뱅크_경험정리 19행 「Zustand」 / 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 | 일치 | 유지 |
+| ToolkitSection.tsx | Frontend · 기술 | MUI | 케이뱅크_경험정리 19행 「MUI」 | 일치 | 유지 |
+| ToolkitSection.tsx | 기술 그룹과 근거 프로젝트 | Frontend / 케이뱅크 / 롯데호텔 / 이포넷 / 우리은행 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | Turborepo | 케이뱅크_경험정리 19행 「Turborepo」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | Module Federation | 케이뱅크_경험정리 19행 「Module Federation」 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | FSD | 케이뱅크_경험정리 19행 「FSD」 / 롯데호텔_경험정리 16행 「FSD 자체로 해시 안정성이나 순환 참조 완전 방지가 보장된다고 쓰지 않음」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | pnpm | 케이뱅크_경험정리 19행 「pnpm」 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | Maven | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | GitLab CI/CD | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| ToolkitSection.tsx | 구조·빌드 · 기술 | Docker | 케이뱅크_경험정리 19행 「Docker」 | 일치 | 유지 |
+| ToolkitSection.tsx | 기술 그룹과 근거 프로젝트 | 구조·빌드 / 케이뱅크 / 롯데호텔 / 이포넷 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| ToolkitSection.tsx | 품질·문서 · 기술 | Storybook | 케이뱅크_경험정리 19행 「Storybook」 / 롯데호텔_경험정리 18행 「Storybook에 props Controls, 적용 코드 스니펫, 지연과 오류 및 빈 데이터 상태의 story 제공」 / 사이드프로젝트_경험정리 3행 「대상 컴포넌트 수와 일정 제약을 고려하여 테스트 코드 없이 Storybook에서 직접 UI 확인」 | 일치 | 유지 |
+| ToolkitSection.tsx | 품질·문서 · 기술 | Vitest | 케이뱅크_경험정리 19행 「Vitest」 | 일치 | 유지 |
+| ToolkitSection.tsx | 품질·문서 · 기술 | Axios-Mock-Adapter | 케이뱅크_경험정리 19행 「Axios-Mock-Adapter」 | 일치 | 유지 |
+| ToolkitSection.tsx | 품질·문서 · 기술 | Confluence | 케이뱅크_경험정리 19행 「Confluence」 | 일치 | 유지 |
+| ToolkitSection.tsx | 기술 그룹과 근거 프로젝트 | 품질·문서 / 케이뱅크 / 롯데호텔 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | Puppeteer | 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | i18n | 롯데호텔_경험정리 23행 「i18n 다국어 체계, moment 기반 날짜 표시, 환율 계산 모듈, 암복호화 유틸리티, SNS 공유 기능 구현」 / 이포넷_경험정리 3행 「다국어 페이지 관리 방식 개선」 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | Google Analytics | 롯데호텔_경험정리 4행 「웹에서는 GTM dataLayer, 앱 웹뷰에서는 Android와 iOS 네이티브 브릿지로 이벤트를 전달하도록 공통 함수 구현」 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | Supabase | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | Spring Boot | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 / 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | C | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| ToolkitSection.tsx | 그 외 · 기술 | SQL | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| ToolkitSection.tsx | 기술 그룹과 근거 프로젝트 | 그 외 / 롯데호텔 / 우리은행 / 이포넷 / 개인 프로젝트 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| LayeredHero.tsx | 직무 | Web Frontend Developer | 롯데호텔_경험정리 6행 「프론트엔드 공통 담당」 | 일치 | 유지 |
+| IntroResultsSection.tsx (홈 미사용) | 담당 범위 | 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 프론트엔드 공통 담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을 맡았습니다. | 롯데호텔_경험정리 6행 「공통 모듈과 UI … 개발 가이드와 교육」 / 케이뱅크_경험정리 2·3·10~12·15행 「프론트엔드 공통 담당」「MUI 공통 UI」 | 일치 | 유지 |
+| LayeredHero.tsx · Footer.tsx | 작성자 | 김기현 / Kihyeon Kim | 기존 사이트의 작성자 표기(app/layout.tsx 및 Header.tsx), 경험 수치와 별개 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 성과 카드 프로젝트명 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6행 「롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 성과 카드 프로젝트명 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2·6행 「C 계정계 텐페이 연동 및 모바일 웹뷰 고도화 참여」「카드번호 조회·자주하는 질문 개발」 | 일치 | 유지 |
+| AchievementCardsSection.tsx | 행사 성과 카드 프로젝트명 | 개인 프로젝트 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」. worth-it-auction의 personal 분류. 개인 성과 묶음에는 내 역할 행이 없음 | 일치 | 유지 |
+| showcase-projects.ts | 개인 프로젝트 기간 | 실시간 경매 시스템 및 glimpse-of-epiphany 각각 기간 [ ] | 사이드프로젝트_경험정리 2·3행에 개발 기간 미기재 | 보류 | 유지 |
+| ProjectShowcaseStage.tsx | 목록·역할·이미지 | 프로젝트 / 역할 / 주요 성과 / {제목} 화면 / 01 / 07부터 07 / 07까지 | projects.ts의 7개 slug를 한 번씩 표시. 롯데호텔이 첫 번째이며 번호는 목록 순번 | 일치 | 유지 |
+| LayeredHero.tsx | 소개 | 화면 한 장 뒤의 구조를 만드는 프론트엔드 개발자입니다. | 케이뱅크_경험정리 2·3행 「프론트엔드 공통 담당」「실제 구조를 설계·구축」 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 공유 컴포넌트 / 공통 UI 컴포넌트와 Storybook 가이드 | 케이뱅크_경험정리 10·15행 「Storybook을 활용한 컴포넌트 문서화」「MUI 공통 UI」 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 데이터 / TanStack Query 데이터 캐싱, Axios 인터셉터의 마스킹 해제 흐름 | 케이뱅크_경험정리 15·23·24행 「TanStack Query 캐싱」「Axios 요청 인터셉터」「Axios 응답 인터셉터」 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 라우팅과 탭 / MDI 탭, IsolatedRouter로 탭별 라우팅 격리 | 케이뱅크_경험정리 7행 「상위 라우팅 컨텍스트를 분리」. IsolatedRouter는 사용자 명명 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 앱 셸 / Module Federation 관리자 포털, Turborepo·pnpm 모노레포 | 케이뱅크_경험정리 2·3행 「서비스 관리자 포털」「Turborepo·Module Federation」「pnpm 환경 활용」 | 일치 | 유지 |
+| result-charts.ts · ResultChart.tsx | 처리량 막대 | 이전 250 / 이후 2,000 / 페이지/시간 | 롯데호텔_경험정리 12행 「시간당 250페이지에서 2,000페이지」 | 일치 | 유지 |
+| result-charts.ts · ResultChart.tsx | 전환 시간 막대 | 이전 2s / 이후 200ms | 롯데호텔_경험정리 8행 「2초에서 200ms」. 막대 높이는 2,000ms와 200ms | 일치 | 유지 |
+| result-charts.ts · ResultChart.tsx | 경매 범위 | 150명 / 200명 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」. 누적 막대의 차이 50은 길이 계산에만 사용 | 일치 | 유지 |
+| AchievementCardsSection.tsx | GSAP 최종값 | 250 / 2,000 / 2s / 200ms / 150명 / 200명 | 위 세 차트의 display·min·max → data-count → onComplete의 ko-KR 최종 문자열. 단위는 별도 텍스트 | 일치 | 유지 |
+| app/layout.tsx · Footer.tsx | 메타데이터·푸터 | 김기현 - Web Frontend Developer / 롯데호텔 채널시스템과 케이뱅크 관리자 포털의 프론트엔드 공통 개발을 담당한 김기현의 포트폴리오 / 같은 경력의 푸터 문장 | 기존 작성자 표기 및 롯데호텔_경험정리 6행·케이뱅크_경험정리 2행 「프론트엔드 공통 담당」 | 일치 | 유지 |
+| CareerTimelineSection.tsx · Header.tsx · Footer.tsx | 경력 제목·탐색 | EXPERIENCES / 타임라인 | 리디자인 표기 결정. 헤더·푸터 모두 #timeline | 디자인 결정 | 유지 |
+| Header.tsx · Footer.tsx · LayeredHero.tsx | 탐색·서명 | 홈 / 요약 / 프로젝트 / 기술 / 연락하기 / 메뉴: 현재 항목 / 메뉴 닫기 / 이력서 보기 / 프로젝트 보기 / 이메일 보내기 / (새 창) / © 2026 Kihyeon Kim | 해당 섹션 앵커와 등록된 링크, 기존 영문 이름, 빌드 시점의 연도 | 일치 | 유지 |
+| ContactLinksSection.tsx · ContactBandSection.tsx | 연락 | 연락 / 이메일 보내기 / GitHub / LinkedIn / 블로그 / 이력서 보기 / (새 창). 띠의 연락하기 / 이메일과 프로필 링크를 연락 섹션에 모았습니다. / 연락 섹션으로 이동 | 등록된 연락처·프로필·이력서에 대응. ContactBandSection은 홈 미사용 | 일치 | 유지 |
+| AchievementCardsSection.tsx · ToolkitSection.tsx · backdrop-stage.ts | 표제·장식 | Key Performances / 핵심 성과 / Tech Stack / 기술 / 기술별 이니셜 | 섹션 표제 및 각 기술명에서 파생한 글자. backdrop-stage는 위치·크기·농도만 계산 | 디자인 결정 | 유지 |
+| app/layout.tsx · LayeredHero.tsx · IntroResultsSection.tsx | 안내 | 본문 바로가기 / 화면 한 장을 이루는 레이어와 맡은 일 / 소개 | 본문 앵커와 네 레이어 목록에 대응. 소개는 홈 미사용 컴포넌트 제목 | 일치 | 유지 |
+
+### 고친 항목 (파일: 전 → 후)
+
+사이트 문자열 수정 없음. 기존 대조에서 바로잡은 케이뱅크 구조와 경매 이용자 귀속을 현행 화면에서 재확인했다.
+
+### 디자인 쪽 조치 필요
+
+없음. 차트 입력과 표시에는 전후 두 값 또는 범위 양 끝만 있다. 날짜 카드는 단일 오픈일이다. 시계열·추세선·툴팁 중간 관측값은 없고 카운트업 도중의 정수는 GSAP 보간값이다. 사용된 bklit 막대에서 추가 측정 문구가 출력되지 않는다.
+
+### 남은 [ ] / 보류
+
+- 우리은행 — 웹뷰 오픈일 / 개선 후 TBT / 업무 메신저 제품명 / FAQ 공통 훅 근본 원인
+- 케이뱅크 — 교육 전후 소요 시간 / 빌드 시간 변화 / 참여 인원(6명·미확인) / 열린 탭 상한(20개·30개)
+- 롯데호텔 — 전환 시간 측정 환경 / 전환 배수(9배·10배) / 중복 호출 감소율(80%·약 6분의 1) / 프리렌더링 총 대상(9,000·10,000) / 온보딩·첫 PR 단축률(60%·75%) / FCP(2.7초·3초) / 체인 규모(30·36개) / 개인 기여도(45%)
+- 이포넷 — SEO 후 검색 노출 변화
+- Pay2.0 — 정확한 회사명 / 참여 기간 / 개인 구현 범위 / 기술 스택 / 개선 수치
+- 실시간 경매 — 개발 기간 / 최대 동시 접속자 수 / 초당 요청 수
+- glimpse-of-epiphany — 개발 기간 / 동시 접속자 수 / 업로드 실패율 / 작은 화면·Safari·크론 사례 개인 수정 범위
+
+홈의 10x/80%/60% 카피는 미게시 상태다. 새로 [ ]로 대체한 배열 항목은 없다.
+
+게시된 홈과 프로젝트 상세 HTML에서 위 보류 성과의 확정 표기 및 ‘2세대’ 표기는 발견되지 않았다.
+
+검증 결과 — `pnpm build` 통과(기존 img 경고 6건), `npx tsc --noEmit` 통과.
+
+## 4단계 최종 QA (리디자인, 2026-11-30 23:20 KST, 기준 커밋 2521594)
+
+### 환경
+- 브랜치 `pipeline/20261130-redesign`, 워크트리 `/workspace/portfolio-redesign`, HEAD `2521594`
+- `GITHUB_ACTIONS=true pnpm build`로 basePath `/portfolio` 정적 출력(`out`)을 `http://127.0.0.1:8080/portfolio/`로 서빙
+- Playwright(Chromium headless), 뷰포트 390×844, 1024×768, 1440×900
+- 원본 결과: `/workspace/portfolio-qa/redesign-2521594/qa-results.json`, 스크린샷 같은 폴더
+
+### 빌드 / 타입 / lint
+| 항목 | 결과 |
+| --- | --- |
+| build | 통과. `/` First Load JS 306 kB, `/projects/[slug]` 197 kB |
+| tsc --noEmit | 오류 0 |
+| lint | 오류 0, 경고 6(기존 no-img-element) |
+
+### 페이지별 결과 (10개 경로 × 3개 뷰포트)
+대상: `/`, `/404.html`, `/404/`, 상세 7개(lotte-hotel-renewal, woori-samsung-wallet-money, kbank-admin-portal, e4net-homepage-renewal, sectanine-pay2, worth-it-auction, glimpse-of-epiphany)
+
+| 항목 | 결과 |
+| --- | --- |
+| 콘솔 에러 / pageerror | 0 |
+| 실패한 네트워크 요청 | 0 |
+| 가로 스크롤 / 뷰포트 밖 요소 | 0 |
+| 본문 바로가기와 `main` | 전 페이지 있음 |
+| 내부 링크 10개 | 모두 200 |
+| 삭제된 상세 경로 7개 | 모두 404(의도대로) |
+| 콘솔 경고 | 메인만. `THREE.Clock` deprecated 경고, WebGL 드라이버 성능 메시지(모바일) |
+
+### 앵커 이동
+- 1024와 1440의 글래스 내비, 390의 메뉴에서 요약·프로젝트·기술·타임라인, 그리고 연락하기 버튼으로 이동하면 해당 섹션 상단에 도착하고 스크롤 스파이 표시가 맞게 바뀜(3.5초 대기 후 측정).
+- 자동 측정(0.8초 대기)에서는 부드러운 스크롤이 끝나기 전에 재서 차이가 크게 나왔으며, 재측정으로 오탐 확인.
+- 상세 페이지 헤더의 홈 링크와 390의 「프로젝트 목록으로」는 `/portfolio/` 기준으로 정상 이동.
+
+### 외부 링크
+| 링크 | 결과 |
+| --- | --- |
+| 이력서 Google Drive | 통과. 로그인 없는 브라우저에서 `drive.google.com/file/d/.../view`로 열리고 제목 「Frontend Developer_김기현_이력서.pdf」. Google 로그인 화면으로 리다이렉트되지 않음(오전 실행에서는 로그인 화면으로 넘어갔음) |
+| GitHub 프로필, 저장소 2개, 블로그, 롯데호텔, 해피포인트, worth-it-auction 데모 | 200 |
+| LinkedIn | 999(봇 차단, 확인 불가) |
+| 이포넷 | 요청 403, 브라우저 재확인 200 |
+
+### 겹침 검사 판정
+- 메인: 글래스 내비 링크와 히어로 캔버스, 내비 링크끼리 같은 위치로 잡힌 항목은 리퀴드 글래스용 장식 복제본(`aria-hidden`, `inert`)과 배경 캔버스라 문제 아님.
+- 상세: 하단 sticky 내비가 `translate-y-full`로 화면 밖에 있는 상태가 카드와 겹친 것으로 잡힘. 실제로는 보이지 않으므로 오탐.
+
+### 판정
+막는 이슈 없음. 디자인·개발 봇과 경험 정리 봇에 되돌릴 항목 없음.
+
+### 관찰 (막는 이슈 아님)
+- 메인 First Load JS 306 kB(이전 원페이지 대비 큼).
+- `THREE.Clock` deprecated 경고는 라이브러리 내부 경고.
+- 굴절 효과는 Chromium 전용이라는 2단계 메모는 이번 점검(Chromium)으로는 확인 범위 밖.
+- 빈 이미지 카드 4개(우리은행, 케이뱅크, Pay2.0, glimpse-of-epiphany)는 사용자 이미지 대기.
+
+## 3단계 대조 4차 — 리디자인 10·11차 (2026-12-01, 기준 커밋 567aed7)
+
+대조 범위는 `2521594..567aed7 -- src app`의 화면 문구·데이터와 지정한 신규 MDX 7개 전문이다. 판정에서 시트 근거와 기존 사이트 자체 기록을 구분했다. 승인 계획의 7개 삭제 후보가 이번 화면에 다시 포함되어 있으므로, 카드와 경로는 유지하고 근거가 없는 성과 표현을 수정했다.
+
+### 카드와 상세 경로
+
+| 파일 | 항목 | 사이트 표기 | 원본 근거 | 판정 | 조치 |
+|---|---|---|---|---|---|
+| projects.ts · woori-samsung-wallet-money.mdx | 이름 | 우리은행 삼성월렛머니 고도화 | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| projects.ts · woori-samsung-wallet-money.mdx | 소개 | 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에서는 카드번호 조회와 FAQ를 개발했습니다. | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| projects.ts · woori-samsung-wallet-money.mdx | 상세 요약 | 텐페이 해외 QR 결제 연동에서 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 진행 중인 모바일 웹뷰 리뉴얼에 합류해 카드번호 조회와 FAQ를 담당했습니다. | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| projects.ts · woori-samsung-wallet-money.mdx | 기간 | 2026.06 - 2026.12.04 (예정, 진행 중) | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| projects.ts · woori-samsung-wallet-money.mdx | 역할 | 계정계 연동 개발 · 모바일 웹뷰 기능 개발 | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| projects.ts · woori-samsung-wallet-money.mdx | 분류 | work | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| projects.ts · woori-samsung-wallet-money.mdx | 기술 | C, SQL, Next.JS, Spring Boot, JSP | 우리은행_경험정리 2~11행 「C 계정계」「카드번호 조회·자주하는 질문」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 우리은행 삼성월렛머니 고도화 상세 링크 | /projects/woori-samsung-wallet-money/ | woori-samsung-wallet-money.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 이름 | 케이뱅크 서비스 관리자 포털 구축 | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 소개 | 여러 업무 도메인을 통합하는 케이뱅크 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 상세 요약 | 여러 업무 도메인을 하나의 관리자 포털로 통합하는 프로젝트에서 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합했습니다. | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 기간 | 2025.12 - 2026.05 | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 역할 | 프론트엔드 공통 담당 | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 분류 | work | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| projects.ts · kbank-admin-portal.mdx | 기술 | React, Typescript, Turborepo, Module-Federation, Vite, FSD, MUI, TanStack-Query, Zustand, Axios-Mock-Adapter, Storybook, Vitest, Confluence, GitLab, Docker, pnpm | 케이뱅크_경험정리 2~3·5·10~12·19행 「프론트엔드 공통 담당」「업무 앱」「공유 패키지」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 케이뱅크 서비스 관리자 포털 구축 상세 링크 | /projects/kbank-admin-portal/ | kbank-admin-portal.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 이름 | 롯데호텔 채널시스템 리뉴얼 | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 소개 | 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI·모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 상세 요약 | 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI·모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. Puppeteer 기반 프리렌더링으로 기존 React·S3 정적 호스팅 환경에서 검색용 HTML을 제공했습니다. | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 기간 | 2024.04 - 2025.05 | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 역할 | 프론트엔드 공통 담당 | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 분류 | work | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| projects.ts · lotte-hotel-renewal.mdx | 기술 | React, Typescript, Vite, TanStack-Query, Zustand, Storybook, FSD, i18n, Puppeteer, Google Analytics | 롯데호텔_경험정리 6·11~12·15~19·23행 「프론트엔드 공통 담당」「Puppeteer 기반 정적 HTML」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 롯데호텔 채널시스템 리뉴얼 상세 링크 | /projects/lotte-hotel-renewal/ | lotte-hotel-renewal.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 이름 | 이포넷 홈페이지 리뉴얼 | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 소개 | Express.js 기반 홈페이지를 React·Spring Boot로 개편하며 프론트엔드 구조와 개발 환경을 담당했습니다. | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 상세 요약 | Express.js 기반 홈페이지를 React·Spring Boot로 개편하며 프론트엔드 구조와 TypeScript·Vite 개발 환경을 담당했습니다. 한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리하고, Maven 통합 빌드와 GitLab CI/CD 자동 배포를 구성했습니다. | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 기간 | 2023.10 - 2023.11 | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 역할 | 프론트엔드 구조·개발 환경 담당 | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 분류 | work | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| projects.ts · e4net-homepage-renewal.mdx | 기술 | React, Typescript, Vite, i18n, Spring Boot, Maven, Gitlab CI/CD | 이포넷_경험정리 2~6행 「React와 Spring Boot」「다국어」「Maven」「GitLab CI/CD」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 이포넷 홈페이지 리뉴얼 상세 링크 | /projects/e4net-homepage-renewal/ | e4net-homepage-renewal.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 이름 | Pay2.0 | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 소개 | SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 이때의 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기가 됐습니다. | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 상세 요약 | SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 개인 구현 범위와 기술 스택은 [ ]입니다. | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 기간 | 2023.01 - 2023.07 | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 역할 | 관리자 페이지 · 웹뷰 · MDI | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 분류 | work | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 일치 | 유지 |
+| projects.ts · sectanine-pay2.mdx | 기술 | [ ] | Pay2.0_경험정리 2행 「회사명 Sect9ine」「2023.01~2023.07」, 경험 리스트업 12행, 롯데호텔_경험정리 28행 | 보류 | 미기입 유지 |
+| ProjectShowcaseStage.tsx | Pay2.0 상세 링크 | /projects/sectanine-pay2/ | sectanine-pay2.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · worth-it-auction.mdx | 이름 | 실시간 경매 시스템 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 일치 | 유지 |
+| projects.ts · worth-it-auction.mdx | 소개 | 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획·아키텍처·스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다. | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 일치 | 유지 |
+| projects.ts · worth-it-auction.mdx | 상세 요약 | 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획·아키텍처·기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다. | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 일치 | 유지 |
+| projects.ts · worth-it-auction.mdx | 기간 | [ ] | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 보류 | 미기입 유지 |
+| projects.ts · worth-it-auction.mdx | 역할 | 기획·설계(AI와 공동 결정) · 바이브 코딩 | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 일치 | 유지 |
+| projects.ts · worth-it-auction.mdx | 분류 | personal | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 일치 | 유지 |
+| projects.ts · worth-it-auction.mdx | 기술 | Next.JS, Typescript, Supabase, FSD | 사이드프로젝트_경험정리 2행 「모바일 실시간 경매」「AI와 함께 결정」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 실시간 경매 시스템 상세 링크 | /projects/worth-it-auction/ | worth-it-auction.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 이름 | glimpse-of-epiphany | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 일치 | 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 소개 | 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃·컴포넌트 CSS와 업로드 오류 검증은 직접 했습니다. | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 일치 | 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 상세 요약 | 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획·구조·스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃·컴포넌트 CSS는 직접 작업했습니다. | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 일치 | 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 기간 | [ ] | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 보류 | 미기입 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 역할 | 기획·설계(AI와 논의) · CSS 작업 · 검증 | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 일치 | 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 분류 | personal | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 일치 | 유지 |
+| projects.ts · glimpse-of-epiphany.mdx | 기술 | Vite, Turborepo, Supabase, Storybook, Figma | 사이드프로젝트_경험정리 3~4행 「참가자·프로젝터·운영자 3앱」「CSS 직접 작업」 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | glimpse-of-epiphany 상세 링크 | /projects/glimpse-of-epiphany/ | glimpse-of-epiphany.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · admin-typescript-migration.mdx | 이름 | 관리자 페이지 Typescript 마이그레이션 | 롯데호텔_경험정리 28행은 후속 저장소 구조 비교만 기록 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · admin-typescript-migration.mdx | 소개 | 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다. | 롯데호텔_경험정리 28행은 후속 저장소 구조 비교만 기록 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · admin-typescript-migration.mdx | 기간 | [ ] | 롯데호텔_경험정리 28행은 후속 저장소 구조 비교만 기록 | 보류 | 미기입 유지 |
+| projects.ts · admin-typescript-migration.mdx | 역할 | [ ] | 롯데호텔_경험정리 28행은 후속 저장소 구조 비교만 기록 | 보류 | 미기입 유지 |
+| projects.ts · admin-typescript-migration.mdx | 분류 | work | 2026.12.01 사용자 확인, 회사 프로젝트 | 일치 | 유지 |
+| projects.ts · admin-typescript-migration.mdx | 기술 | TypeScript, React | 롯데호텔_경험정리 28행은 후속 저장소 구조 비교만 기록 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | 관리자 페이지 Typescript 마이그레이션 상세 링크 | /projects/admin-typescript-migration/ | admin-typescript-migration.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · e4-edu-aos.mdx | 이름 | E4.카드결제시스템실습프로젝트-AOS | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · e4-edu-aos.mdx | 소개 | 사내 카드결제 실습에서 Android 로그인·회원가입 화면과 FCM 거래 알림을 구현했습니다. | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · e4-edu-aos.mdx | 기간 | [ ] | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 보류 | 미기입 유지 |
+| projects.ts · e4-edu-aos.mdx | 역할 | [ ] | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 보류 | 미기입 유지 |
+| projects.ts · e4-edu-aos.mdx | 분류 | work | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 · MDX 「사내 수습 기간 실습」 | 추정 | 값 유지 |
+| projects.ts · e4-edu-aos.mdx | 기술 | Android, Retrofit2, Room Database, FCM | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | E4.카드결제시스템실습프로젝트-AOS 상세 링크 | /projects/e4-edu-aos/ | e4-edu-aos.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · e4-edu-ios.mdx | 이름 | E4.카드결제시스템실습프로젝트-IOS | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · e4-edu-ios.mdx | 소개 | 사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라·갤러리 연동을 구현했습니다. | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · e4-edu-ios.mdx | 기간 | [ ] | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 보류 | 미기입 유지 |
+| projects.ts · e4-edu-ios.mdx | 역할 | [ ] | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 보류 | 미기입 유지 |
+| projects.ts · e4-edu-ios.mdx | 분류 | work | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 · MDX 「사내 수습 기간 실습」 | 추정 | 값 유지 |
+| projects.ts · e4-edu-ios.mdx | 기술 | SwiftUI, Alamofire, Codable, MVVM | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | E4.카드결제시스템실습프로젝트-IOS 상세 링크 | /projects/e4-edu-ios/ | e4-edu-ios.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · e4-edu-web.mdx | 이름 | E4.카드결제시스템실습프로젝트-web | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · e4-edu-web.mdx | 소개 | 사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · e4-edu-web.mdx | 기간 | [ ] | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 보류 | 미기입 유지 |
+| projects.ts · e4-edu-web.mdx | 역할 | [ ] | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 보류 | 미기입 유지 |
+| projects.ts · e4-edu-web.mdx | 분류 | work | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 · MDX 「사내 수습 기간 실습」 | 추정 | 값 유지 |
+| projects.ts · e4-edu-web.mdx | 기술 | React.js, React Hooks, Router, Axios, Bootstrap, Spring Boot, PostgreSQL, Docker, JPA, Querydsl | 경험 리스트업 6행 「수습기간 1등」에 플랫폼·프로젝트명 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | E4.카드결제시스템실습프로젝트-web 상세 링크 | /projects/e4-edu-web/ | e4-edu-web.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · game-matching-site.mdx | 이름 | Game Matching Site | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · game-matching-site.mdx | 소개 | 사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼 | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · game-matching-site.mdx | 기간 | [ ] | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 보류 | 미기입 유지 |
+| projects.ts · game-matching-site.mdx | 역할 | [ ] | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 보류 | 미기입 유지 |
+| projects.ts · game-matching-site.mdx | 분류 | personal | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 · MDX에도 소속 명시 없음 | 추정 | 값 유지 |
+| projects.ts · game-matching-site.mdx | 기술 | 웹소켓, Spring | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | Game Matching Site 상세 링크 | /projects/game-matching-site/ | game-matching-site.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · ho-eat.mdx | 이름 | Ho Eat | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · ho-eat.mdx | 소개 | 사람들이 자신의 음식레시피를 공유하고, 소통하며, 인기 순위를 확인할 수 있는 플랫폼입니다. | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · ho-eat.mdx | 기간 | [ ] | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 보류 | 미기입 유지 |
+| projects.ts · ho-eat.mdx | 역할 | [ ] | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 보류 | 미기입 유지 |
+| projects.ts · ho-eat.mdx | 분류 | personal | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 · MDX에도 소속 명시 없음 | 추정 | 값 유지 |
+| projects.ts · ho-eat.mdx | 기술 | RPA(uipath), c3.js | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | Ho Eat 상세 링크 | /projects/ho-eat/ | ho-eat.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+| projects.ts · mr-dog-ms-cat.mdx | 이름 | Mr.강 & Ms.고 | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · mr-dog-ms-cat.mdx | 소개 | 부트캠프의 파이널 프로젝트로서, 머신러닝(svm, tf-idf, knn), 딥러닝(cnn)을 활용한 반려동물 친구 추천, 반려동물 추천, 반려동물 품종 분석 기능이 포함된 반려동물 종합 플랫폼을 개발했습니다. | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| projects.ts · mr-dog-ms-cat.mdx | 기간 | [ ] | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 보류 | 미기입 유지 |
+| projects.ts · mr-dog-ms-cat.mdx | 역할 | 머신러닝 및 딥러닝 총괄 | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 · 기존 MDX 수행 업무에 동일 역할 명시 | 근거 없음 | 기존 표기 유지, 시트 확인 대기 |
+| projects.ts · mr-dog-ms-cat.mdx | 분류 | personal | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 · MDX 「부트캠프의 파이널 프로젝트」(교육) | 추정 | 값 유지 |
+| projects.ts · mr-dog-ms-cat.mdx | 기술 | svm, tf-idf, knn, cnn, Spring, Django | 경험 리스트업 6·14행 및 사이드프로젝트_경험정리 2~8행에 해당 프로젝트 없음 | 근거 없음 | 기존 MDX의 구현 기록으로만 유지 |
+| ProjectShowcaseStage.tsx | Mr.강 & Ms.고 상세 링크 | /projects/mr-dog-ms-cat/ | mr-dog-ms-cat.mdx · getProjectDetailHref와 정적 경로가 동일 slug 사용 | 일치 | 유지 |
+
+### 홈·툴킷 대조
+
+기존 7개 쇼케이스·경력 행의 세부 수행 내역은 위 3차 표의 동일 데이터와 대조했다. 2521594에서 확정한 Pay2.0과 측정 환경은 아래 현행 값을 적용한다. 아이콘은 기존 skillGroups의 이름으로 선택하며 캔버스도 같은 그룹을 순회한다.
+
+| 파일 | 항목 | 사이트 표기 | 원본 근거 | 판정 | 조치 |
+|---|---|---|---|---|---|
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | React | 케이뱅크_경험정리 19행 「React」 / 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 / 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | TypeScript | 케이뱅크_경험정리 19행 「TypeScript」 / 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 / 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | Next.js | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | Vite | 케이뱅크_경험정리 19행 「Vite」 / 롯데호텔_경험정리 19행 「Vite 개발 서버와 빌드 스크립트, 환경 변수, Axios HTTP 클라이언트와 인터셉터, API 모킹 환경 구성」 / 이포넷_경험정리 2행 「React, TypeScript, Vite 기반으로 화면 개발 지원」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | TanStack Query | 케이뱅크_경험정리 19행 「TanStack Query」 / 롯데호텔_경험정리 15행 「createQueryKeys로 호텔 코드, 상세 ID, 언어별 쿼리 키 관리」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | Zustand | 케이뱅크_경험정리 19행 「Zustand」 / 롯데호텔_경험정리 18행 「React, TypeScript, Zustand, TanStack Query 교육 자료 제작」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | Frontend · 기술 | MUI | 케이뱅크_경험정리 19행 「MUI」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 기술 그룹과 근거 프로젝트 | Frontend / 케이뱅크 / 롯데호텔 / 이포넷 / 우리은행 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | Turborepo | 케이뱅크_경험정리 19행 「Turborepo」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | Module Federation | 케이뱅크_경험정리 19행 「Module Federation」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | FSD | 케이뱅크_경험정리 19행 「FSD」 / 롯데호텔_경험정리 16행 「FSD 자체로 해시 안정성이나 순환 참조 완전 방지가 보장된다고 쓰지 않음」 / 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | pnpm | 케이뱅크_경험정리 19행 「pnpm」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | Maven | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | GitLab CI/CD | 이포넷_경험정리 5행 「Maven으로 프론트엔드와 Spring Boot 백엔드의 통합 빌드를 설정하고 GitLab CI/CD 자동 배포 환경 구축」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 구조·빌드 · 기술 | Docker | 케이뱅크_경험정리 19행 「Docker」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 기술 그룹과 근거 프로젝트 | 구조·빌드 / 케이뱅크 / 롯데호텔 / 이포넷 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 품질·문서 · 기술 | Storybook | 케이뱅크_경험정리 19행 「Storybook」 / 롯데호텔_경험정리 18행 「Storybook에 props Controls, 적용 코드 스니펫, 지연과 오류 및 빈 데이터 상태의 story 제공」 / 사이드프로젝트_경험정리 3행 「대상 컴포넌트 수와 일정 제약을 고려하여 테스트 코드 없이 Storybook에서 직접 UI 확인」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 품질·문서 · 기술 | Vitest | 케이뱅크_경험정리 19행 「Vitest」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 품질·문서 · 기술 | Axios-Mock-Adapter | 케이뱅크_경험정리 19행 「Axios-Mock-Adapter」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 품질·문서 · 기술 | Confluence | 케이뱅크_경험정리 19행 「Confluence」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 기술 그룹과 근거 프로젝트 | 품질·문서 / 케이뱅크 / 롯데호텔 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | Puppeteer | 롯데호텔_경험정리 11행 「기존 React와 S3 정적 호스팅, 일정 제약을 고려해 Puppeteer 기반 정적 HTML 생성 워크플로 구축. 공통 DOM 조건으로 데이터와 렌더링 완료를 기다린 뒤 HTML 생성」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | i18n | 롯데호텔_경험정리 23행 「i18n 다국어 체계, moment 기반 날짜 표시, 환율 계산 모듈, 암복호화 유틸리티, SNS 공유 기능 구현」 / 이포넷_경험정리 3행 「다국어 페이지 관리 방식 개선」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | Google Analytics | 롯데호텔_경험정리 4행 「웹에서는 GTM dataLayer, 앱 웹뷰에서는 Android와 iOS 네이티브 브릿지로 이벤트를 전달하도록 공통 함수 구현」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | Supabase | 사이드프로젝트_경험정리 2행 「Next.js App Router·TypeScript·FSD, Supabase Auth·Realtime·RPC 채택 설명」 / 사이드프로젝트_경험정리 3행 「Vite·Turborepo·Supabase 선택 이유, API·환경설정 공유와 앱별 UI 분리, 이미지 압축·업로드 시점·삭제 작업 분리 등 의사결정 설명」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | Spring Boot | 우리은행_경험정리 6행 「JSP→Spring Boot+Next.js 리뉴얼에서 카드번호 조회·자주하는 질문 개발」 / 이포넷_경험정리 2행 「Express.js 기반 홈페이지를 React와 Spring Boot로 리뉴얼하는 프로젝트에서 프론트엔드 구조 설계와 개발 환경 구축 담당」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | C | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 그 외 · 기술 | SQL | 우리은행_경험정리 3행 「전문 필드 매핑·전문 인터페이스 추가/변경, SQL 작성, C 프로그램 개발, 거래파라미터 등록」 | 일치 | 유지 |
+| ToolkitStage.tsx · toolkit-groups.ts · tech-icons.ts | 기술 그룹과 근거 프로젝트 | 그 외 / 롯데호텔 / 우리은행 / 이포넷 / 개인 프로젝트 | 위 기술별 탭·행의 프로젝트를 묶어 표시 | 일치 | 유지 |
+| LayeredHero.tsx | 직무 | Web Frontend Developer | 롯데호텔_경험정리 6행 「프론트엔드 공통 담당」 | 일치 | 유지 |
+| LayeredHero.tsx | 소개 | 화면 한 장 뒤의 구조를 만드는 프론트엔드 개발자입니다. | 케이뱅크_경험정리 2·3행 「프론트엔드 공통 담당」「실제 구조를 설계·구축」 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 공유 컴포넌트 / 공통 UI 컴포넌트와 Storybook 가이드 | 케이뱅크_경험정리 10·15행 「Storybook을 활용한 컴포넌트 문서화」「MUI 공통 UI」 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 데이터 / TanStack Query 데이터 캐싱, Axios 인터셉터의 마스킹 해제 흐름 | 케이뱅크_경험정리 15·23·24행 「TanStack Query 캐싱」「Axios 요청 인터셉터」「Axios 응답 인터셉터」 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 라우팅과 탭 / MDI 탭, IsolatedRouter로 탭별 라우팅 격리 | 케이뱅크_경험정리 7행 「상위 라우팅 컨텍스트를 분리」. IsolatedRouter는 사용자 명명 | 일치 | 유지 |
+| hero-layers.ts · LayeredHero.tsx | 레이어 | 앱 셸 / Module Federation 관리자 포털, Turborepo·pnpm 모노레포 | 케이뱅크_경험정리 2·3행 「서비스 관리자 포털」「Turborepo·Module Federation」「pnpm 환경 활용」 | 일치 | 유지 |
+| AchievementCardsSection.tsx · ResultChart/Bars | 처리량 | 250 → 2,000페이지/시간(약 8배), 상세 자료 기재 기준 | 롯데호텔_경험정리 12행 「시간당 250페이지에서 2,000페이지」 | 일치 | 유지 |
+| AchievementCardsSection.tsx · ResultChart/Bars | 전환 | 2s → 200ms, 측정 환경: 브라우저 개발자 도구 네트워크 탭 | 롯데호텔_경험정리 8행 및 2026.11.30 사용자 확인. 막대는 2,000ms와 200ms | 일치 | 유지 |
+| AchievementCardsSection.tsx | 텐페이 오픈 | 2026.10.26 | 우리은행_경험정리 2행 「텐페이 연동 2026.10.26 오픈」 | 일치 | 유지 |
+| AchievementCardsSection.tsx · ResultChart/Bars | 실시간 경매 이용 규모 | 약 150~200명(사용자 진술), 양 끝 150명·200명 | 사이드프로젝트_경험정리 2행 「실제 행사에서 약150~200명 이용」 | 일치 | 유지 |
+| CareerTimelineSection.tsx | EXPERIENCES 경력 5건 | 우리은행·케이뱅크·롯데호텔·이포넷·Pay2.0 | 위 카드 기간·역할과 동일. 우리은행 종료일 예정, Pay2.0 Sect9ine 2023.01~2023.07 | 일치 | 유지 |
+| ProjectShowcaseStage.tsx | 목록·상세 | 프로젝트 / 역할 / 주요 성과 / 사례 보기 / 기간 [ ] | projects.ts의 14개 항목. 기존 7개 bullets는 3차 표의 프로젝트별 수행 내용, 나머지는 별도 bullets 없음 | 일치 | 유지 |
+| ContactLinksSection.tsx | 메일·프로필·이력서 | 이메일 보내기 / GitHub / LinkedIn / 블로그 / 이력서 보기 / (새 창) | 2521594와 동일한 mailto:${ENV.EMAIL}, URL_GITHUB·URL_LINKEDIN·URL_BLOG 및 useResume의 resumeUrl 사용 | 일치 | 유지 |
+| ContactLinksSection.tsx | 연락 제목 | 메일 한 통이면 / 닿습니다. | 화면 탐색·상태 안내 또는 섹션 카피 | 디자인 결정 | 유지 |
+| ContactLinksSection.tsx | 연락 안내 | 프로젝트와 역할에 대해 궁금한 점은 이메일로 보내 주세요. | 화면 탐색·상태 안내 또는 섹션 카피 | 디자인 결정 | 유지 |
+| BootShell.tsx | 로딩 상태 | 화면을 불러오는 중입니다 | 화면 탐색·상태 안내 또는 섹션 카피 | 디자인 결정 | 유지 |
+| Header.tsx | 내비게이션 | 홈 / 요약 / 프로젝트 / 기술 / 타임라인 / 연락하기 / 메뉴 닫기 | 화면 탐색·상태 안내 또는 섹션 카피 | 디자인 결정 | 유지 |
+| ToolkitStage.tsx · AchievementCardsSection.tsx | 섹션 제목 | Tech Stack / 기술 / Key Performances / 핵심 성과 | 화면 탐색·상태 안내 또는 섹션 카피 | 디자인 결정 | 유지 |
+
+### 고친 항목 (파일: 전 → 후)
+
+아래는 변경된 문구 전문이다. 각 행에서 같은 위치의 전후를 묶었으며 삭제만 한 문구는 ‘삭제’로 표시했다.
+
+| 파일 | 전 | 후 |
+|---|---|---|
+| projects.ts | "프로젝트마다 사용되는 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트 및 유틸리티를 TypeScript로 마이그레이션하여 코드 품질과 유지보수성을 향상시킨 프로젝트입니다.", | "관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다.", |
+| projects.ts | "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.", | "사내 카드결제 실습에서 Android 로그인·회원가입 화면과 FCM 거래 알림을 구현했습니다.", |
+| projects.ts | "사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다.", | "사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라·갤러리 연동을 구현했습니다.", |
+| projects.ts | "PostgresSql", | "PostgreSQL", |
+| projects.ts | "사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 밀 설문조사 기능을 제공하는 플랫폼", | "사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼", |
+| admin-typescript-migration.mdx | subtitle: "관리자 페이지의 TypeScript 마이그레이션 & 코드 품질과 유지보수성 향상 & 성능최적화" | subtitle: "관리자 페이지 템플릿의 TypeScript 전환" |
+| admin-typescript-migration.mdx | 프로젝트마다 사용되는 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트 및 유틸리티를 **TypeScript**로 마이그레이션하여 **코드 품질과 유지보수성을 향상**시킨 프로젝트입니다. MDI(Multiple Document Interface) 환경에서의 **렌더링 최적화와 성능 개선**에 중점을 두었으며, **타입 안정성 확보**를 통해 개발자 경험을 크게 개선했습니다. | 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다. |
+| admin-typescript-migration.mdx | ## 주요 성과 | ## 구현 내용 |
+| admin-typescript-migration.mdx | ### 개발 경험 개선<br>- **TypeScript** 도입으로 컴파일 타임에 오류 감지 및 예방<br>- 자동 완성 및 타입 추론 기능으로 **개발 생산성 향상**<br>- 명시적인 인터페이스 정의로 코드 **가독성 및 유지보수성 증대**<br>- 동료 개발자들로부터 개발 경험 향상에 대한 **긍정적 피드백 다수 확보**<br>### 렌더링 성능 최적화<br>- MDI 환경에서 발생하던 **불필요한 렌더링 문제 해결**<br>- **React.memo**를 활용하여 탭 관리 배열 상태 변화 시 비활성 탭의 리렌더링 방지 로직 구현<br>- **React.lazy**와 코드 스플리팅을 통한 초기 로딩 시간 단축<br>- 주요 성능 개선 지표:<br>- **First Contentful Paint**: 79% 감소 (1.0초)<br>- **Largest Contentful Paint**: 60% 감소 (4.2초)<br>- **Total Blocking Time**: 31% 감소 (150밀리초)<br>- **Speed Index**: 67% 감소 (1.9초) | - 공통 컴포넌트의 인터페이스를 정의했습니다.<br>- MDI 환경에서 비활성 탭에 React.memo를 적용했습니다.<br>- React.lazy로 코드를 분할했습니다. |
+| e4-edu-aos.mdx | — | ## 레슨런 |
+| e4-edu-aos.mdx | ## 레슨런<br>### Single Activity Architecture 도입을 통한 메모리 최적화<br>기존에는 여러 개의 Activity를 연속적으로 쌓는 구조를 사용했으나, 이를 하나의 Activity에서 Nav-Graph를 활용해 Fragment Backstack을 관리하는 방식으로 전환하였습니다. 이 과정에서 Activity 생성과 생명주기 관리로 인해 발생하던 불필요한 리소스 소모를 크게 줄였으며, 결과적으로 앱 전체의 메모리 오버헤드를 현저히 낮출 수 있었습니다. 또한, 화면 전환이 훨씬 부드러워져 사용자 경험(UX) 측면에서도 한층 완성도 높은 결과를 얻을 수 있었습니다. | ### 화면 전환<br>하나의 Activity에서 Nav Graph로 Fragment Backstack을 관리했습니다. |
+| e4-edu-ios.mdx | - MVVM 모델을 사용해 View에 나타나는 데이터와 상태관리 관련된 로직을 ViewModel에 따로 분리하였으며 이로써 유지보수에 보다 용이하도록 했습니다.<br>- 공통되는 뷰들은 따로 추출하여 한 곳에 모아 중복된 코드를 줄였습니다. | - ViewModel에 화면 상태 관리 로직을 분리했습니다.<br>- 여러 화면에서 사용하는 뷰를 CustomViews에 모았습니다. |
+| e4-edu-ios.mdx | `NSPredicate`와 `Sting.range(of:options:)`를 이용하여 정규표현식 검사를 하고, 이를 통과할 시 ViewModel의 값에 변화를 주어 View 화면을 re-rendering 시킵니다. | `NSPredicate`와 `String.range(of:options:)`를 이용하여 정규표현식 검사를 하고, 이를 통과할 시 ViewModel의 값에 변화를 주어 View 화면을 re-rendering 시킵니다. |
+| e4-edu-ios.mdx | ### 웹뷰에서 Galley & camera 접근 | ### 웹뷰에서 Gallery & camera 접근 |
+| e4-edu-ios.mdx | MVVM패턴을 이용하여 Model은 오로지 JSON 값만 들어가도록, ViewModel에는 View 상태 관리나 비즈니스 로직이, View는 사용자에게 보여지는 화면을 담당하도록 역할을 분배하여 유지보수성을 높이고 View, ViewModel, Model 간의 의존성을 최소화 했습니다. | Model에는 JSON 데이터, ViewModel에는 상태 관리와 비즈니스 로직, View에는 화면 표시를 배치했습니다. |
+| e4-edu-ios.mdx | 여러 View에서 공통으로 사용되는 ViewComponent는 CustomViews에 따로 모아두어 여러 곳에서 재사용할 수 있도록 했습니다. 이를 통해 통일된 UI를 제공하고 코드 중복을 줄였습니다. | 여러 화면에서 같은 CustomViews 컴포넌트를 사용했습니다. |
+| e4-edu-ios.mdx | — | ## 레슨런 |
+| e4-edu-ios.mdx | ## 레슨런<br>### 공통 UI 컴포넌트의 모듈화와 재사용성 극대화<br>여러 화면에서 반복적으로 등장하는 UI 요소들은 CustomView로 추상화하여 각각 분리하였습니다. 덕분에 코드의 중복을 최소화하고, 하나의 뷰 함수를 다양한 맥락에 재사용하는 'One Source Multi Use' 방식을 실현할 수 있었습니다. 이러한 과정을 통해 전체 코드의 가독성과 유지보수성을 크게 향상시킨 귀중한 경험이 되었습니다. | ### 공통 뷰<br>반복해서 사용하는 화면 요소를 CustomView로 분리했습니다. |
+| e4-edu-ios.mdx | ### MVVM 아키텍처 도입을 통한 결합도 최소화<br>UI 렌더링(뷰), 상태 관리 및 비즈니스 로직(ViewModel), 데이터(Model)의 역할을 명확히 구분하였습니다. 각 계층 간의 의존성을 줄이고, 기능 수정이나 확장이 필요할 때 발생할 수 있는 사이드 이펙트를 최소화하여 안정적인 아키텍처를 구축할 수 있었습니다. | ### MVVM<br>화면 표시와 상태 관리 로직을 View와 ViewModel로 나눴습니다. |
+| e4-edu-ios.mdx | ### 하이브리드 앱(WebView) 구조의 장점 극대화<br>앱스토어 심사 없이 즉각적으로 UI/UX를 업데이트할 수 있는 WebView의 장점을 적극적으로 활용했습니다. 동시에, 순수 웹 브라우저에서는 접근이 어려운 카메라, 갤러리와 같은 네이티브 디바이스 기능들도 매끄럽게 연동하여, 웹과 앱 각각의 강점을 함께 쓰는 형태로 개발하였습니다. | ### 웹뷰와 네이티브 기능<br>웹뷰의 상품 이미지 등록 화면에서 카메라와 갤러리를 연결했습니다. |
+| e4-edu-web.mdx | Spring Boot, PostgresSql, Docker, Security, JWT, AOP, JPA, JPQL, Querydsl, CoolSms API, Iamport API, Junit Test | Spring Boot, PostgreSQL, Docker, Security, JWT, AOP, JPA, JPQL, Querydsl, CoolSms API, Iamport API, Junit Test |
+| e4-edu-web.mdx | ### 1. [Frontend] 회원가입 폼 UX 개선 : 실시간 유효성 검사 | ### 1. [Frontend] 회원가입 폼의 onBlur 유효성 검사 |
+| e4-edu-web.mdx | ### 2. [Backend] 결제 시스템 안정화 : 커스텀 예외 처리 (`@RestControllerAdvice`) | ### 2. [Backend] 잔액 부족 시 커스텀 예외 처리 (`@RestControllerAdvice`) |
+| e4-edu-web.mdx | — | ## 레슨런 |
+| e4-edu-web.mdx | ## 레슨런<br>### Docker 기반 DB 마이그레이션 트러블슈팅<br>&nbsp;개발 환경이 변경될 때마다 Docker 컨테이너 내부의 PostgreSQL 데이터가 제대로 연동되지 않는 문제를 경험한 적이 있습니다. 이 문제를 해결하고자 pg_dump 명령어로 데이터를 백업한 후, **Docker Hub를 활용해 이미지를 공유**하는 방식을 도입했습니다. 이러한 실전 과정을 통해 Docker 생태계와 데이터베이스 구조에 대한 이해를 한층 더 넓힐 수 있었으며, 실제 현업 환경에서 발생하는 마이그레이션 이슈를 능동적으로 해결하는 역량을 키웠습니다. | ### 개발용 데이터베이스 공유<br>pg_dump로 데이터를 백업하고 Docker Hub에서 이미지를 공유했습니다. |
+| e4-edu-web.mdx | ### React 렌더링 최적화 및 UX 개선<br>&nbsp;회원가입 과정에서 타이핑할 때마다 불필요한 리렌더링이 반복되는 문제를 발견하고, 기존의 onChange 이벤트 대신 onBlur 이벤트를 적용해 효율적으로 유효성 검증이 이루어지도록 개선했습니다. 이 과정에서 React의 컴포넌트 생명주기와 useMemo, useCallback 등 **다양한 Hook을 상황에 맞게 활용**하는 법을 몸소 익혔습니다. 그 결과 사용자 경험을 해치지 않으면서도 성능을 최적화하는 방법에 대해 실질적인 노하우를 얻게 되었습니다. | ### 회원가입 폼 검증<br>회원가입 입력 검사를 onChange에서 onBlur로 옮겼습니다. |
+| e4-edu-web.mdx | ### JPA 영속성 및 RESTful 아키텍처 이해<br>&nbsp;프론트엔드와 백엔드를 완전히 분리한 구조를 직접 설계하고 개발하면서, 각 계층 간의 네트워크 통신 흐름을 체계적으로 이해할 수 있었습니다. 특히 JPA를 적용하는 과정에서는 단순히 쿼리를 작성하는 수준을 넘어, 엔티티 간 연관관계와 생명주기(영속성 컨텍스트)까지 고려하여 더욱 견고하고 효율적인 데이터베이스를 설계하는 경험을 쌓았습니다. 이러한 경험은 RESTful 아키텍처 원칙에 기반해 유연하고 확장성 있는 백엔드 시스템을 구축하는 밑거름이 되었습니다. | ### 프론트엔드와 백엔드<br>React 화면에서 Spring Boot API를 호출하고 서버에서 JPA로 데이터를 관리했습니다. |
+| game-matching-site.mdx | 사람들과의 파티를 형성하기 위한 채팅방 생성 및 **실시간 채팅** 기능, 카테고리 필터 기능, 추천 기능, 게시판 밀 설문조사 기능을 제공하는 플랫폼 | 사람들과의 파티를 형성하기 위한 채팅방 생성 및 **실시간 채팅** 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼 |
+| game-matching-site.mdx | ### 실시간 통신과 웹소켓<br>실시간으로 데이터가 끊김 없이 전달되는 과정이 늘 궁금했기에, 이번 프로젝트에서는 실시간 채팅 기능을 직접 구현해보았습니다. 기존의 HTTP 프로토콜에서는 한계로 느꼈던 단방향 구조를 넘어, WebSocket의 양방향 통신 방식을 경험할 수 있었습니다. 이 경험을 통해 실시간 소통의 원리를 체감했고, 앞으로 더욱 즉각적이고 생동감 있는 서비스를 만들고 싶다는 목표가 생겼습니다. 사용자가 직관적으로 느낄 수 있는 실시간의 가치를 전달하는 개발자가 되고자 합니다. | 삭제 |
+| game-matching-site.mdx | ### 비동기 렌더링과 사용자 경험(UX)<br>전체 화면이 새로고침될 때마다 사용자가 느끼는 부담을 줄이고자, 비동기 통신 기반의 부분 렌더링을 도입했습니다. 작은 기술적 선택이 사용자의 경험을 얼마나 크게 바꿀 수 있는지 직접 확인할 수 있었고, 그만큼 사용자 중심의 개발이 중요하다는 걸 배웠습니다. 앞으로도 성능을 높이면서 부드러운 인터랙션까지 고려해, 늘 사용자를 우선에 두는 뷰 구현에 앞장서겠습니다. | ### 채팅<br>WebSocket으로 파티방의 입퇴장 정보와 메시지를 전달했습니다. |
+| game-matching-site.mdx | ### 아키텍처의 중요성과 객체지향 원칙<br>프로젝트가 점점 커지면서, 유지보수에 대한 고민이 커졌습니다. 이에 MVC 패턴과 레이어드 아키텍처를 현업에서 적용해보니, 코드의 캡슐화와 단일 책임 원칙이 얼마나 큰 신뢰와 안정성을 주는지 몸으로 느꼈습니다. 확장성 있는 구조를 고민하고, 동료 개발자도 쉽게 이해하고 관리할 수 있는 튼튼한 코드 베이스를 만들어가는 것이 저만의 개발 원칙이 되었습니다.<br>### 서버 동시성 제어와 WAS 스레드 풀<br>수많은 클라이언트가 몰려올 때 서버는 어떻게 효율적으로 요청을 처리할까 하는 궁금증에서부터 공부를 시작했습니다. 단순히 요청마다 스레드를 생성하는 것이 아닌, WAS가 스레드 풀을 활용해 자원 소모를 최소화하고 효율적으로 관리하는 구조임을 명확하게 이해할 수 있었습니다. 이 과정은 기능 구현에만 머무르지 않고, 시스템 전체 성능과 안정성까지 고려하는 개발자로 성장하는 데 밑거름이 되었습니다.<br>### 예외 상황과 데이터 정합성 관리<br>복잡한 로직 작업 중 예외가 발생하면 데이터에 치명적인 오류가 남을 수 있다는 점이 늘 걱정이었습니다. 이를 해결하고자 트랜잭션을 도입하며 롤백뿐만 아니라 전파 속성, 타임아웃, 격리 수준 등 세부적인 데이터 무결성 보장 방법도 깊이 배우게 되었습니다. 보이지 않는 곳의 예외까지 제어하는 노력을 통해, 언제 어떤 상황에서도 안정적인 시스템을 만드는 개발자로 성장해가고 있습니다.<br>### 함께 문제를 해결하는 협업의 가치<br>프로젝트에서 채팅 도메인이라는 중요한 역할을 맡게 됐을 때, 처음에는 막막함도 있었지만 팀원들과 끊임없이 소통하며 아이디어를 나누고, 시행착오를 공유하는 과정에서 혼자서는 얻지 못할 협업의 시너지를 경험했습니다. 덕분에 복잡한 문제도 함께 해결할 수 있었고, 앞으로도 동료들과 적극적으로 의견을 교환하며, 어떤 도전 앞에서도 함께 길을 찾는 신뢰받는 팀원으로 성장해 나가겠습니다. | ### 목록 조회<br>게임 장르를 변경하면 해당 필터를 비동기로 갱신했습니다. |
+| ho-eat.mdx | 게시물의 url을 수집 후 해당 url로 이동하여 이미지url과 정확한 조회수를 수집했습니다. | 게시물의 url을 수집 후 해당 url로 이동하여 이미지url과 조회수를 수집했습니다. |
+| ho-eat.mdx | #### 6. 레시피 더미데이터를 오라클 db에 저장63 | #### 6. 레시피 더미데이터를 오라클 db에 저장 |
+| ho-eat.mdx | * 영어로 검색할 시 konply가 적용되지 않아 그대로 db에 저장 | * 영어로 검색할 시 KoNLPy가 적용되지 않아 그대로 db에 저장 |
+| ho-eat.mdx | — | ## 레슨런 |
+| ho-eat.mdx | ## 레슨런<br>### 상용 서비스 수준의 UI 분석 및 구현 경험<br>‘만개의 레시피’의 복잡한 웹 레이아웃을 직접 분석하고 클론 코딩을 진행한 경험이 있습니다. 이를 통해 HTML과 CSS의 동작 원리, 그리고 구조화된 마크업에 대한 이해를 깊이 있게 다질 수 있었습니다. 이러한 과정을 거치면서 각기 다른 환경에서도 안정적으로 동작하는 견고한 UI를 구현하는 역량을 키웠습니다. | ### 화면 구성<br>‘만개의 레시피’ 화면을 참고해 레시피 목록을 구현했습니다. |
+| ho-eat.mdx | ### 사용자 친화적인 데이터 시각화 경험<br>C3.js 라이브러리를 활용하여 데이터를 직관적으로 이해할 수 있는 차트와 그래프로 시각화하는 작업을 수행하였습니다. 이 과정에서 프론트엔드 단계에서 데이터를 가공하고, 사용자에게 의미 있는 정보로 효과적으로 보여주는 데이터 핸들링 노하우 또한 습득하였습니다. | ### 조회 수 차트<br>c3.js로 카테고리별 총조회 수와 평균 조회 수를 표시했습니다. |
+| ho-eat.mdx | ### 복잡한 쿼리 설계 및 성능 최적화에 대한 인식<br>단순한 데이터 조회를 넘어, 복잡한 요구사항을 충족하는 다중 테이블 조인과 집계 쿼리도 직접 작성해보며 RDBMS의 구조적 이해를 높였습니다. 특히 쿼리 작성 시 병목 현상을 고려하고, 조회 성능을 최적화하는 데이터베이스 튜닝의 기본기를 다졌다는 점에서 큰 성장을 느꼈습니다. | ### 집계 쿼리<br>테이블을 조인하고 카테고리별 조회 수를 집계했습니다. |
+| mr-dog-ms-cat.mdx | subtitle: "AI을 활용한 반려동물 종합 플랫폼" | subtitle: "AI를 활용한 반려동물 종합 플랫폼" |
+| mr-dog-ms-cat.mdx | COVID 19 이후 반려인이 1500만명으로 증가했습니다. 좀 더 재밌는 산책 방법을 알고 싶은 것, 같은 동네 반려인들과 소통하고 싶은 것, 편리한 반려용품 쇼핑을 한 곳에서 해결할 수 있도록 하는 플랫폼입니다. | 산책 경로 기록, 반려동물 친구 찾기와 반려용품 쇼핑을 한 곳에서 제공하는 플랫폼을 기획했습니다. |
+| mr-dog-ms-cat.mdx | 반려동물이 사는 곳, 종, 상세설명 분석을 통해 반려동 물 친구를 추천해드립니다. 친구추가를 통해 반려동물 친구를 만들고 1대1 쪽지기능을 사용할 수 있습니다 | 반려동물이 사는 곳, 종, 상세설명 분석을 통해 반려동물 친구를 추천해드립니다. 친구추가를 통해 반려동물 친구를 만들고 1대1 쪽지기능을 사용할 수 있습니다 |
+| mr-dog-ms-cat.mdx | 반려동물의 건강한 삶을 위해 해외 브랜드를 엄선하여 좋은 상품을 보급하고 있습니다. 반려동물의 편의와 행복을 위한다는 사명으로 꾸준히 연구하고 있습니다. | 반려용품 쇼핑 화면을 구성했습니다. |
+| mr-dog-ms-cat.mdx | — | ## 레슨런 |
+| mr-dog-ms-cat.mdx | ## 주요성과<br>### 데이터 증강과 클라우드 환경 도입으로 품종 분류 모델의 정확도 90% 초과 달성 | ### 품종 분류 학습<br>Google Colab의 GPU에서 이미지 회전과 반전을 적용해 모델을 학습했습니다. |
+| mr-dog-ms-cat.mdx | #### 문제 상황:<br>반려동물 품종 이미지는 방대한 양이 필요하지만, 로컬 CPU 환경에서 이를 학습시키다 보니 컴퓨팅 자원이 부족해 병목 현상이 발생했습니다. 또한, 수집 가능한 원본 데이터의 수량이 절대적으로 부족해 초기 모델의 예측 정확도가 목표치인 90%에 한참 못 미쳤습니다. | ### 데이터 수집과 전처리<br>UiPath로 이미지 URL을 수집하고 NumPy로 모델 입력 배열을 구성했습니다. |
+| mr-dog-ms-cat.mdx | #### 해결 방안:<br>먼저, 모델 학습 환경을 Google Colab의 **클라우드 GPU로 전환**하여 하드웨어 제약 문제와 훈련 속도를 크게 개선했습니다. 더불어, 데이터 부족 문제를 극복하고자 각도 변환, 이미지 반전 등 다양한 **데이터 증강 기법을 적용해 기존 이미지를 가공**했습니다. 이 과정을 통해 학습 데이터셋의 규모를 두 배 이상으로 확장하였습니다.<br>#### 성과:<br>이러한 개선을 바탕으로 컴퓨팅 리소스의 한계를 효과적으로 극복하고, 모델 학습을 안정적으로 완료할 수 있었습니다. 결국 반려동물 품종 분류 모델의 예측 정확도 또한 **목표였던 90%를 넘어서는 성과**를 거둘 수 있었습니다. 본 경험을 통해 한정된 환경에서도 창의적인 방법으로 문제를 해결하는 역량을 키울 수 있었다고 생각합니다.<br>## 레슨런<br>### 비동기 SPA 기반 UI/UX 최적화 경험<br>비동기 방식의 SPA를 도입하여 사용자 성향에 맞는 반려동물 추천 서비스를 직접 구현하는 과정에서 프론트엔드 렌더링 최적화와 사용자 경험 개선을 위해 다양한 시도를 했으며, 실제 업무 현장에서 UI/UX를 깊이 있게 다루는 실력을 키울 수 있었습니다.<br>### RPA를 이용한 데이터 수집 자동화<br>UiPath 등 RPA 도구를 적극 도입하여, 대규모 데이터 수집 프로세스를 자동으로 구축했습니다. 반복적이고 방대한 자료를 수집·정리하면서 자연스럽게 크롤링과 데이터 파이프라인 설계 능력을 높일 수 있었고, 실제 현장에서의 활용 방안도 몸소 익혔습니다.<br>### NumPy를 활용한 실전 데이터 전처리<br>다양하게 수집된 비정형 데이터들을 서비스 요구사항에 맞도록 효율적으로 가공하고 정제하는 과정에서 NumPy 등 데이터를 다루는 기술을 익혔습니다. 실제 현장 데이터의 복잡성을 경험하며, 작업 효율성을 높일 수 있던 노하우를 쌓았습니다.<br>### 머신러닝/딥러닝 실무 적용<br>이진 분류 문제부터 KNN, CNN 기반의 다중 분류 모델까지 다양한 AI 알고리즘을 직접 실무에 적용해왔습니다. 이 과정에서 ML/DL 모델의 특성을 파악하고 서비스와 기술을 유기적으로 접목시키는 능력을 발전시켰습니다.<br>### CORS 및 네트워크 이슈 해결<br>서로 다른 도메인 간 REST API 통신에서 발생하는 CORS 문제를 주도적으로 해결한 경험이 있습니다. 프록시 서버 설정, 프레임워크 차원의 세부 대응 등을 통해 네트워크 환경을 안정적으로 구축하고, 동시에 보안 정책에 대한 이해도 깊어졌습니<br>### 목표 달성과 책임 의식<br>기술적인 난이도가 높은 과제를 맡아 밤낮없이 몰입한 끝에, 초기에 계획했던 도전적인 목표를 모두 달성할 수 있었습니다. 이 과정에서 쉽지 않은 상황을 해결하는 문제 해결력과 집요함, 그리고 맡은 바에 대한 책임감을 몸소 배울 수 있었습니다. | ### 서비스 연동<br>Spring에서 Django의 추천 API를 호출했습니다. |
+
+### 디자인 쪽 조치 필요
+
+기술 아이콘 조치 없음. 25개 기술 모두 3차에 대조한 기존 스택과 일치한다. 19개 브랜드 아이콘과 6개 일반 도형을 사용한다. 신규 7건의 게시 범위는 승인 계획의 삭제 후보 목록과 다르므로 콘텐츠 승인 시 재확인이 필요하다.
+
+### 남은 [ ] / 보류 / 추정
+
+- 신규 7건 모두 프로젝트별 기간·역할을 채울 시트 근거가 없다. 기간 7건과 역할 미기입 6건 유지. Mr.강 & Ms.고의 역할은 기존 MDX에만 있다. ‘원본 근거 있음, 채움 제안’ 대상은 없다. 관리자 마이그레이션 외 6건의 category는 표의 추정값을 유지한다.
+- 관리자 마이그레이션의 FCP·LCP·TBT·Speed Index, 반려동물 모델 정확도·학습량, 수습 실습의 성능·UX 효과는 시트에서 확인되지 않아 성과로 게시하지 않는다. Ho Eat의 Best20·Best100은 목록의 표시 개수다.
+- 롯데 캐시 80%/약 6분의 1, 전환 9배/10배, 프리렌더링 총 9,000/10,000, 온보딩 60%/75%, FCP 2.7초/3초, 홈 10x/80%/60% 모두 확정 표기 없음. 전환 시간의 반복 횟수·페이지·기기·캐시 조건, 체인 규모·개인 기여도는 보류한다.
+- 우리은행 웹뷰 오픈일·개선 후 TBT·통역 메신저·FAQ 근본 원인, 케이뱅크 교육 전후 시간·빌드 시간 변화·인원·탭 상한, 이포넷 검색 노출 변화, Pay2.0 개인 구현 범위·기술 스택·개선 수치는 보류한다.
+- 두 행사 프로젝트의 개발 기간·동시 접속 규모, 경매 초당 요청 수, 사진 업로드 실패율은 [ ]로 유지한다.
+
+### 신규 상세의 구현 근거와 성과 판정
+
+| 파일 | 항목 | 사이트 표기 | 원본 근거 | 판정 | 조치 |
+|---|---|---|---|---|---|
+| admin-typescript-migration.mdx | 측정치·피드백 | 수정 전 FCP 79%·1.0초, LCP 60%·4.2초, TBT 31%·150ms, Speed Index 67%·1.9초, 긍정적 피드백 다수 | 경험 리스트업 20행에는 LCP 60%가 있지만 대상 프로젝트 미상. 롯데호텔_경험정리 28행은 후속 저장소의 구조만 확인 | 근거 없음 | 지표·피드백 삭제. 기존 상세에 명시된 인터페이스 정의, React.memo·React.lazy 사용만 기술 |
+| e4-edu-aos.mdx | 메모리·화면 전환 | 단일 Activity와 Fragment Backstack | 경험 리스트업 6행은 평가 순위만 기재. MDX에는 화면 전환 구현과 FCM 처리 예시가 있으나 메모리·전환 측정 없음 | 근거 없음 | 오버헤드 감소·부드러움 삭제 |
+| e4-edu-ios.mdx | 유지보수·결합도·UX | CustomViews, MVVM, 카메라·갤러리 연동 | 경험 리스트업 6행·이포넷_경험정리 2~6행에 해당 실습 없음. MDX에 뷰·상태 관리 및 이미지 업로드 구현 제시 | 근거 없음 | 결합도·부작용 최소화 및 가독성 향상 삭제 |
+| e4-edu-web.mdx | 성능·개발 역량 | onBlur 폼 검증, pg_dump 백업·이미지 공유, JPA | 같은 탭에 결제 실습별 효과 없음. 기존 MDX의 구현 설명 및 폼·예외·시퀀스 코드 | 근거 없음 | 성능·확장성 평가 삭제. 상품번호의 날짜 8자리와 시퀀스 7자리는 구현 형식으로 유지 |
+| game-matching-site.mdx | UX·안정성·협업 | WebSocket 파티방, 비동기 목록 | 경험 리스트업 6·14행, 사이드프로젝트_경험정리 2~8행에 게임 매칭 기록 없음. MDX의 room.jsp·Spring 핸들러에 메시지 분기 제시 | 근거 없음 | 사용자 체감·시스템 안정성·성장 평가 삭제 |
+| ho-eat.mdx | UI·시각화·쿼리 성능 | 카테고리별 총·평균 조회 수, c3.js | 같은 탭에 레시피 프로젝트 없음. 기존 MDX에 집계 쿼리와 차트 표시 예시 | 근거 없음 | 상용 수준·직관성·튜닝 역량 삭제 |
+| mr-dog-ms-cat.mdx | 인구·모델 성능·공급 및 연구 활동 | 수정 전 반려인 1500만 명, 데이터 두 배 이상, 정확도 90% 초과 | 같은 탭에 인구 통계·모델 측정·상시 운영 기록 없음. 상세의 CNN 예측 코드에는 평가 결과가 없음 | 근거 없음 | 수치·운영·역량 평가 삭제. 기존 상세의 이미지 증강·모델 입력과 추천 API 구현으로 한정 |
+
+정적 출력의 연락 CTA는 `mailto:gihyeon5631@daum.net`이다. 홈에서 카드 href 14개 각각에 대해 동일 slug의 MDX와 생성된 상세 HTML을 확인했다. 홈과 상세 14개의 본문 텍스트에서도 보류 수치를 검색했다.
+
+검증 결과 — `pnpm build` 통과(기존 이미지 관련 경고 6건), `npx tsc --noEmit` 통과.
+
+### 4차 보완 (2026-12-01)
+
+- 사용자 확인(포트폴리오 파이프라인 방, 2026-12-01): admin-typescript-migration 수치는 Lighthouse 측정값, mr-dog-ms-cat 정확도는 학습 후 모델이 출력한 정확도.
+- 시트 `기타프로젝트_경험정리` 탭에 먼저 추가하고 스냅샷(docs/experience-master.md)에 같은 탭을 내보냄.
+- 복원: admin-typescript-migration.mdx 구현 내용에 「Lighthouse 측정값」 FCP 79% 감소(1.0초), LCP 60% 감소(4.2초), TBT 31% 감소(150밀리초), Speed Index 67% 감소(1.9초). mr-dog-ms-cat.mdx 레슨런에 「학습 후 모델이 출력한 품종 분류 정확도는 목표였던 90%를 넘었습니다.」
+- 남은 [ ]: 두 프로젝트의 회사명·기간, 괄호 안 값이 개선 후 값인지 감소폭인지, 정확도 정확한 수치.
+- 검증: pnpm build, npx tsc --noEmit 통과.
+
+## 4단계 최종 QA (리디자인 재점검, 2026-12-01 08:35 KST, 기준 커밋 000edc9)
+
+- 빌드(`GITHUB_ACTIONS=true pnpm build`), `tsc --noEmit`, `pnpm lint` 모두 종료 코드 0이었습니다. lint 경고는 기존 no-img-element 6건입니다.
+- 점검 범위는 17개 경로입니다(홈, 상세 14개, `/404.html`, `/404/`). 각 경로를 390×844, 1024×768, 1440×900 세 크기로 확인해 51개 화면을 점검했습니다.
+- 콘솔 error, pageerror, 실패한 요청은 모두 0건입니다. 경고는 `THREE.Clock` deprecated, WebGL GPU stall, `SplitText called before fonts loaded`이며 동작에는 영향이 없습니다.
+- 가로 스크롤과 overflow 요소는 0건입니다. 감지된 겹침은 모두 의도된 디자인으로 분류했습니다. 글래스 내비 링크가 canvas 위에 있는 경우, aria-hidden inert 복제 링크, 상세 페이지 하단 sticky 내비(화면 밖, translate-y-full), 히어로 레이어가 여기에 해당합니다.
+- 내부 링크 17개는 모두 200입니다. 상세 페이지 헤더의 "프로젝트 목록으로"는 basePath를 유지한 채 `/portfolio/#projects`로 이동합니다.
+- 외부 링크 10개 중 8개가 200입니다. Drive 이력서 링크는 Google 로그인으로 리다이렉트되지 않았고, 브라우저에서 바로 열렸습니다(제목 "Frontend Developer_김기현_이력서.pdf"). 그래서 통과로 판정했습니다. LinkedIn(999)과 e4net(403)은 봇 차단 응답이라 자동 점검으로 확인할 수 없었습니다.
+- 메인 앵커 5개(요약, 프로젝트, 기술, 타임라인, 연락처)는 클릭 후 3.5초가 지나 다시 측정했습니다. 세 크기 모두 해당 섹션이 화면 상단에 위치했습니다(타임라인은 98px 아래). 클릭 후 800ms 시점의 측정값은 스크롤이 끝나기 전 값이어서 판정에서 제외했습니다.
+- 복원된 텍스트를 확인했습니다. admin-typescript-migration의 Lighthouse 측정값(FCP 79% 감소(1.0초), LCP 60% 감소(4.2초), TBT 31% 감소(150밀리초), Speed Index 67% 감소(1.9초))과 mr-dog-ms-cat의 「학습 후 모델이 출력한 품종 분류 정확도는 목표였던 90%를 넘었습니다.」가 빌드 결과물에 반영되어 있습니다.
+- 결론적으로 차단 이슈는 없습니다. 디자인·개발이나 경험 정리 봇에 되돌려 보낼 항목도 없습니다.
+- 산출물은 `/workspace/portfolio-qa/redesign-000edc9/`에 있습니다(`qa-results.json`, 스크린샷 90여 장, `anchor2-*.png`, `drive-link.png`).
+
+## AI 말투 점검 (2026-12-01, 기준 b259ee6, '이력서 관리' 지침)
+
+프로젝트 설명, 홈 문구, 메타데이터를 점검했습니다. 헤더와 푸터의 링크 이름과 안내 문구는 원문을 유지했습니다.
+
+### `app/layout.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 롯데호텔 채널시스템과 케이뱅크 관리자 포털의 프론트엔드 공통 개발을 담당한 김기현의 포트폴리오 | 프론트엔드 개발자 김기현의 포트폴리오입니다. 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 공통 컴포넌트와 개발 환경을 맡았습니다. |
+
+### `src/content/projects/admin-typescript-migration.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다. | 관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다. |
+| MDI 환경에서 비활성 탭에 React.memo를 적용했습니다. | MDI에서 비활성 탭에 React.memo를 적용했습니다. |
+
+### `src/content/projects/e4-edu-aos.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. | 사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다. |
+| 선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다. | 선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. 로그인과 회원가입은 Android와 SwiftUI로 구현했습니다. |
+| Nav Graph – Fragment Activity | Nav Graph를 사용한 Fragment Activity 화면 전환 |
+| 앱 푸쉬 | 앱 푸시 |
+| 충전, 거래 발생 시 FCM을 이용한 푸쉬 알림 | 충전, 거래 발생 시 FCM을 이용한 푸시 알림 |
+| setOnFocusChangeListener와 setError속성을 사용하여 사용자가 focus를 다른 곳을 옮길 때 정규표현식을 이용하여 유효성 검사를 실시하도록 했습니다. | setOnFocusChangeListener로 입력란에서 포커스가 빠지는 시점을 확인했습니다. 입력값이 정규표현식과 맞지 않으면 setError로 오류를 표시했습니다. |
+| 디바이스에서 첫 로그인 한 유저는 로그인 시 푸시알림 수신 동의 확인 알림 출력 후 이를 서버에 저장합니다. | 기기에서 처음 로그인하면 푸시 알림 수신 여부를 묻고, 응답과 FCM 토큰을 서버에 저장했습니다. |
+| alt="푸쉬 동의 여부 UI | alt="푸시 동의 여부 UI |
+| caption="푸쉬 동의 여부 UI | caption="푸시 동의 여부 UI |
+| 거래 발생 시 푸쉬 동의한 유저에게 푸쉬 알림 전송 | 거래 발생 시 푸시 동의한 유저에게 푸시 알림 전송 |
+| 거래 이력 발생 시 푸쉬 수신 동의한 유저에게 멀티쓰레드로 알림을 전송합니다. Notification이 여러 일 때 Group으로 처리하도록 했습니다. | 거래가 발생하면 멀티스레드로 수신에 동의한 사용자에게 알림을 보냈습니다. 기기에서는 여러 알림을 그룹으로 묶어 표시했습니다. |
+| alt="푸쉬 메시지 예시 | alt="푸시 메시지 예시 |
+| caption="푸쉬 메시지 예시 | caption="푸시 메시지 예시 |
+| alt="푸쉬 메시지를 보내는 로직 | alt="푸시 메시지를 보내는 로직 |
+| caption="service - 푸쉬 메시지를 보내는 로직 | caption="service - 푸시 메시지를 보내는 로직 |
+
+### `src/content/projects/e4-edu-ios.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. | 사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다. |
+| 선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다. | 선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. 로그인과 회원가입은 Android와 SwiftUI로 구현했습니다. |
+| One Source Multi Use를 위하여 하나의 뷰 혹은 하나의 함수를 여러 곳에서 여러 용도로 사용할 수 있도록 했습니다. | 같은 뷰와 함수를 여러 화면에서 재사용했습니다. |
+| JS Alert나 Confirm이 발생하였을 시 .alert,  . confirmationDialog을 사용하여 앱에서 처리 (브릿지 함수) | 브릿지 함수로 웹뷰의 JS Alert와 Confirm을 받아 앱의 .alert와 .confirmationDialog로 표시 |
+| 유효성 검사를 통과해야 다른 필드가 쌓이는 UI 구현 | 입력값 검사를 통과하면 다음 입력란 표시 |
+| 아이디 중복 검사, 비밀번호 확인, 정규식 검사 등 회원가입을 위한 유효성 검사를 통과하여야 다음 회원가입 절차를 진행할 수 있도록 했습니다. | 아이디 중복 검사, 비밀번호 확인, 정규식 검사를 각 단계에 두고, 검사를 통과하면 다음 입력란을 표시했습니다. |
+| JS ↔ IOS 네이티브 Alert & Confirm 연동 | 웹뷰의 JS Alert와 Confirm을 iOS에서 처리 |
+| 웹뷰에서 카메라에 접근이 가능하다는 점을 활용해 디바이스에서 직접 카메라를 찍거나 갤러리의 사진을 업로드 하는 기능을 구현했습니다. | 웹뷰에서 카메라로 찍은 사진이나 갤러리에서 고른 사진을 올릴 수 있게 했습니다. |
+
+### `src/content/projects/e4-edu-web.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. | 사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다. |
+| 선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다. | 선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. 로그인과 회원가입은 Android와 SwiftUI로 구현했습니다. |
+| JPA는 엔터티 간의 연관관계와 이해하고 생명주기를 이해하며 코드를 짜는데 중점을 뒀습니다. | JPA 실습에서는 엔터티 간 연관관계와 생명주기를 살펴봤습니다. |
+| React.js는 컴포넌트의 생명 주기를 이해하고 불필요한 렌더링을 줄이는 데에 중점을 뒀습니다. | React.js에서는 컴포넌트 생명주기를 살펴보고 불필요한 렌더링을 줄이는 데 집중했습니다. |
+| SequenceStyleGenerator를 상속한 SequenceGenerator를 만들어 상품 등록 시 년월일+sequence 로 구성된 시퀀스를 생성하여 매일 시퀀스 초기화 | SequenceStyleGenerator를 상속한 SequenceGenerator를 만들어 상품 등록 시 날짜와 sequence를 조합한 번호를 생성하고 매일 시퀀스를 초기화 |
+| 사용자가 폼 제출 버튼을 누르기 전에, 포커스가 인풋 창을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다. | 사용자가 폼 제출 버튼을 누르기 전에, 포커스가 입력란을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다. |
+| 상품 번호(PK)를 단순 숫자가 아닌, 날짜 정보를 포함하는 형식(YYYYMMDD + 7자리 시퀀스)으로 자동 생성하기 위해 `SequenceStyleGenerator`를 커스텀했습니다. | 상품 번호(PK)를 단순 숫자가 아닌, 날짜 정보를 포함하는 형식(YYYYMMDD 뒤에 7자리 시퀀스)으로 자동 생성하기 위해 `SequenceStyleGenerator`를 커스텀했습니다. |
+
+### `src/content/projects/e4net-homepage-renewal.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| Spring Boot 통합 빌드 지원하는 다국어 홈페이지 구현 | 다국어 홈페이지 개편과 Spring Boot 통합 빌드 |
+| Express.js 기반의 회사 홈페이지를 Spring Boot + React.js로 리뉴얼하는 프로젝트입니다. | Express.js로 운영하던 회사 홈페이지를 Spring Boot와 React.js로 개편했습니다. |
+| 프론트엔드 구조 설계와 TypeScript·Vite 개발 환경 구축, 공통 컴포넌트 개발, 다국어 구조 개선, 검색 엔진 최적화(SEO), 백엔드 통합 빌드와 자동 배포 구성을 담당했습니다. | 프론트엔드 구조 설계와 TypeScript와 Vite 개발 환경 구축, 공통 컴포넌트 개발, 다국어 구조 개선, 검색 엔진 최적화(SEO), 백엔드 통합 빌드와 자동 배포 구성을 담당했습니다. |
+| 프론트엔드 아키텍처 설계 및 TypeScript·Vite 개발 환경 구축 | 프론트엔드 아키텍처 설계 및 TypeScript와 Vite 개발 환경 구축 |
+| 헤더·푸터 등 공통 영역 담당 | 헤더와 푸터 등 공통 영역 담당 |
+| 물리적 파일 분리로 인한 유지보수 비효율성 | 언어마다 따로 수정해야 했던 HTML |
+| 이렇게 하드코딩된 방식은 레이아웃이나 디자인이 동일하더라도, 텍스트 한 줄만 수정하거나 공통 UI 요소를 변경할 때마다 모든 언어의 HTML 파일을 찾아 일일이 동일한 작업을 반복해야 했습니다. | 같은 레이아웃을 언어마다 복사해 둔 탓에 공통 UI를 바꿀 때마다 각 언어의 HTML 파일을 수정해야 했습니다. |
+| 재사용성의 극대화: 디자인과 레이아웃이 같고 텍스트만 다를 경우, 물리적으로 파일을 여러 개 만들 필요 없이 단일 컴포넌트에서 다국어 텍스트를 적용할 수 있도록 설계했습니다. 이를 통해 불필요한 중복 코드를 줄이고, 컴포넌트를 보다 효율적으로 재사용하고자 했습니다. | 언어가 바뀌어도 디자인이 같은 화면은 하나의 컴포넌트로 관리하고 싶었습니다. |
+| 번역 관리의 효율화 | 번역 수정과 재배포 |
+
+### `src/content/projects/game-matching-site.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 게임 파티 형성 플랫폼 | 게임 파티 모집과 실시간 채팅 |
+| 사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼 | 함께 게임할 사람을 찾는 서비스입니다. 카테고리로 파티를 찾거나 추천을 받고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다. |
+| 파티방을 생성하거나 파티방에 입장 시 로그인 체크를 실시했습니다. | 방을 만들거나 입장할 때 로그인 여부를 확인했습니다. |
+| 또한 선택된 게임에 따라서 표시되어야할 필터가 비동기로 세팅되도록 했습니다. | 게임을 바꾸면 해당 게임의 필터를 비동기로 불러왔습니다. |
+
+### `src/content/projects/glimpse-of-epiphany.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 행사 사진 업로드 · 프로젝터 표시 · 운영자 관리 사이드프로젝트 | 참가자가 올린 사진을 프로젝터로 보여주는 행사 앱 |
+| 기획·구조·기술 스택은 AI와 논의해 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다. | 기획, 구조, 기술 스택은 AI와 논의해 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다. |
+| Vite · Turborepo · Supabase 기반 모노레포입니다. | Vite, Turborepo, Supabase 기반 모노레포입니다. |
+| 참가자 · 프로젝터 · 운영자 앱을 나누고, API와 환경설정은 공유했습니다. | 참가자용, 프로젝터용, 운영자용 앱을 나누고, API와 환경설정은 공유했습니다. |
+| Claude가 원인을 분석해 인코딩 처리와 결과 타입·크기 검증 코드를 수정했습니다. | Claude가 원인을 분석해 인코딩 처리와 결과의 타입과 크기 검증 코드를 수정했습니다. |
+
+### `src/content/projects/ho-eat.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 사람들이 자신의 음식레시피를 공유하고, 소통하며, 인기 순위를 확인할 수 있는 플랫폼입니다. | 레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다. |
+| 게시물의 url을 수집 후 해당 url로 이동하여 이미지url과 조회수를 수집했습니다. | 게시물 URL을 모은 뒤 각 게시물에서 이미지 URL과 조회 수를 수집했습니다. |
+| 카테고리 별로 순위 조회 가능하도록 개발했습니다. | 카테고리별로 인기 순위를 조회하도록 했습니다. |
+| 차트의 데이터 클릭 시 해당 카테고리 best100으로 이동하도록 했습니다. | 차트에서 항목을 누르면 해당 카테고리의 best100 목록을 열었습니다. |
+
+### `src/content/projects/kbank-admin-portal.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했고, MDI·개발 가이드·교육·MR 코드 리뷰와 승인을 맡았습니다. | 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했고, MDI를 개발하고 개발 가이드 작성과 교육, MR 코드 리뷰와 승인을 맡았습니다. |
+| Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하고, 공통 패키지를 공유하면서 업무 앱을 하나의 포털에 런타임으로 통합했습니다. | Turborepo와 Module Federation으로 업무 앱과 공유 패키지를 분리하고, 공통 패키지를 공유하면서 업무 앱을 하나의 포털에 런타임으로 통합했습니다. |
+| 브라우저 탭 간 sessionStorage 공유·삭제 전파 패키지 구현 | 브라우저 탭 간 sessionStorage 공유와 삭제 전파 패키지 구현 |
+| 운영 개발자 대상 교육·실습 자료 작성과 화면 개발 지원 | 운영 개발자 대상 교육 자료와 실습 자료 작성과 화면 개발 지원 |
+| UI·유틸리티·타입은 여러 앱에서 함께 사용하도록 분리했습니다. | UI, 유틸리티, 타입은 여러 앱에서 함께 사용하도록 분리했습니다. |
+| 케이뱅크의 기존 CI/CD·테스트 환경을 활용할 수 있다고 판단해 모노레포를 제안했습니다. | 케이뱅크의 기존 CI/CD와 테스트 환경을 활용할 수 있다고 판단해 모노레포를 제안했습니다. |
+| 롯데호텔에서 FSD로 파일 탐색과 재사용은 나아졌지만, 서비스별 디렉터리가 여러 계층에 반복되고 한 서비스만 바꿔도 앱 전체를 빌드해야 했습니다. 이 경험을 바탕으로 케이뱅크 내 참고 프로젝트의 구조를 검토해, 업무 도메인을 별도 앱으로 나누고 공통 기능을 역할별 패키지로 묶는 방식을 제안·구축했습니다. | 롯데호텔에서 FSD로 파일 탐색과 재사용은 나아졌지만, 서비스별 디렉터리가 여러 계층에 반복되고 한 서비스만 바꿔도 앱 전체를 빌드해야 했습니다. 이 경험을 바탕으로 케이뱅크 내 참고 프로젝트의 구조를 검토해, 업무 도메인을 별도 앱으로 나누고 공통 기능을 역할별 패키지로 묶는 방식을 제안하고 구현했습니다. |
+| 업무 앱과 공통 UI·설정·유틸리티의 책임을 구분했습니다. | 업무 앱과 공통 UI, 설정, 유틸리티의 책임을 구분했습니다. |
+| packages/: 공통 UI·설정·유틸리티 | packages/: 공통 UI, 설정, 유틸리티 |
+| 은행 관리자 애플리케이션 특성상, 여러 업무 화면을 한꺼번에 참고하면서 작업하는 경우가 많습니다. 하지만 한번에 하나의 화면만 볼 수 있도록 구현된 인터페이스에서는 업무 효율도 떨어질 수밖에 없었습니다. | 은행 관리자는 여러 업무 화면을 함께 참고해야 했습니다. 한 화면만 열 수 있으면 다른 업무의 조회 결과를 함께 볼 수 없었습니다. |
+| 요청·응답·수신 핸들러와 React 훅·Provider로 구성했습니다. | 요청, 응답, 수신 핸들러와 React 훅과 Provider로 구성했습니다. |
+| 공유·삭제 동작 여부를 제어하는 boolean/콜백 인터페이스를 제공하고, Confluence에 문서화했습니다. | 공유와 삭제 여부를 제어하는 boolean/콜백 인터페이스를 제공하고, Confluence에 문서화했습니다. |
+| MDI 구현과 디버깅은 직접 했고, Gemini에는 작성한 소스와 설명을 바탕으로 구조 검토·다이어그램·문서 정리 지원을 받았습니다. | MDI 구현과 디버깅은 직접 했고, Gemini에는 작성한 소스와 설명을 바탕으로 구조 검토와 다이어그램 작성, 문서 정리를 요청했습니다. |
+| 요청 범위 관리: 자물쇠 버튼 → 사유 입력 모달 → 마스킹 해제 API 호출 → 발급 토큰 저장·UI 갱신 흐름을 구현했습니다. 토큰은 메뉴·URL·HTTP 메서드별로 구분해 저장합니다. | 요청 범위 관리: 자물쇠 버튼을 누르면 사유 입력 창을 열었습니다. 사유를 입력하면 마스킹 해제 API를 호출하고 발급받은 토큰을 저장한 뒤 화면을 갱신했습니다. 토큰은 메뉴, URL, HTTP 메서드별로 구분해 저장합니다. |
+| 만료·화면 변경 동기화: 서버의 마스킹 해제 토큰 정책과 연계해, 응답에서 마스킹 상태를 감지하면 로컬 토큰을 지우고 잠금 UI에 반영했습니다. 검색 조건 변경이나 화면 이탈 시에도 토큰을 정리했습니다. | 토큰 만료와 화면 변경 처리: 서버의 마스킹 해제 토큰 정책과 연계해, 응답에서 마스킹 상태를 감지하면 로컬 토큰을 지우고 잠금 UI에 반영했습니다. 검색 조건 변경이나 화면 이탈 시에도 토큰을 정리했습니다. |
+| 기능 구현·설명·Confluence 문서화는 직접 했고, Gemini에는 다이어그램 제작만 요청했습니다. | 기능을 직접 구현하고 사용법을 설명한 뒤 Confluence에 문서로 남겼고, Gemini에는 다이어그램 제작만 요청했습니다. |
+| React·TypeScript와 모노레포가 처음인 운영 개발자를 위해 Confluence 가이드와 실습 자료를 만들고 교육했습니다. | React, TypeScript, 모노레포가 처음인 운영 개발자를 위해 Confluence 가이드와 실습 자료를 만들고 교육했습니다. |
+| 교육받은 운영 개발자가 가이드를 활용해 화면을 추가·수정하는 단계까지 진행했습니다. | 교육받은 운영 개발자가 가이드를 활용해 화면을 추가하고 수정했습니다. |
+
+### `src/content/projects/lotte-hotel-renewal.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 프론트엔드 공통 담당으로 아키텍처, 개발 및 빌드 환경, 공통 UI·모듈, 앱 브릿지, 개발 가이드와 교육을 맡았습니다. | 프론트엔드 공통 담당으로 아키텍처, 개발 및 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 개발 가이드와 교육을 맡았습니다. |
+| 체인·글로벌·아라이 영역으로 라우트를 나눴습니다. | 체인, 글로벌, 아라이 영역으로 라우트를 나눴습니다. |
+| 2) UX 향상을 위한 Custom Preloading 구현 | 2) 링크에 마우스를 올리면 페이지 청크를 불러오는 Custom Preloading |
+| 인프라팀과 긴밀히 협업하여 CloudFront 캐싱 정책을 수립했고, Vite 빌드 과정에서는 terser로 번들 파일을 압축해 리소스 용량을 줄였습니다. | 인프라팀과 CloudFront 캐싱 정책을 수립했고, Vite 빌드 과정에서는 terser로 번들 파일을 압축해 리소스 용량을 줄였습니다. |
+| 인프라의 캐싱 이점을 최대한 살리면서도, 사용자에게 항상 최신 버전을 제공하고자 했습니다. 배포 과정 중 '화면 멈춤'을 방지하고 자연스럽게 새로고침이 이루어지도록 설계해 서비스 안정성과 UX를 동시에 잡을 수 있었습니다. | 배포 뒤에도 브라우저에 이전 버전이 남을 수 있어 캐시를 갱신했습니다. 이전 청크를 불러오지 못하면 페이지를 새로고침하도록 했습니다. |
+| 배포 시 구버전 리소스·청크 로드 실패 대응 | 배포 시 구버전 리소스와 청크 로드 실패 대응 |
+| 2s → 200ms | 2s에서 200ms로 |
+| 정교한 캐시 무효화 전략: 타임스탬프로 쿼리스트링을 일괄 갱신하는 방식은 확실하게 캐시를 비우긴 하지만, 실제로 변경되지 않은 리소스까지 모두 대상이 된다는 단점이 있습니다. 앞으로는 번들러의 콘텐츠 해시(Content Hash)를 외부 정적 파일과도 완전히 연동하는 방법으로 개선해, 더 효율적이고 신뢰할 수 있는 캐시 관리 전략을 갖추고자 합니다. | 타임스탬프가 바뀌면 변경되지 않은 파일의 캐시도 갱신됩니다. 외부 정적 파일에도 번들러의 콘텐츠 해시(Content Hash)를 적용해 변경된 파일만 갱신하는 것이 다음 과제입니다. |
+| 기존 React·S3 정적 호스팅과 개발 일정을 고려해야 했습니다. | 기존 S3에 정적 호스팅한 React 앱과 기존 개발 일정을 고려해야 했습니다. |
+| 저는 기존 S3 인프라와 React 개발 체계를 최대한 건드리지 않으면서, SEO 요구 조건을 충족할 수 있는 Prerendering 기반 정적 HTML 생성 및 크롤링 자동화 워크플로를 설계하고 직접 구축했습니다. | 기존 S3 인프라와 React 앱을 유지하면서 검색용 HTML을 제공해야 했습니다. 페이지를 크롤링하고 Prerendering으로 정적 HTML을 만드는 과정을 설계하고 자동화했습니다. |
+| SSR 전환 없이 기존 React·S3 정적 호스팅 환경을 유지하면서 검색용 HTML을 제공했습니다. 검색 순위나 노출 변화는 확인하지 않았습니다. | SSR 전환 없이 기존 S3에 정적 호스팅한 React 앱을 유지하면서 검색용 HTML을 제공했습니다. 검색 순위나 노출 변화는 확인하지 않았습니다. |
+| 1,000페이지 약 4시간 → 30분 내외 (상세 자료 기재 기준) | 1,000페이지 처리 시간이 약 4시간에서 30분 내외로 단축 (상세 자료 기재 기준) |
+| 크롤링 전략을 변경할 때 운영의 유연성이 부족했던 점이 아쉬웠습니다. 비록 객체지향 설계 원칙을 적용하여 구조를 유연하게 설계했지만, 크롤링 소스(Route와 Sitemap)를 바꿀 때마다 반드시 코드를 수정하고 재배포하는 절차를 거쳐야 했기 때문입니다. | 크롤링 경로를 Route에서 Sitemap으로 바꾸려면 코드를 수정하고 다시 배포해야 했습니다. |
+| 앞으로는 CLI 환경 변수나 실행 시점을 활용해 전략 설정을 동적으로 주입받는 방식을 도입할 계획입니다. 이를 통해 코드 수정과 재배포 없이도 손쉽게 운영 전략을 조정할 수 있어, 개발자 경험 또한 한 단계 더 높아질 것으로 기대합니다. | 재배포 없이 크롤링 경로를 바꿀 수 있도록 CLI 환경 변수나 실행 시점에 설정을 전달하는 방식을 검토할 계획입니다. |
+| 단순히 폴더를 재정리하는 것을 넘어, 각 요소의 '역할', '의존성', '변경 가능성'까지 체계적으로 관리하고자 FSD(Feature-Sliced-Design) 아키텍처를 도입했습니다. 이전 Pay2.0에서 업무 코드와 공통 코드가 섞여 관련 파일을 여러 위치에서 찾아야 했던 경험이 계기였습니다. | 코드의 역할에 따라 폴더를 나누고 계층 간 의존 방향을 정하려고 FSD(Feature-Sliced-Design)를 도입했습니다. 이전 Pay2.0에서 업무 코드와 공통 코드가 섞여 관련 파일을 여러 위치에서 찾아야 했던 경험이 계기였습니다. |
+| app → pages → widgets → features → entities → shared 순으로 단방향 의존성을 갖는 계층 구조를 정립했고, 각 계층 내부는 비즈니스 도메인(slice), 혹은 기능(segment) 단위로 세분화해 관리했습니다. | app, pages, widgets, features, entities, shared 순으로 단방향 의존성을 갖는 계층 구조를 정립했고, 각 계층 내부는 비즈니스 도메인(slice), 혹은 기능(segment) 단위로 세분화해 관리했습니다. |
+| 프레임워크에는 의존하지 않고 비즈니스 로직을 관리하고자, features 레이어의 model 영역은 React Hook 대신 순수 JavaScript로 작성하도록 기준을 세웠습니다. 이를 통해 특정 라이브러리에 대한 의존도를 줄이는 데 집중했습니다. | 비즈니스 로직을 React Hook과 분리하기 위해 features 계층의 model은 순수 JavaScript로 작성하도록 기준을 정했습니다. |
+| 새로운 아키텍처를 고민하며, 아래 네 가지 핵심 원칙을 세웠습니다. | 폴더 구조를 정할 때 네 가지를 기준으로 삼았습니다. |
+| FSD는 역할에 따라 계층이 명확히 구분되고, 비즈니스 도메인 중심의 물리적 인접성까지 확보할 수 있는 점이 특히 매력적이었습니다. | FSD를 선택한 이유는 역할별로 계층을 나누면서 같은 업무의 파일은 가까이 둘 수 있기 때문입니다. |
+| 이 모든 요구를 가장 균형 있게 충족하는 체계적이고 명확한 구조를 제공한다고 판단했습니다. | 중복 문장 삭제 |
+| 서비스 경계와 빌드 결합: 아라이·글로벌·체인 서비스별 디렉터리가 한 앱의 여러 계층에 반복 배치됐고, 서비스마다 깊이도 달라졌습니다. 공통 계층에 세션·GA 같은 업무 성격 로직이 남았고, 한 서비스만 바꿔도 앱 전체를 빌드해야 했습니다. | 서비스 경계와 빌드 결합: 아라이, 글로벌, 체인 서비스별 디렉터리가 한 앱의 여러 계층에 반복 배치됐고, 서비스마다 깊이도 달라졌습니다. 공통 계층에 세션과 GA 같은 업무 성격 로직이 남았고, 한 서비스만 바꿔도 앱 전체를 빌드해야 했습니다. |
+| 후속 선택: 이 경험이 이후 [케이뱅크 서비스 관리자 포털](/projects/kbank-admin-portal/)에서 업무별 앱 경계와 Turborepo·Module Federation 구조를 검토한 배경이 됐습니다. | 후속 선택: 이 경험이 이후 [케이뱅크 서비스 관리자 포털](/projects/kbank-admin-portal/)에서 업무별 앱 경계와 Turborepo와 Module Federation을 쓰는 구조를 검토한 배경이 됐습니다. |
+| 저는 단순히 데이터를 받아오는 수준을 넘어서, 확장 가능한 서버 상태 관리 필요성을 인식했습니다. 이에 TanStack Query를 도입했고, 아래와 같은 핵심 전략을 마련했습니다. | 페이지를 옮겨도 이미 조회한 호텔 정보와 공통 코드를 재사용하려고 TanStack Query를 도입했습니다. |
+| 2) API 호출의 철저한 캡슐화 | 2) API 호출을 공통 훅으로 분리 |
+| 4) 렌더링 효율 극대화 | 4) 화면에 필요한 필드만 구독 |
+| 호텔·언어별 캐시 관리 | 호텔과 언어별 캐시 관리 |
+| 호텔 코드·상세 ID·언어별 쿼리 키와 데이터 성격별 갱신 주기를 관리해, 이미 받은 데이터를 페이지 이동 시 재사용하도록 했습니다. 중복 호출 감소율은 [ ]입니다. | 호텔 코드, 상세 ID, 언어별 쿼리 키와 데이터 성격별 갱신 주기를 관리해, 이미 받은 데이터를 페이지 이동 시 재사용하도록 했습니다. 중복 호출 감소율은 [ ]입니다. |
+| Controls 제공: 다양한 props 조합을 직접 UI 상에서 실시간으로 조작할 수 있게 해, 컴포넌트가 가진 여러 상태나 옵션 변화를 바로바로 확인할 수 있도록 했습니다. | Controls에서 props를 바꾸면 컴포넌트 상태가 어떻게 달라지는지 확인할 수 있게 했습니다. |
+| 엣지 케이스 시각화: 네트워크 지연, 에러, 데이터 부재 등 다양한 예외 상황을 별도의 story로 작성하여, 코드가 바뀌더라도 디자인 의도대로 제대로 동작하는지 한 번 더 확인할 수 있는 안전장치를 마련했습니다. | 코드를 수정한 뒤 네트워크 지연, 오류, 빈 데이터 상태의 화면을 확인할 수 있도록 각각 story를 작성했습니다. |
+| Storybook에 사용 예제와 지연·오류·빈 데이터 상태의 story를 제공해, 공통 컴포넌트를 찾아 바로 적용할 수 있게 했습니다. | Storybook에 사용 예제와 지연, 오류, 빈 데이터 상태의 story를 제공해, 공통 컴포넌트를 찾아 바로 적용할 수 있게 했습니다. |
+| MSW(Mock Service Worker) 고도화: 기존에 단순 JSON Server나 Mock 파일을 사용하던 방식에서 벗어나, 네트워크 레이어 자체를 가로채는 MSW 도입으로 컴포넌트 내부 fetch/axios 코드를 따로 수정하지 않고도 실제 프로덕션 환경과 유사하게 개발·테스트하려고 합니다. | MSW(Mock Service Worker) 고도화: 기존에 단순 JSON Server나 Mock 파일을 사용하던 방식에서 벗어나, 네트워크 레이어 자체를 가로채는 MSW 도입으로 컴포넌트 내부 fetch/axios 코드를 따로 수정하지 않고도 실제 프로덕션 환경과 유사하게 개발하고 테스트할 계획입니다. |
+
+### `src/content/projects/mr-dog-ms-cat.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 부트캠프의 파이널 프로젝트로서, 머신러닝(svm, tf-idf, knn), 딥러닝(cnn)을 활용한 반려동물 친구 추천, 반려동물 추천, 반려동물 품종 분석 기능이 포함된 반려동물 종합 플랫폼을 개발했습니다. | 부트캠프 최종 프로젝트에서 머신러닝(svm, tf-idf, knn)으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지와 고양이 중 하나를 추천하고, 반려동물 소개글로 비슷한 성향의 친구를 찾았습니다. 사진 속 품종 분석에는 딥러닝(cnn)을 사용했습니다. |
+| 성향분석 동물추천 – 나는 과연 강아지와 고양이 중 무엇이 어울릴까? | 설문 응답을 바탕으로 강아지와 고양이 중 추천 |
+| 품종분석 - 이 고양이 혹은 강아지의 품종이 궁금해! | 사진 속 고양이와 강아지의 품종 분석 |
+
+### `src/content/projects/sectanine-pay2.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| SPC 관리자 페이지 · 웹뷰 · MDI 경험과 구조 회고 | SPC 관리자 페이지와 웹뷰, MDI 개발 |
+| SPC 관리자 페이지와 웹뷰, MDI 개발 경험이 있는 Pay2.0 프로젝트입니다. 회사는 Sect9ine이며, 참여 기간은 2023.01 – 2023.07입니다. | Sect9ine의 Pay2.0 프로젝트에서 SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 참여 기간은 2023.01 – 2023.07입니다. |
+
+### `src/content/projects/woori-samsung-wallet-money.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 한 프로젝트 안에서 두 갈래의 작업을 맡았습니다. | 계정계에서는 해외 QR 결제를 연동했고, 모바일 웹뷰에서는 카드번호 조회와 FAQ를 개발했습니다. |
+| C 계정계 · 텐페이 해외 QR 결제 연동: 담당 계정계 프로그램 개발, 오픈 후 안정화 | C 계정계의 텐페이 해외 QR 결제 연동: 담당 계정계 프로그램 개발, 오픈 후 안정화 |
+| 모바일 웹뷰 리뉴얼(JSP → Spring Boot + Next.js): 진행 중인 프로젝트에 합류해 카드번호 조회와 FAQ 개발 | 모바일 웹뷰 리뉴얼(JSP에서 Spring Boot와 Next.js로 전환): 진행 중인 프로젝트에 합류해 카드번호 조회와 FAQ 개발 |
+| 결제 흐름도는 PM·개발 책임자가 작성했고, 저는 이를 바탕으로 기술 질의응답을 통역했습니다. | 결제 흐름도는 PM과 개발 책임자가 작성했고, 저는 이를 바탕으로 기술 질의응답을 통역했습니다. |
+| 1. C 계정계 · 텐페이 해외 QR 연동 | 1. C 계정계의 텐페이 해외 QR 연동 |
+| C와 SQL로 거래 전문 필드를 매핑하고, 전문 인터페이스 추가·변경과 거래 파라미터 등록을 진행했습니다. | C와 SQL로 거래 전문 필드를 매핑하고, 전문 인터페이스를 추가하거나 수정하고 거래 파라미터를 등록했습니다. |
+| 해외 QR 거래내역·취소거래 처리결과 조회 수신, 환율 조회 수신, 인증 전문 통지 수신 등 담당 프로그램을 개발했습니다. | 해외 QR 거래내역과 취소거래 처리결과 조회 수신, 환율 조회 수신, 인증 전문 통지 수신 등 담당 프로그램을 개발했습니다. |
+| 방대한 기존 시스템에서 담당자 문의와 참고 소스 탐색으로 구현에 필요한 정보를 확보했습니다. | 기존 프로그램의 소스를 찾아보고 담당자에게 구현에 필요한 내용을 확인했습니다. |
+| PM·개발 책임자가 작성한 시퀀스 다이어그램과 결제 업무 흐름을 숙지하고 영어로 설명했습니다. | PM과 개발 책임자가 작성한 시퀀스 다이어그램과 결제 업무 흐름을 숙지하고 영어로 설명했습니다. |
+| 회의에서 국내 팀의 요청을 텐페이에 전달하고, 텐페이의 답변을 PM·개발 책임자에게 한국어로 통역했습니다. 흐름 변경 의견, 필드 추가 요청, 오류 응답 규격 호환 여부 같은 기술 질의가 대상이었습니다. | 회의에서 국내 팀의 요청을 텐페이에 전달하고, 텐페이의 답변을 PM과 개발 책임자에게 한국어로 통역했습니다. 흐름 변경 의견, 필드 추가 요청, 오류 응답 규격 호환 여부 같은 기술 질의가 대상이었습니다. |
+| 2. 모바일 웹뷰 · 카드번호 조회 | 2. 모바일 웹뷰의 카드번호 조회 |
+| Next.js: 조회 화면 UI, 조회용 훅·인터페이스·API 호출, 로딩·오류 처리, 카드번호 복사와 토스트를 개발했습니다. 기존 공통 HOC·컴포넌트와 컨벤션을 따랐습니다. | Next.js: 조회 화면 UI, 조회용 훅과 인터페이스, API 호출과 로딩 및 오류 처리, 카드번호 복사와 토스트를 개발했습니다. 기존 공통 HOC와 컴포넌트와 컨벤션을 따랐습니다. |
+| Spring Boot: Controller·Service를 작성하고 세션의 사용자 정보를 조회해 카드번호 조회에 연결했습니다. | Spring Boot: Controller와 Service를 작성하고 세션의 사용자 정보를 조회해 카드번호 조회에 연결했습니다. |
+| 계정계 소스와 계정계·WAS 로그를 확인해 요청 구분값을 다르게 보내야 한다는 점을 찾아 반영했습니다. | 계정계 소스와 계정계와 WAS의 로그를 확인해 요청 구분값을 다르게 보내야 한다는 점을 찾아 반영했습니다. |
+| 수정 후 조회 결과를 계정계·WAS 로그의 정보와 대조해 일치를 확인했습니다. | 수정 후 조회 결과를 계정계와 WAS의 로그의 정보와 대조해 일치를 확인했습니다. |
+| 웹의 복사완료 토스트를 제거했습니다. 테스트 단말에서 관측한 현상이며 모든 Android 버전의 동작으로 일반화하지 않습니다. | 해당 Android 테스트폰에서 두 알림을 확인한 뒤 웹의 복사 완료 토스트를 제거했습니다. |
+| 3. 모바일 웹뷰 · FAQ | 3. 모바일 웹뷰의 FAQ |
+| 4. JSP · Next.js 성능 비교와 병목 보고 | 4. JSP와 Next.js의 성능 비교와 병목 보고 |
+| 카드번호 조회 · FAQ | 카드번호 조회와 FAQ |
+
+### `src/content/projects/worth-it-auction.mdx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 오프라인 행사 참가자들을 위한 실시간 가치 경매 웹 애플리케이션 및 현황판 대시보드 | 행사장에서 휴대폰으로 입찰하는 가치 경매 앱과 실시간 현황판 |
+| 기획·아키텍처·기술 스택은 AI와 대화하며 함께 결정했습니다. | 기획, 아키텍처, 기술 스택은 AI와 대화하며 함께 결정했습니다. |
+| 구현 대부분은 바이브 코딩으로 진행했습니다. 모든 코드를 직접 작성했다는 의미가 아닙니다. | 구현 대부분은 바이브 코딩으로 진행했습니다. |
+
+### `src/features/project-card/data/projects.ts`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 여러 업무 도메인을 하나의 관리자 포털로 통합하는 프로젝트에서 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo·Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합했습니다. | 여러 업무 도메인을 하나의 관리자 포털로 통합하는 프로젝트에서 프론트엔드 구조와 공통 개발 환경을 설계했습니다. Turborepo와 Module Federation으로 업무 앱과 공유 패키지를 분리하고 런타임에 통합했습니다. |
+| 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI·모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. | 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. |
+| 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI·모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. Puppeteer 기반 프리렌더링으로 기존 React·S3 정적 호스팅 환경에서 검색용 HTML을 제공했습니다. | 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. Puppeteer 기반 프리렌더링으로 기존 S3에 정적 호스팅한 React 앱에서 검색용 HTML을 제공했습니다. |
+| Express.js 기반 홈페이지를 React·Spring Boot로 개편하며 프론트엔드 구조와 개발 환경을 담당했습니다. | Express.js 기반 홈페이지를 React와 Spring Boot로 개편하면서 프론트엔드 구조와 개발 환경을 담당했습니다. |
+| Express.js 기반 홈페이지를 React·Spring Boot로 개편하며 프론트엔드 구조와 TypeScript·Vite 개발 환경을 담당했습니다. 한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리하고, Maven 통합 빌드와 GitLab CI/CD 자동 배포를 구성했습니다. | Express.js 기반 홈페이지를 React와 Spring Boot로 개편하면서 프론트엔드 구조와 TypeScript와 Vite 개발 환경을 담당했습니다. 한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리하고, Maven 통합 빌드와 GitLab CI/CD 자동 배포를 구성했습니다. |
+| SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 이때의 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기가 됐습니다. | SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 같은 업무의 파일을 여러 폴더에서 찾아야 했습니다. 이후 롯데호텔에서 FSD를 도입한 계기였습니다. |
+| SPC 관리자 페이지·웹뷰·MDI 개발 경험입니다. 개인 구현 범위와 기술 스택은 [ ]입니다. | SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 개인 구현 범위와 기술 스택은 [ ]입니다. |
+| 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획·아키텍처·스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다. | 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다. |
+| 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획·아키텍처·기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다. | 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다. |
+| 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃·컴포넌트 CSS와 업로드 오류 검증은 직접 했습니다. | 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤에는 사진을 다시 올려 확인했습니다. |
+| 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획·구조·스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃·컴포넌트 CSS는 직접 작업했습니다. | 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획, 구조, 스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃과 컴포넌트의 CSS는 직접 작업했습니다. |
+| 관리자 페이지 템플릿의 공통 레이아웃, 컴포넌트와 유틸리티를 TypeScript로 옮겼습니다. | 관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다. |
+| 사내 카드결제 실습에서 Android 로그인·회원가입 화면과 FCM 거래 알림을 구현했습니다. | 사내 카드결제 실습에서 Android 로그인 화면과 회원가입 화면을 만들고, FCM으로 거래 알림을 보냈습니다. |
+| 사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라·갤러리 연동을 구현했습니다. | 사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라와 갤러리 연동을 구현했습니다. |
+| 사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. | 사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다. |
+| 사람들과의 파티를 형성하기 위한 채팅방 생성 및 실시간 채팅 기능, 카테고리 필터 기능, 추천 기능, 게시판 및 설문조사 기능을 제공하는 플랫폼 | 함께 게임할 사람을 찾는 서비스입니다. 카테고리 필터와 추천으로 파티를 찾고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다. |
+| 사람들이 자신의 음식레시피를 공유하고, 소통하며, 인기 순위를 확인할 수 있는 플랫폼입니다. | 레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다. |
+| 부트캠프의 파이널 프로젝트로서, 머신러닝(svm, tf-idf, knn), 딥러닝(cnn)을 활용한 반려동물 친구 추천, 반려동물 추천, 반려동물 품종 분석 기능이 포함된 반려동물 종합 플랫폼을 개발했습니다. | 부트캠프 최종 프로젝트에서 머신러닝(svm, tf-idf, knn)으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지와 고양이 중 하나를 추천하고, 반려동물 소개글로 비슷한 성향의 친구를 찾았습니다. 사진 속 품종 분석에는 딥러닝(cnn)을 사용했습니다. |
+
+### `src/widgets/home/model/hero-layers.ts`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| Module Federation 관리자 포털, Turborepo·pnpm 모노레포 | Module Federation 관리자 포털, Turborepo와 pnpm 모노레포 |
+
+### `src/widgets/home/model/project-highlights.ts`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| Confluence 가이드·실습으로 운영 개발자 교육, MR에서 구조와 훅 사용을 리뷰하고 승인 | Confluence 가이드와 실습으로 운영 개발자를 교육했습니다. MR에서 구조와 훅 사용을 검토하고 승인했습니다. |
+| Puppeteer 프리렌더링으로 기존 React·S3 정적 호스팅에서 검색용 HTML 제공, 처리량 250→2,000페이지/시간 | S3에 정적 호스팅한 React 앱에서 Puppeteer로 검색용 HTML을 만들었습니다. 시간당 처리량은 250페이지에서 2,000페이지로 늘었습니다. |
+| 링크 호버 시 청크를 미리 불러와 적용 화면 전환 2s→200ms(측정 환경: 브라우저 개발자 도구 네트워크 탭) | 브라우저 개발자 도구의 네트워크 탭에서 측정한 화면 전환 시간은 링크 호버 프리로딩 적용 전 2s, 적용 후 200ms였습니다. |
+| 호텔·언어별 쿼리 키와 갱신 주기 관리, Storybook에 사용 예제와 오류·빈 데이터 상태 제공 | 호텔과 언어에 따라 쿼리 키를 나누고 갱신 주기를 관리했습니다. Storybook에는 사용 예제와 오류 화면, 데이터가 없을 때의 화면을 담았습니다. |
+| 한국어·영어·중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리 | 한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리 |
+| 헤더·푸터 담당 | 헤더와 푸터 담당 |
+| SPC 관리자 페이지·웹뷰·MDI 개발 경험 | SPC 관리자 페이지와 웹뷰, MDI 개발에 참여 |
+| 업무·공통 코드가 섞인 폴더 구조 회고가 이후 롯데호텔 FSD 도입의 계기 | 업무 코드와 공통 코드가 흩어져 파일을 찾기 어려웠습니다. 이후 롯데호텔에서 FSD를 도입했습니다. |
+| 기획·아키텍처·스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩 | 기획, 아키텍처, 스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩 |
+| 레이아웃·컴포넌트 CSS를 직접 작성하고, iOS 카카오톡 업로드 실패 수정을 재업로드로 검증 | 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤 iOS 카카오톡에서 사진을 다시 올려 확인했습니다. |
+| 구조·빌드 | 구조와 빌드 |
+| 품질·문서 | 품질과 문서 |
+| 프론트엔드 구조·개발 환경 담당 | 프론트엔드 구조와 개발 환경 담당 |
+
+### `src/widgets/home/ui/CareerSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 참여 프로젝트 · 롯데호텔 채널시스템 / 케이뱅크 관리자 포털 | 롯데호텔 채널시스템과 케이뱅크 관리자 포털 |
+| 프론트엔드 성능 최적화 | 롯데호텔 페이지 청크 프리로딩 |
+| &lt;SectionTitle title="Career" subtitle="저의 경력 사항입니다." | &lt;SectionTitle title="Career" subtitle="참여 프로젝트와 담당 업무" |
+
+### `src/widgets/home/ui/HeroSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| who makes better Experiences! | a frontend developer who builds shared components and routing for web apps. |
+| Lotte Hotel · Reported page transition | At Lotte Hotel, page transitions on screens with hover preloading went from |
+| 2s → 200ms | 2s to 200ms |
+| with hover preloading • Prerendering throughput | in the browser network panel. Prerendering throughput rose from |
+| 250 → 2,000 | 250 to 2,000 |
+| pages/hour • Query keys &amp; refresh policies per hotel·language | pages per hour. I also managed query keys and refresh policies by hotel and language. |
+
+### `src/widgets/home/ui/IntroResultsSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을 | 담당으로 아키텍처, 개발 환경, 공통 UI와 모듈, 가이드와 교육을 |
+
+### `src/widgets/home/ui/LayeredHero.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 화면 한 장 뒤의 구조를 만드는 프론트엔드 개발자입니다. | 프론트엔드 개발자로서 여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발했습니다. |
+
+### `src/widgets/home/ui/MyExpertiseSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| Skilled in enhancing developer experience through build tools, testing frameworks, and clear documentation. | Wrote Confluence guides and ran hands-on sessions for developers maintaining the Kbank portal. |
+
+### `src/widgets/home/ui/OnePageHero.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 담당으로 아키텍처, 개발 환경, 공통 UI·모듈, 가이드와 교육을 | 담당으로 아키텍처, 개발 환경, 공통 UI와 모듈, 가이드와 교육을 |
+
+### `src/widgets/home/ui/ProjectOverviewSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| AI와 설계를 결정·논의하고 구현 대부분은 바이브 코딩으로 진행했습니다. | AI와 설계를 논의하고 구현 대부분은 바이브 코딩으로 진행했습니다. |
+
+### `src/widgets/home/ui/ProjectsSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 직접 참여하고 개발한 프로젝트들입니다. | 업무 프로젝트와 개인 프로젝트 |
+| Personal의 두 행사 프로젝트는 기획·설계를 AI와 함께 결정하고 구현 | 두 행사 프로젝트의 기획과 설계는 AI와 함께 결정했습니다. 구현 |
+| 대부분을 바이브 코딩으로 진행했습니다. 경매 프로젝트에서는 설계를 함께 결정했고, 사진 프로젝트에서는 레이아웃과 컴포넌트 CSS를 직접 작성하고 업로드 수정을 검증했습니다. | 대부분은 바이브 코딩으로 진행했습니다. 사진 프로젝트에서는 레이아웃과 컴포넌트 CSS를 직접 작성하고 업로드 오류 수정 결과를 확인했습니다. |
+
+### `src/widgets/home/ui/SkillsSection.tsx`
+
+| 수정 전 | 수정 후 |
+| --- | --- |
+| 주로 사용하는 기술 스택입니다. 새로운 기술을 배우는 것을 즐깁니다. | 프로젝트에서 사용한 기술 |
+
+### 확인 필요
+
+- 관리자 페이지의 Lighthouse 감소율은 변경 전 측정값과 측정 조건을 확인해야 합니다.
+- 롯데호텔 프리렌더링 처리량의 근거는 상세 자료입니다. 실행 로그와 측정 환경, FCP 측정 조건, 중복 API 요청의 측정 대상과 관측 기간은 확인이 필요합니다.
+- 케이뱅크의 빌드 시간 변화와 교육 전후 소요 시간, 이포넷 개편 후 검색 노출 변화는 [ ]로 남겼습니다.
+- Pay2.0의 개인 구현 범위, 기술 스택, 개선 수치는 확인이 필요합니다.
+- 두 행사 프로젝트의 개발 기간과 동시 접속자 수는 미확인입니다. 약 150~200명은 각 프로젝트의 행사 이용자 추정치입니다. 경매의 초당 요청 수와 사진 앱의 업로드 실패율은 [ ]로 남겼습니다.
+- 반려동물 품종 분류 정확도 90%를 넘었다는 기록의 평가 데이터와 측정 조건, 친구 추천 설명에 나오는 워드 임베딩과 TF-IDF의 관계는 확인이 필요합니다.
+- 우리은행 웹뷰의 오픈일은 확인이 필요합니다. 성능 개선은 적용되지 않아 개선 후 TBT는 [ ]로 남겼습니다.
+- 홈 성과 카드의 두 전후 수치 문자열은 차트 조회 키로도 사용됩니다. 키 보존 조건에 따라 해당 값의 화살표는 유지했습니다.
+
+검증 결과: `npx tsc --noEmit` 통과 (종료 코드 0).
+
+## 사용자 답변 반영 (2026-12-01 11:20 KST)
+
+| 항목 | 반영 내용 | 근거 |
+| --- | --- | --- |
+| admin-typescript-migration 괄호 값 | "Lighthouse 측정값(괄호 안은 개선 후 값)"으로 표기 | 사용자 확인 |
+| admin-typescript-migration 기간·역할 | 2023.10, 프론트엔드 개발 | 리디자인 전 projects.ts |
+| admin-typescript-migration 회사명 | 미반영, [ ] 유지 | 기존 코드·시트에 없음 |
+| 6개 프로젝트 분류 | e4-edu 3개를 work에서 personal로 변경, 나머지 3개는 personal 유지 | 사용자 확인 |
+| 6개 프로젝트 기간·역할 | e4-edu-web 2022.11, e4-edu-aos 2022.12, e4-edu-ios 2022.12 - 2023.01, game-matching-site 2022.07, ho-eat 2022.08, mr-dog-ms-cat 2022.08 - 2022.09. 역할은 모두 풀스택 개발(mr-dog-ms-cat은 MDX의 "머신러닝 및 딥러닝 총괄"을 함께 표기) | 리디자인 전 projects.ts |
+
+시트 기타프로젝트_경험정리 탭(행 2~8)에 먼저 넣고 experience-master.md 해당 탭을 다시 내보냈습니다. tsc 통과, 빌드는 QA 점검과 겹치지 않도록 실행하지 않았습니다.
+
+## 4단계 재점검 (하단 내비 수정 + 말투 + 분류 반영, 2026-12-01 13:30 KST, 기준 커밋 6581b1c)
+
+- `GITHUB_ACTIONS=true pnpm build`, `tsc --noEmit`, `pnpm lint` 모두 종료 코드 0입니다(lint 경고는 기존 no-img-element 6건).
+- 상세 페이지 하단 내비(`45df89a`): 상세 14개를 390, 1024, 1440 세 크기에서 맨 위, 중간, 맨 끝 위치로 확인해 126건을 측정했습니다. 내비가 보이는 상태에서 화면 아래 남는 간격은 모두 0px이고, 본문 요소를 가린 경우도 0건입니다. 숨김 상태에서는 화면 밖으로 완전히 빠집니다(-57px). 맨 끝 위치에서는 14개 모두 내비가 표시됩니다. 지연 로딩 이미지로 길어지는 4개 페이지(e4-edu-ios, game-matching-site, ho-eat, mr-dog-ms-cat)는 끝까지 반복 스크롤해 다시 측정했고, 모두 간격 0px이었습니다. 이 수정으로 `b259ee6`에서 놓친 57px 빈 공간은 해결됐습니다.
+- 콘솔 error, pageerror, 실패한 요청, 가로 스크롤은 홈과 상세 14개를 세 크기에서 확인한 결과 모두 0건입니다.
+- `6581b1c` 데이터 반영 확인: 홈의 상세 링크는 14개입니다. 분류는 work 6개(우리은행, 케이뱅크, 롯데호텔, 이포넷 리뉴얼, Pay2.0, admin-typescript-migration)와 personal 8개입니다. 빌드된 상세 페이지의 기간과 역할은 e4-edu-web 2022.11, e4-edu-aos 2022.12, e4-edu-ios 2022.12 - 2023.01, game-matching-site 2022.07, ho-eat 2022.08, mr-dog-ms-cat 2022.08 - 2022.09(풀스택 개발, 머신러닝 및 딥러닝 총괄), admin-typescript-migration 2023.10(프론트엔드 개발)입니다. 본문에 보이는 `[]`는 코드 예시 안의 배열이며 빈칸 표시가 아닙니다.
+- 확인된 기능 누락(사용자 지적, 차단 이슈 아님, 진행 여부는 사용자 결정 대기): 메인 쇼케이스에 접속 페이지 썸네일 대체(`useOgImage`)와 PC 호버 시 gif 재생이 빠져 있습니다. 이 기능은 이제 쓰이지 않는 `ProjectCard`에만 남아 있습니다. 카드 성과 3줄과 짧은 이름은 `project-highlights.ts`에 하드코딩되어 있습니다.
+- 남은 텍스트 반영: admin-typescript-migration 회사명 "이포넷"(시트 반영 완료, 사이트 반영 전).
+- 산출물: `/workspace/portfolio-qa/r-955bbe6/`, `/workspace/portfolio-qa/r-6581b1c/`(`nav.json`, `home.json`, `nav-*.png`).
+
+## 사용자 답변 반영 2 (2026-12-01 13:35 KST)
+
+- admin-typescript-migration 회사명: 이포넷(사용자 확인). 시트 기타프로젝트_경험정리 B2에 먼저 넣고 스냅샷을 갱신했습니다.
+- 사이트 반영: 현재 `Project` 타입에 회사명 필드가 없습니다. 사용자가 프로젝트 정보를 `projects.ts` 하나로 모으기로 정해(2026-12-01) 회사명 필드는 그 구조 변경에서 추가하고 값을 넣습니다.
+
+## 프로젝트 데이터 단일화 1단계 (2026-12-01 13:45 KST)
+
+- `Project` 타입에 `organization`, `shortName`, `highlights` 필드를 추가했습니다.
+- `project-highlights.ts`에 있던 8개 프로젝트의 회사명, 짧은 이름, 성과 문구를 글자 그대로 `projects.ts`로 옮겼습니다(문구 변경 없음).
+- admin-typescript-migration의 `organization`은 이포넷(시트 B2, 사용자 확인 2026-12-01)입니다.
+- 기존 호출부가 깨지지 않도록 `projectHighlights`는 `projects.ts`에서 만들어지게 바꿨습니다. 하드코딩된 값은 이제 남아 있지 않습니다. 호출부를 정리하고 `timelineItems`를 자동으로 만드는 일은 디자인·개발 봇이 맡습니다.
+- tsc, eslint, build를 통과했습니다.
+
+## 3단계 대조 5차 — 67ba96c (2026-12-01 15:55 KST)
+
+| 항목 | 사이트 값(67ba96c) | 시트·스냅샷 | 판정 |
+| --- | --- | --- | --- |
+| projects.ts 값 | acca7d2와 동일(diff 없음) | 앞선 대조와 동일 | 일치 |
+| 타임라인 묶음 순서 | 우리은행, 케이뱅크, 롯데호텔, 이포넷, Sect9ine | 각 탭 기간 시작일 최신순 | 일치 |
+| 이포넷 묶음 | 홈페이지 리뉴얼 2023.10 – 2023.11, TypeScript 마이그레이션 2023.10 | 이포넷 탭 2023.10~2023.11, 기타프로젝트 탭 B2 2023.10·이포넷 | 일치 |
+| 우리은행 기간 | 2026.06 – 2026.12.04 (예정, 진행 중) | 2026.06~2026.12.04 예정 / 진행 중 | 일치 |
+| 이포넷 홈페이지 역할 | 프론트엔드 구조·개발 환경 담당 | 프론트엔드 구조 설계와 개발 환경 구축 담당 | 의미 일치(축약) |
+| 주요 성과 4개(key-results.ts) | 250 → 2,000 / 2s → 200ms / 2026.10.26 / 약 150~200명 | project-highlights.ts에서 글자 그대로 이동, 앞선 대조 통과 값 | 일치 |
+| 스킬 근거(skill-groups.ts) | 문구 그대로 이동 | 앞선 대조 통과 값 | 일치 |
+| 회사명 없는 회사 프로젝트 | 없음(6개 모두 organization 있음) | — | 해당 없음 |
+
+새로 생긴 텍스트는 주석과 대체 표기("[ ]", "기간 [ ]")뿐이고, 지어낸 값은 없습니다. tsc --noEmit 통과.
+
+## 4단계 최종 QA (기준 커밋 025f187, 2026-12-01)
+
+점검 범위: `b219d8a`(projects.ts 단일 출처, 회사별 타임라인, 빌드 시 썸네일, 현재 슬라이드 GIF), `2781719`(AI 카드 썸네일 3장), `025f187`(모바일 긴 제목 겹침 수정). 빌드는 `GITHUB_ACTIONS=true pnpm build`이고, `out`을 `/portfolio` 경로로 정적 서빙해 Playwright로 점검했습니다.
+
+| 항목 | 결과 |
+| --- | --- |
+| build, `tsc --noEmit`, lint | 모두 0 error입니다. 기존 `<img>` warning만 남아 있습니다. |
+| 페이지 17개 × 390, 1024, 1440 | 콘솔 에러, 실패한 요청, 가로 스크롤 모두 0건입니다. 내부 링크 17개도 모두 정상입니다. |
+| 외부 링크 | 8개는 200입니다. 이력서 Drive 링크는 Google 로그인 화면 없이 PDF가 바로 열립니다. LinkedIn(999)과 이포넷(403)은 봇 차단 응답이라 자동 판정에서 빠집니다. |
+| GIF | 3개 폭 모두 처음 로드할 때와 확대 전에는 GIF 요청이 0건입니다. GIF는 현재 슬라이드에서만 불러오고, 다음 슬라이드로 넘어가면 썸네일로 돌아갑니다. GIF가 있는 카드는 롯데호텔, 이포넷, 실시간 경매 3장이고, 현재 슬라이드가 아닌 카드에서 재생된 경우는 0건입니다. |
+| 썸네일 | 실행 중 외부 이미지와 microlink 요청은 0건입니다. 카드 14장 모두 `public`의 파일을 정상으로 불러옵니다. |
+| 타임라인 | 우리은행, 케이뱅크, 롯데호텔, 이포넷(리뉴얼 2023.10 – 2023.11, TS 마이그레이션 2023.10), Sect9ine 순서입니다. 회사 프로젝트만 나옵니다. |
+| 쇼케이스 제목과 카드 겹침 | `2781719`에서는 390px의 3줄 제목 4장이 카드를 24~47px 덮었습니다. 디자인·개발 봇에 넘겼고 `025f187`에서 수정됐습니다. 390×844, 390×620, 1024, 1440에서 14장을 재측정한 결과 겹침은 0건입니다. 390×620에서는 카드가 4:5 비율을 유지하며 작아지고, 메타 아래쪽 끝은 604px로 화면 안에 들어옵니다. |
+| 상세 페이지 하단 내비 | 14개 페이지 × 3개 폭 × 위·중간·끝, 126회 측정에서 끝 위치 간격은 0이고, 본문을 가린 경우도 0건입니다. |
+| 메인 앵커 이동 | 요약, 프로젝트, 기술, 타임라인, 연락 5개 모두 해당 섹션으로 이동합니다. |
+
+남은 내용 이슈는 두 가지이고, 둘 다 사용자 입력이 필요합니다. glimpse-of-epiphany 기간이 `[ ]`이고, admin-typescript-migration에는 "주요 성과"가 없습니다(시트에 개선 후 값만 있음). 스크린샷은 `/workspace/portfolio-qa/r-025f187/`에 있습니다.

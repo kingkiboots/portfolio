@@ -6,8 +6,8 @@ const focusRing =
 
 const buttonBase = `inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-sm font-medium duration-150 transition-[color,background-color,border-color,transform] active:scale-[0.97] ${focusRing}`;
 
-/** 한 화면에 하나만 쓰는 채움 Primary 버튼. 다크모드에서는 primary-dark로 흰 글자 대비 확보 */
-export const primaryButtonClass = `${buttonBase} bg-primary text-white shadow-sm hover:bg-primary-dark dark:bg-primary-dark dark:hover:bg-primary-dark/85`;
+/** 한 화면에 하나만 쓰는 채움 Primary 버튼. 액센트 바탕에 흰 글자(대비 약 5:1) */
+export const primaryButtonClass = `${buttonBase} bg-accent text-white shadow-sm hover:bg-accent-ink`;
 
 export const outlineButtonClass = `${buttonBase} border border-border bg-surface text-foreground hover:border-primary hover:bg-surface-elevated`;
 
@@ -18,4 +18,4 @@ export const textLinkClass = `inline-flex min-h-11 items-center gap-1 rounded-sm
 export const subtleLinkClass = `inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium text-subtle underline-offset-4 duration-150 transition-colors hover:text-foreground hover:underline active:opacity-70 ${focusRing}`;
 
 export const chipClass =
-  "inline-flex items-center rounded-sm border border-border bg-surface-elevated px-2 py-0.5 text-xs font-medium text-subtle";
+  "inline-flex items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground";

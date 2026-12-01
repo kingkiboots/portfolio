@@ -3,13 +3,13 @@ title: "E4.카드결제시스템실습프로젝트-web"
 ---
 
 ## 프로젝트 개요
-사내 수습 기간 실습 프로젝트로, Spring Boot를 통해 백엔드 서버를 구축하고, React.js를 통해 프론트엔드 애플리케이션을 개발했습니다. 
+사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다.
 
-선불 머니 충전, 상품 결제, 상품 판매 등의 기능이 구현되어 있습니다. Android와 SwiftUI를 통해 로그인과 회원가입을 구현하였고 그 외 기능은 Webview를 통해 구현했습니다.
+선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. 로그인과 회원가입은 Android와 SwiftUI로 구현했습니다.
 
 ## 사용 기술
 ### Backend
-Spring Boot, PostgresSql, Docker, Security, JWT, AOP, JPA, JPQL, Querydsl, CoolSms API, Iamport API, Junit Test
+Spring Boot, PostgreSQL, Docker, Security, JWT, AOP, JPA, JPQL, Querydsl, CoolSms API, Iamport API, Junit Test
 
 ### Frontend
 React.js, React Hooks, Router, Axios, env, Bootstrap, DaumPostCdAPI
@@ -18,34 +18,34 @@ React.js, React Hooks, Router, Axios, env, Bootstrap, DaumPostCdAPI
 Git
 
 ## 구현 특징
-* JPA는 엔터티 간의 연관관계와 이해하고 생명주기를 이해하며 코드를 짜는데 중점을 뒀습니다.
-* React.js는 컴포넌트의 생명 주기를 이해하고 불필요한 렌더링을 최소화해보려는 데에 중점을 뒀습니다.
+- JPA 실습에서는 엔터티 간 연관관계와 생명주기를 살펴봤습니다.
+- React.js에서는 컴포넌트 생명주기를 살펴보고 불필요한 렌더링을 줄이는 데 집중했습니다.
 
 ## 구현 기능
 ### 회원가입
-* Cool Sms API를 이용한 휴대폰 인증
-* DaumPostCdAPI 를 사용한 우편번호 검색
-* Password encoder를 활용한 비밀번호 암호화
-* 정규표현식을 이용한 아이디, 비밀번호 검사
+- Cool Sms API를 이용한 휴대폰 인증
+- DaumPostCdAPI 를 사용한 우편번호 검색
+- Password encoder를 활용한 비밀번호 암호화
+- 정규표현식을 이용한 아이디, 비밀번호 검사
 
 ### 로그인/로그아웃
-* JWT, Spring Security 활용
+- JWT, Spring Security 활용
 
 ### 머니충전, 상품 결제
-* Iamport 결제 API 이용
-* 잔액부족 시 AOP를 이용하여 Errorsend
+- Iamport 결제 API 이용
+- 잔액부족 시 AOP를 이용하여 Errorsend
 
 ### 머니 거래 이력
-* 페이징처리
-* 날짜, 결제수단 기반 검색 
+- 페이징처리
+- 날짜, 결제수단 기반 검색
 
 ### 가맹점 등록, 상품 등록
-* SequenceStyleGenerator를 상속한 SequenceGenerator를 만들어 상품 등록 시 년월일+sequence 로 구성된 시퀀스를 생성하여 매일 시퀀스 초기화 
+- SequenceStyleGenerator를 상속한 SequenceGenerator를 만들어 상품 등록 시 날짜와 sequence를 조합한 번호를 생성하고 매일 시퀀스를 초기화
 
 
 ## 트러블슈팅 및 핵심 구현
-### 1. [Frontend] 회원가입 폼 UX 개선 : 실시간 유효성 검사
-사용자가 폼 제출 버튼을 누르기 전에, 포커스가 인풋 창을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주어 UX를 개선하고자 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
+### 1. [Frontend] 회원가입 폼의 onBlur 유효성 검사
+사용자가 폼 제출 버튼을 누르기 전에, 포커스가 입력란을 벗어나는 순간(`onBlur`) 즉각적인 피드백을 주도록 했습니다. 정규표현식과 Axios를 활용해 실시간 아이디 중복 검사를 수행합니다.
 
 <ArchitectureImage 
   src="/resources/img/projects/e4-edu-web/join_scr.png"
@@ -85,7 +85,7 @@ return (
 ```
 
 
-### 2. [Backend] 결제 시스템 안정화 : 커스텀 예외 처리 (`@RestControllerAdvice`)
+### 2. [Backend] 잔액 부족 시 커스텀 예외 처리 (`@RestControllerAdvice`)
 선불 머니 결제 시, 잔고가 부족하면 예외를 발생시키도록 한 후 이를 클라이언트에게 전송했습니다.
 
 <ArchitectureImage 
@@ -127,7 +127,7 @@ return (
 
 
 ### 3. [Database] 식별성 강화를 위한 커스텀 시퀀스 제너레이터
-상품 번호(PK)를 단순 숫자가 아닌, 날짜 정보를 포함하는 형식(YYYYMMDD + 7자리 시퀀스)으로 자동 생성하기 위해 `SequenceStyleGenerator`를 커스텀했습니다.
+상품 번호(PK)를 단순 숫자가 아닌, 날짜 정보를 포함하는 형식(YYYYMMDD 뒤에 7자리 시퀀스)으로 자동 생성하기 위해 `SequenceStyleGenerator`를 커스텀했습니다.
 
 <ArchitectureImage 
   src="/resources/img/projects/e4-edu-web/seq-style-generator_scr.png"
@@ -192,13 +192,13 @@ public class TbGoods extends TbParent{
 	@Column(name = "goods_no", length = 15, updatable = false, nullable = false)
 	// 시퀀스를 하나 만들어 줍니다.
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_goods")
-	// 그리고 위에서 만든 시퀀스를 사용하려 custom sequence를 만들 것입니다.
+	// 위에서 만든 시퀀스를 사용하는 custom sequence를 만든다.
 	@GenericGenerator(
 			name = "seq_goods",
 			//시퀀스 전략을 아까 만들어준 CustomSequence의 클래스 경로로 설정해줍니다.
 			strategy = "net.e4net.demo.config.DatePrefixedSequenceIdGenerator",
 			parameters = {
-					// INCREMENT_PARAM은 sql에서 increment by 입니다. 한번에 얼마나 증가할 것인가!
+					// INCREMENT_PARAM은 sql의 increment by(한 번에 증가하는 값)이다.
 					@Parameter(name = DatePrefixedSequenceIdGenerator.INCREMENT_PARAM, value = "1")
 			})
 	private String goodsNo; // 상품번호  pk(yyyymmdd(8) + sequence(7)), nn
@@ -207,7 +207,7 @@ public class TbGoods extends TbParent{
 }
 ```
 
-날짜와 시퀀스를 합친 시퀀스를 만드는 것은 가능하지만 매일매일 시퀀스가 초기화 되는 것은 id generator에서 할 수가 없다고 합니다. 그래서 가장 최신의 pk 를 가져와 앞 8자리를 비교 후 다르다면 sequence를 초기화 하도록 하였습니다.
+날짜와 시퀀스를 합친 값은 id generator에서 만들고, 매일 시퀀스를 초기화하는 동작은 따로 구현했습니다. 가장 최신의 pk를 가져와 앞 8자리를 비교한 뒤 다르면 sequence를 초기화하도록 했습니다.
 
 <ArchitectureImage
   src="/resources/img/projects/e4-edu-web/tbgoods-custom-sequence_code.png"
@@ -215,13 +215,13 @@ public class TbGoods extends TbParent{
   caption="커스텀 시퀀스 일일 초기화 로직"
 />
 
-
 ## 레슨런
-### Docker 기반 DB 마이그레이션 트러블슈팅  
-&nbsp;개발 환경이 변경될 때마다 Docker 컨테이너 내부의 PostgreSQL 데이터가 제대로 연동되지 않는 문제를 경험한 적이 있습니다. 이 문제를 해결하고자 pg_dump 명령어로 데이터를 백업한 후, **Docker Hub를 활용해 이미지를 공유**하는 방식을 도입했습니다. 이러한 실전 과정을 통해 Docker 생태계와 데이터베이스 구조에 대한 이해를 한층 더 넓힐 수 있었으며, 실제 현업 환경에서 발생하는 마이그레이션 이슈를 능동적으로 해결하는 역량을 키웠습니다.
 
-### React 렌더링 최적화 및 UX 개선  
-&nbsp;회원가입 과정에서 타이핑할 때마다 불필요한 리렌더링이 반복되는 문제를 발견하고, 기존의 onChange 이벤트 대신 onBlur 이벤트를 적용해 효율적으로 유효성 검증이 이루어지도록 개선했습니다. 이 과정에서 React의 컴포넌트 생명주기와 useMemo, useCallback 등 **다양한 Hook을 상황에 맞게 활용**하는 법을 몸소 익혔습니다. 그 결과 사용자 경험을 해치지 않으면서도 성능을 최적화하는 방법에 대해 실질적인 노하우를 얻게 되었습니다.
+### 개발용 데이터베이스 공유
+pg_dump로 데이터를 백업하고 Docker Hub에서 이미지를 공유했습니다.
 
-### JPA 영속성 및 RESTful 아키텍처 이해  
-&nbsp;프론트엔드와 백엔드를 완전히 분리한 구조를 직접 설계하고 개발하면서, 각 계층 간의 네트워크 통신 흐름을 체계적으로 이해할 수 있었습니다. 특히 JPA를 적용하는 과정에서는 단순히 쿼리를 작성하는 수준을 넘어, 엔티티 간 연관관계와 생명주기(영속성 컨텍스트)까지 고려하여 더욱 견고하고 효율적인 데이터베이스를 설계하는 경험을 쌓았습니다. 이러한 경험은 RESTful 아키텍처 원칙에 기반해 유연하고 확장성 있는 백엔드 시스템을 구축하는 밑거름이 되었습니다.
+### 회원가입 폼 검증
+회원가입 입력 검사를 onChange에서 onBlur로 옮겼습니다.
+
+### 프론트엔드와 백엔드
+React 화면에서 Spring Boot API를 호출하고 서버에서 JPA로 데이터를 관리했습니다.
