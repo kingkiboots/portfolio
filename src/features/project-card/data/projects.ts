@@ -235,6 +235,10 @@ export const projects: Project[] = [
     period: "2023.10",
     role: "프론트엔드 개발",
     organization: "이포넷",
+    highlights: [
+      "불필요한 리렌더링을 줄였습니다.",
+      "최초 렌더링 속도를 개선했습니다.",
+    ],
     size: "sm",
     tags: ["TypeScript", "React"],
     links: {},
