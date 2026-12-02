@@ -15,6 +15,8 @@ import {
 } from "@/shared/lib/motion";
 import type { ShowcaseProject } from "../model/showcase-projects";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
+import { useSectionView } from "@/shared/lib/analytics/use-section-view";
 import { textLinkClass } from "./link-styles";
 
 /** 거대 제목이 한 줄에 들어가도록 긴 이름은 작게 */
@@ -56,6 +58,7 @@ export function ProjectShowcaseStage({
 }) {
   const COUNT = showcaseProjects.length;
   const sectionRef = useRef<HTMLElement>(null);
+  useSectionView(sectionRef, "projects");
   const motion = useMotion();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useTitleReveal(headingRef, { trigger: sectionRef, start: "top 55%" });
@@ -404,7 +407,14 @@ export function ProjectShowcaseStage({
                         ))}
                       </ul>
                     ) : null}
-                    <Link href={project.href} className={`${textLinkClass} mt-2`}>
+                    <Link
+                      href={project.href}
+                      className={`${textLinkClass} mt-2`}
+                      {...analyticsAttrs("project_open", {
+                        slug: project.slug,
+                        source: "showcase",
+                      })}
+                    >
                       {project.shortName} 사례 보기
                     </Link>
                   </div>

@@ -9,6 +9,8 @@ import {
   useBoot,
 } from "@/shared/lib/motion-runtime";
 import { HERO_MOTION_QUERY, MOTION_QUERY } from "@/shared/lib/motion";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
+import { useSectionView } from "@/shared/lib/analytics/use-section-view";
 import { CanvasBoundary } from "./canvas/CanvasBoundary";
 import {
   heroCopyFade,
@@ -43,6 +45,7 @@ registerPreload(() => import("./canvas/InkGradientCanvas"));
 export function LayeredHero() {
   const { resumeUrl, hasResume } = useResume();
   const sectionRef = useRef<HTMLElement>(null);
+  useSectionView(sectionRef, "about");
   const labelEls = useRef<(HTMLElement | null)[]>([]);
   const copyRef = useRef<HTMLDivElement>(null);
   const giantRef = useRef<HTMLHeadingElement>(null);
@@ -213,16 +216,28 @@ export function LayeredHero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={primaryButtonClass}
+                {...analyticsAttrs("resume_open", { location: "hero" })}
               >
                 이력서 보기
                 <span className="sr-only">(새 창)</span>
               </a>
             ) : null}
-            <a href="#projects" className={textLinkClass}>
+            <a
+              href="#projects"
+              className={textLinkClass}
+              {...analyticsAttrs("cta_click", { label: "hero_projects" })}
+            >
               프로젝트 보기
             </a>
             {ENV.EMAIL ? (
-              <a href={`mailto:${ENV.EMAIL}`} className={textLinkClass}>
+              <a
+                href={`mailto:${ENV.EMAIL}`}
+                className={textLinkClass}
+                {...analyticsAttrs("contact_click", {
+                  method: "email",
+                  location: "hero",
+                })}
+              >
                 이메일 보내기
               </a>
             ) : null}

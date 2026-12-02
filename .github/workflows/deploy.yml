@@ -39,6 +39,10 @@ jobs:
 
       - name: Build (SSG)
         run: pnpm build
+        env:
+          # 방문 분석(PostHog). 저장소 Variables에 값이 없으면 빈 문자열이 되어 분석은 꺼진 채 빌드된다
+          NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: ${{ vars.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

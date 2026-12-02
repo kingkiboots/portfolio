@@ -12,6 +12,7 @@ import {
 import { getAssetPath } from "@/shared/lib";
 import { registerPreload, useMotion } from "@/shared/lib/motion-runtime";
 import { MOTION_QUERY } from "@/shared/lib/motion";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 
 const NAV_ITEMS = [
   { id: "about", label: "홈" },
@@ -342,6 +343,10 @@ export const Header = memo(() => {
                 aria-current={active === item.id ? "true" : undefined}
                 data-active={active === item.id ? "" : undefined}
                 onClick={(event) => handleNavigate(event, item.id)}
+                {...analyticsAttrs("nav_click", {
+                  label: item.id,
+                  location: "header",
+                })}
               >
                 {item.label}
               </a>
@@ -369,6 +374,7 @@ export const Header = memo(() => {
           className="glass-nav-cta"
           aria-current={active === CONTACT_ID ? "true" : undefined}
           onClick={(event) => handleNavigate(event, CONTACT_ID)}
+          {...analyticsAttrs("cta_click", { label: "header_contact" })}
         >
           연락하기
         </a>
@@ -384,6 +390,10 @@ export const Header = memo(() => {
                     aria-current={active === item.id ? "true" : undefined}
                 data-active={active === item.id ? "" : undefined}
                     onClick={(event) => handleNavigate(event, item.id)}
+                    {...analyticsAttrs("nav_click", {
+                      label: item.id,
+                      location: "header_menu",
+                    })}
                   >
                     {item.label}
                   </a>

@@ -4,6 +4,7 @@ import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import { getProjectThumbnail, type Project } from "@/features/project-card";
 import { type MdxPost } from "@/shared/lib/mdx";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 import { CommonImage, ImageSlider, Tag, type SliderImage } from "@/shared/ui";
 import { mdxComponents } from "@/shared/ui/mdx-components";
 
@@ -240,6 +241,10 @@ export default function ProjectDetailPage({
                       <a
                         href={project.links.website}
                         target="_blank"
+                        {...analyticsAttrs("project_link_click", {
+                          slug: project.slug,
+                          kind: "website",
+                        })}
                         rel="noopener noreferrer"
                         className="text-primary duration-fast hover:text-primary-dark inline-flex items-center gap-2 text-sm font-medium transition-colors"
                       >
@@ -264,6 +269,10 @@ export default function ProjectDetailPage({
                       <a
                         href={project.links.demo}
                         target="_blank"
+                        {...analyticsAttrs("project_link_click", {
+                          slug: project.slug,
+                          kind: "demo",
+                        })}
                         rel="noopener noreferrer"
                         className="text-primary duration-fast hover:text-primary-dark inline-flex items-center gap-2 text-sm font-medium transition-colors"
                       >
@@ -288,6 +297,10 @@ export default function ProjectDetailPage({
                       <a
                         href={project.links.github}
                         target="_blank"
+                        {...analyticsAttrs("project_link_click", {
+                          slug: project.slug,
+                          kind: "github",
+                        })}
                         rel="noopener noreferrer"
                         className="text-primary duration-fast hover:text-primary-dark inline-flex items-center gap-2 text-sm font-medium transition-colors"
                       >

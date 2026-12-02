@@ -1,14 +1,22 @@
 "use client";
 
+import { useRef } from "react";
 import { useResume } from "@/features/resume";
 import { ENV } from "@/shared/env";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
+import { useSectionView } from "@/shared/lib/analytics/use-section-view";
 import { RevealTitle } from "@/shared/ui/RevealTitle";
 
 interface ContactLink {
   key: string;
   label: string;
   href: string;
+  /** 클릭 추적용 data 속성 */
+  analytics: ReturnType<typeof analyticsAttrs>;
 }
+
+const contactClick = (method: "github" | "linkedin" | "blog") =>
+  analyticsAttrs("contact_click", { method, location: "contact" });
 
 /**
  * 연락. 액센트 블루가 화면을 가득 채우는 닫는 장면이다.
@@ -17,19 +25,48 @@ interface ContactLink {
  */
 export function ContactLinksSection() {
   const { resumeUrl, hasResume } = useResume();
+  const sectionRef = useRef<HTMLElement>(null);
+  useSectionView(sectionRef, "contact");
 
   const links = [
-    ENV.URL_GITHUB ? { key: "github", label: "GitHub", href: ENV.URL_GITHUB } : null,
-    ENV.URL_LINKEDIN
-      ? { key: "linkedin", label: "LinkedIn", href: ENV.URL_LINKEDIN }
+    ENV.URL_GITHUB
+      ? {
+          key: "github",
+          label: "GitHub",
+          href: ENV.URL_GITHUB,
+          analytics: contactClick("github"),
+        }
       : null,
-    ENV.URL_BLOG ? { key: "blog", label: "블로그", href: ENV.URL_BLOG } : null,
-    hasResume ? { key: "resume", label: "이력서 보기", href: resumeUrl } : null,
+    ENV.URL_LINKEDIN
+      ? {
+          key: "linkedin",
+          label: "LinkedIn",
+          href: ENV.URL_LINKEDIN,
+          analytics: contactClick("linkedin"),
+        }
+      : null,
+    ENV.URL_BLOG
+      ? {
+          key: "blog",
+          label: "블로그",
+          href: ENV.URL_BLOG,
+          analytics: contactClick("blog"),
+        }
+      : null,
+    hasResume
+      ? {
+          key: "resume",
+          label: "이력서 보기",
+          href: resumeUrl,
+          analytics: analyticsAttrs("resume_open", { location: "contact" }),
+        }
+      : null,
   ].filter((link): link is ContactLink => link !== null);
 
   return (
     <section
       id="contact"
+      ref={sectionRef}
       className="ct"
       aria-labelledby="contact-heading"
       data-nav-tone="dark"
@@ -52,6 +89,10 @@ export function ContactLinksSection() {
             href={`mailto:${ENV.EMAIL}`}
             className="ct-primary"
             data-testid="contact-cta"
+            {...analyticsAttrs("contact_click", {
+              method: "email",
+              location: "contact",
+            })}
           >
             이메일 보내기
             <svg
@@ -78,6 +119,7 @@ export function ContactLinksSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ct-link"
+                  {...link.analytics}
                 >
                   {link.label}
                   <span className="sr-only">(새 창)</span>

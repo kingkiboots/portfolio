@@ -7,6 +7,7 @@ import * as Popover from "@radix-ui/react-popover";
 import * as Separator from "@radix-ui/react-separator";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { projects } from "@/features/project-card";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 import { useNavBarVisibility } from "../lib/use-nav-bar-visibility";
 
 export function ProjectDetailNavBar() {
@@ -56,6 +57,10 @@ export function ProjectDetailNavBar() {
                   <Link
                     href={`/projects/${prevProject.slug}`}
                     aria-label={`이전 프로젝트: ${prevProject.title}`}
+                    {...analyticsAttrs("project_open", {
+                      slug: prevProject.slug,
+                      source: "detail_prev",
+                    })}
                     className="text-subtle hover:text-foreground duration-fast inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
                   >
                     <svg
@@ -153,6 +158,10 @@ export function ProjectDetailNavBar() {
                         key={project.slug}
                         href={`/projects/${project.slug}`}
                         onClick={() => setIsOpen(false)}
+                        {...analyticsAttrs("project_open", {
+                          slug: project.slug,
+                          source: "detail_list",
+                        })}
                         aria-current={
                           project.slug === params?.slug ? "page" : undefined
                         }
@@ -182,6 +191,10 @@ export function ProjectDetailNavBar() {
                   <Link
                     href={`/projects/${nextProject.slug}`}
                     aria-label={`다음 프로젝트: ${nextProject.title}`}
+                    {...analyticsAttrs("project_open", {
+                      slug: nextProject.slug,
+                      source: "detail_next",
+                    })}
                     className="text-subtle hover:text-foreground duration-fast inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
                   >
                     <span className="hidden sm:inline">다음</span>

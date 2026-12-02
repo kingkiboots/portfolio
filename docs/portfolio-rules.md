@@ -388,3 +388,11 @@ Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreak
 - [ ] 390px·1440px(및 320px)에서 겹침과 가로 스크롤이 없는가
 - [ ] CTA 문구가 동작을 설명하는가
 - [ ] 색·타입·간격·radius·shadow 토큰을 재사용하는가
+
+## 분석(Analytics) 규칙
+
+- **성능**: FCP·LCP·TBT를 떨어뜨리면 안 된다. SDK는 window `load` + idle 이후 동적 import로만 불러오고, 첫 로드 번들에 SDK를 포함하지 않는다.
+- **구조**: 컴포넌트는 `@/shared/lib/analytics`의 `trackEvent`/훅/`analyticsAttrs`만 사용한다. SDK import는 `adapters/<도구>.ts` 한 파일에서만 한다.
+- **교체**: 도구 교체는 어댑터 파일 추가 + `config.ts` PROVIDERS 한 줄 + `NEXT_PUBLIC_ANALYTICS_PROVIDER` 변경으로 끝나야 한다.
+- **전송 조건**: 허용 호스트(`kingkiboots.github.io`)에서만 전송한다. QA는 `localStorage["analytics:force"]="1"`로 우회한다.
+- **개인정보**: identify 금지(익명). 세션 녹화는 기본 꺼짐이며, 켜면 입력을 마스킹한다.

@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { useRowsReveal } from "@/shared/lib/use-rows-reveal";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
+import { useSectionView } from "@/shared/lib/analytics/use-section-view";
 import type { CareerTimelineGroup } from "../model/career-timeline";
 
 /**
@@ -16,6 +18,7 @@ export function CareerTimelineList({
 }) {
   const listRef = useRef<HTMLOListElement>(null);
   useRowsReveal(listRef, ".tl-org, .tl-item");
+  useSectionView(listRef, "timeline");
 
   return (
     <ol ref={listRef} className="tl-list">
@@ -37,7 +40,14 @@ export function CareerTimelineList({
                     {item.period}
                   </p>
                   <div className="min-w-0">
-                    <Link href={item.href} className="tl-title">
+                    <Link
+                      href={item.href}
+                      className="tl-title"
+                      {...analyticsAttrs("project_open", {
+                        slug: item.slug,
+                        source: "timeline",
+                      })}
+                    >
                       <span data-reveal>{item.title}</span>
                     </Link>
                   </div>
