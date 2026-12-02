@@ -7,6 +7,8 @@ import { useMotion } from "@/shared/lib/motion-runtime";
 import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
 import { keyResults, type KeyResult } from "../model/key-results";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
+import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
+import { useSectionView } from "@/shared/lib/analytics/use-section-view";
 import { animateBackdrop } from "../model/backdrop-stage";
 import { resultCharts } from "../model/result-charts";
 import { ResultChart } from "./ResultChart";
@@ -41,6 +43,7 @@ function travel(d: number) {
  */
 export function AchievementCardsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  useSectionView(sectionRef, "summary");
   const motion = useMotion();
   const backdropRef = useRef<HTMLParagraphElement>(null);
   useTitleReveal(backdropRef, {
@@ -219,6 +222,10 @@ export function AchievementCardsSection() {
                   <Link
                     href={result.href}
                     className={`${textLinkClass} mt-3 self-start`}
+                    {...analyticsAttrs("project_open", {
+                      slug: result.slug,
+                      source: "key_result",
+                    })}
                   >
                     {result.linkLabel}
                   </Link>

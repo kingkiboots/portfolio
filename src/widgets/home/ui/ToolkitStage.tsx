@@ -15,6 +15,7 @@ import {
   useBoot,
 } from "@/shared/lib/motion-runtime";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
+import { useSectionView } from "@/shared/lib/analytics/use-section-view";
 import { animateBackdrop } from "../model/backdrop-stage";
 import type { ToolkitGroup, ToolkitTone } from "../model/toolkit-groups";
 import { CanvasBoundary } from "./canvas/CanvasBoundary";
@@ -133,6 +134,7 @@ function ToneIcon({ tone }: { tone: ToolkitTone }) {
  */
 export function ToolkitStage({ groups }: { groups: ToolkitGroup[] }) {
   const sectionRef = useRef<HTMLElement>(null);
+  useSectionView(sectionRef, "skills");
   const backdropRef = useRef<HTMLParagraphElement>(null);
   const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
   const openRef = useRef<number | null>(null);

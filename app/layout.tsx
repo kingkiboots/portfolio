@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SkipLink } from "@/shared/ui";
+import { AnalyticsProvider } from "@/shared/lib/analytics/AnalyticsProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -75,7 +76,7 @@ export default function RootLayout({
         className={`${inter.variable} ${pretendard.variable} ${bricolage.variable} ${blackHanSans.variable} antialiased`}
       >
         <SkipLink />
-        {children}
+        <AnalyticsProvider>{children}</AnalyticsProvider>
       </body>
     </html>
   );

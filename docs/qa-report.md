@@ -2098,3 +2098,20 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 | 메인 앵커 이동 | 요약, 프로젝트, 기술, 타임라인, 연락 5개 모두 해당 섹션으로 이동합니다. |
 
 남은 내용 이슈는 두 가지이고, 둘 다 사용자 입력이 필요합니다. glimpse-of-epiphany 기간이 `[ ]`이고, admin-typescript-migration에는 "주요 성과"가 없습니다(시트에 개선 후 값만 있음). 스크린샷은 `/workspace/portfolio-qa/r-025f187/`에 있습니다.
+
+## 방문 분석(PostHog) QA (기준 커밋 5b22348, 2026-12-02)
+
+빌드는 `GITHUB_ACTIONS=true pnpm build`이고, 세 가지 설정으로 빌드했습니다. A는 운영 키에 localhost를 허용 호스트로 넣어 SDK가 실제로 올라가는 조건, B는 키 없음, C는 운영과 같은 설정(키 있음, 허용 호스트 기본값)입니다. `out`은 `/portfolio` 경로로 정적 서빙했습니다. PostHog로 가는 요청은 Lighthouse에서는 차단했고, Playwright에서는 가로채서 실제 통계에 들어가지 않게 했습니다.
+
+| 항목 | 결과 |
+| --- | --- |
+| 성능(Lighthouse 모바일, main과 번갈아 5회, 중앙값) | A는 TBT 842ms(806–1120)로 main 717.5ms(709–831)보다 +124.5ms입니다. 기준(+50ms)을 넘지만 사용자가 그대로 두기로 했습니다(2026-12-02). B는 TBT 681ms로 main 755ms와 차이가 없습니다. FCP는 양쪽 모두 3453/3903ms 두 값이 번갈아 나오고, LCP는 양쪽 모두 27977ms입니다. |
+| SDK 로드 | `posthog-js`는 첫 로드 번들에 없습니다. load와 idle 뒤에 별도 청크(389KB, gzip 130KB)로 내려받고, 이 청크를 실행하면 150~180ms짜리 긴 작업이 하나 생깁니다. layout 청크는 1.5KB에서 7.5KB로 커졌습니다. |
+| 교체 구조 | `posthog-js`를 import하는 파일은 `src/shared/lib/analytics/adapters/posthog.ts` 하나입니다. 컴포넌트는 `analyticsAttrs`와 공통 모듈만 씁니다. |
+| 전송 조건 | C를 localhost로 접속하면 PostHog 요청이 0건입니다. B는 `analytics:force="1"`이어도 0건이고, 푸터 안내도 나오지 않습니다. `analytics:force="0"`이면 0건입니다. |
+| 이벤트 | C에 `analytics:force="1"`을 설정하면 `us.i.posthog.com/e/`로 이벤트가 나갑니다. 페이지뷰 2건(홈, 상세)이 잡혔고, 태그가 붙은 요소 43개를 클릭하니 nav 10, cta 2, resume 2, contact 5, project_open 24로 요소 수와 정확히 같았습니다. section_view 6건, scroll_depth 25/50/75/100도 나갔고 콘솔 에러는 0건입니다. `$pageleave`는 확인하지 못했습니다. |
+| 봇 필터 | PostHog는 headless 브라우저를 봇으로 판단해 이벤트를 버립니다. QA에서는 user agent와 `navigator.userAgentData`를 바꿔야 이벤트를 확인할 수 있습니다. |
+| 푸터 안내 | "방문 통계는 익명 분석 도구 PostHog(미국 서버)로 수집하며, 개인을 식별하는 정보는 수집하지 않습니다." 키가 있을 때만 나옵니다. |
+| 회귀(페이지 16개 × 390, 1024, 1440) | 48회 점검에서 상태 코드, 콘솔 에러, 실패한 요청, 허용 목록 밖 외부 요청, 가로 스크롤 모두 0건입니다. 허용 목록은 `*.posthog.com`입니다. |
+
+결과 파일은 `/workspace/portfolio-qa/r-analytics-5b22348/`에 있습니다.
