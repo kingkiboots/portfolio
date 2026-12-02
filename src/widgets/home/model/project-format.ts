@@ -8,6 +8,11 @@ export function formatPeriod(period: string): string {
   return period.replace(" - ", " – ");
 }
 
+/** 끝나지 않은 기간. "2022.10" → "2022.10 –" */
+export function formatSince(start: string): string {
+  return `${start} –`;
+}
+
 /**
  * " · "로 이어진 역할 문자열을 항목 배열로 나눈다 (단어는 그대로, 가운뎃점은 줄바꿈 구조로 대체)
  * "기획·설계"처럼 공백 없는 가운뎃점은 낱말 안의 표기이므로 나누지 않는다.

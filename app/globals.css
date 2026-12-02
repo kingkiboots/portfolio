@@ -1792,9 +1792,57 @@ section[tabindex="-1"]:focus {
   color: var(--color-subtle);
 }
 
-.tl-org .line-mask {
+/* 묶음 머리글: 회사명과 재직 시작을 한 줄에 놓는다(좁으면 줄을 바꾼다) */
+.tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+}
+
+/* 재직 기간: 행의 기간과 같은 수치 글꼴, 머리글 크기 */
+.tl-since {
+  font-family: var(--font-bricolage), var(--font-pretendard), system-ui,
+    sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: var(--color-subtle);
+  white-space: nowrap;
+}
+
+.tl-head .line-mask {
   margin-block: -0.1em;
   padding-block: 0.1em;
+}
+
+/* 소속 회사 묶음의 하위 프로젝트: 세로 선과 들여쓰기로 회사 아래에 딸린 목록임을 보인다 */
+.tl-group[data-employer] .tl-rows {
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 2px solid var(--color-slate);
+  padding-left: clamp(0.875rem, 2.5vw, 1.75rem);
+}
+
+.tl-group[data-employer] .tl-item:last-child {
+  padding-bottom: 0.5rem;
+}
+
+/* 한 열로 쌓이는 폭에서는 들여쓰기만큼 좁아지므로, 긴 기간이 넘칠 때만 줄을 바꾼다 */
+@media (max-width: 899.98px) {
+  .tl-group[data-employer] .tl-period {
+    white-space: normal;
+  }
+}
+
+/* 프로젝트의 대상 조직(고객사명): 제목 위의 작은 머리글 */
+.tl-client {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-subtle);
 }
 
 .tl-item {

@@ -2,6 +2,7 @@ import { type Project } from "../types/project.types";
 
 // 콘텐츠 근거: docs/site-content-plan.md (원본: docs/experience-master.md)
 // 확인되지 않은 기간·수치는 값을 채우지 않고 생략하거나 [ ]로 남긴다.
+// employer는 소속 회사로, 경력 타임라인의 묶음에만 쓴다. 사용자가 확인한 프로젝트에만 적는다(2026-12-02).
 export const projects: Project[] = [
   {
     slug: "woori-samsung-wallet-money",
@@ -14,6 +15,7 @@ export const projects: Project[] = [
     period: "2026.06 - (웹뷰는 오픈하지 않고 철수)",
     role: "계정계 연동 개발 · 모바일 웹뷰 기능 개발",
     organization: "우리은행",
+    employer: "이포넷",
     shortName: "우리은행",
     highlights: [
       "텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발, 2026.10.26 오픈 후 안정화",
@@ -37,6 +39,7 @@ export const projects: Project[] = [
     thumbnail:
       "https://www.kbanknow.com/resource/img/bim/adm_kbank_og_default_2025.png",
     organization: "케이뱅크",
+    employer: "이포넷",
     shortName: "케이뱅크",
     highlights: [
       "Turborepo로 업무 앱과 공유 패키지를 분리하고 Module Federation으로 업무 앱을 런타임에 통합",
@@ -78,6 +81,7 @@ export const projects: Project[] = [
       "https://img.lottehotel.com/cms/asset/2025/04/16/26521/link_img.webp",
     gif: "/resources/img/projects/lotte-hotel-renewal/pc1.gif",
     organization: "롯데호텔",
+    employer: "이포넷",
     shortName: "롯데호텔",
     highlights: [
       "S3에 정적 호스팅한 React 앱에서 Puppeteer로 검색용 HTML을 만들었습니다. 시간당 처리량은 250페이지에서 2,000페이지로 늘었습니다.",
@@ -112,6 +116,7 @@ export const projects: Project[] = [
     period: "2023.10 - 2023.11",
     role: "프론트엔드 구조·개발 환경 담당",
     organization: "이포넷",
+    employer: "이포넷",
     shortName: "이포넷",
     highlights: [
       "한국어, 영어, 중국어 페이지의 중복 레이아웃을 공통 컴포넌트와 언어별 Properties로 분리",
@@ -147,6 +152,7 @@ export const projects: Project[] = [
     thumbnail:
       "https://front.happypointcard.com/ha/resources/api/images_renewal/event/event-share-default.png",
     organization: "Sect9ine",
+    employer: "이포넷",
     shortName: "Pay2.0",
     highlights: [
       "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여",
@@ -235,6 +241,7 @@ export const projects: Project[] = [
     period: "2023.10",
     role: "프론트엔드 개발",
     organization: "이포넷",
+    employer: "이포넷",
     highlights: [
       "불필요한 리렌더링을 줄였습니다.",
       "최초 렌더링 속도를 개선했습니다.",

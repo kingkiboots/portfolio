@@ -60,6 +60,8 @@ const blackHanSans = localFont({
 export const metadata: Metadata = {
   title: "김기현 - Web Frontend Developer",
   description: "프론트엔드 개발자 김기현의 포트폴리오입니다. 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 공통 컴포넌트와 개발 환경을 맡았습니다.",
+  // 사이트 소유 인증: 모든 페이지 head에 <meta name="pofol-verify" …>로 출력된다
+  other: { "pofol-verify": "pofol-verify-312047db2071e05f" },
 };
 
 export default function RootLayout({
