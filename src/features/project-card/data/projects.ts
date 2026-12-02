@@ -8,17 +8,17 @@ export const projects: Project[] = [
     category: "work",
     title: "우리은행 삼성월렛머니 고도화",
     description:
-      "텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에서는 카드번호 조회와 FAQ를 개발했습니다.",
+      "텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에서는 카드번호 조회와 FAQ를 개발했습니다. 웹뷰는 오픈하지 않고 철수했습니다.",
     detail:
-      "텐페이 해외 QR 결제 연동에서 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 진행 중인 모바일 웹뷰 리뉴얼에 합류해 카드번호 조회와 FAQ를 담당했습니다.",
-    period: "2026.06 - 2026.12.04 (예정, 진행 중)",
+      "텐페이 해외 QR 결제 연동에서 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에 합류해 카드번호 조회와 FAQ를 담당했습니다. 웹뷰는 오픈하지 않고 철수했습니다.",
+    period: "2026.06 - (웹뷰는 오픈하지 않고 철수)",
     role: "계정계 연동 개발 · 모바일 웹뷰 기능 개발",
     organization: "우리은행",
     shortName: "우리은행",
     highlights: [
       "텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발, 2026.10.26 오픈 후 안정화",
       "국내 팀과 텐페이 간 기술 질의응답을 한영 양방향으로 통역",
-      "진행 중인 모바일 웹뷰 리뉴얼에서 카드번호 조회와 FAQ 개발",
+      "모바일 웹뷰 리뉴얼에서 카드번호 조회와 FAQ를 개발했습니다. 웹뷰는 오픈하지 않고 철수했습니다.",
     ],
     size: "md",
     tags: ["C", "SQL", "Next.JS", "Spring Boot", "JSP"],
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     description:
       "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 같은 업무의 파일을 여러 폴더에서 찾아야 했습니다. 이후 롯데호텔에서 FSD를 도입한 계기였습니다.",
     detail:
-      "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 개인 구현 범위와 기술 스택은 [ ]입니다.",
+      "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 관리자 페이지에서는 Recoil로 MDI를 구현하고, sheet-js와 xlsx-populate로 엑셀 변환을 만들었습니다. 웹뷰에서는 Webpack으로 React SPA를 MPA로 바꿨고, Gulp로 정적 자원을 최적화했습니다.",
     period: "2023.01 - 2023.07",
     role: "관리자 페이지 · 웹뷰 · MDI",
     thumbnail:
@@ -153,8 +153,18 @@ export const projects: Project[] = [
       "업무 코드와 공통 코드가 흩어져 파일을 찾기 어려웠습니다. 이후 롯데호텔에서 FSD를 도입했습니다.",
     ],
     size: "sm",
-    // 기술 스택은 확인 전까지 게시 보류 (site-content-plan: 기술 스택 [ ])
-    tags: [],
+    // 기술 스택 출처: 리디자인 전 projects.ts (7eefb79, 989069c)
+    tags: [
+      "React",
+      "Javascript",
+      "Webpack",
+      "Recoil",
+      "Gulp",
+      "Bootstrap",
+      "Styled-Component",
+      "Git",
+      "Figma",
+    ],
     links: {
       website:
         "https://napi.happypointcard.com/page/gate/happypay-money.spc?returl=%252Fgateway.html%253Fview%253Dmain.html",
@@ -168,6 +178,7 @@ export const projects: Project[] = [
       "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다.",
     detail:
       "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다.",
+    period: "2026.07 - 2026.08",
     role: "기획·설계(AI와 공동 결정) · 바이브 코딩",
     thumbnail: "/resources/img/projects/worth-it-auction/onboarding-1.webp",
     gif: "/resources/img/projects/worth-it-auction/onboarding-2.gif",
@@ -198,6 +209,7 @@ export const projects: Project[] = [
       "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤에는 사진을 다시 올려 확인했습니다.",
     detail:
       "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획, 구조, 스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃과 컴포넌트의 CSS는 직접 작업했습니다.",
+    period: "2026.08",
     role: "기획·설계(AI와 논의) · CSS 작업 · 검증",
     shortName: "glimpse-of-epiphany",
     highlights: [
@@ -223,6 +235,10 @@ export const projects: Project[] = [
     period: "2023.10",
     role: "프론트엔드 개발",
     organization: "이포넷",
+    highlights: [
+      "불필요한 리렌더링을 줄였습니다.",
+      "최초 렌더링 속도를 개선했습니다.",
+    ],
     size: "sm",
     tags: ["TypeScript", "React"],
     links: {},
