@@ -2189,3 +2189,13 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
   - 우측 `TECH STACK` 배지(`rgb(130, 170, 255)`), `HighlightBox`, `ArchitectureImage` `확대` 배지 대비 정상 및 밝은 배경 SVG 톤 보정 확인.
 - 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-dark/` (공용 컴퓨터).
 - 결론: 이상 없음. push와 PR은 사용자 승인 후 진행.
+
+## 메인 라이트 고정·상세 라이트/다크 구분 재검증 QA (기준 커밋 43137ba, 2026-12-11)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 통과.
+- 라이트·다크 회귀: 16페이지 × 라이트(320/390/1024/1440px) + 다크(390/1440px) = 96회 점검. 콘솔 에러 0건, 실패 요청 0건, 가로 스크롤 0건.
+- 테마 동작 확인:
+  - 메인 페이지(`/`): OS 라이트·다크 모드 모두 동일하게 `rgb(236, 235, 230)` 배경, `rgb(42, 45, 52)` 텍스트, `color-scheme: light`로 고정(데스크톱 히어로·타임라인 및 모바일 390px 확인). 이력서 링크 0건 유지.
+  - 상세 페이지(`/projects/kbank-admin-portal/`): 라이트모드는 `rgb(236, 235, 230)` 배경·라이트박스 `rgb(246, 245, 241)`, 다크모드는 `rgb(20, 22, 26)` 배경·`rgb(241, 242, 245)` 텍스트·라이트박스 `rgb(28, 31, 38)`·`TECH STACK` 배지 `rgb(130, 170, 255)` 대비 보정 유지.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-43137ba/` (공용 컴퓨터).
+- 결론: 이상 없음. push와 PR은 사용자 승인 후 진행.
