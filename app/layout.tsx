@@ -72,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className="bg-background scheme-light dark:bg-gray-950 dark:scheme-dark"
+      className="bg-background scheme-light dark:scheme-dark"
     >
       <body
         className={`${inter.variable} ${pretendard.variable} ${bricolage.variable} ${blackHanSans.variable} antialiased`}

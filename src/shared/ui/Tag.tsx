@@ -15,7 +15,9 @@ export const Tag = memo<TagProps>(
 
     const variants = {
       default: "bg-surface-elevated text-secondary border border-border",
-      primary: "bg-primary/10 text-primary border border-primary/20",
+      // 다크: 밝은 primary(#82aaff) 글자에 맞춰 배경·보더 농도를 올려 배지 윤곽을 또렷하게 한다
+      primary:
+        "bg-primary/10 text-primary border border-primary/20 dark:bg-primary/15 dark:border-primary/35",
       secondary: "bg-secondary/10 text-secondary border border-secondary/20",
     };
 

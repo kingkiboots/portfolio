@@ -2145,3 +2145,57 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 회귀: 16페이지 × 320/390/1024/1440px = 64회. 콘솔 에러 0, 실패 요청 0, 가로 스크롤 0.
 - 스크린샷: `/workspace/portfolio-qa/r-aff-7458db9/shots/timeline-*.png`(공용 컴퓨터). 320px 요소 캡처에 고정 메뉴와 "본문 바로가기"가 겹쳐 찍히는 것은 캡처 방식 때문이며, 실제 화면에서 "본문 바로가기"는 포커스 전 화면 밖(top -44px)에 있음을 확인.
 - 결론: 문제 없음. push와 PR은 사용자 승인 후 진행.
+
+## 2026-12-11 3단계 콘텐츠 대조: 케이뱅크 상세 페이지 개편 및 SVG 6장 (커밋 `9863479`, `f7852eb` 기준)
+
+기준: `docs/experience-master.md` (`케이뱅크_경험정리` 1~30행, 스냅샷 `c4f6e6f`, 사용자 확인 2026.12.11). 대조 대상: `src/content/projects/kbank-admin-portal.mdx`, `public/resources/img/projects/kbank-admin-portal/*.svg`, `f7852eb`(`ArchitectureImage.tsx`만 변경, 텍스트·SVG 무변경).
+
+| 항목 | 시트 | 사이트 | 결과 |
+| --- | --- | --- | --- |
+| 기간·회사·역할 | 2025.12~2026.05 / 케이뱅크(이포넷 소속) / 프론트엔드 공통 담당 | 개요 및 `projects.ts` 동일 | 일치 |
+| 모노레포·Module Federation | Turborepo·Module Federation 도입(사내 참고 프로젝트 검토), 당시 앱별 독립 배포 미실현, 신규 구축이라 빌드 시간 비교값 없음 | 1번 섹션에 경계 분리 목표로만 기술, "단독 배포 가능" 및 빌드 시간 변화 미기재, SVG 2장 반영 | 일치 |
+| MDI 구현 및 구성 요소 | `display: none` 상태 유지, Activity 미채택, 독립 MemoryRouter, 탭 상한(숫자 미확정), 구성 요소 7종(29행) | 2번 섹션·일반화 구성 요소 표 7행·`mdi-architecture.svg` 반영, 탭 상한 숫자 미기재 | 일치 |
+| 브라우저 탭 간 세션 공유 | localStorage `storage` 이벤트 기반 공유·삭제·로그아웃 전파, AI 활용 범위 구분 | 3번 섹션·`session-storage-share.svg`·AI 활용 범위 박스 반영 | 일치 |
+| 마스킹 해제 | 메뉴·URL·메서드별 토큰 저장, 검색 조건 비교, 서버 30분 정책, 응답·화면 변경 시 토큰 정리 | 4번 섹션·SVG 2장(시퀀스·흐름) 반영 | 일치 |
+| 교육과 코드 리뷰 | Confluence 가이드·실습·MR 리뷰, 교육 기간 2주 예상에서 이틀(사용자 확인 2026.12.02) | 5번 섹션에 동일 반영 | 일치 |
+| 일반화·보안·금지 수치 | 업무 도메인·내부 식별자 일반화, 내부 경로 제외, 60%·80%·0%·6명 미기재 | MDX 및 SVG 6장 전체에서 금지어·내부 식별자·경로·미확인 수치·특수문자 0건 | 일치 |
+
+누락·왜곡: 없음. 텍스트 수정: 없음.
+
+## 케이뱅크 상세 페이지·ArchitectureImage 라이트박스 QA (기준 커밋 4500b83, 2026-12-11)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 모두 통과. `/portfolio` 경로로 정적 서빙해 점검.
+- 전체 회귀: 16페이지 × 320/390/1024/1440px = 64회 점검. 콘솔 에러 0건, 실패 요청 0건, 가로 스크롤 0건.
+- 케이뱅크 상세 페이지(`/portfolio/projects/kbank-admin-portal/`):
+  - 정적 SVG 6장(`monorepo-structure`, `module-hierarchy`, `mdi-architecture`, `session-storage-share`, `masking-revocation-sequence`, `masking-revocation-flow`) 모두 정상 로드(`complete: true`, `naturalWidth > 0`, 404 0건).
+  - 수행업무 내부 앵커 링크 5건 모두 대상 섹션 헤딩과 일치(누락 0건).
+  - MDI 구성 요소 표(헤더 포함 8행) 320/390/1440px 모두 가로 넘침 0건, 줄바꿈 정상.
+- `ArchitectureImage` 라이트박스(`masking-revocation-sequence.svg`, viewBox 1600×744 기준):
+  - 1440px: 본문 750px(최소 글자 약 8.4px) → 라이트박스 `맞춤` 1334px(최소 글자 약 15px)로 확대되어 가독성 확보. `200%` 2668px, `300%` 4002px.
+  - 390px: 본문 340px(약 3.8px) → 라이트박스 `200%` 705px(약 7.9px), `300%` 1058px(약 11.9px)에서 가로 스크롤 이동 확인.
+  - 320px: 본문 270px(약 3.0px) → 라이트박스 `200%` 572px(약 6.4px), `300%` 858px(약 9.7px)에서 가로 스크롤 이동 확인.
+  - 모든 너비에서 이미지 클릭 `맞춤`↔`200%` 전환, `Esc`·닫기 버튼 닫힘, 키보드 `Enter` 재열림 시 `맞춤` 초기화, 툴바 버튼 최소 크기 44px, 바깥 페이지 가로 스크롤 0건 확인.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-detail/` (공용 컴퓨터).
+- 결론: 기능·레이아웃·회귀 이상 없음. push와 PR은 사용자 승인 후 진행.
+
+## 이력서 링크 제거·OS 다크모드 통일 재검증 QA (기준 커밋 e932393, 2026-12-11)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 통과.
+- 이력서 링크 제거(`6083baf`): 빌드 HTML 전체에서 `이력서 보기` 0건, 홈 내 `이력서`/`resume` 링크 0건. 히어로 버튼은 `프로젝트 보기`(기본)와 `이메일 보내기`만 표시, 연락 섹션 링크는 `GitHub`, `LinkedIn`, `블로그`만 표시.
+- 라이트·다크 회귀: 16페이지 × 라이트(320/390/1024/1440px) + 다크(390/1440px) = 96회 점검. 콘솔 에러 0건, 실패 요청 0건, 가로 스크롤 0건.
+- 테마 통일·대비 확인(`e932393`):
+  - 라이트모드: 홈·상세 모두 `#ecebe6` 배경, `#2a2d34` 텍스트, 라이트박스 `#f6f5f1` 유지.
+  - 다크모드(`prefers-color-scheme: dark`): 홈(`#about`, `#timeline` 포함)·상세 모두 `#14161a` 배경, `#f1f2f5` 텍스트, 라이트박스 `#1c1f26`으로 통일.
+  - 우측 `TECH STACK` 배지(`rgb(130, 170, 255)`), `HighlightBox`, `ArchitectureImage` `확대` 배지 대비 정상 및 밝은 배경 SVG 톤 보정 확인.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-dark/` (공용 컴퓨터).
+- 결론: 이상 없음. push와 PR은 사용자 승인 후 진행.
+
+## 메인 라이트 고정·상세 라이트/다크 구분 재검증 QA (기준 커밋 43137ba, 2026-12-11)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 통과.
+- 라이트·다크 회귀: 16페이지 × 라이트(320/390/1024/1440px) + 다크(390/1440px) = 96회 점검. 콘솔 에러 0건, 실패 요청 0건, 가로 스크롤 0건.
+- 테마 동작 확인:
+  - 메인 페이지(`/`): OS 라이트·다크 모드 모두 동일하게 `rgb(236, 235, 230)` 배경, `rgb(42, 45, 52)` 텍스트, `color-scheme: light`로 고정(데스크톱 히어로·타임라인 및 모바일 390px 확인). 이력서 링크 0건 유지.
+  - 상세 페이지(`/projects/kbank-admin-portal/`): 라이트모드는 `rgb(236, 235, 230)` 배경·라이트박스 `rgb(246, 245, 241)`, 다크모드는 `rgb(20, 22, 26)` 배경·`rgb(241, 242, 245)` 텍스트·라이트박스 `rgb(28, 31, 38)`·`TECH STACK` 배지 `rgb(130, 170, 255)` 대비 보정 유지.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-43137ba/` (공용 컴퓨터).
+- 결론: 이상 없음. push와 PR은 사용자 승인 후 진행.

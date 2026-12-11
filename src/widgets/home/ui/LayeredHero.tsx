@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { useResume } from "@/features/resume";
 import { ENV } from "@/shared/env";
 import {
   registerPreload,
@@ -43,7 +42,6 @@ registerPreload(() => import("./canvas/InkGradientCanvas"));
  * 모션 모드(데스크톱, reduced-motion 아님)에서만 섹션이 고정되고 스크롤로 판이 벌어진다.
  */
 export function LayeredHero() {
-  const { resumeUrl, hasResume } = useResume();
   const sectionRef = useRef<HTMLElement>(null);
   useSectionView(sectionRef, "about");
   const labelEls = useRef<(HTMLElement | null)[]>([]);
@@ -210,21 +208,9 @@ export function LayeredHero() {
             role="group"
             aria-label="주요 링크"
           >
-            {hasResume ? (
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={primaryButtonClass}
-                {...analyticsAttrs("resume_open", { location: "hero" })}
-              >
-                이력서 보기
-                <span className="sr-only">(새 창)</span>
-              </a>
-            ) : null}
             <a
               href="#projects"
-              className={textLinkClass}
+              className={primaryButtonClass}
               {...analyticsAttrs("cta_click", { label: "hero_projects" })}
             >
               프로젝트 보기

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { useResume } from "@/features/resume";
 import { ENV } from "@/shared/env";
 import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 import { useSectionView } from "@/shared/lib/analytics/use-section-view";
@@ -21,10 +20,9 @@ const contactClick = (method: "github" | "linkedin" | "blog") =>
 /**
  * 연락. 액센트 블루가 화면을 가득 채우는 닫는 장면이다.
  * 배경보다 어두운 같은 계열 색의 큰 두 줄 제목, 짧은 한 줄, 그리고 기본 버튼 하나(이메일, 밝은 알약).
- * GitHub·LinkedIn·블로그·이력서는 기존 ENV/훅의 링크만 쓰고, 버튼 아래에 작게 둔다.
+ * GitHub·LinkedIn·블로그는 기존 ENV의 링크만 쓰고, 버튼 아래에 작게 둔다.
  */
 export function ContactLinksSection() {
-  const { resumeUrl, hasResume } = useResume();
   const sectionRef = useRef<HTMLElement>(null);
   useSectionView(sectionRef, "contact");
 
@@ -51,14 +49,6 @@ export function ContactLinksSection() {
           label: "블로그",
           href: ENV.URL_BLOG,
           analytics: contactClick("blog"),
-        }
-      : null,
-    hasResume
-      ? {
-          key: "resume",
-          label: "이력서 보기",
-          href: resumeUrl,
-          analytics: analyticsAttrs("resume_open", { location: "contact" }),
         }
       : null,
   ].filter((link): link is ContactLink => link !== null);

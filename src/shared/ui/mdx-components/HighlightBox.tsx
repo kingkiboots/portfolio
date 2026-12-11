@@ -7,10 +7,11 @@ interface HighlightBoxProps {
 }
 
 const styles = {
-  info: "border-primary/30 bg-primary/5",
-  warning: "border-warning/30 bg-warning/5",
-  success: "border-secondary/30 bg-secondary/5",
-  error: "border-error/30 bg-error/5",
+  info: "border-primary/30 bg-primary/5 dark:border-primary/50 dark:bg-primary/10",
+  warning: "border-warning/30 bg-warning/5 dark:border-warning/50 dark:bg-warning/10",
+  success:
+    "border-secondary/30 bg-secondary/5 dark:border-secondary/50 dark:bg-secondary/10",
+  error: "border-error/30 bg-error/5 dark:border-error/50 dark:bg-error/10",
 };
 
 const iconColors = {

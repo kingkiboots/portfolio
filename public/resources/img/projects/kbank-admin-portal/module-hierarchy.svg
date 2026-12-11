@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="920" height="440" viewBox="0 0 920 440" role="img" aria-labelledby="title" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="title">사용자가 포털을 이용할 때 거치는 모듈 계층</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="918" height="438" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="24" width="6" height="30" rx="3" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="48" y="48" text-anchor="start" font-size="28" font-weight="700" fill="#0F172A">사용자가 포털을 이용할 때 거치는 모듈 계층</text>
+  <path d="M142 244 H177" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M364 244 H391 V146 H418" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M593 146 H628 V244 H665" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M364 244 H391 V211 H418" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M593 211 H628 V244 H665" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M364 244 H391 V276 H418" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M593 276 H628 V244 H665" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M364 244 H391 V341 H418" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M593 341 H628 V244 H665" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M628 244 H669" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="24" y="208" width="118" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="83.0" y="250.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">사용자</text>
+  <rect x="178" y="183" width="186" height="122" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="271.0" y="224.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">Host 앱</text>
+  <text x="271.0" y="250.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">내비게이션</text>
+  <text x="271.0" y="276.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">뷰, 피처</text>
+  <text x="506" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">Remote 업무 앱</text>
+  <rect x="419" y="122" width="174" height="48" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="506.0" y="152.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 A</text>
+  <rect x="419" y="187" width="174" height="48" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="506.0" y="217.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 B</text>
+  <rect x="419" y="252" width="174" height="48" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="506.0" y="282.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 C</text>
+  <rect x="419" y="317" width="174" height="48" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="506.0" y="347.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 D</text>
+  <rect x="670" y="182" width="226" height="124" rx="12" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="783.0" y="224.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">공통 라이브러리</text>
+  <text x="783.0" y="250.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">인증, 유틸리티</text>
+  <text x="783.0" y="276.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">UI, 훅</text>
+</svg>

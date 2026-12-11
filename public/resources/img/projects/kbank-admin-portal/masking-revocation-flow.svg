@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1140" height="650" viewBox="0 0 1140 650" role="img" aria-labelledby="title" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="title">마스킹 해제 토큰의 요청 처리와 만료 처리</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1138" height="648" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="24" width="6" height="30" rx="3" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="48" y="48" text-anchor="start" font-size="28" font-weight="700" fill="#0F172A">마스킹 해제 토큰의 요청 처리와 만료 처리</text>
+  <rect x="20" y="72" width="557" height="556" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="593" y="72" width="527" height="556" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="109" text-anchor="start" font-size="24" font-weight="700" fill="#0F172A">요청 인터셉터</text>
+  <text x="617" y="109" text-anchor="start" font-size="24" font-weight="700" fill="#0F172A">만료 처리</text>
+  <rect x="40" y="132" width="517" height="63" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="298.5" y="157.3" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">데이터 조회 요청</text>
+  <text x="298.5" y="183.3" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">현재 메뉴, URL, HTTP 메서드 확인</text>
+  <path d="M298 195 V222" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="130" y="223" width="336" height="51" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="298.0" y="255.3" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">저장된 토큰이 있는가?</text>
+  <path d="M215 274 V322" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="192" y="303" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">예</text>
+  <path d="M395 274 V322" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="432" y="303" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">아니오</text>
+  <rect x="40" y="323" width="308" height="84" rx="12" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="194.0" y="358.96" text-anchor="middle" font-size="19" font-weight="600" fill="#0F172A">발급 당시 검색 조건과 비교</text>
+  <text x="194.0" y="383.96" text-anchor="middle" font-size="19" font-weight="500" fill="#0F172A">페이징 등은 비교에서 제외</text>
+  <rect x="365" y="323" width="192" height="84" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="461.0" y="371.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">토큰 없이 요청</text>
+  <path d="M195 407 V435" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="53" y="436" width="284" height="50" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="195.0" y="467.46" text-anchor="middle" font-size="19" font-weight="600" fill="#0F172A">검색 조건이 일치하는가?</text>
+  <path d="M153 486 V543" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="130" y="520" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">예</text>
+  <path d="M337 461 H430 V543" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="459" y="505" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">아니오</text>
+  <rect x="40" y="544" width="246" height="65" rx="12" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="163.0" y="570.62" text-anchor="middle" font-size="18" font-weight="600" fill="#0F172A">마스킹 해제 토큰 헤더에</text>
+  <text x="163.0" y="594.62" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">토큰을 넣어 요청</text>
+  <rect x="301" y="544" width="256" height="65" rx="12" fill="#FFF7ED" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="429.0" y="570.62" text-anchor="middle" font-size="18" font-weight="600" fill="#0F172A">해당 토큰 삭제 후</text>
+  <text x="429.0" y="594.62" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">토큰 없이 요청</text>
+  <rect x="613" y="132" width="487" height="63" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="856.5" y="157.3" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">서버 정책 만료</text>
+  <text x="856.5" y="183.3" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">마스킹 해제 토큰 유효 기간 30분</text>
+  <path d="M856 195 V222" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="645" y="223" width="423" height="70" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="856.5" y="251.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">응답 인터셉터</text>
+  <text x="856.5" y="277.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">응답의 mask 값이 true인가?</text>
+  <path d="M745 293 V348" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="720" y="327" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">예</text>
+  <path d="M970 293 V348" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="1005" y="327" text-anchor="middle" font-size="18" font-weight="500" fill="#0F172A">아니오</text>
+  <rect x="613" y="349" width="240" height="67" rx="12" fill="#FFF7ED" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="733.0" y="388.96" text-anchor="middle" font-size="19" font-weight="600" fill="#0F172A">토큰 삭제 후 잠금 표시</text>
+  <rect x="875" y="349" width="225" height="67" rx="12" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="987.5" y="389.3" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">정상 표시</text>
+  <rect x="613" y="453" width="487" height="71" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="856.5" y="482.3" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">화면 조건 변경</text>
+  <text x="856.5" y="508.3" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">검색 조건 변경 또는 화면 이탈 감지</text>
+  <path d="M856 524 V543" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="613" y="544" width="487" height="65" rx="12" fill="#FFF7ED" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="856.5" y="583.3" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">토큰 삭제 후 잠금 표시</text>
+</svg>

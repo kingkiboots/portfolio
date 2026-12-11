@@ -32,7 +32,8 @@
 
   /* 리디자인 팔레트 (src/shared/lib/palette.ts와 같은 값) */
   --color-canvas: #ecebe6; /* 메인: 배경 */
-  --color-slate: #2a2d34; /* 세컨드: 본문, 어두운 면 */
+  --color-slate: #2a2d34; /* 세컨드: 어두운 면(.on-slate, 프로젝트·성과 카드·푸터)의 배경 */
+  --color-ink: #2a2d34; /* 바탕(canvas) 위 본문·선 색. 메인에서는 항상 slate와 같은 값이다 */
   --color-accent: #2f5bff; /* 액센트: 채움 버튼, 띠 (위 글자는 흰색) */
   --color-accent-ink: #2447d6; /* 밝은 배경 위 링크 글자 (대비 약 6:1) */
   --color-accent-soft: #a9b9ff; /* 어두운 면 위 링크·강조 (대비 약 7:1) */
@@ -144,11 +145,17 @@
    =================== */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background-rgb: 10 10 10;
-    /* Primary & Secondary - 다크모드에서 약간 밝게 */
-    --color-primary: #3b82f6;
-    --color-primary-light: #60a5fa;
-    --color-primary-dark: #2563eb;
+    --color-background-rgb: 20 22 26;
+    /* Primary - 어두운 배경(#14161a)·배지 위에서 AA 이상 (약 7.8:1) */
+    --color-primary: #82aaff;
+    --color-primary-light: #a9c3ff;
+    --color-primary-dark: #5b8af5;
+
+    /* 리디자인 토큰의 다크 값. .theme-main 바깥(상세 페이지 등)에서만 적용된다.
+       메인은 아래 html:has(.theme-main)·.theme-main 블록이 라이트 값으로 고정한다 */
+    --color-canvas: #14161a;
+    --color-ink: #f1f2f5;
+    --color-slate: #1c1f26;
 
     --color-secondary: #34d399;
     --color-secondary-light: #6ee7b7;
@@ -165,19 +172,19 @@
     --color-error-dark: #ef4444; /* Dark (Red-500) */
 
     /* Background & Surface */
-    --color-background: #0a0a0a;
-    --color-foreground: #fafafa;
-    --color-surface: #141414;
-    --color-surface-elevated: #1a1a1a;
+    --color-background: #14161a;
+    --color-foreground: #f1f2f5;
+    --color-surface: #1c1f26;
+    --color-surface-elevated: #242830;
 
     /* Text colors */
-    --color-subtle: #94a3b8; /* foreground보다 흐림 (slate-400, 쿨톤) */
-    --color-tertiary: #64748b; /* 더 흐림 (slate-500) */
-    --color-muted: #475569; /* 가장 흐림 (slate-600) */
+    --color-subtle: #a8b0be; /* foreground보다 흐림 (바탕 위 약 8:1) */
+    --color-tertiary: #848d9c; /* 더 흐림 (바탕 위 약 5.3:1) */
+    --color-muted: #5b6370; /* 가장 흐림, disabled 등 */
 
     /* Border colors */
-    --color-border: #262626;
-    --color-border-light: #1a1a1a;
+    --color-border: #2e333e;
+    --color-border-light: #232730;
 
     /* Shadows - 다크모드에서는 더 강하게 */
     --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.1);
@@ -599,11 +606,21 @@ code[data-theme] span {
    모션 모드 미디어 쿼리는 src/shared/lib/motion.ts와 일치시킨다.
    ============================================ */
 
-/* 메인 페이지는 OS 다크 모드와 무관하게 밝은 팔레트로 고정한다 */
+/* 메인 페이지는 OS 다크 모드와 무관하게 밝은 팔레트로 고정한다.
+   :root 다크 블록(@media prefers-color-scheme: dark)이 바꾸는 토큰을 전부 라이트 값으로 다시 적는다.
+   html:has(.theme-main)에도 같은 값을 걸어 .theme-main 바깥(html 배경·오버스크롤·스크롤바, body, 건너뛰기 링크, 선택 영역)도 함께 고정한다.
+   html:has(.theme-main)은 :root보다 명시도가 높아 다크 미디어 쿼리 안의 :root 값을 이긴다 */
+html:has(.theme-main),
 .theme-main {
   --color-background-rgb: 236 235 230;
+
+  /* 리디자인 팔레트 */
+  --color-canvas: #ecebe6;
+  --color-slate: #2a2d34;
+  --color-ink: #2a2d34;
+
   --color-background: var(--color-canvas);
-  --color-foreground: var(--color-slate);
+  --color-foreground: var(--color-ink);
   --color-surface: var(--color-cloud);
   --color-surface-elevated: #e2e1db;
   --color-subtle: #50545d;
@@ -611,9 +628,37 @@ code[data-theme] span {
   --color-muted: #a3a5aa;
   --color-border: #cfcec7;
   --color-border-light: #dddcd5;
+
   --color-primary: var(--color-accent-ink);
   --color-primary-light: var(--color-accent);
   --color-primary-dark: #1b379f;
+
+  --color-secondary: #10b981;
+  --color-secondary-light: #34d399;
+  --color-secondary-dark: #059669;
+
+  --color-warning: #f97316;
+  --color-warning-light: #fb923c;
+  --color-warning-dark: #ea580c;
+
+  --color-error: #ef4444;
+  --color-error-light: #f87171;
+  --color-error-dark: #dc2626;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+}
+
+/* 폼 컨트롤·스크롤바 같은 브라우저 기본 UI도 라이트로 고정한다(html의 dark:scheme-dark를 덮는다) */
+html:has(.theme-main) {
+  color-scheme: light;
 }
 
 /* 어두운 면(프로젝트 섹션, 성과 카드, 푸터, 내비) 안에서는 링크·포커스 색을 밝은 액센트로 */
@@ -672,7 +717,7 @@ body {
     height: 3px;
     overflow: hidden;
     border-radius: 9999px;
-    background: color-mix(in oklab, var(--color-slate) 16%, transparent);
+    background: color-mix(in oklab, var(--color-ink) 16%, transparent);
   }
 
   .boot-overlay-bar::after {
@@ -764,7 +809,7 @@ section[tabindex="-1"]:focus {
 }
 
 .glass-nav-bar {
-  --nav-ink: var(--color-slate);
+  --nav-ink: var(--color-ink);
   --nav-fill: color-mix(in oklab, var(--color-canvas) 72%, transparent);
   --nav-edge: color-mix(in oklab, #ffffff 70%, transparent);
   position: relative;
@@ -798,7 +843,7 @@ section[tabindex="-1"]:focus {
   display: none;
   align-items: center;
   gap: 0.125rem;
-  color: var(--color-slate);
+  color: var(--color-ink);
 }
 
 .glass-nav-list[data-tone="dark"] {
@@ -902,7 +947,7 @@ section[tabindex="-1"]:focus {
   border-radius: 1.25rem;
   padding: 0.5rem;
   background: color-mix(in oklab, var(--color-canvas) 94%, transparent);
-  color: var(--color-slate);
+  color: var(--color-ink);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -1056,7 +1101,7 @@ section[tabindex="-1"]:focus {
   width: 12rem;
   aspect-ratio: 16 / 10;
   margin: -1.5rem 0 0 -6rem;
-  border: 1px solid color-mix(in oklab, var(--color-slate) 40%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 40%, transparent);
   border-radius: 0.75rem;
   background: linear-gradient(
     135deg,
@@ -1134,7 +1179,7 @@ section[tabindex="-1"]:focus {
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.5;
-  color: color-mix(in oklab, var(--color-slate) 86%, transparent);
+  color: color-mix(in oklab, var(--color-ink) 86%, transparent);
 }
 
 @media (min-width: 768px) {
@@ -1244,7 +1289,7 @@ section[tabindex="-1"]:focus {
   line-height: 0.86;
   letter-spacing: -0.05em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--color-slate) 9%, transparent);
+  color: color-mix(in oklab, var(--color-ink) 9%, transparent);
   user-select: none;
   pointer-events: none;
 }
@@ -1415,7 +1460,7 @@ section[tabindex="-1"]:focus {
     white-space: nowrap;
     color: color-mix(
       in oklab,
-      var(--color-slate) calc(var(--ink) * 100%),
+      var(--color-ink) calc(var(--ink) * 100%),
       transparent
     );
     transform-origin: 50% 100%;
@@ -1631,6 +1676,8 @@ section[tabindex="-1"]:focus {
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  /* 흰 타일 위 선 아이콘·이니셜은 모드와 무관하게 어두운 색이어야 한다 */
+  color: #2a2d34;
   background: #ffffff;
   box-shadow: 0 14px 22px -14px color-mix(in oklab, var(--color-slate) 55%, transparent);
 }
@@ -1702,7 +1749,7 @@ section[tabindex="-1"]:focus {
     font-size: clamp(3rem, 15vw, 16rem);
     color: color-mix(
       in oklab,
-      var(--color-slate) calc(var(--ink) * 100%),
+      var(--color-ink) calc(var(--ink) * 100%),
       transparent
     );
     transform-origin: 50% 50%;
@@ -1773,13 +1820,15 @@ section[tabindex="-1"]:focus {
 }
 
 .tl-list {
+  /* 묶음 구분선 색 (본문색) */
+  --tl-rule: var(--color-ink);
   margin-top: clamp(2rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--color-slate);
+  border-bottom: 1px solid var(--tl-rule);
 }
 
 /* 회사별 묶음: 진한 선은 묶음 사이에만 긋고, 같은 회사의 프로젝트 사이는 옅은 선으로 나눈다 */
 .tl-group {
-  border-top: 1px solid var(--color-slate);
+  border-top: 1px solid var(--tl-rule);
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
@@ -1826,7 +1875,7 @@ section[tabindex="-1"]:focus {
 .tl-group[data-employer] .tl-rows {
   margin-top: clamp(0.875rem, 1.6vw, 1.25rem);
   margin-bottom: 1.5rem;
-  border-left: 2px solid var(--color-slate);
+  border-left: 2px solid var(--tl-rule);
   padding-left: clamp(0.875rem, 2.5vw, 1.75rem);
 }
 
@@ -1857,7 +1906,7 @@ section[tabindex="-1"]:focus {
 }
 
 .tl-item + .tl-item {
-  border-top: 1px solid color-mix(in oklab, var(--color-slate) 20%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
   padding-top: 1.5rem;
 }
 
@@ -1956,7 +2005,7 @@ section[tabindex="-1"]:focus {
   line-height: 1.04;
   letter-spacing: -0.01em;
   overflow-wrap: break-word;
-  color: var(--ct-ink);
+  color: var(--ct-title, var(--ct-ink));
 }
 
 .ct-sub {
@@ -2570,6 +2619,22 @@ section[tabindex="-1"]:focus {
     line-height: 1.25;
     text-align: right;
     overflow-wrap: anywhere;
+  }
+}
+
+/* ============================================
+   DETAIL PAGES - 다크 모드 보정
+   메인(.theme-main)은 밝은 팔레트로 고정이라 여기에 메인용 규칙을 두지 않는다.
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  /* 밝은 primary(#82aaff) 위 흰 글자는 대비가 모자라 선택 영역 글자를 어둡게 한다(메인 제외) */
+  :root:not(:has(.theme-main)) ::selection {
+    color: #0f1218;
+  }
+
+  /* ----- 상세 MDX 표: 머리행을 표면색으로 받쳐 본문과 구분한다 ----- */
+  .mdx-content thead th {
+    background: var(--color-surface);
   }
 }
 

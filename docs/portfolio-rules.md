@@ -11,44 +11,47 @@
 
 ### 1. 컬러 시스템
 
-Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언하고, 다크모드는 `prefers-color-scheme: dark`에서 `:root` 오버라이드로 전환합니다.
+Tailwind CSS 4의 `@theme` 디렉티브로 CSS 변수를 선언합니다. 페이지 유형별 테마 정책은 다음과 같습니다.
 
-#### 포인트 컬러
+- **메인 페이지(`/`)**: OS 다크모드(`prefers-color-scheme: dark`) 여부와 무관하게 밝은 팔레트(`.theme-main`, 캔버스 `#ecebe6` · 슬레이트 `#2a2d34`)로 라이트·다크 동일하게 고정합니다.
+- **상세 페이지(`/projects/[slug]` 등)**: `prefers-color-scheme: dark`에서 `:root` 오버라이드로 슬레이트 다크 팔레트로 전환하여 라이트·다크를 구분합니다.
+
+#### 포인트 컬러 (상세 페이지 기준)
 
 | 이름 | Light | Dark | 용도 |
 |------|-------|------|------|
-| **Primary** (Blue) | `#2563eb` | `#3b82f6` | CTA, 링크, 포커스 링, 선택 영역 |
+| **Primary** (Blue) | `#2563eb` | `#82aaff` | CTA, 링크, 포커스 링, 선택 영역, 배지 |
 | **Secondary** (Green) | `#10b981` | `#34d399` | 성공 상태, 보조 강조 |
 | **Warning** (Orange) | `#f97316` | `#fb923c` | 주의, 경고 강조 |
 
 각 포인트 컬러는 `light`, `dark` 변형을 가집니다 (예: `primary-light`, `primary-dark`).
-다크모드에서는 전체적으로 한 단계 밝은 값으로 시프트합니다.
+다크모드에서는 어두운 배경 위 AA 이상 대비를 확보하도록 밝은 값으로 시프트합니다.
 
-#### 배경 & 표면
-
-| 토큰 | Light | Dark | 용도 |
-|------|-------|------|------|
-| `background` | `#ffffff` | `#0a0a0a` | 페이지 배경 |
-| `surface` | `#ffffff` | `#141414` | 카드, 사이드바 배경 |
-| `surface-elevated` | `#fafafa` | `#1a1a1a` | 섹션 배경 (짝수 섹션 교차용) |
-
-#### 텍스트 계층
+#### 배경 & 표면 (상세 페이지 기준)
 
 | 토큰 | Light | Dark | 용도 |
 |------|-------|------|------|
-| `foreground` | `#0f0f0f` | `#fafafa` | 제목, 강조 텍스트 |
-| `subtle` | `#64748b` (slate-500) | `#94a3b8` (slate-400) | 본문, 부가 설명 |
-| `tertiary` | `#94a3b8` (slate-400) | `#64748b` (slate-500) | 플레이스홀더, 카피라이트, 비활성 아이콘 |
-| `muted` | `#cbd5e1` (slate-300) | `#475569` (slate-600) | disabled 상태 |
+| `background` | `#ffffff` | `#14161a` | 페이지 배경 |
+| `surface` | `#ffffff` | `#1c1f26` | 카드, 사이드바 배경 |
+| `surface-elevated` | `#fafafa` | `#242830` | 섹션 배경 (짝수 섹션 교차용) |
+
+#### 텍스트 계층 (상세 페이지 기준)
+
+| 토큰 | Light | Dark | 용도 |
+|------|-------|------|------|
+| `foreground` | `#0f0f0f` | `#f1f2f5` | 제목, 강조 텍스트 |
+| `subtle` | `#64748b` (slate-500) | `#a8b0be` | 본문, 부가 설명 |
+| `tertiary` | `#94a3b8` (slate-400) | `#7c8596` | 플레이스홀더, 카피라이트, 비활성 아이콘 |
+| `muted` | `#cbd5e1` (slate-300) | `#4d5565` | disabled 상태 |
 
 텍스트 계층은 쿨톤(slate) 계열로 통일하여 차분한 느낌을 유지합니다.
 
-#### 보더
+#### 보더 (상세 페이지 기준)
 
-| 토큰 | Light | Dark |
-|------|-------|------|
-| `border` | `#e5e5e5` | `#262626` |
-| `border-light` | `#f5f5f5` | `#1a1a1a` |
+| 토큰 | Light | Dark | 용도 |
+|------|-------|------|------|
+| `border` | `#e5e5e5` | `#2e333e` | 기본 경계선 |
+| `border-light` | `#f5f5f5` | `#222630` | 보조 경계선 |
 
 ---
 
@@ -381,7 +384,7 @@ Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreak
 - [ ] 타입 크기가 2절 용도표를 벗어난 임의 값이 아닌가
 - [ ] MDX 본문 줄 길이, 제목 wrapping, 수치 `tabular-nums`
 - [ ] 간격이 `--spacing-section` / `--spacing-container`와 4/8 계열을 따르는가
-- [ ] 라이트·다크 모두에서 대비와 글래스 위 가독성이 되는가
+- [ ] 메인은 라이트·다크 동일하게 유지되고, 상세는 라이트·다크 모두에서 대비와 가독성이 되는가
 - [ ] 모션에 목적이 있는가, `transition: all`이 없는가, 입력을 막지 않는가
 - [ ] hover / focus-visible / active / disabled / loading / empty / error가 있는가
 - [ ] 터치 타깃 44px, 시맨틱 헤딩·랜드마크, 이미지 alt

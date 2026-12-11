@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title id="title">Turborepo 모노레포 구성</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="498" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="28" y="24" width="6" height="30" rx="3" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="48" y="48" text-anchor="start" font-size="28" font-weight="700" fill="#0F172A">Turborepo 모노레포 구성</text>
+  <text x="134" y="101" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">루트</text>
+  <text x="396" y="101" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">워크스페이스</text>
+  <text x="724" y="101" text-anchor="middle" font-size="20" font-weight="700" fill="#475569">구성</text>
+  <path d="M240 265 H260 V186 H280" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M240 265 H260 V344 H280" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="28" y="220" width="212" height="90" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="134.0" y="258.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">Turborepo 모노레포</text>
+  <text x="134.0" y="284.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">(pnpm)</text>
+  <rect x="281" y="144" width="230" height="84" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="396.0" y="179.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">apps</text>
+  <text x="396.0" y="205.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">업무 애플리케이션</text>
+  <rect x="281" y="302" width="230" height="84" rx="12" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="396.0" y="337.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">packages</text>
+  <text x="396.0" y="363.8" text-anchor="middle" font-size="20" font-weight="500" fill="#0F172A">공용 패키지</text>
+  <path d="M511 186 H550" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M511 344 H550" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <rect x="552" y="123" width="380" height="126" rx="12" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="564" y="134" width="96" height="104" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="612.0" y="192.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">Host 앱</text>
+  <rect x="670" y="134" width="120" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="730.0" y="164.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 A</text>
+  <rect x="800" y="134" width="120" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="860.0" y="164.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 B</text>
+  <rect x="670" y="189" width="120" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="730.0" y="219.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 C</text>
+  <rect x="800" y="189" width="120" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="860.0" y="219.8" text-anchor="middle" font-size="20" font-weight="600" fill="#0F172A">업무 앱 D</text>
+  <rect x="552" y="281" width="380" height="126" rx="12" fill="#ECFDF5" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="564" y="292" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="650.5" y="322.12" text-anchor="middle" font-size="18" font-weight="600" fill="#0F172A">공통 UI</text>
+  <rect x="747" y="292" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="833.5" y="322.12" text-anchor="middle" font-size="18" font-weight="600" fill="#0F172A">공통 훅</text>
+  <rect x="564" y="347" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="650.5" y="377.12" text-anchor="middle" font-size="18" font-weight="600" fill="#0F172A">설정 (tsconfig 등)</text>
+  <rect x="747" y="347" width="173" height="48" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="833.5" y="377.12" text-anchor="middle" font-size="18" font-weight="600" fill="#0F172A">기타 공용 모듈</text>
+  <rect x="28" y="432" width="904" height="46" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="480.0" y="461.46" text-anchor="middle" font-size="19" font-weight="600" fill="#0F172A">업무 앱을 분리해 단일 프로젝트 비대화를 막고 모듈을 병렬로 빌드합니다.</text>
+</svg>

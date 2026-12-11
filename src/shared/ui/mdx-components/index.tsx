@@ -97,7 +97,7 @@ export const mdxComponents: MDXComponents = {
   ),
   blockquote: ({ children, ...props }) => (
     <blockquote
-      className="border-primary/30 text-subtle my-6 border-l-4 pl-4 italic"
+      className="border-primary/30 text-subtle dark:border-primary/50 my-6 border-l-4 pl-4 italic"
       {...props}
     >
       {children}
@@ -117,7 +117,7 @@ export const mdxComponents: MDXComponents = {
     if (isInline) {
       return (
         <code
-          className="bg-foreground/5 text-foreground rounded px-1.5 py-0.5 font-mono text-sm"
+          className="bg-foreground/5 text-foreground dark:bg-foreground/10 rounded px-1.5 py-0.5 font-mono text-sm"
           {...props}
         >
           {children}
