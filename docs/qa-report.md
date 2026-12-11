@@ -2177,3 +2177,15 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
   - 모든 너비에서 이미지 클릭 `맞춤`↔`200%` 전환, `Esc`·닫기 버튼 닫힘, 키보드 `Enter` 재열림 시 `맞춤` 초기화, 툴바 버튼 최소 크기 44px, 바깥 페이지 가로 스크롤 0건 확인.
 - 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-detail/` (공용 컴퓨터).
 - 결론: 기능·레이아웃·회귀 이상 없음. push와 PR은 사용자 승인 후 진행.
+
+## 이력서 링크 제거·OS 다크모드 통일 재검증 QA (기준 커밋 e932393, 2026-12-11)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 통과.
+- 이력서 링크 제거(`6083baf`): 빌드 HTML 전체에서 `이력서 보기` 0건, 홈 내 `이력서`/`resume` 링크 0건. 히어로 버튼은 `프로젝트 보기`(기본)와 `이메일 보내기`만 표시, 연락 섹션 링크는 `GitHub`, `LinkedIn`, `블로그`만 표시.
+- 라이트·다크 회귀: 16페이지 × 라이트(320/390/1024/1440px) + 다크(390/1440px) = 96회 점검. 콘솔 에러 0건, 실패 요청 0건, 가로 스크롤 0건.
+- 테마 통일·대비 확인(`e932393`):
+  - 라이트모드: 홈·상세 모두 `#ecebe6` 배경, `#2a2d34` 텍스트, 라이트박스 `#f6f5f1` 유지.
+  - 다크모드(`prefers-color-scheme: dark`): 홈(`#about`, `#timeline` 포함)·상세 모두 `#14161a` 배경, `#f1f2f5` 텍스트, 라이트박스 `#1c1f26`으로 통일.
+  - 우측 `TECH STACK` 배지(`rgb(130, 170, 255)`), `HighlightBox`, `ArchitectureImage` `확대` 배지 대비 정상 및 밝은 배경 SVG 톤 보정 확인.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-dark/` (공용 컴퓨터).
+- 결론: 이상 없음. push와 PR은 사용자 승인 후 진행.
