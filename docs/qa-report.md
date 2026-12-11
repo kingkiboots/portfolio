@@ -2161,3 +2161,19 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 | 일반화·보안·금지 수치 | 업무 도메인·내부 식별자 일반화, 내부 경로 제외, 60%·80%·0%·6명 미기재 | MDX 및 SVG 6장 전체에서 금지어·내부 식별자·경로·미확인 수치·특수문자 0건 | 일치 |
 
 누락·왜곡: 없음. 텍스트 수정: 없음.
+
+## 케이뱅크 상세 페이지·ArchitectureImage 라이트박스 QA (기준 커밋 4500b83, 2026-12-11)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 모두 통과. `/portfolio` 경로로 정적 서빙해 점검.
+- 전체 회귀: 16페이지 × 320/390/1024/1440px = 64회 점검. 콘솔 에러 0건, 실패 요청 0건, 가로 스크롤 0건.
+- 케이뱅크 상세 페이지(`/portfolio/projects/kbank-admin-portal/`):
+  - 정적 SVG 6장(`monorepo-structure`, `module-hierarchy`, `mdi-architecture`, `session-storage-share`, `masking-revocation-sequence`, `masking-revocation-flow`) 모두 정상 로드(`complete: true`, `naturalWidth > 0`, 404 0건).
+  - 수행업무 내부 앵커 링크 5건 모두 대상 섹션 헤딩과 일치(누락 0건).
+  - MDI 구성 요소 표(헤더 포함 8행) 320/390/1440px 모두 가로 넘침 0건, 줄바꿈 정상.
+- `ArchitectureImage` 라이트박스(`masking-revocation-sequence.svg`, viewBox 1600×744 기준):
+  - 1440px: 본문 750px(최소 글자 약 8.4px) → 라이트박스 `맞춤` 1334px(최소 글자 약 15px)로 확대되어 가독성 확보. `200%` 2668px, `300%` 4002px.
+  - 390px: 본문 340px(약 3.8px) → 라이트박스 `200%` 705px(약 7.9px), `300%` 1058px(약 11.9px)에서 가로 스크롤 이동 확인.
+  - 320px: 본문 270px(약 3.0px) → 라이트박스 `200%` 572px(약 6.4px), `300%` 858px(약 9.7px)에서 가로 스크롤 이동 확인.
+  - 모든 너비에서 이미지 클릭 `맞춤`↔`200%` 전환, `Esc`·닫기 버튼 닫힘, 키보드 `Enter` 재열림 시 `맞춤` 초기화, 툴바 버튼 최소 크기 44px, 바깥 페이지 가로 스크롤 0건 확인.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-detail/` (공용 컴퓨터).
+- 결론: 기능·레이아웃·회귀 이상 없음. push와 PR은 사용자 승인 후 진행.
