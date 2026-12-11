@@ -26,6 +26,9 @@
       "file": "/resources/img/projects/sectanine-pay2/thumbnail-remote.png"
     }
   },
+  "portfolio-pipeline": {
+    "card": "/resources/img/projects/portfolio-pipeline/card.png"
+  },
   "glimpse-of-epiphany": {
     "card": "/resources/img/projects/glimpse-of-epiphany/card.webp"
   },

@@ -180,6 +180,7 @@ export const projects: Project[] = [
     slug: "portfolio-pipeline",
     category: "personal",
     title: "AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인",
+    shortName: "포트폴리오 파이프라인",
     description:
       "Freeform으로 초기 화면을 설계하고 Claude Code와 포트폴리오를 구축했습니다. 경험 정리부터 화면 점검까지 4단계로 나누고 각 단계의 결과를 직접 승인합니다.",
     period: "2025.09 -",
