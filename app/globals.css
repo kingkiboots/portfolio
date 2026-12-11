@@ -32,7 +32,8 @@
 
   /* 리디자인 팔레트 (src/shared/lib/palette.ts와 같은 값) */
   --color-canvas: #ecebe6; /* 메인: 배경 */
-  --color-slate: #2a2d34; /* 세컨드: 본문, 어두운 면 */
+  --color-slate: #2a2d34; /* 세컨드: 어두운 면(.on-slate, 프로젝트·성과 카드·푸터)의 배경. 다크 모드에서도 어두운 색으로 남는다 */
+  --color-ink: #2a2d34; /* 바탕(canvas) 위 본문·선 색. 라이트에서는 slate와 같은 값이고, 다크 모드에서만 밝게 뒤집힌다 */
   --color-accent: #2f5bff; /* 액센트: 채움 버튼, 띠 (위 글자는 흰색) */
   --color-accent-ink: #2447d6; /* 밝은 배경 위 링크 글자 (대비 약 6:1) */
   --color-accent-soft: #a9b9ff; /* 어두운 면 위 링크·강조 (대비 약 7:1) */
@@ -144,11 +145,17 @@
    =================== */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background-rgb: 10 10 10;
-    /* Primary & Secondary - 다크모드에서 약간 밝게 */
-    --color-primary: #3b82f6;
-    --color-primary-light: #60a5fa;
-    --color-primary-dark: #2563eb;
+    --color-background-rgb: 20 22 26;
+    /* Primary - 어두운 배경(#14161a)·배지 위에서 AA 이상 (약 7.8:1) */
+    --color-primary: #82aaff;
+    --color-primary-light: #a9c3ff;
+    --color-primary-dark: #5b8af5;
+
+    /* 메인 리디자인 토큰: 바탕과 본문색만 뒤집는다.
+       --color-slate는 어두운 면의 배경이라 밝게 뒤집지 않고, 바탕보다 한 단계 올라온 슬레이트로 둔다 */
+    --color-canvas: #14161a;
+    --color-ink: #f1f2f5;
+    --color-slate: #1c1f26;
 
     --color-secondary: #34d399;
     --color-secondary-light: #6ee7b7;
@@ -165,19 +172,19 @@
     --color-error-dark: #ef4444; /* Dark (Red-500) */
 
     /* Background & Surface */
-    --color-background: #0a0a0a;
-    --color-foreground: #fafafa;
-    --color-surface: #141414;
-    --color-surface-elevated: #1a1a1a;
+    --color-background: #14161a;
+    --color-foreground: #f1f2f5;
+    --color-surface: #1c1f26;
+    --color-surface-elevated: #242830;
 
     /* Text colors */
-    --color-subtle: #94a3b8; /* foreground보다 흐림 (slate-400, 쿨톤) */
-    --color-tertiary: #64748b; /* 더 흐림 (slate-500) */
-    --color-muted: #475569; /* 가장 흐림 (slate-600) */
+    --color-subtle: #a8b0be; /* foreground보다 흐림 (바탕 위 약 8:1) */
+    --color-tertiary: #848d9c; /* 더 흐림 (바탕 위 약 5.3:1) */
+    --color-muted: #5b6370; /* 가장 흐림, disabled 등 */
 
     /* Border colors */
-    --color-border: #262626;
-    --color-border-light: #1a1a1a;
+    --color-border: #2e333e;
+    --color-border-light: #232730;
 
     /* Shadows - 다크모드에서는 더 강하게 */
     --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.1);
@@ -599,11 +606,12 @@ code[data-theme] span {
    모션 모드 미디어 쿼리는 src/shared/lib/motion.ts와 일치시킨다.
    ============================================ */
 
-/* 메인 페이지는 OS 다크 모드와 무관하게 밝은 팔레트로 고정한다 */
+/* 메인 페이지 팔레트. 라이트에서는 밝은 리디자인 톤이고,
+   OS 다크 모드에서는 바로 아래 블록에서 상세 페이지와 같은 슬레이트 다크 팔레트를 따른다 */
 .theme-main {
   --color-background-rgb: 236 235 230;
   --color-background: var(--color-canvas);
-  --color-foreground: var(--color-slate);
+  --color-foreground: var(--color-ink);
   --color-surface: var(--color-cloud);
   --color-surface-elevated: #e2e1db;
   --color-subtle: #50545d;
@@ -614,6 +622,25 @@ code[data-theme] span {
   --color-primary: var(--color-accent-ink);
   --color-primary-light: var(--color-accent);
   --color-primary-dark: #1b379f;
+}
+
+/* 다크 모드: 메인도 :root와 같은 값을 쓴다(상세로 넘어갈 때 배경이 튀지 않게) */
+@media (prefers-color-scheme: dark) {
+  .theme-main {
+    --color-background-rgb: 20 22 26;
+    --color-background: #14161a;
+    --color-foreground: #f1f2f5;
+    --color-surface: #1c1f26;
+    --color-surface-elevated: #242830;
+    --color-subtle: #a8b0be;
+    --color-tertiary: #848d9c;
+    --color-muted: #5b6370;
+    --color-border: #2e333e;
+    --color-border-light: #232730;
+    --color-primary: #82aaff;
+    --color-primary-light: #a9c3ff;
+    --color-primary-dark: #5b8af5;
+  }
 }
 
 /* 어두운 면(프로젝트 섹션, 성과 카드, 푸터, 내비) 안에서는 링크·포커스 색을 밝은 액센트로 */
@@ -672,7 +699,7 @@ body {
     height: 3px;
     overflow: hidden;
     border-radius: 9999px;
-    background: color-mix(in oklab, var(--color-slate) 16%, transparent);
+    background: color-mix(in oklab, var(--color-ink) 16%, transparent);
   }
 
   .boot-overlay-bar::after {
@@ -764,7 +791,7 @@ section[tabindex="-1"]:focus {
 }
 
 .glass-nav-bar {
-  --nav-ink: var(--color-slate);
+  --nav-ink: var(--color-ink);
   --nav-fill: color-mix(in oklab, var(--color-canvas) 72%, transparent);
   --nav-edge: color-mix(in oklab, #ffffff 70%, transparent);
   position: relative;
@@ -798,7 +825,7 @@ section[tabindex="-1"]:focus {
   display: none;
   align-items: center;
   gap: 0.125rem;
-  color: var(--color-slate);
+  color: var(--color-ink);
 }
 
 .glass-nav-list[data-tone="dark"] {
@@ -902,7 +929,7 @@ section[tabindex="-1"]:focus {
   border-radius: 1.25rem;
   padding: 0.5rem;
   background: color-mix(in oklab, var(--color-canvas) 94%, transparent);
-  color: var(--color-slate);
+  color: var(--color-ink);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -1056,7 +1083,7 @@ section[tabindex="-1"]:focus {
   width: 12rem;
   aspect-ratio: 16 / 10;
   margin: -1.5rem 0 0 -6rem;
-  border: 1px solid color-mix(in oklab, var(--color-slate) 40%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 40%, transparent);
   border-radius: 0.75rem;
   background: linear-gradient(
     135deg,
@@ -1134,7 +1161,7 @@ section[tabindex="-1"]:focus {
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.5;
-  color: color-mix(in oklab, var(--color-slate) 86%, transparent);
+  color: color-mix(in oklab, var(--color-ink) 86%, transparent);
 }
 
 @media (min-width: 768px) {
@@ -1244,7 +1271,7 @@ section[tabindex="-1"]:focus {
   line-height: 0.86;
   letter-spacing: -0.05em;
   text-transform: uppercase;
-  color: color-mix(in oklab, var(--color-slate) 9%, transparent);
+  color: color-mix(in oklab, var(--color-ink) 9%, transparent);
   user-select: none;
   pointer-events: none;
 }
@@ -1415,7 +1442,7 @@ section[tabindex="-1"]:focus {
     white-space: nowrap;
     color: color-mix(
       in oklab,
-      var(--color-slate) calc(var(--ink) * 100%),
+      var(--color-ink) calc(var(--ink) * 100%),
       transparent
     );
     transform-origin: 50% 100%;
@@ -1631,6 +1658,8 @@ section[tabindex="-1"]:focus {
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  /* 흰 타일 위 선 아이콘·이니셜은 모드와 무관하게 어두운 색이어야 한다 */
+  color: #2a2d34;
   background: #ffffff;
   box-shadow: 0 14px 22px -14px color-mix(in oklab, var(--color-slate) 55%, transparent);
 }
@@ -1702,7 +1731,7 @@ section[tabindex="-1"]:focus {
     font-size: clamp(3rem, 15vw, 16rem);
     color: color-mix(
       in oklab,
-      var(--color-slate) calc(var(--ink) * 100%),
+      var(--color-ink) calc(var(--ink) * 100%),
       transparent
     );
     transform-origin: 50% 50%;
@@ -1773,13 +1802,15 @@ section[tabindex="-1"]:focus {
 }
 
 .tl-list {
+  /* 묶음 구분선 색. 밝은 면에서는 본문색, 다크 모드에서는 한 단계 낮춘 회색(아래 다크 블록) */
+  --tl-rule: var(--color-ink);
   margin-top: clamp(2rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--color-slate);
+  border-bottom: 1px solid var(--tl-rule);
 }
 
 /* 회사별 묶음: 진한 선은 묶음 사이에만 긋고, 같은 회사의 프로젝트 사이는 옅은 선으로 나눈다 */
 .tl-group {
-  border-top: 1px solid var(--color-slate);
+  border-top: 1px solid var(--tl-rule);
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
@@ -1826,7 +1857,7 @@ section[tabindex="-1"]:focus {
 .tl-group[data-employer] .tl-rows {
   margin-top: clamp(0.875rem, 1.6vw, 1.25rem);
   margin-bottom: 1.5rem;
-  border-left: 2px solid var(--color-slate);
+  border-left: 2px solid var(--tl-rule);
   padding-left: clamp(0.875rem, 2.5vw, 1.75rem);
 }
 
@@ -1857,7 +1888,7 @@ section[tabindex="-1"]:focus {
 }
 
 .tl-item + .tl-item {
-  border-top: 1px solid color-mix(in oklab, var(--color-slate) 20%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 20%, transparent);
   padding-top: 1.5rem;
 }
 
@@ -1956,7 +1987,7 @@ section[tabindex="-1"]:focus {
   line-height: 1.04;
   letter-spacing: -0.01em;
   overflow-wrap: break-word;
-  color: var(--ct-ink);
+  color: var(--ct-title, var(--ct-ink));
 }
 
 .ct-sub {
@@ -2570,6 +2601,157 @@ section[tabindex="-1"]:focus {
     line-height: 1.25;
     text-align: right;
     overflow-wrap: anywhere;
+  }
+}
+
+/* ============================================
+   MAIN REDESIGN - 다크 모드 보정
+   바탕(--color-canvas)과 본문색(--color-ink)은 :root 다크 블록에서 뒤집힌다.
+   어두운 면(--color-slate: .on-slate, .pj, .kp-card, .ft)은 뒤집지 않고 바탕보다 한 단계 밝은 슬레이트로 둔다.
+   여기서는 흰 유리·흰 하이라이트·본문색 그림자처럼 밝은 바탕을 전제로 한 값만 다시 잡는다.
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  /* 밝은 primary(#82aaff) 위 흰 글자는 대비가 모자라 선택 영역 글자를 어둡게 한다 */
+  ::selection {
+    color: #0f1218;
+  }
+
+  .on-slate {
+    --color-border: #3a404c;
+  }
+
+  /* ----- 헤더 알약 내비 / 모바일 드로어 ----- */
+  .glass-nav-bar {
+    --nav-edge: color-mix(in oklab, #ffffff 14%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #ffffff 12%, transparent),
+      0 12px 32px -16px rgb(0 0 0 / 0.7);
+  }
+
+  /* 밝은 글자가 놓이므로 활성 알약은 옅은 흰 유리로 낮춘다(글자 대비 5:1 이상) */
+  .glass-nav-indicator {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, #ffffff 26%, transparent),
+      color-mix(in oklab, #ffffff 10%, transparent) 45%,
+      color-mix(in oklab, #ffffff 18%, transparent)
+    );
+  }
+
+  .glass-nav-link:focus-visible,
+  .glass-nav-cta:focus-visible {
+    outline-color: var(--color-accent-soft);
+  }
+
+  .glass-nav-panel .glass-nav-link[data-active] {
+    background: color-mix(in oklab, var(--color-accent) 26%, transparent);
+  }
+
+  /* ----- 히어로: 어두운 캔버스 위 깊은 블루 ----- */
+  .lh-bg {
+    background:
+      radial-gradient(
+        55% 55% at 78% 22%,
+        color-mix(in oklab, var(--color-accent) 76%, #0b1445),
+        transparent 72%
+      ),
+      radial-gradient(
+        38% 42% at 96% 58%,
+        color-mix(in oklab, var(--color-aqua) 30%, #10224f),
+        transparent 70%
+      ),
+      radial-gradient(45% 40% at 48% 4%, #24389a, transparent 72%),
+      var(--color-canvas);
+  }
+
+  /* 캔버스가 없을 때의 정적 판 */
+  .lh-plates span {
+    border-color: color-mix(in oklab, #ffffff 26%, transparent);
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-accent) 44%, transparent),
+      color-mix(in oklab, #ffffff 10%, transparent)
+    );
+  }
+
+  /* 레이어 카드: 흰 유리 대신 어두운 유리. 밝은 글자 대비는 바탕색 막(46%)으로 받는다 */
+  .lh-layer {
+    border-color: color-mix(in oklab, #ffffff 16%, transparent);
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in oklab, #ffffff 13%, transparent),
+        color-mix(in oklab, #ffffff 5%, transparent) 55%,
+        color-mix(in oklab, #ffffff 9%, transparent)
+      ),
+      color-mix(in oklab, var(--color-canvas) 46%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, #ffffff 26%, transparent),
+      inset 0 -1px 0 color-mix(in oklab, #ffffff 6%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--color-accent-soft) 10%, transparent),
+      0 18px 30px -22px rgb(0 0 0 / 0.8);
+  }
+
+  .lh-layer::before {
+    background:
+      radial-gradient(
+        120% 90% at 0% 0%,
+        color-mix(in oklab, #ffffff 18%, transparent),
+        transparent 46%
+      ),
+      radial-gradient(
+        90% 70% at 100% 100%,
+        color-mix(in oklab, #ffffff 7%, transparent),
+        transparent 55%
+      );
+  }
+
+  /* ----- 성과 카드: 바탕과 명도 차가 작아 가는 테두리로 면을 구분한다 ----- */
+  .kp-card {
+    box-shadow:
+      inset 0 0 0 1px var(--color-border),
+      0 40px 60px -40px rgb(0 0 0 / 0.7);
+  }
+
+  /* ----- 기술 스택 ----- */
+  .fo-card {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, #ffffff 14%, transparent),
+      inset 0 1px 0 color-mix(in oklab, #ffffff 30%, transparent),
+      0 28px 36px -22px rgb(0 0 0 / 0.75);
+  }
+
+  .fo-card:has(.fo-hit:focus-visible) {
+    outline-color: var(--color-accent-soft);
+  }
+
+  .fo-disc {
+    box-shadow: 0 14px 22px -14px rgb(0 0 0 / 0.6);
+  }
+
+  /* ----- 타임라인: 구분선은 본문색보다 낮추고, 진행 중 기간은 밝은 primary로 ----- */
+  .tl-list {
+    --tl-rule: var(--color-muted);
+  }
+
+  .tl-item[data-current] .tl-period {
+    color: var(--color-primary);
+  }
+
+  /* ----- 연락: 가득 찬 액센트 블루를 깊은 블루로 낮추고 큰 제목은 밝게 (흰 글자 대비 7:1 이상) ----- */
+  .ct {
+    --ct-title: #dfe6ff;
+    background: radial-gradient(
+      120% 90% at 50% 0%,
+      #2a48c8 0%,
+      #1b2f8a 55%,
+      #16256b 100%
+    );
+  }
+
+  /* ----- 상세 MDX 표: 머리행을 표면색으로 받쳐 본문과 구분한다 ----- */
+  .mdx-content thead th {
+    background: var(--color-surface);
   }
 }
 

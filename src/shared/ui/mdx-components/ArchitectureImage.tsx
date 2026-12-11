@@ -45,15 +45,17 @@ export function ArchitectureImage({
               src={src}
               alt={imageAlt}
               // max-h로 높이를 제한하되 object-contain으로 원본 비율 유지 (세로로 긴 다이어그램 대응)
-              className={`max-h-[clamp(18rem,68vh,40rem)] object-contain ${
+              // 다크: 밝은 배경(#F8FAFC) SVG가 눈부시지 않게 밝기만 살짝 낮춘다(색이 바뀌는 invert는 쓰지 않는다)
+              className={`max-h-[clamp(18rem,68vh,40rem)] object-contain dark:brightness-[0.90] dark:contrast-[1.03] ${
                 isFullWidth ? "w-full" : "w-auto max-w-full"
               }`}
               aspectRatio={isFullWidth ? "wide" : "square"}
             />
-            {/* 확대 힌트: 터치 기기에서는 은은하게 항상 보이고, hover/focus 시 선명해진다 */}
+            {/* 확대 힌트: 항상 보이고, hover/focus 시 더 선명해진다.
+                테마 토큰 대신 고정된 어두운 바탕 + 흰 글자를 써서 라이트·다크, 밝은 SVG·어두운 스크린샷 어디서나 같은 대비를 낸다 */}
             <span
               aria-hidden="true"
-              className="border-border bg-surface/90 text-subtle pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium opacity-70 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+              className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border border-white/15 bg-slate-900/80 px-2 py-1 text-xs font-medium text-white opacity-90 shadow-sm backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
             >
               <FiZoomIn className="h-3.5 w-3.5" />
               확대
@@ -175,7 +177,7 @@ function LightboxBody({ src, alt, title }: LightboxBodyProps) {
               changeZoom((i) => (i === FIT_INDEX ? TOGGLE_INDEX : FIT_INDEX))
             }
             style={isFit ? undefined : { width: `${zoom * 100}%` }}
-            className={`m-auto ${
+            className={`m-auto dark:brightness-[0.90] dark:contrast-[1.03] ${
               isFit
                 ? "max-h-full min-h-0 max-w-full min-w-0 cursor-zoom-in object-contain"
                 : "h-auto max-w-none shrink-0 cursor-zoom-out"
