@@ -32,8 +32,8 @@
 
   /* 리디자인 팔레트 (src/shared/lib/palette.ts와 같은 값) */
   --color-canvas: #ecebe6; /* 메인: 배경 */
-  --color-slate: #2a2d34; /* 세컨드: 어두운 면(.on-slate, 프로젝트·성과 카드·푸터)의 배경. 다크 모드에서도 어두운 색으로 남는다 */
-  --color-ink: #2a2d34; /* 바탕(canvas) 위 본문·선 색. 라이트에서는 slate와 같은 값이고, 다크 모드에서만 밝게 뒤집힌다 */
+  --color-slate: #2a2d34; /* 세컨드: 어두운 면(.on-slate, 프로젝트·성과 카드·푸터)의 배경 */
+  --color-ink: #2a2d34; /* 바탕(canvas) 위 본문·선 색. 메인에서는 항상 slate와 같은 값이다 */
   --color-accent: #2f5bff; /* 액센트: 채움 버튼, 띠 (위 글자는 흰색) */
   --color-accent-ink: #2447d6; /* 밝은 배경 위 링크 글자 (대비 약 6:1) */
   --color-accent-soft: #a9b9ff; /* 어두운 면 위 링크·강조 (대비 약 7:1) */
@@ -151,8 +151,8 @@
     --color-primary-light: #a9c3ff;
     --color-primary-dark: #5b8af5;
 
-    /* 메인 리디자인 토큰: 바탕과 본문색만 뒤집는다.
-       --color-slate는 어두운 면의 배경이라 밝게 뒤집지 않고, 바탕보다 한 단계 올라온 슬레이트로 둔다 */
+    /* 리디자인 토큰의 다크 값. .theme-main 바깥(상세 페이지 등)에서만 적용된다.
+       메인은 아래 html:has(.theme-main)·.theme-main 블록이 라이트 값으로 고정한다 */
     --color-canvas: #14161a;
     --color-ink: #f1f2f5;
     --color-slate: #1c1f26;
@@ -606,10 +606,19 @@ code[data-theme] span {
    모션 모드 미디어 쿼리는 src/shared/lib/motion.ts와 일치시킨다.
    ============================================ */
 
-/* 메인 페이지 팔레트. 라이트에서는 밝은 리디자인 톤이고,
-   OS 다크 모드에서는 바로 아래 블록에서 상세 페이지와 같은 슬레이트 다크 팔레트를 따른다 */
+/* 메인 페이지는 OS 다크 모드와 무관하게 밝은 팔레트로 고정한다.
+   :root 다크 블록(@media prefers-color-scheme: dark)이 바꾸는 토큰을 전부 라이트 값으로 다시 적는다.
+   html:has(.theme-main)에도 같은 값을 걸어 .theme-main 바깥(html 배경·오버스크롤·스크롤바, body, 건너뛰기 링크, 선택 영역)도 함께 고정한다.
+   html:has(.theme-main)은 :root보다 명시도가 높아 다크 미디어 쿼리 안의 :root 값을 이긴다 */
+html:has(.theme-main),
 .theme-main {
   --color-background-rgb: 236 235 230;
+
+  /* 리디자인 팔레트 */
+  --color-canvas: #ecebe6;
+  --color-slate: #2a2d34;
+  --color-ink: #2a2d34;
+
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
   --color-surface: var(--color-cloud);
@@ -619,28 +628,37 @@ code[data-theme] span {
   --color-muted: #a3a5aa;
   --color-border: #cfcec7;
   --color-border-light: #dddcd5;
+
   --color-primary: var(--color-accent-ink);
   --color-primary-light: var(--color-accent);
   --color-primary-dark: #1b379f;
+
+  --color-secondary: #10b981;
+  --color-secondary-light: #34d399;
+  --color-secondary-dark: #059669;
+
+  --color-warning: #f97316;
+  --color-warning-light: #fb923c;
+  --color-warning-dark: #ea580c;
+
+  --color-error: #ef4444;
+  --color-error-light: #f87171;
+  --color-error-dark: #dc2626;
+
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-xl:
+    0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
 }
 
-/* 다크 모드: 메인도 :root와 같은 값을 쓴다(상세로 넘어갈 때 배경이 튀지 않게) */
-@media (prefers-color-scheme: dark) {
-  .theme-main {
-    --color-background-rgb: 20 22 26;
-    --color-background: #14161a;
-    --color-foreground: #f1f2f5;
-    --color-surface: #1c1f26;
-    --color-surface-elevated: #242830;
-    --color-subtle: #a8b0be;
-    --color-tertiary: #848d9c;
-    --color-muted: #5b6370;
-    --color-border: #2e333e;
-    --color-border-light: #232730;
-    --color-primary: #82aaff;
-    --color-primary-light: #a9c3ff;
-    --color-primary-dark: #5b8af5;
-  }
+/* 폼 컨트롤·스크롤바 같은 브라우저 기본 UI도 라이트로 고정한다(html의 dark:scheme-dark를 덮는다) */
+html:has(.theme-main) {
+  color-scheme: light;
 }
 
 /* 어두운 면(프로젝트 섹션, 성과 카드, 푸터, 내비) 안에서는 링크·포커스 색을 밝은 액센트로 */
@@ -1802,7 +1820,7 @@ section[tabindex="-1"]:focus {
 }
 
 .tl-list {
-  /* 묶음 구분선 색. 밝은 면에서는 본문색, 다크 모드에서는 한 단계 낮춘 회색(아래 다크 블록) */
+  /* 묶음 구분선 색 (본문색) */
   --tl-rule: var(--color-ink);
   margin-top: clamp(2rem, 5vw, 4rem);
   border-bottom: 1px solid var(--tl-rule);
@@ -2605,148 +2623,13 @@ section[tabindex="-1"]:focus {
 }
 
 /* ============================================
-   MAIN REDESIGN - 다크 모드 보정
-   바탕(--color-canvas)과 본문색(--color-ink)은 :root 다크 블록에서 뒤집힌다.
-   어두운 면(--color-slate: .on-slate, .pj, .kp-card, .ft)은 뒤집지 않고 바탕보다 한 단계 밝은 슬레이트로 둔다.
-   여기서는 흰 유리·흰 하이라이트·본문색 그림자처럼 밝은 바탕을 전제로 한 값만 다시 잡는다.
+   DETAIL PAGES - 다크 모드 보정
+   메인(.theme-main)은 밝은 팔레트로 고정이라 여기에 메인용 규칙을 두지 않는다.
    ============================================ */
 @media (prefers-color-scheme: dark) {
-  /* 밝은 primary(#82aaff) 위 흰 글자는 대비가 모자라 선택 영역 글자를 어둡게 한다 */
-  ::selection {
+  /* 밝은 primary(#82aaff) 위 흰 글자는 대비가 모자라 선택 영역 글자를 어둡게 한다(메인 제외) */
+  :root:not(:has(.theme-main)) ::selection {
     color: #0f1218;
-  }
-
-  .on-slate {
-    --color-border: #3a404c;
-  }
-
-  /* ----- 헤더 알약 내비 / 모바일 드로어 ----- */
-  .glass-nav-bar {
-    --nav-edge: color-mix(in oklab, #ffffff 14%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, #ffffff 12%, transparent),
-      0 12px 32px -16px rgb(0 0 0 / 0.7);
-  }
-
-  /* 밝은 글자가 놓이므로 활성 알약은 옅은 흰 유리로 낮춘다(글자 대비 5:1 이상) */
-  .glass-nav-indicator {
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, #ffffff 26%, transparent),
-      color-mix(in oklab, #ffffff 10%, transparent) 45%,
-      color-mix(in oklab, #ffffff 18%, transparent)
-    );
-  }
-
-  .glass-nav-link:focus-visible,
-  .glass-nav-cta:focus-visible {
-    outline-color: var(--color-accent-soft);
-  }
-
-  .glass-nav-panel .glass-nav-link[data-active] {
-    background: color-mix(in oklab, var(--color-accent) 26%, transparent);
-  }
-
-  /* ----- 히어로: 어두운 캔버스 위 깊은 블루 ----- */
-  .lh-bg {
-    background:
-      radial-gradient(
-        55% 55% at 78% 22%,
-        color-mix(in oklab, var(--color-accent) 76%, #0b1445),
-        transparent 72%
-      ),
-      radial-gradient(
-        38% 42% at 96% 58%,
-        color-mix(in oklab, var(--color-aqua) 30%, #10224f),
-        transparent 70%
-      ),
-      radial-gradient(45% 40% at 48% 4%, #24389a, transparent 72%),
-      var(--color-canvas);
-  }
-
-  /* 캔버스가 없을 때의 정적 판 */
-  .lh-plates span {
-    border-color: color-mix(in oklab, #ffffff 26%, transparent);
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--color-accent) 44%, transparent),
-      color-mix(in oklab, #ffffff 10%, transparent)
-    );
-  }
-
-  /* 레이어 카드: 흰 유리 대신 어두운 유리. 밝은 글자 대비는 바탕색 막(46%)으로 받는다 */
-  .lh-layer {
-    border-color: color-mix(in oklab, #ffffff 16%, transparent);
-    background:
-      linear-gradient(
-        135deg,
-        color-mix(in oklab, #ffffff 13%, transparent),
-        color-mix(in oklab, #ffffff 5%, transparent) 55%,
-        color-mix(in oklab, #ffffff 9%, transparent)
-      ),
-      color-mix(in oklab, var(--color-canvas) 46%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, #ffffff 26%, transparent),
-      inset 0 -1px 0 color-mix(in oklab, #ffffff 6%, transparent),
-      inset 0 0 0 1px color-mix(in oklab, var(--color-accent-soft) 10%, transparent),
-      0 18px 30px -22px rgb(0 0 0 / 0.8);
-  }
-
-  .lh-layer::before {
-    background:
-      radial-gradient(
-        120% 90% at 0% 0%,
-        color-mix(in oklab, #ffffff 18%, transparent),
-        transparent 46%
-      ),
-      radial-gradient(
-        90% 70% at 100% 100%,
-        color-mix(in oklab, #ffffff 7%, transparent),
-        transparent 55%
-      );
-  }
-
-  /* ----- 성과 카드: 바탕과 명도 차가 작아 가는 테두리로 면을 구분한다 ----- */
-  .kp-card {
-    box-shadow:
-      inset 0 0 0 1px var(--color-border),
-      0 40px 60px -40px rgb(0 0 0 / 0.7);
-  }
-
-  /* ----- 기술 스택 ----- */
-  .fo-card {
-    box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, #ffffff 14%, transparent),
-      inset 0 1px 0 color-mix(in oklab, #ffffff 30%, transparent),
-      0 28px 36px -22px rgb(0 0 0 / 0.75);
-  }
-
-  .fo-card:has(.fo-hit:focus-visible) {
-    outline-color: var(--color-accent-soft);
-  }
-
-  .fo-disc {
-    box-shadow: 0 14px 22px -14px rgb(0 0 0 / 0.6);
-  }
-
-  /* ----- 타임라인: 구분선은 본문색보다 낮추고, 진행 중 기간은 밝은 primary로 ----- */
-  .tl-list {
-    --tl-rule: var(--color-muted);
-  }
-
-  .tl-item[data-current] .tl-period {
-    color: var(--color-primary);
-  }
-
-  /* ----- 연락: 가득 찬 액센트 블루를 깊은 블루로 낮추고 큰 제목은 밝게 (흰 글자 대비 7:1 이상) ----- */
-  .ct {
-    --ct-title: #dfe6ff;
-    background: radial-gradient(
-      120% 90% at 50% 0%,
-      #2a48c8 0%,
-      #1b2f8a 55%,
-      #16256b 100%
-    );
   }
 
   /* ----- 상세 MDX 표: 머리행을 표면색으로 받쳐 본문과 구분한다 ----- */
