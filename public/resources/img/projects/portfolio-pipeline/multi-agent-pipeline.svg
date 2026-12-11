@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" role="img" aria-labelledby="title desc">
   <title id="title">포트폴리오 운영 파이프라인</title>
-  <desc id="desc">상단 왼쪽의 Google 시트에서 시작해 승인 게이트를 지나 하단 오른쪽에서 왼쪽으로 검증과 배포를 이어간다. 하단 점선 영역은 향후 계획이다.</desc>
+  <desc id="desc">상단 왼쪽의 Google 시트에서 시작해 각 단계의 결과를 사용자가 승인하고 하단 오른쪽에서 왼쪽으로 검증과 배포를 이어간다. 하단 점선 영역은 향후 계획이다.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
@@ -30,12 +30,12 @@
   </g>
   <g text-anchor="middle">
     <rect x="580" y="80" width="230" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
-    <text class="label" x="695" y="125">사용자 승인 게이트</text>
+    <text class="label" x="695" y="125">단계별 사용자 승인</text>
     <text class="detail" x="695" y="153">경험과 기여 범위 확인</text>
   </g>
   <g text-anchor="middle">
     <rect x="850" y="80" width="230" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-    <text class="label" x="965" y="125">2단계 디자인 및 개발</text>
+    <text class="label" x="965" y="125">2단계 UI 구현</text>
     <text class="detail" x="965" y="153">Claude Code</text>
   </g>
   <g text-anchor="middle">
@@ -46,7 +46,7 @@
   <g text-anchor="middle">
     <rect x="472" y="246" width="272" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
     <text class="label" x="608" y="291">4단계 Playwright QA</text>
-    <text class="detail" x="608" y="319">브라우저 점검 및 PR 생성</text>
+    <text class="detail" x="608" y="319">QA 에이전트 점검 및 PR 생성</text>
   </g>
   <g text-anchor="middle">
     <rect x="40" y="246" width="312" height="100" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>

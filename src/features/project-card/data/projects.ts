@@ -186,7 +186,7 @@ export const projects: Project[] = [
     period: "2025.09 -",
     role: "화면 설계, 파이프라인 규칙 설계, 단계별 승인과 main 머지",
     thumbnail: "/resources/img/projects/portfolio-pipeline/freeform-wireframe.png",
-    tags: ["Next.JS", "Typescript", "FSD", "Playwright"],
+    tags: ["Next.js", "Radix UI", "FSD", "Playwright"],
     links: {
       website: "https://kingkiboots.github.io/portfolio/",
       github: "https://github.com/kingkiboots/portfolio",
