@@ -2219,3 +2219,17 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 | 미측정 성과 | 생산성 향상률과 제작 시간 단축 수치 미측정 | 세 파일 모두 향상률과 단축 수치 미기재 | 일치 | PR 범위는 운영 이력 |
 | 향후 계획 | 채용 심사 워크플로우 합류 예정 | MDX 향후 계획 절과 SVG 하단 점선 영역에 합류 예정으로 표기 | 수정 후 일치 | 원본에 없는 제출 서류 점검 방식 삭제 |
 | 금지 기호 | 본문 산문에 적용하는 표기 규칙 | 카드, MDX, SVG 산문에 화살표, 가운뎃점, 긴 대시, 장식용 슬래시 없음 | 적합 | 파일 경로, URL, SVG 연결선은 산문 밖의 표기 |
+
+## 포트폴리오 파이프라인 프로젝트 추가 최종 QA (기준 커밋 ea81f6c, 2026-12-12)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build`(정적 페이지 20개 생성, `/portfolio` basePath 적용) 모두 통과.
+- 전체 회귀: 16페이지(`/` + 프로젝트 15건) × 라이트(320/390/1024/1440px) + 다크(390/1440px) = 96회 점검. 콘솔 에러 0건, 404/실패 요청 0건, 가로 스크롤 0건.
+- 메인 페이지(`/`):
+  - OS 다크 모드에서도 라이트 팔레트(`rgb(236, 235, 230)`, `color-scheme: light`) 고정 유지 확인.
+  - `portfolio-pipeline` 4:5 전용 카드(`card.png`) 로드 및 우측 인덱스 레일 `포트폴리오 파이프라인` 한 줄 표기 확인.
+- 신규 상세 페이지(`/portfolio/projects/portfolio-pipeline/`):
+  - 라이트(`rgb(236, 235, 230)`)·다크(`rgb(20, 22, 26)`) 전환, `<h1>` `break-keep` 줄바꿈(390/1440px), 다크 모드 히어로 밝기 보정 및 `TECH STACK` 배지 가독성 확인.
+  - 이미지 3종(`thumbnail.png` 1600×1000, `freeform-wireframe.png` 2400×1692, `multi-agent-pipeline.svg` 300×123) 모두 정상 로드(`complete: true`, `naturalWidth > 0`).
+  - `ArchitectureImage` 라이트박스 2건 열림(`-`/`맞춤`/`+`/`×` 툴바), 확대 보기, `Esc` 닫힘 정상 동작 확인.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-portfolio-project/` (공용 컴퓨터).
+- 결론: 기능·레이아웃·라이트/다크·회귀 이상 없음. push와 PR은 사용자 승인 후 진행.
