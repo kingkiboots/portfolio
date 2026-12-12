@@ -185,7 +185,8 @@
 ## 탭: 사이드프로젝트_경험정리
 
 - 반환 범위: `'사이드프로젝트_경험정리'!A1:E30`
-- 내보낸 행 수: 8 (내용이 있는 행 8개), 열 수: 5
+- 내보낸 행 수: 9 (내용이 있는 행 9개), 열 수: 5
+- 추가 내보낸 시각: 2026-12-12 01:27 KST (Asia/Seoul). 이 탭만 다시 내보냄(9행 추가).
 
 | 행 | A | B | C | D | E |
 | --- | --- | --- | --- | --- | --- |
@@ -197,6 +198,7 @@
 | 6 | Glimpse — iOS Safari 배경·툴바 | 상하단 흰 띠 및 툴바가 접히지 않는 현상 기록. html 높이 고정/내부 스크롤을 해제하고 문서 스크롤로 변경. 배경을 fixed 레이어로 분리하고 html 배경색·theme-color 지정. | AI 활용 개발 프로젝트. 이 사례에서 본인이 수행한 재현·원인 분석·수정 판단·재검증 범위는 추가 확인 필요. 커밋만으로 직접 작성·독자 진단을 주장하지 않음. | 코드 및 커밋 설명 확인. 해당 환경의 사례로 기술하며 모든 iOS 버전에 대한 보편적 원인으로 단정하지 않음. 수정 후 검증 기기·버전 미확인. | https://github.com/kingkiboots/glimpse-of-epiphany/commit/ec6cb99 |
 | 7 | Glimpse — 크론 성공 표시와 실제 삭제 실패 | 크론 succeeded와 Edge Function 실행 성공을 구분. 인증 헤더 설정과 함수 로그를 통한 실제 삭제 확인 절차를 supabase/README.md에 문서화. DB 행 삭제와 Storage 파일 정리의 담당·배포·스케줄 분리 설명. | AI 활용 개발 프로젝트. 이 사례에서 본인이 수행한 재현·원인 분석·수정 판단·재검증 범위는 추가 확인 필요. 커밋만으로 직접 작성·독자 진단을 주장하지 않음. | 해당 커밋은 문서 및 주석 변경. 배포 환경 설정 적용·삭제 성공 로그는 확인하지 않음. 키 관련 안내는 당시 프로젝트 설정 기록이며 일반 권장사항으로 확장하지 않음. | https://github.com/kingkiboots/glimpse-of-epiphany/commit/8bdca0e |
 | 8 | Glimpse — 추가 문제 사례 보관 | 세팅: Storage 잔존, 키 줄바꿈, Actions 시크릿 미전달, pg_net, SPA 새로고침 404. 기타: routeTree 생성/tsc 순서(fee5cec), LAN HTTP randomUUID 대응, 한글 폰트 로딩·공유 이미지 사전 합성(bd38c7d), 프로젝터 단방향 순환(bae6f85). | AI 활용 개발 프로젝트. 이 사례에서 본인이 수행한 재현·원인 분석·수정 판단·재검증 범위는 추가 확인 필요. 커밋만으로 직접 작성·독자 진단을 주장하지 않음. | 세팅 사례는 8bdca0e 문서에서 확인. 기타 개별 커밋은 이번에 검증하지 않음. 폰트·공유는 실제 장애/예방 설계 구분 미확인, 슬라이더 변경 동기 미확인. 사용자 제공 정리를 후보로 보존. | https://github.com/kingkiboots/glimpse-of-epiphany/commit/8bdca0e<br>사용자 제공 사례 정리(2026-11-05) |
+| 9 | portfolio-pipeline | 개인 포트폴리오 사이트 및 멀티 에이전트 운영 파이프라인(2025.09~). Next.js 정적 내보내기(GitHub Pages 자동 배포), FSD 레이어 구조(eslint-plugin-boundaries), Radix UI 접근성 적용. 2026.11.29부터 Google 시트 단일 원본(docs/experience-master.md)을 기준으로 경험 정리(Codex), UI 구현(Claude Code), 1:1 콘텐츠 대조(Codex), Playwright QA와 PR 생성을 4단계 멀티 에이전트 파이프라인으로 분리해 운영. | 초기 제작(2025.09~2026.03): 본인이 Apple Freeform에 메인 와이어프레임(Hero, Skills, 핵심역량, Career, Projects 슬라이더, Footer), 웹·모바일 헤더·푸터 스케치, 디자인 기준(Minimalist/Simple + Calm/Peaceful, Inter·Pretendard, 컬러·그림자·radius·Liquid-Glass 기준)을 직접 작성해 캡처하고 Claude Code에 전달해 초기 UI 구현. 경험 정리는 1:1 AI 상담으로 진행.<br>파이프라인 운영(2026.11.29~): 본인이 에이전트 역할·규칙·승인 게이트를 설계하고 매 단계 승인 및 main 머지 담당. 경험 정리·대조는 Codex, UI 구현은 Claude Code, 브라우저 점검과 PR 생성은 QA 에이전트가 수행. | 커밋 이력(2025-09-09 최초 커밋 e6ec6d9, 2026-11-29 파이프라인 도입 PR #1부터 PR #8까지 운영)과 Apple Freeform 원본 PDF 확인. 정량 생산성 향상률이나 제작 시간 단축 수치는 미측정이므로 기재하지 않음. 채용 심사 워크플로우 합류는 향후 계획으로 완료 항목과 구분 표기. | https://github.com/kingkiboots/portfolio<br>PR #1~#8 이력(2026-11-29~2026-12-12)<br>Apple Freeform 초기 와이어프레임 PDF(2026-12-12 제공) |
 
 ## 탭: 케이뱅크_경험정리
 
