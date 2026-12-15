@@ -36,7 +36,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "품질과 문서",
     evidence: "케이뱅크·롯데호텔",
-    items: ["Storybook", "Vitest", "Axios-Mock-Adapter", "Confluence"],
+    items: ["Storybook", "Vitest", "Axios Mock Adapter", "Confluence"],
   },
   {
     title: "그 외",
