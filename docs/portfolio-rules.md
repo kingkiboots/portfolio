@@ -399,3 +399,52 @@ Tailwind CSS 기본 브레이크포인트를 사용하며, JS에서는 `useBreak
 - **교체**: 도구 교체는 어댑터 파일 추가 + `config.ts` PROVIDERS 한 줄 + `NEXT_PUBLIC_ANALYTICS_PROVIDER` 변경으로 끝나야 한다.
 - **전송 조건**: 허용 호스트(`kingkiboots.github.io`)에서만 전송한다. QA는 `localStorage["analytics:force"]="1"`로 우회한다.
 - **개인정보**: identify 금지(익명). 세션 녹화는 기본 꺼짐이며, 켜면 입력을 마스킹한다.
+
+## SEO와 GEO 기준
+
+2026-12-15(Asia/Seoul)에 사용자가 승인한 기본값과 이후 확인된 사실을 기준으로 정리했다. 대상은 Next.js 15 정적 export(`output: 'export'`)로 GitHub Pages의 `/portfolio` 하위 경로에 배포되는 이 사이트다.
+
+### 주소와 메타데이터
+
+- 기준 주소는 `https://kingkiboots.github.io/portfolio/`다. 커스텀 도메인은 쓰지 않는다.
+- 모든 페이지에 canonical을 절대 주소로 두고 끝에 `/`를 붙인다(`trailingSlash: true`와 맞춘다). 예: `https://kingkiboots.github.io/portfolio/projects/kbank-admin-portal/`.
+- 루트 레이아웃에 `metadataBase`를 `https://kingkiboots.github.io/portfolio/`로 둔다.
+- 페이지마다 고유한 title과 description을 둔다. 값은 구현 시점 콘텐츠 최종본(`src/features/project-card/data/project-seo.ts`와 app 메타데이터에 반영됨)을 따른다.
+- 홈 description에는 롯데호텔 프리렌더링 처리량 "250에서 2,000" 수치를 넣지 않는다. 본문에는 단서("상세 자료 기재 기준")와 함께 그대로 둔다.
+- 2022년에서 2023년 학습 프로젝트 6개(E4 실습 3개, Game Matching Site, Ho Eat, Mr.강 & Ms.고)는 색인에 남긴다. noindex를 넣지 않고 sitemap에 포함한다.
+- 기존 `pofol-verify` 메타는 유지한다.
+
+### 공유 이미지
+
+- 공유 이미지는 메인 화면 캡처 1200×630 PNG를 `public/og/og-default.png`에, 상세는 `public/og/projects/<slug>.png`(각 프로젝트 기존 썸네일을 1200×630으로 맞춘 파일)에 두고 `openGraph.images`로 지정한다. 프로필 사진은 쓰지 않는다.
+- `opengraph-image.tsx`, `opengraph-image.png` 같은 파일 규약은 쓰지 않는다. basePath `/portfolio`가 두 번 붙어 주소가 깨진다.
+- 상세 페이지의 `generateMetadata`에서 `openGraph`를 따로 정의하면 레이아웃의 공유 이미지를 물려받지 않는다. 상세에서도 `images`를 다시 적는다.
+
+### GitHub Pages 제약
+
+- `sitemap.ts`, `robots.ts`는 `export const dynamic = "force-static"`을 넣어야 정적 빌드가 된다.
+- 크롤러는 `robots.txt`를 도메인 루트(`https://kingkiboots.github.io/robots.txt`)에서만 읽는다. `/portfolio/robots.txt`는 읽히지 않는다. 지금은 루트가 없어 모든 크롤러에 열려 있고, 노출이 목적이므로 그대로 둔다.
+- `/portfolio/sitemap.xml`은 `/portfolio/` 아래 주소에 유효하다. Search Console과 네이버 서치어드바이저 등록은 사용자가 나중에 진행한다.
+
+### 구조화 데이터 (JSON-LD)
+
+- 홈에는 Person과 WebSite를 둔다. 상세에는 CreativeWork와 BreadcrumbList(홈 > 프로젝트명)를 둔다. 화면의 '홈으로' 이동과 대응한다.
+- JSON-LD 값은 구현 시점 콘텐츠 최종본(`app/(main)/page.tsx`, `app/projects/[slug]/page.tsx`, `src/features/project-card/data/project-seo.ts`에 반영됨)을 따른다. 출력할 때 `JSON.stringify` 결과의 `<`를 `\u003c`로 바꾼다.
+- Person의 `alternateName`은 "Kihyeon Kim"이다. 사용자가 확인한 영문 이름은 대문자 "KIHYEON KIM"이다.
+- Person의 `worksFor`는 사용자가 2026-12-15에 현재 재직을 확인해 `{"@type": "Organization", "name": "이포넷", "alternateName": "E4NET"}`로 넣는다.
+- 영문 회사명이 필요하면 이포넷은 "E4NET"으로 쓴다.
+- 이메일과 프로필 사진은 JSON-LD에 넣지 않는다.
+- `sameAs`에는 사이트에 실제로 걸린 링크(GitHub, LinkedIn, 블로그)만 넣는다.
+- `temporalCoverage`는 사이트에 표시된 기간만 ISO 8601로 옮긴다. 종료가 열려 있거나 설명이 붙은 기간은 넣지 않는다.
+
+### 사실 기준
+
+- 메타데이터, JSON-LD, `llms.txt`에는 사이트 본문과 `docs/experience-master.md`에 있는 사실만 쓴다. 경험, 수치, 회사명, 기간을 지어내지 않는다.
+- 확인할 수 없는 값은 메타데이터와 JSON-LD에 `[ ]`로 넣지 않고 그 속성을 뺀다.
+
+### GEO 콘텐츠 기준
+
+- 수치는 측정 방법이나 단서와 함께 쓴다. 예: "브라우저 개발자 도구의 네트워크 탭에서 측정", "사용자 진술", "상세 자료 기재 기준". 방법이 없는 수치는 넣지 않는다.
+- 각 상세 페이지의 첫 문단(프로젝트 개요)은 한두 문장만 떼어 읽어도 사실이 맞게 쓴다. 누가, 어디서, 언제, 무엇을 했는지가 그 안에 있어야 한다.
+- 같은 기술과 회사는 같은 철자로 쓴다. 태그 철자는 화면 표기까지 TypeScript, Next.js, Module Federation, GitLab으로 통일한다.
+- `llms.txt`는 선택 사항(P2)이다. 넣더라도 위 사실 기준을 따른다.

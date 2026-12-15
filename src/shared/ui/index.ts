@@ -12,3 +12,4 @@ export { ScrollReveal } from "./ScrollReveal";
 
 export { RevealTitle } from "./RevealTitle";
 export { BootShell } from "./BootShell";
+export { JsonLd } from "./JsonLd";
