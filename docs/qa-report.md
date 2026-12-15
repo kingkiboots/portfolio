@@ -2475,3 +2475,14 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 내역: 페이지 메타 64개(16페이지 곱하기 title, description, canonical, og와 twitter), 홈 Person 9개, 홈 WebSite 6개, 상세 JSON-LD 90개(15페이지 곱하기 name, description, keywords, temporalCoverage, sameAs, BreadcrumbList), llms.txt 20개(파일 전체 1개와 링크 줄 19개).
 - 홈의 `worksFor`(이포넷, E4NET)와 `alternateName`(Kihyeon Kim)은 2026-12-15 사용자 확인과 일치합니다.
 - 이 대조는 메타데이터, JSON-LD, llms.txt가 범위입니다. 상세 본문 전체의 수치 대조는 이전 단계의 대조표(위 절들)에서 한 것을 따릅니다.
+
+## SEO·GEO 적용과 링 카드 이동 최종 QA (기준 커밋 fdf395d, 2026-12-15)
+
+- 빌드: `GITHUB_ACTIONS=true pnpm build` 통과, `tsc --noEmit` 오류 0, `pnpm lint` 오류 0(기존 `<img>` 경고 유지).
+- 화면: 16개 페이지 × 라이트 320/390/1024/1440px + 다크 390/1440px = 96회, 콘솔 에러 0, 404 0, 가로 스크롤 0.
+- 메타: 16개 페이지 모두 title·description 있음, 중복 0. canonical과 og:url은 `https://kingkiboots.github.io/portfolio/...`(끝 `/`)로 경로와 일치.
+- 공유 이미지: og:image·twitter:image 16쌍 모두 절대 주소, `/portfolio` 중복 0, 파일 존재, 1200×630.
+- JSON-LD: 16개 페이지 모두 파싱 오류 0. 홈 Person·WebSite, 상세 15개 CreativeWork·BreadcrumbList.
+- sitemap.xml: 주소 16개, 페이지 목록과 누락·초과 0, 모두 200. robots.txt는 `Allow: /`와 sitemap 주소 포함(하위 경로라 크롤러 효과는 제한적). llms.txt 200.
+- 링 카드 이동(1440px 라이트·다크): 카드 15개를 모두 눌러 쇼케이스 번호(NN / 15)가 누른 카드와 일치, 키보드 Enter 동작, 콘솔 에러 0. 390px에서는 설계상 링이 표시되지 않음.
+- 남은 사항: 키보드로 이동한 뒤 포커스가 해당 프로젝트로 옮겨지지 않음(2단계 보고와 동일, 차단 사항 아님).
