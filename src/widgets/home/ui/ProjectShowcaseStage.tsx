@@ -139,6 +139,9 @@ export function ProjectShowcaseStage({
           const y = Math.sin(angle) * radius;
           item.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${(angle + Math.PI / 2).toFixed(3)}rad) scale(${(1 + zoom * 1.2).toFixed(3)})`;
           item.style.opacity = ringOpacity.toFixed(3);
+          // 거의 안 보이는 링 버튼은 클릭·포커스되지 않게 한다 (setPanel과 같은 기준)
+          item.style.pointerEvents = ringOpacity > 0.5 ? "auto" : "none";
+          item.style.visibility = ringOpacity < 0.01 ? "hidden" : "visible";
         });
         if (heading) {
           heading.style.opacity = desktop
@@ -350,10 +353,16 @@ export function ProjectShowcaseStage({
             </h2>
           </div>
 
-          {/* 섹션 진입 인트로용 썸네일 링. 장식이라 보조기술에는 숨긴다 */}
-          <div className="pj-ring" aria-hidden="true">
-            {showcaseProjects.map((project) => (
-              <div key={project.slug} className="pj-ring-item">
+          {/* 섹션 진입 인트로용 썸네일 링. 누르면 아래 쇼케이스가 그 프로젝트로 이동한다 */}
+          <div className="pj-ring">
+            {showcaseProjects.map((project, index) => (
+              <button
+                key={project.slug}
+                type="button"
+                className="pj-ring-item"
+                aria-label={`${project.shortName} 보기`}
+                onClick={() => goToProject(index)}
+              >
                 {project.image ? (
                   <CommonImage
                     src={project.image}
@@ -363,7 +372,7 @@ export function ProjectShowcaseStage({
                 ) : (
                   <span className="pj-ring-name">{project.shortName}</span>
                 )}
-              </div>
+              </button>
             ))}
           </div>
 
