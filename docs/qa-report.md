@@ -2233,3 +2233,245 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
   - `ArchitectureImage` 라이트박스 2건 열림(`-`/`맞춤`/`+`/`×` 툴바), 확대 보기, `Esc` 닫힘 정상 동작 확인.
 - 스크린샷·결과: `/workspace/portfolio-qa/r-portfolio-project/` (공용 컴퓨터).
 - 결론: 기능·레이아웃·라이트/다크·회귀 이상 없음. push와 PR은 사용자 승인 후 진행.
+
+## 3단계 콘텐츠 1:1 대조 (SEO·GEO, 기준 커밋 2d87bb7, 2026-12-15)
+
+### 요약
+
+- 대상은 `GITHUB_ACTIONS=true pnpm run build`로 만든 `out/`의 16개 페이지, JSON-LD, `public/llms.txt`입니다. 대조 항목은 189개이고, 일치 189건, 누락 0건, 왜곡 0건입니다.
+- 비교 기준은 `docs/experience-master.md`(시트 스냅샷, 수정하지 않음)와 승인된 최종값 `seo-content-final.md`입니다. 두 기준과 맞지 않는 수치, 기간, 회사명, 기술명은 없었습니다.
+- 대조표 밖에서 본문 철자 4곳을 공식 표기로 고쳤습니다. 텍스트만 바꿨고 레이아웃, 스타일, 컴포넌트는 건드리지 않았습니다.
+- 구현 단계 산출물(메타데이터, JSON-LD, llms.txt)은 수정할 항목이 없어 그대로 두었습니다.
+
+### 방법
+
+- 빌드: `pnpm install --frozen-lockfile`과 `GITHUB_ACTIONS=true pnpm run build`로 정적 HTML 16개를 만들었습니다.
+- 추출: `out/`의 각 HTML에서 title, description, canonical, og와 twitter 값, JSON-LD를 스크립트로 읽었습니다. JSON-LD 16개는 모두 문법 오류 없이 읽혔습니다.
+- 1차 대조: 스크립트가 추출값을 최종값 문서의 1장(페이지별 값), 2장(JSON-LD), 4장(llms.txt)과 글자 단위로 비교했습니다. 이 결과가 아래 표입니다.
+- 2차 대조: Codex(`codex exec --sandbox workspace-write`, 기본 모델)가 같은 입력으로 기간, 회사명, 수치, 기술명을 마스터와 대조했고 불일치 0건으로 답했습니다. 저는 이 결과를 그대로 믿지 않고, 기간과 회사명과 설명 문장의 근거를 마스터 해당 줄에서 직접 다시 확인했습니다. 기술명(keywords, knowsAbout)은 마스터에 철자 변형을 무시한 문자열이 있는지 스크립트로 확인해 아래 잔여 확인 항목 외에는 모두 마스터에서 찾았습니다.
+- 도구가 작업 폴더에 쓴 파일은 없고, 작업 스크립트는 `/workspace/seo-geo-research/`에 있습니다.
+
+### 철자 수정 (본문 텍스트)
+
+- `src/content/projects/kbank-admin-portal.mdx` 29행: `Axios-Mock-Adapter`를 `Axios Mock Adapter`로 고쳤습니다.
+- `src/content/projects/sectanine-pay2.mdx` 28행: `Javascript`를 `JavaScript`로, `Styled-Component`를 `Styled Components`로 고쳤습니다.
+- `src/content/projects/lotte-hotel-renewal.mdx` 33행과 96행: `Tanstack-Query`를 `TanStack Query`로 고쳤습니다. 이 두 곳은 요청 목록에는 없었고, 전체 검색에서 추가로 찾았습니다.
+- 남겨 둔 구철자는 모두 표시 텍스트가 아닙니다. 코드 블록 언어 표기(`javascript`), API 이름(`runJavascriptAlert`), 프로젝트 주소와 이미지 경로의 `admin-typescript-migration`, 아이콘 라이브러리 식별자(`siGitlab`, `siTypescript`), 주석입니다.
+- 마스터의 Pay2.0 행(L303)에는 예전 표기 `Styled-Component`와 `Javascript`가 그대로 적혀 있습니다. 시트 스냅샷은 수정하지 않았고, 사이트 표기만 공식 철자로 맞췄습니다.
+
+### 대조표
+
+판정은 일치, 누락, 왜곡 중 하나입니다. 최종값 문서의 장 번호는 `seo-content-final.md` 기준입니다. 마스터 줄 번호는 `docs/experience-master.md` 기준입니다.
+
+| 항목 | 사이트 값 | 원본 값(출처) | 판정 | 조치 |
+| --- | --- | --- | --- | --- |
+| home title | 김기현 \| 프론트엔드 개발자 포트폴리오 | seo-content-final.md 1장 1번 (김기현 \| 프론트엔드 개발자 포트폴리오) | 일치 | 없음 |
+| home description | 프론트엔드 개발자 김기현(kingkiboots)의 포트폴리오입니다. 여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발했고, 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 공통 개발을 맡았습니다. | seo-content-final.md 1장 1번; 사실 근거 experience-master.md L212, L254 | 일치 | 없음 |
+| home canonical | https://kingkiboots.github.io/portfolio/ | seo-content-final.md 1장 1번 | 일치 | 없음 |
+| home og와 twitter(title, description, url, image) | og:image og/og-default.png | title, description, url은 1장 1번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| admin-typescript-migration title | 관리자 페이지 TypeScript 마이그레이션 \| 김기현 포트폴리오 | seo-content-final.md 1장 10번 (관리자 페이지 TypeScript 마이그레이션 \| 김기현 포트폴리오) | 일치 | 없음 |
+| admin-typescript-migration description | 2023.10에 관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다. 공통 컴포넌트의 인터페이스를 정의했고, MDI에서 비활성 탭에 React.memo를 적용했습니다. | seo-content-final.md 1장 10번; 사실 근거 experience-master.md L315 | 일치 | 없음 |
+| admin-typescript-migration canonical | https://kingkiboots.github.io/portfolio/projects/admin-typescript-migration/ | seo-content-final.md 1장 10번 | 일치 | 없음 |
+| admin-typescript-migration og와 twitter(title, description, url, image) | og:image og/projects/admin-typescript-migration.png | title, description, url은 1장 10번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| e4-edu-aos title | E4.카드결제시스템실습프로젝트-AOS \| 김기현 포트폴리오 | seo-content-final.md 1장 12번 (E4.카드결제시스템실습프로젝트-AOS \| 김기현 포트폴리오) | 일치 | 없음 |
+| e4-edu-aos description | 2022.12 사내 카드결제 실습에서 Android 로그인 화면과 회원가입 화면을 만들고, FCM으로 거래 알림을 보냈습니다. 안드로이드 Activity와 Fragment의 생명주기를 활용했습니다. | seo-content-final.md 1장 12번; 사실 근거 experience-master.md L318 | 일치 | 없음 |
+| e4-edu-aos canonical | https://kingkiboots.github.io/portfolio/projects/e4-edu-aos/ | seo-content-final.md 1장 12번 | 일치 | 없음 |
+| e4-edu-aos og와 twitter(title, description, url, image) | og:image og/projects/e4-edu-aos.png | title, description, url은 1장 12번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| e4-edu-ios title | E4.카드결제시스템실습프로젝트-IOS \| 김기현 포트폴리오 | seo-content-final.md 1장 13번 (E4.카드결제시스템실습프로젝트-IOS \| 김기현 포트폴리오) | 일치 | 없음 |
+| e4-edu-ios description | 2022.12부터 2023.01까지 사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라와 갤러리 연동을 구현했습니다. ViewModel에 화면 상태 관리 로직을 분리했습니다. | seo-content-final.md 1장 13번; 사실 근거 experience-master.md L319 | 일치 | 없음 |
+| e4-edu-ios canonical | https://kingkiboots.github.io/portfolio/projects/e4-edu-ios/ | seo-content-final.md 1장 13번 | 일치 | 없음 |
+| e4-edu-ios og와 twitter(title, description, url, image) | og:image og/projects/e4-edu-ios.png | title, description, url은 1장 13번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| e4-edu-web title | E4.카드결제시스템실습프로젝트-web \| 김기현 포트폴리오 | seo-content-final.md 1장 11번 (E4.카드결제시스템실습프로젝트-web \| 김기현 포트폴리오) | 일치 | 없음 |
+| e4-edu-web description | 2022.11 사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다. 선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. | seo-content-final.md 1장 11번; 사실 근거 experience-master.md L317 | 일치 | 없음 |
+| e4-edu-web canonical | https://kingkiboots.github.io/portfolio/projects/e4-edu-web/ | seo-content-final.md 1장 11번 | 일치 | 없음 |
+| e4-edu-web og와 twitter(title, description, url, image) | og:image og/projects/e4-edu-web.png | title, description, url은 1장 11번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| e4net-homepage-renewal title | 이포넷 홈페이지 리뉴얼 \| 김기현 포트폴리오 | seo-content-final.md 1장 5번 (이포넷 홈페이지 리뉴얼 \| 김기현 포트폴리오) | 일치 | 없음 |
+| e4net-homepage-renewal description | 2023.10부터 2023.11까지 Express.js 기반 홈페이지를 React와 Spring Boot로 개편하며 구조와 개발 환경을 맡았습니다. 다국어 페이지의 중복 레이아웃을 공통 컴포넌트로 나눴습니다. | seo-content-final.md 1장 5번; 사실 근거 experience-master.md L288 - L291 | 일치 | 없음 |
+| e4net-homepage-renewal canonical | https://kingkiboots.github.io/portfolio/projects/e4net-homepage-renewal/ | seo-content-final.md 1장 5번 | 일치 | 없음 |
+| e4net-homepage-renewal og와 twitter(title, description, url, image) | og:image og/projects/e4net-homepage-renewal.png | title, description, url은 1장 5번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| game-matching-site title | Game Matching Site \| 김기현 포트폴리오 | seo-content-final.md 1장 14번 (Game Matching Site \| 김기현 포트폴리오) | 일치 | 없음 |
+| game-matching-site description | 2022.07 함께 게임할 사람을 찾는 서비스입니다. 카테고리 필터와 추천으로 파티를 찾고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다. | seo-content-final.md 1장 14번; 사실 근거 experience-master.md L320 | 일치 | 없음 |
+| game-matching-site canonical | https://kingkiboots.github.io/portfolio/projects/game-matching-site/ | seo-content-final.md 1장 14번 | 일치 | 없음 |
+| game-matching-site og와 twitter(title, description, url, image) | og:image og/projects/game-matching-site.png | title, description, url은 1장 14번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| glimpse-of-epiphany title | glimpse-of-epiphany \| 김기현 포트폴리오 | seo-content-final.md 1장 9번 (glimpse-of-epiphany \| 김기현 포트폴리오) | 일치 | 없음 |
+| glimpse-of-epiphany description | 2026.08에 개발한 사이드프로젝트입니다. 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리합니다. 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. | seo-content-final.md 1장 9번; 사실 근거 experience-master.md L195 | 일치 | 없음 |
+| glimpse-of-epiphany canonical | https://kingkiboots.github.io/portfolio/projects/glimpse-of-epiphany/ | seo-content-final.md 1장 9번 | 일치 | 없음 |
+| glimpse-of-epiphany og와 twitter(title, description, url, image) | og:image og/projects/glimpse-of-epiphany.png | title, description, url은 1장 9번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| ho-eat title | Ho Eat \| 김기현 포트폴리오 | seo-content-final.md 1장 15번 (Ho Eat \| 김기현 포트폴리오) | 일치 | 없음 |
+| ho-eat description | 2022.08 레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다. RPA(uipath)로 회원의 더미데이터를 생성하고 레시피와 이미지를 수집했습니다. | seo-content-final.md 1장 15번; 사실 근거 experience-master.md L321 | 일치 | 없음 |
+| ho-eat canonical | https://kingkiboots.github.io/portfolio/projects/ho-eat/ | seo-content-final.md 1장 15번 | 일치 | 없음 |
+| ho-eat og와 twitter(title, description, url, image) | og:image og/projects/ho-eat.png | title, description, url은 1장 15번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| kbank-admin-portal title | 케이뱅크 서비스 관리자 포털 구축 \| 김기현 포트폴리오 | seo-content-final.md 1장 3번 (케이뱅크 서비스 관리자 포털 구축 \| 김기현 포트폴리오) | 일치 | 없음 |
+| kbank-admin-portal description | 2025.12부터 2026.05까지 케이뱅크 서비스 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo와 Module Federation으로 업무 앱을 런타임에 통합했습니다. | seo-content-final.md 1장 3번; 사실 근거 experience-master.md L212 | 일치 | 없음 |
+| kbank-admin-portal canonical | https://kingkiboots.github.io/portfolio/projects/kbank-admin-portal/ | seo-content-final.md 1장 3번 | 일치 | 없음 |
+| kbank-admin-portal og와 twitter(title, description, url, image) | og:image og/projects/kbank-admin-portal.png | title, description, url은 1장 3번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| lotte-hotel-renewal title | 롯데호텔 채널시스템 리뉴얼 \| 김기현 포트폴리오 | seo-content-final.md 1장 4번 (롯데호텔 채널시스템 리뉴얼 \| 김기현 포트폴리오) | 일치 | 없음 |
+| lotte-hotel-renewal description | 2024.04부터 2025.05까지 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. | seo-content-final.md 1장 4번; 사실 근거 experience-master.md L254 | 일치 | 없음 |
+| lotte-hotel-renewal canonical | https://kingkiboots.github.io/portfolio/projects/lotte-hotel-renewal/ | seo-content-final.md 1장 4번 | 일치 | 없음 |
+| lotte-hotel-renewal og와 twitter(title, description, url, image) | og:image og/projects/lotte-hotel-renewal.png | title, description, url은 1장 4번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| mr-dog-ms-cat title | Mr.강 & Ms.고 \| 김기현 포트폴리오 | seo-content-final.md 1장 16번 (Mr.강 & Ms.고 \| 김기현 포트폴리오) | 일치 | 없음 |
+| mr-dog-ms-cat description | 2022.08부터 2022.09까지 부트캠프 최종 프로젝트에서 머신러닝으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지나 고양이를 추천하고, 소개글로 비슷한 성향의 친구를 찾았습니다. | seo-content-final.md 1장 16번; 사실 근거 experience-master.md L316 | 일치 | 없음 |
+| mr-dog-ms-cat canonical | https://kingkiboots.github.io/portfolio/projects/mr-dog-ms-cat/ | seo-content-final.md 1장 16번 | 일치 | 없음 |
+| mr-dog-ms-cat og와 twitter(title, description, url, image) | og:image og/projects/mr-dog-ms-cat.png | title, description, url은 1장 16번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| portfolio-pipeline title | AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인 \| 김기현 포트폴리오 | seo-content-final.md 1장 7번 (AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인 \| 김기현 포트폴리오) | 일치 | 없음 |
+| portfolio-pipeline description | 2025년 9월에 시작한 개인 포트폴리오입니다. 초기 화면을 직접 설계해 Claude Code에 UI 구현을 맡겼고, 2026년 11월 29일부터 경험 정리, 화면 점검까지 4단계 멀티 에이전트 파이프라인으로 운영합니다. | seo-content-final.md 1장 7번; 사실 근거 experience-master.md L201 | 일치 | 없음 |
+| portfolio-pipeline canonical | https://kingkiboots.github.io/portfolio/projects/portfolio-pipeline/ | seo-content-final.md 1장 7번 | 일치 | 없음 |
+| portfolio-pipeline og와 twitter(title, description, url, image) | og:image og/projects/portfolio-pipeline.png | title, description, url은 1장 7번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| sectanine-pay2 title | Pay2.0 \| 김기현 포트폴리오 | seo-content-final.md 1장 6번 (Pay2.0 \| 김기현 포트폴리오) | 일치 | 없음 |
+| sectanine-pay2 description | 2023.01부터 2023.07까지 Sect9ine의 Pay2.0 프로젝트에서 SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 이 경험이 이후 롯데호텔에서 FSD를 도입한 계기였습니다. | seo-content-final.md 1장 6번; 사실 근거 experience-master.md L303 | 일치 | 없음 |
+| sectanine-pay2 canonical | https://kingkiboots.github.io/portfolio/projects/sectanine-pay2/ | seo-content-final.md 1장 6번 | 일치 | 없음 |
+| sectanine-pay2 og와 twitter(title, description, url, image) | og:image og/projects/sectanine-pay2.png | title, description, url은 1장 6번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| woori-samsung-wallet-money title | 우리은행 삼성월렛머니 고도화 \| 김기현 포트폴리오 | seo-content-final.md 1장 2번 (우리은행 삼성월렛머니 고도화 \| 김기현 포트폴리오) | 일치 | 없음 |
+| woori-samsung-wallet-money description | 2026.06부터 우리은행 삼성월렛머니 고도화에서 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 웹뷰에서 개발한 카드번호 조회와 FAQ는 오픈하지 않고 철수했습니다. | seo-content-final.md 1장 2번; 사실 근거 experience-master.md L174, L175 | 일치 | 없음 |
+| woori-samsung-wallet-money canonical | https://kingkiboots.github.io/portfolio/projects/woori-samsung-wallet-money/ | seo-content-final.md 1장 2번 | 일치 | 없음 |
+| woori-samsung-wallet-money og와 twitter(title, description, url, image) | og:image og/projects/woori-samsung-wallet-money.png | title, description, url은 1장 2번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| worth-it-auction title | 실시간 경매 시스템 \| 김기현 포트폴리오 | seo-content-final.md 1장 8번 (실시간 경매 시스템 \| 김기현 포트폴리오) | 일치 | 없음 |
+| worth-it-auction description | 2026.07부터 2026.08까지 개발한 사이드프로젝트입니다. 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 봅니다. 기획은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다. | seo-content-final.md 1장 8번; 사실 근거 experience-master.md L194 | 일치 | 없음 |
+| worth-it-auction canonical | https://kingkiboots.github.io/portfolio/projects/worth-it-auction/ | seo-content-final.md 1장 8번 | 일치 | 없음 |
+| worth-it-auction og와 twitter(title, description, url, image) | og:image og/projects/worth-it-auction.png | title, description, url은 1장 8번과 동일, image는 절대 주소 PNG | 일치 | 없음 |
+| home Person name | 김기현 | seo-content-final.md 2-1 | 일치 | 없음 |
+| home Person alternateName | ["Kihyeon Kim","kingkiboots"] | 2-1 (영문 이름 Kihyeon Kim, 사용자 확인 2026-12-15) | 일치 | 없음 |
+| home Person jobTitle | 프론트엔드 개발자 | 2-1 | 일치 | 없음 |
+| home Person description | 프론트엔드 개발자로서 여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발했습니다. | 2-1; 사실 근거 experience-master.md L212, L254 | 일치 | 없음 |
+| home Person url | https://kingkiboots.github.io/portfolio/ | 2-1 | 일치 | 없음 |
+| home Person sameAs | https://github.com/kingkiboots, https://www.linkedin.com/in/kihyeon-kim-4b175b200/, https://wheatbeingdeep-codinggiliee.tistory.com/ | 2-1; 홈 연락처 링크 3개 모두 확인 | 일치 | 없음 |
+| home Person knowsAbout (24개) | React, TypeScript, Next.js, Vite, TanStack Query, Zustand, MUI, Turborepo, Module Federation, FSD, pnpm, Maven, GitLab CI/CD, Docker, Storybook, Vitest, Confluence, Puppeteer, i18n, Google Analytics, Supabase, Spring Boot, C, SQL | 2-1 (홈 기술 섹션 skill-groups.ts와 동일 철자) | 일치 | 없음 |
+| home Person worksFor | {"@type":"Organization","name":"이포넷","alternateName":"E4NET"} | 2-3 조건부 블록; 재직 확인 2026-12-15, experience-master.md L293 (소속 이포넷) | 일치 | 없음 |
+| home Person email, image, telephone, address 미포함 | 없음 | 2-1 공통 규칙 (넣지 않음) | 일치 | 없음 |
+| home WebSite @id | "https://kingkiboots.github.io/portfolio/#website" | 2-2 | 일치 | 없음 |
+| home WebSite url | "https://kingkiboots.github.io/portfolio/" | 2-2 | 일치 | 없음 |
+| home WebSite name | "김기현 포트폴리오" | 2-2 | 일치 | 없음 |
+| home WebSite inLanguage | "ko-KR" | 2-2 | 일치 | 없음 |
+| home WebSite author | {"@id":"https://kingkiboots.github.io/portfolio/#person"} | 2-2 | 일치 | 없음 |
+| home WebSite publisher | {"@id":"https://kingkiboots.github.io/portfolio/#person"} | 2-2 | 일치 | 없음 |
+| admin-typescript-migration CreativeWork name | 관리자 페이지 TypeScript 마이그레이션 | 2-5 표 | 일치 | 없음 |
+| admin-typescript-migration CreativeWork description | 2023.10에 관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다. 공통 컴포넌트의 인터페이스를 정의했고, MDI에서 비활성 탭에 React.memo를 적용했습니다. | 1장 10번; 사실 근거 experience-master.md L315 | 일치 | 없음 |
+| admin-typescript-migration CreativeWork keywords | TypeScript, React | 2-5 표 (공식 철자) | 일치 | 없음 |
+| admin-typescript-migration CreativeWork temporalCoverage | 2023-10 | 2-5 표; 기간 근거 experience-master.md L315 | 일치 | 없음 |
+| admin-typescript-migration CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| admin-typescript-migration BreadcrumbList | 1:홈, 2:관리자 페이지 TypeScript 마이그레이션 (item ok,ok) | 2-4 템플릿: 1:홈, 2:관리자 페이지 TypeScript 마이그레이션 | 일치 | 없음 |
+| e4-edu-aos CreativeWork name | E4.카드결제시스템실습프로젝트-AOS | 2-5 표 | 일치 | 없음 |
+| e4-edu-aos CreativeWork description | 2022.12 사내 카드결제 실습에서 Android 로그인 화면과 회원가입 화면을 만들고, FCM으로 거래 알림을 보냈습니다. 안드로이드 Activity와 Fragment의 생명주기를 활용했습니다. | 1장 12번; 사실 근거 experience-master.md L318 | 일치 | 없음 |
+| e4-edu-aos CreativeWork keywords | Android, Retrofit2, Room Database, FCM | 2-5 표 (공식 철자) | 일치 | 없음 |
+| e4-edu-aos CreativeWork temporalCoverage | 2022-12 | 2-5 표; 기간 근거 experience-master.md L318 | 일치 | 없음 |
+| e4-edu-aos CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| e4-edu-aos BreadcrumbList | 1:홈, 2:E4.카드결제시스템실습프로젝트-AOS (item ok,ok) | 2-4 템플릿: 1:홈, 2:E4.카드결제시스템실습프로젝트-AOS | 일치 | 없음 |
+| e4-edu-ios CreativeWork name | E4.카드결제시스템실습프로젝트-IOS | 2-5 표 | 일치 | 없음 |
+| e4-edu-ios CreativeWork description | 2022.12부터 2023.01까지 사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라와 갤러리 연동을 구현했습니다. ViewModel에 화면 상태 관리 로직을 분리했습니다. | 1장 13번; 사실 근거 experience-master.md L319 | 일치 | 없음 |
+| e4-edu-ios CreativeWork keywords | SwiftUI, Alamofire, Codable, MVVM | 2-5 표 (공식 철자) | 일치 | 없음 |
+| e4-edu-ios CreativeWork temporalCoverage | 2022-12/2023-01 | 2-5 표; 기간 근거 experience-master.md L319 | 일치 | 없음 |
+| e4-edu-ios CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| e4-edu-ios BreadcrumbList | 1:홈, 2:E4.카드결제시스템실습프로젝트-IOS (item ok,ok) | 2-4 템플릿: 1:홈, 2:E4.카드결제시스템실습프로젝트-IOS | 일치 | 없음 |
+| e4-edu-web CreativeWork name | E4.카드결제시스템실습프로젝트-web | 2-5 표 | 일치 | 없음 |
+| e4-edu-web CreativeWork description | 2022.11 사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다. 선불 머니 충전, 상품 결제와 판매는 Webview에서 처리했습니다. | 1장 11번; 사실 근거 experience-master.md L317 | 일치 | 없음 |
+| e4-edu-web CreativeWork keywords | React.js, React Hooks, Router, Axios, Bootstrap, Spring Boot, PostgreSQL, Docker, JPA, Querydsl | 2-5 표 (공식 철자) | 일치 | 없음 |
+| e4-edu-web CreativeWork temporalCoverage | 2022-11 | 2-5 표; 기간 근거 experience-master.md L317 | 일치 | 없음 |
+| e4-edu-web CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| e4-edu-web BreadcrumbList | 1:홈, 2:E4.카드결제시스템실습프로젝트-web (item ok,ok) | 2-4 템플릿: 1:홈, 2:E4.카드결제시스템실습프로젝트-web | 일치 | 없음 |
+| e4net-homepage-renewal CreativeWork name | 이포넷 홈페이지 리뉴얼 | 2-5 표 | 일치 | 없음 |
+| e4net-homepage-renewal CreativeWork description | 2023.10부터 2023.11까지 Express.js 기반 홈페이지를 React와 Spring Boot로 개편하며 구조와 개발 환경을 맡았습니다. 다국어 페이지의 중복 레이아웃을 공통 컴포넌트로 나눴습니다. | 1장 5번; 사실 근거 experience-master.md L288 - L291 | 일치 | 없음 |
+| e4net-homepage-renewal CreativeWork keywords | React, TypeScript, Vite, i18n, Spring Boot, Maven, GitLab CI/CD | 2-5 표 (공식 철자) | 일치 | 없음 |
+| e4net-homepage-renewal CreativeWork temporalCoverage | 2023-10/2023-11 | 2-5 표; 기간 근거 experience-master.md L288 - L291 | 일치 | 없음 |
+| e4net-homepage-renewal CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| e4net-homepage-renewal BreadcrumbList | 1:홈, 2:이포넷 홈페이지 리뉴얼 (item ok,ok) | 2-4 템플릿: 1:홈, 2:이포넷 홈페이지 리뉴얼 | 일치 | 없음 |
+| game-matching-site CreativeWork name | Game Matching Site | 2-5 표 | 일치 | 없음 |
+| game-matching-site CreativeWork description | 2022.07 함께 게임할 사람을 찾는 서비스입니다. 카테고리 필터와 추천으로 파티를 찾고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다. | 1장 14번; 사실 근거 experience-master.md L320 | 일치 | 없음 |
+| game-matching-site CreativeWork keywords | 웹소켓, Spring | 2-5 표 (공식 철자) | 일치 | 없음 |
+| game-matching-site CreativeWork temporalCoverage | 2022-07 | 2-5 표; 기간 근거 experience-master.md L320 | 일치 | 없음 |
+| game-matching-site CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| game-matching-site BreadcrumbList | 1:홈, 2:Game Matching Site (item ok,ok) | 2-4 템플릿: 1:홈, 2:Game Matching Site | 일치 | 없음 |
+| glimpse-of-epiphany CreativeWork name | glimpse-of-epiphany | 2-5 표 | 일치 | 없음 |
+| glimpse-of-epiphany CreativeWork description | 2026.08에 개발한 사이드프로젝트입니다. 행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리합니다. 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. | 1장 9번; 사실 근거 experience-master.md L195 | 일치 | 없음 |
+| glimpse-of-epiphany CreativeWork keywords | Vite, Turborepo, Supabase, Storybook, Figma | 2-5 표 (공식 철자) | 일치 | 없음 |
+| glimpse-of-epiphany CreativeWork temporalCoverage | 2026-08 | 2-5 표; 기간 근거 experience-master.md L195 | 일치 | 없음 |
+| glimpse-of-epiphany CreativeWork sameAs | https://github.com/kingkiboots/glimpse-of-epiphany | 2-5 표 | 일치 | 없음 |
+| glimpse-of-epiphany BreadcrumbList | 1:홈, 2:glimpse-of-epiphany (item ok,ok) | 2-4 템플릿: 1:홈, 2:glimpse-of-epiphany | 일치 | 없음 |
+| ho-eat CreativeWork name | Ho Eat | 2-5 표 | 일치 | 없음 |
+| ho-eat CreativeWork description | 2022.08 레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다. RPA(uipath)로 회원의 더미데이터를 생성하고 레시피와 이미지를 수집했습니다. | 1장 15번; 사실 근거 experience-master.md L321 | 일치 | 없음 |
+| ho-eat CreativeWork keywords | RPA(uipath), c3.js | 2-5 표 (공식 철자) | 일치 | 없음 |
+| ho-eat CreativeWork temporalCoverage | 2022-08 | 2-5 표; 기간 근거 experience-master.md L321 | 일치 | 없음 |
+| ho-eat CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| ho-eat BreadcrumbList | 1:홈, 2:Ho Eat (item ok,ok) | 2-4 템플릿: 1:홈, 2:Ho Eat | 일치 | 없음 |
+| kbank-admin-portal CreativeWork name | 케이뱅크 서비스 관리자 포털 구축 | 2-5 표 | 일치 | 없음 |
+| kbank-admin-portal CreativeWork description | 2025.12부터 2026.05까지 케이뱅크 서비스 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo와 Module Federation으로 업무 앱을 런타임에 통합했습니다. | 1장 3번; 사실 근거 experience-master.md L212 | 일치 | 없음 |
+| kbank-admin-portal CreativeWork keywords | React, TypeScript, Turborepo, Module Federation, Vite, FSD, MUI, TanStack Query, Zustand, Axios Mock Adapter, Storybook, Vitest, Confluence, GitLab, Docker, pnpm | 2-5 표 (공식 철자) | 일치 | 없음 |
+| kbank-admin-portal CreativeWork temporalCoverage | 2025-12/2026-05 | 2-5 표; 기간 근거 experience-master.md L212 | 일치 | 없음 |
+| kbank-admin-portal CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| kbank-admin-portal BreadcrumbList | 1:홈, 2:케이뱅크 서비스 관리자 포털 구축 (item ok,ok) | 2-4 템플릿: 1:홈, 2:케이뱅크 서비스 관리자 포털 구축 | 일치 | 없음 |
+| lotte-hotel-renewal CreativeWork name | 롯데호텔 채널시스템 리뉴얼 | 2-5 표 | 일치 | 없음 |
+| lotte-hotel-renewal CreativeWork description | 2024.04부터 2025.05까지 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다. | 1장 4번; 사실 근거 experience-master.md L254 | 일치 | 없음 |
+| lotte-hotel-renewal CreativeWork keywords | React, TypeScript, Vite, TanStack Query, Zustand, Storybook, FSD, i18n, Puppeteer, Google Analytics | 2-5 표 (공식 철자) | 일치 | 없음 |
+| lotte-hotel-renewal CreativeWork temporalCoverage | 2024-04/2025-05 | 2-5 표; 기간 근거 experience-master.md L254 | 일치 | 없음 |
+| lotte-hotel-renewal CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| lotte-hotel-renewal BreadcrumbList | 1:홈, 2:롯데호텔 채널시스템 리뉴얼 (item ok,ok) | 2-4 템플릿: 1:홈, 2:롯데호텔 채널시스템 리뉴얼 | 일치 | 없음 |
+| mr-dog-ms-cat CreativeWork name | Mr.강 & Ms.고 | 2-5 표 | 일치 | 없음 |
+| mr-dog-ms-cat CreativeWork description | 2022.08부터 2022.09까지 부트캠프 최종 프로젝트에서 머신러닝으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지나 고양이를 추천하고, 소개글로 비슷한 성향의 친구를 찾았습니다. | 1장 16번; 사실 근거 experience-master.md L316 | 일치 | 없음 |
+| mr-dog-ms-cat CreativeWork keywords | svm, tf-idf, knn, cnn, Spring, Django | 2-5 표 (공식 철자) | 일치 | 없음 |
+| mr-dog-ms-cat CreativeWork temporalCoverage | 2022-08/2022-09 | 2-5 표; 기간 근거 experience-master.md L316 | 일치 | 없음 |
+| mr-dog-ms-cat CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| mr-dog-ms-cat BreadcrumbList | 1:홈, 2:Mr.강 & Ms.고 (item ok,ok) | 2-4 템플릿: 1:홈, 2:Mr.강 & Ms.고 | 일치 | 없음 |
+| portfolio-pipeline CreativeWork name | AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인 | 2-5 표 | 일치 | 없음 |
+| portfolio-pipeline CreativeWork description | 2025년 9월에 시작한 개인 포트폴리오입니다. 초기 화면을 직접 설계해 Claude Code에 UI 구현을 맡겼고, 2026년 11월 29일부터 경험 정리, 화면 점검까지 4단계 멀티 에이전트 파이프라인으로 운영합니다. | 1장 7번; 사실 근거 experience-master.md L201 | 일치 | 없음 |
+| portfolio-pipeline CreativeWork keywords | Next.js, Radix UI, FSD, Playwright | 2-5 표 (공식 철자) | 일치 | 없음 |
+| portfolio-pipeline CreativeWork temporalCoverage | (생략) | 2-5 표: 생략 (기간이 열려 있거나 설명이 붙음; experience-master.md L201) | 일치 | 없음 |
+| portfolio-pipeline CreativeWork sameAs | https://github.com/kingkiboots/portfolio | 2-5 표 | 일치 | 없음 |
+| portfolio-pipeline BreadcrumbList | 1:홈, 2:AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인 (item ok,ok) | 2-4 템플릿: 1:홈, 2:AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인 | 일치 | 없음 |
+| sectanine-pay2 CreativeWork name | Pay2.0 | 2-5 표 | 일치 | 없음 |
+| sectanine-pay2 CreativeWork description | 2023.01부터 2023.07까지 Sect9ine의 Pay2.0 프로젝트에서 SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 이 경험이 이후 롯데호텔에서 FSD를 도입한 계기였습니다. | 1장 6번; 사실 근거 experience-master.md L303 | 일치 | 없음 |
+| sectanine-pay2 CreativeWork keywords | React, JavaScript, Webpack, Recoil, Gulp, Bootstrap, Styled Components, Git, Figma | 2-5 표 (공식 철자) | 일치 | 없음 |
+| sectanine-pay2 CreativeWork temporalCoverage | 2023-01/2023-07 | 2-5 표; 기간 근거 experience-master.md L303 | 일치 | 없음 |
+| sectanine-pay2 CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| sectanine-pay2 BreadcrumbList | 1:홈, 2:Pay2.0 (item ok,ok) | 2-4 템플릿: 1:홈, 2:Pay2.0 | 일치 | 없음 |
+| woori-samsung-wallet-money CreativeWork name | 우리은행 삼성월렛머니 고도화 | 2-5 표 | 일치 | 없음 |
+| woori-samsung-wallet-money CreativeWork description | 2026.06부터 우리은행 삼성월렛머니 고도화에서 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 웹뷰에서 개발한 카드번호 조회와 FAQ는 오픈하지 않고 철수했습니다. | 1장 2번; 사실 근거 experience-master.md L174, L175 | 일치 | 없음 |
+| woori-samsung-wallet-money CreativeWork keywords | C, SQL, Next.js, Spring Boot, JSP | 2-5 표 (공식 철자) | 일치 | 없음 |
+| woori-samsung-wallet-money CreativeWork temporalCoverage | (생략) | 2-5 표: 생략 (기간이 열려 있거나 설명이 붙음; experience-master.md L174, L175) | 일치 | 없음 |
+| woori-samsung-wallet-money CreativeWork sameAs | (생략) | 2-5 표: 없음 | 일치 | 없음 |
+| woori-samsung-wallet-money BreadcrumbList | 1:홈, 2:우리은행 삼성월렛머니 고도화 (item ok,ok) | 2-4 템플릿: 1:홈, 2:우리은행 삼성월렛머니 고도화 | 일치 | 없음 |
+| worth-it-auction CreativeWork name | 실시간 경매 시스템 | 2-5 표 | 일치 | 없음 |
+| worth-it-auction CreativeWork description | 2026.07부터 2026.08까지 개발한 사이드프로젝트입니다. 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 봅니다. 기획은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다. | 1장 8번; 사실 근거 experience-master.md L194 | 일치 | 없음 |
+| worth-it-auction CreativeWork keywords | Next.js, TypeScript, Supabase, FSD | 2-5 표 (공식 철자) | 일치 | 없음 |
+| worth-it-auction CreativeWork temporalCoverage | 2026-07/2026-08 | 2-5 표; 기간 근거 experience-master.md L194 | 일치 | 없음 |
+| worth-it-auction CreativeWork sameAs | https://github.com/kingkiboots/worth-it-auction | 2-5 표 | 일치 | 없음 |
+| worth-it-auction BreadcrumbList | 1:홈, 2:실시간 경매 시스템 (item ok,ok) | 2-4 템플릿: 1:홈, 2:실시간 경매 시스템 | 일치 | 없음 |
+| llms.txt 전체 파일 (줄 수 34) | 최종본과 글자 단위 동일 | seo-content-final.md 4장 | 일치 | 없음 |
+| llms.txt 줄 9 | - [우리은행 삼성월렛머니 고도화](https://kingkiboots.github.io/portfolio/projects/woori-samsung-wallet-money/): 2026.06부터 참여. 텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발과 오픈 후 안정화. 모바일 웹뷰는 오픈하지 않고 철수. | 4장 같은 줄; 기간 근거 experience-master.md L174, L175 | 일치 | 없음 |
+| llms.txt 줄 10 | - [케이뱅크 서비스 관리자 포털 구축](https://kingkiboots.github.io/portfolio/projects/kbank-admin-portal/): 2025.12 - 2026.05, 프론트엔드 공통 담당. Turborepo와 Module Federation 구조, MDI. | 4장 같은 줄; 기간 근거 experience-master.md L212 | 일치 | 없음 |
+| llms.txt 줄 11 | - [롯데호텔 채널시스템 리뉴얼](https://kingkiboots.github.io/portfolio/projects/lotte-hotel-renewal/): 2024.04 - 2025.05, 프론트엔드 공통 담당. | 4장 같은 줄; 기간 근거 experience-master.md L254 | 일치 | 없음 |
+| llms.txt 줄 12 | - [이포넷 홈페이지 리뉴얼](https://kingkiboots.github.io/portfolio/projects/e4net-homepage-renewal/): 2023.10 - 2023.11, 프론트엔드 구조와 개발 환경 담당. | 4장 같은 줄; 기간 근거 experience-master.md L288 - L291 | 일치 | 없음 |
+| llms.txt 줄 13 | - [Pay2.0](https://kingkiboots.github.io/portfolio/projects/sectanine-pay2/): 2023.01 - 2023.07, SPC 관리자 페이지와 웹뷰, MDI 개발 참여. | 4장 같은 줄; 기간 근거 experience-master.md L303 | 일치 | 없음 |
+| llms.txt 줄 14 | - [관리자 페이지 TypeScript 마이그레이션](https://kingkiboots.github.io/portfolio/projects/admin-typescript-migration/): 2023.10. | 4장 같은 줄; 기간 근거 experience-master.md L315 | 일치 | 없음 |
+| llms.txt 줄 18 | - [AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인](https://kingkiboots.github.io/portfolio/projects/portfolio-pipeline/): 2025.09부터. | 4장 같은 줄; 기간 근거 experience-master.md L201 | 일치 | 없음 |
+| llms.txt 줄 19 | - [실시간 경매 시스템](https://kingkiboots.github.io/portfolio/projects/worth-it-auction/): 2026.07 - 2026.08. | 4장 같은 줄; 기간 근거 experience-master.md L194 | 일치 | 없음 |
+| llms.txt 줄 20 | - [glimpse-of-epiphany](https://kingkiboots.github.io/portfolio/projects/glimpse-of-epiphany/): 2026.08. | 4장 같은 줄; 기간 근거 experience-master.md L195 | 일치 | 없음 |
+| llms.txt 줄 21 | - [E4.카드결제시스템실습프로젝트-web](https://kingkiboots.github.io/portfolio/projects/e4-edu-web/): 2022.11. | 4장 같은 줄; 기간 근거 experience-master.md L317 | 일치 | 없음 |
+| llms.txt 줄 22 | - [E4.카드결제시스템실습프로젝트-AOS](https://kingkiboots.github.io/portfolio/projects/e4-edu-aos/): 2022.12. | 4장 같은 줄; 기간 근거 experience-master.md L318 | 일치 | 없음 |
+| llms.txt 줄 23 | - [E4.카드결제시스템실습프로젝트-IOS](https://kingkiboots.github.io/portfolio/projects/e4-edu-ios/): 2022.12 - 2023.01. | 4장 같은 줄; 기간 근거 experience-master.md L319 | 일치 | 없음 |
+| llms.txt 줄 24 | - [Game Matching Site](https://kingkiboots.github.io/portfolio/projects/game-matching-site/): 2022.07. | 4장 같은 줄; 기간 근거 experience-master.md L320 | 일치 | 없음 |
+| llms.txt 줄 25 | - [Ho Eat](https://kingkiboots.github.io/portfolio/projects/ho-eat/): 2022.08. | 4장 같은 줄; 기간 근거 experience-master.md L321 | 일치 | 없음 |
+| llms.txt 줄 26 | - [Mr.강 & Ms.고](https://kingkiboots.github.io/portfolio/projects/mr-dog-ms-cat/): 2022.08 - 2022.09. | 4장 같은 줄; 기간 근거 experience-master.md L316 | 일치 | 없음 |
+| llms.txt 줄 30 | - [홈](https://kingkiboots.github.io/portfolio/) | 4장 같은 줄 | 일치 | 없음 |
+| llms.txt 줄 31 | - [GitHub](https://github.com/kingkiboots) | 4장 같은 줄 | 일치 | 없음 |
+| llms.txt 줄 32 | - [LinkedIn](https://www.linkedin.com/in/kihyeon-kim-4b175b200/) | 4장 같은 줄 | 일치 | 없음 |
+| llms.txt 줄 33 | - [블로그](https://wheatbeingdeep-codinggiliee.tistory.com/) | 4장 같은 줄 | 일치 | 없음 |
+
+### 잔여 확인 항목 (판정은 일치, 마스터에 세부 근거 없음)
+
+아래 값은 최종값 문서와 사이트 본문(기존 MDX)에는 있고, 마스터에는 해당 프로젝트 기록만 있거나 철자가 다릅니다. 지어낸 값이 아니라 기존 본문에서 온 값이어서 일치로 판정했고, 기현님 확인이 필요하면 시트에 먼저 추가해야 합니다.
+
+- Mr.강 & Ms.고: `svm`, `tf-idf`, `knn`, `Django`, 추천 기능 두 가지의 구분. 마스터(L316)에는 CNN 품종 분류와 90% 정확도만 있습니다. `cnn`은 마스터에 `CNN`으로 적혀 있습니다.
+- E4 카드결제 웹: `React Hooks`, `Router`, `Axios`, `Bootstrap`, 웹뷰에서 충전, 결제, 판매 처리. 마스터(L317)에는 React.js, Spring Boot, JPA, Querydsl, PostgreSQL, Docker가 있습니다.
+- E4 카드결제 Android: `Room Database`(마스터는 `Room DB`), Activity와 Fragment 생명주기 활용. iOS: `Alamofire`, `Codable`, ViewModel 상태 관리 분리. 마스터(L318, L319)에는 Retrofit2, FCM, SwiftUI, MVVM까지 있습니다.
+- 이포넷 홈페이지: `i18n`. 마스터(L289)에는 한국어, 영어, 중국어 공통 컴포넌트와 언어별 Properties 파일만 있고 라이브러리 이름은 없습니다.
+- 관리자 페이지 TypeScript 마이그레이션: 공통 컴포넌트의 인터페이스 정의. 마스터(L315)에는 공통 레이아웃, 컴포넌트, 유틸리티의 TypeScript 전환과 React.memo만 있습니다.
+- Game Matching Site의 파티 추천 문구와 Ho Eat의 더미데이터 생성과 이미지 수집 문구. 마스터(L320, L321)에는 카테고리 필터, 채팅, 게시판, 설문과 RPA 수집, 조회수 차트까지만 있습니다.
+- 대문자 표기 차이: Ho Eat `RPA(uipath)`(마스터는 `RPA(UiPath)`). 승인된 최종값을 그대로 따랐습니다.
+- URL 슬러그 `sectanine-pay2`는 회사명 `Sect9ine`과 철자가 다릅니다. 주소를 바꾸면 링크가 깨지므로 그대로 두었고, 화면 텍스트와 메타데이터에는 `Sect9ine`이 쓰였습니다.
+- 우리은행은 마스터 L174에 종료 예정일(2026.12.04)이 있지만, 사이트와 메타데이터는 시작월(2026.06부터)만 쓰고 종료일을 넣지 않았습니다. `temporalCoverage`도 생략했습니다. 의도한 처리이고 불일치가 아닙니다.
+
+### 판정 집계
+
+- 항목 189개: 일치 189건, 누락 0건, 왜곡 0건.
+- 내역: 페이지 메타 64개(16페이지 곱하기 title, description, canonical, og와 twitter), 홈 Person 9개, 홈 WebSite 6개, 상세 JSON-LD 90개(15페이지 곱하기 name, description, keywords, temporalCoverage, sameAs, BreadcrumbList), llms.txt 20개(파일 전체 1개와 링크 줄 19개).
+- 홈의 `worksFor`(이포넷, E4NET)와 `alternateName`(Kihyeon Kim)은 2026-12-15 사용자 확인과 일치합니다.
+- 이 대조는 메타데이터, JSON-LD, llms.txt가 범위입니다. 상세 본문 전체의 수치 대조는 이전 단계의 대조표(위 절들)에서 한 것을 따릅니다.
