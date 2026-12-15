@@ -2199,3 +2199,37 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
   - 상세 페이지(`/projects/kbank-admin-portal/`): 라이트모드는 `rgb(236, 235, 230)` 배경·라이트박스 `rgb(246, 245, 241)`, 다크모드는 `rgb(20, 22, 26)` 배경·`rgb(241, 242, 245)` 텍스트·라이트박스 `rgb(28, 31, 38)`·`TECH STACK` 배지 `rgb(130, 170, 255)` 대비 보정 유지.
 - 스크린샷·결과: `/workspace/portfolio-qa/r-kbank-43137ba/` (공용 컴퓨터).
 - 결론: 이상 없음. push와 PR은 사용자 승인 후 진행.
+
+## 3단계 콘텐츠 1:1 대조 (portfolio-pipeline, 기준 커밋 c419ebb, 2026-12-12)
+
+| 항목 | 원본(experience-master.md) | 사이트 텍스트(projects.ts / MDX / SVG) | 판정 | 비고 |
+| --- | --- | --- | --- | --- |
+| 프로젝트 식별과 기간 | portfolio-pipeline, 개인 포트폴리오 사이트 및 멀티 에이전트 운영 파이프라인, 2025.09부터 | 카드의 slug는 portfolio-pipeline, 분류는 personal, 기간은 2025.09부터. 카드와 MDX 제목 모두 포트폴리오 구축과 멀티 에이전트 운영을 명시 | 일치 | 표시 제목은 설명형 |
+| 초기 제작과 첫 커밋 | 초기 제작 2025.09~2026.03, 첫 커밋 2025-09-09 e6ec6d9 | MDX 초기 제작 기간과 개요의 첫 커밋 날짜 및 해시 | 보완 후 일치 | 첫 커밋 추가 |
+| 본인 화면 설계 | Apple Freeform에 Hero, Skills, 핵심역량, Career, Projects 슬라이더, Footer와 웹 및 모바일 헤더와 푸터를 직접 스케치 | MDX에 소개, 기술, 핵심 역량, 경력, 프로젝트 슬라이더, 푸터 순서와 두 화면의 스케치 명시 | 일치 | 카드에도 직접 설계한 역할 표기 |
+| 디자인 기준 | Minimalist와 Simple, Calm과 Peaceful, Inter와 Pretendard, 색상, 그림자, radius, Liquid-Glass | MDX에 디자인 방향, 글꼴, 색상, 그림자, 모서리 반경, Liquid-Glass 기준 명시 | 수정 후 일치 | 그림자 보완. 원본에 없는 개별 색과 4px에서 8px 수치 삭제 |
+| 초기 AI 역할 | 본인이 설계안을 캡처해 전달, Claude Code가 초기 UI 구현, 경험은 AI와 1:1 상담 | MDX에 설계안 전달, Claude Code 구현, AI와 1:1 상담을 구분 | 일치 | 초기 상담의 도구명은 특정하지 않음 |
+| 기술과 배포 | Next.js 정적 내보내기, GitHub Pages 자동 배포, FSD, eslint-plugin-boundaries, Radix UI 접근성 | MDX에 다섯 기술과 용도 명시. 카드 태그는 Next.js, Radix UI, FSD, Playwright. SVG에 GitHub Pages 자동 배포 표기 | 수정 후 일치 | Next.js 표기 교정. 원본에 없는 Typescript 태그와 Skip Link 설명 삭제 |
+| 도입일과 단일 원본 | 2026.11.29부터 Google 시트와 저장소 스냅샷 docs/experience-master.md 기준으로 4단계 운영 | MDX에 시작일과 원본 관계 명시. SVG에 Google 시트, 파일 경로, 1~4단계 표기 | 수정 후 일치 | 근거 없는 대화 맥락 단절 경험과 원인 서술 삭제 |
+| 본인 운영 기여 | 역할, 규칙, 승인 게이트 설계, 매 단계 승인과 main 머지 | 카드와 MDX에 본인 설계, 승인, 머지 명시. SVG에 단계별 사용자 승인과 사용자 main 머지 표기 | 수정 후 일치 | SVG 승인 범위와 MDX 승인 주체 명확화 |
+| 1단계와 3단계 | Codex가 경험 정리와 1:1 콘텐츠 대조 담당 | MDX와 SVG에 1단계 경험 정리, 3단계 1:1 콘텐츠 대조 담당자를 각각 Codex로 표기 | 일치 | 단계 번호 확인 |
+| 2단계 | Claude Code가 UI 구현 | MDX와 SVG에 Claude Code의 UI 구현 명시 | 수정 후 일치 | 본인 설계와 구분 |
+| 4단계 | QA 에이전트가 Playwright로 브라우저 점검 후 PR 생성 | MDX와 SVG에 도구, 담당자, 점검과 PR 생성 명시 | 수정 후 일치 | 원본에 없는 390px, 1440px 및 테마 조합 삭제 |
+| 운영 및 설계 근거 | 저장소, PR #1~#8 이력(2026-11-29~2026-12-12), Apple Freeform 원본 PDF(2026-12-12 제공) | 카드의 GitHub 저장소 링크, MDX의 PR 범위와 해당 기간, Freeform PDF 제공일 | 보완 후 일치 | 원본에 없는 QA 보고서 누적 실적 설명 삭제 |
+| 미측정 성과 | 생산성 향상률과 제작 시간 단축 수치 미측정 | 세 파일 모두 향상률과 단축 수치 미기재 | 일치 | PR 범위는 운영 이력 |
+| 향후 계획 | 채용 심사 워크플로우 합류 예정 | MDX 향후 계획 절과 SVG 하단 점선 영역에 합류 예정으로 표기 | 수정 후 일치 | 원본에 없는 제출 서류 점검 방식 삭제 |
+| 금지 기호 | 본문 산문에 적용하는 표기 규칙 | 카드, MDX, SVG 산문에 화살표, 가운뎃점, 긴 대시, 장식용 슬래시 없음 | 적합 | 파일 경로, URL, SVG 연결선은 산문 밖의 표기 |
+
+## 포트폴리오 파이프라인 프로젝트 추가 최종 QA (기준 커밋 ea81f6c, 2026-12-12)
+
+- 빌드·정적 검사: `pnpm install --frozen-lockfile`, `npx tsc --noEmit`, `pnpm run lint`(에러 0, 기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build`(정적 페이지 20개 생성, `/portfolio` basePath 적용) 모두 통과.
+- 전체 회귀: 16페이지(`/` + 프로젝트 15건) × 라이트(320/390/1024/1440px) + 다크(390/1440px) = 96회 점검. 콘솔 에러 0건, 404/실패 요청 0건, 가로 스크롤 0건.
+- 메인 페이지(`/`):
+  - OS 다크 모드에서도 라이트 팔레트(`rgb(236, 235, 230)`, `color-scheme: light`) 고정 유지 확인.
+  - `portfolio-pipeline` 4:5 전용 카드(`card.png`) 로드 및 우측 인덱스 레일 `포트폴리오 파이프라인` 한 줄 표기 확인.
+- 신규 상세 페이지(`/portfolio/projects/portfolio-pipeline/`):
+  - 라이트(`rgb(236, 235, 230)`)·다크(`rgb(20, 22, 26)`) 전환, `<h1>` `break-keep` 줄바꿈(390/1440px), 다크 모드 히어로 밝기 보정 및 `TECH STACK` 배지 가독성 확인.
+  - 이미지 3종(`thumbnail.png` 1600×1000, `freeform-wireframe.png` 2400×1692, `multi-agent-pipeline.svg` 300×123) 모두 정상 로드(`complete: true`, `naturalWidth > 0`).
+  - `ArchitectureImage` 라이트박스 2건 열림(`-`/`맞춤`/`+`/`×` 툴바), 확대 보기, `Esc` 닫힘 정상 동작 확인.
+- 스크린샷·결과: `/workspace/portfolio-qa/r-portfolio-project/` (공용 컴퓨터).
+- 결론: 기능·레이아웃·라이트/다크·회귀 이상 없음. push와 PR은 사용자 승인 후 진행.

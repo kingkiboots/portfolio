@@ -100,7 +100,7 @@ export default function ProjectDetailPage({
                 src={gallery[0].src}
                 alt={gallery[0].alt}
                 loading="eager"
-                className="max-h-[clamp(16rem,55vh,32rem)] w-auto max-w-full rounded-lg object-contain"
+                className="max-h-[clamp(16rem,55vh,32rem)] w-auto max-w-full rounded-lg object-contain dark:brightness-[0.90] dark:contrast-[1.03]"
               />
             </div>
           )
@@ -108,7 +108,7 @@ export default function ProjectDetailPage({
 
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-foreground text-3xl font-bold sm:text-4xl lg:text-5xl">
+          <h1 className="text-foreground text-3xl font-bold text-balance break-keep sm:text-4xl lg:text-5xl">
             {project.title}
           </h1>
 

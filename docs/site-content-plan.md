@@ -128,3 +128,14 @@
 - **케이뱅크 규모** · 케이뱅크_경험정리 2행에 참여 인원 6명과 인원 미확인이 함께 있다. 탭 수 상한도 20개 또는 30개로 기억한다(9행). 어느 쪽도 확정 수치로 게시하지 않는다.
 - **프로젝트 귀속** · 원본은 작성 양식이다. 경험 리스트업 6행의 평가 순위는 특정 실습과 연결되지 않는다. 12행의 SPC 메모와 3C 4P 72~82행의 롯데호텔·SPC 공통 컴포넌트 논의만으로 접근성·Storybook·공수 절감 수치를 Pay2.0 개인 성과로 배정하기 어렵다.
 - **행사와 은행의 검증 범위** · 두 행사 각각의 약 150~200명은 이용 규모에 대한 진술이다. Glimpse의 작은 화면·Safari·크론 사례는 개인 수정 범위가 불명확하다(사이드프로젝트_경험정리 2~8행). 우리은행의 통역 메신저 제품명, FAQ 공통 훅의 근본 원인, 웹뷰 전체 오픈 여부도 미확인이다(우리은행_경험정리 2·4·11행).
+
+## 추가 프로젝트: portfolio-pipeline (2025.09 -)
+
+근거는 [경험 원본 스냅샷](experience-master.md)의 **사이드프로젝트_경험정리** 9행이다.
+
+- 상황: 개인 포트폴리오를 제작한 뒤, 대화가 바뀌어도 경험 서술과 화면 변경을 검증할 운영 절차가 필요했다.
+- 역할: 본인이 와이어프레임과 디자인 기준을 작성하고 단계별 규칙과 승인 게이트를 설계했다. 각 단계의 승인과 main 머지도 본인이 맡았다.
+- 기술: Next.js 정적 내보내기, GitHub Pages 자동 배포, FSD, eslint-plugin-boundaries, Radix UI, Playwright를 사용했다.
+- 행동: Claude Code가 Freeform 캡처를 바탕으로 초기 UI를 구현했다. 2026.11.29부터 Google 시트를 단일 원본으로 삼고 Codex의 경험 정리, Claude Code의 UI 구현, Codex의 원본 대조, QA 에이전트의 브라우저 점검과 PR 생성으로 단계를 나눴다.
+- 결과: PR #1부터 PR #8까지 이 절차로 운영했고, 원본 대조표와 화면 점검 이력을 `docs/qa-report.md`에 기록했다.
+- 추가 항목: `src/content/projects/portfolio-pipeline.mdx`에 초기 제작과 운영 전환을 기록하고 `src/features/project-card/data/projects.ts`의 개인 프로젝트 첫 카드에 연결한다. `public/resources/img/projects/portfolio-pipeline/`의 `freeform-wireframe.png`는 카드와 본문에, `multi-agent-pipeline.svg`는 운영 절차 설명에 사용한다.
