@@ -30,20 +30,10 @@ export const techMap: Record<string, TechEntry> = {
     hoverUrl: `${DEVICON_BASE}/androidstudio/androidstudio-original.svg`,
   },
   React: { type: "img", url: `${DEVICON_BASE}/react/react-original.svg` },
-  Typescript: {
-    type: "img",
-    url: `${DEVICON_BASE}/typescript/typescript-plain.svg`,
-    hoverUrl: `${DEVICON_BASE}/typescript/typescript-original.svg`,
-  },
   TypeScript: {
     type: "img",
     url: `${DEVICON_BASE}/typescript/typescript-plain.svg`,
     hoverUrl: `${DEVICON_BASE}/typescript/typescript-original.svg`,
-  },
-  Javascript: {
-    type: "img",
-    url: `${DEVICON_BASE}/javascript/javascript-plain.svg`,
-    hoverUrl: `${DEVICON_BASE}/javascript/javascript-original.svg`,
   },
   JavaScript: {
     type: "img",
@@ -63,7 +53,7 @@ export const techMap: Record<string, TechEntry> = {
     type: "img",
     url: `${DEVICON_BASE}/storybook/storybook-original.svg`,
   },
-  "Next.JS": {
+  "Next.js": {
     type: "img",
     url: `${DEVICON_BASE}/nextjs/nextjs-plain.svg`,
     hoverUrl: `${DEVICON_BASE}/nextjs/nextjs-original.svg`,
@@ -106,7 +96,7 @@ export const techMap: Record<string, TechEntry> = {
     type: "img",
     url: `${DEVICON_BASE}/google/google-original.svg`,
   },
-  "Gitlab CI/CD": {
+  "GitLab CI/CD": {
     type: "img",
     url: `${DEVICON_BASE}/gitlab/gitlab-original.svg`,
   },
@@ -118,7 +108,7 @@ export const techMap: Record<string, TechEntry> = {
     type: "img",
     url: `${DEVICON_BASE}/bootstrap/bootstrap-original.svg`,
   },
-  "Styled-Component": {
+  "Styled Components": {
     type: "img",
     url: `${DEVICON_BASE}/css3/css3-original.svg`,
   },
@@ -134,7 +124,7 @@ export const techMap: Record<string, TechEntry> = {
   Vitest: { type: "img", url: `${DEVICON_BASE}/vitest/vitest-original.svg` },
   Turborepo: { type: "img", url: `${DEVICON_BASE}/turbo/turbo-original.svg` },
   Recoil: { type: "icon", icon: SiRecoil, color: "#3578E5" },
-  "TanStack-Query": { type: "icon", icon: SiReactquery, color: "#da3f4c" },
+  "TanStack Query": { type: "icon", icon: SiReactquery, color: "#da3f4c" },
   Zustand: {
     type: "img",
     url: `${DEVICON_BASE}/zustand/zustand-plain.svg`,

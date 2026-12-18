@@ -2511,7 +2511,28 @@ section[tabindex="-1"]:focus {
       color-mix(in oklab, var(--color-accent) 38%, var(--color-slate)),
       #353943 70%
     );
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      filter 150ms ease;
     will-change: transform, opacity;
+  }
+
+  /* 위치·회전은 JS가 inline transform으로 매 프레임 쓰므로 여기서는 transform을 건드리지 않는다 */
+  .pj-ring-item:hover,
+  .pj-ring-item:focus-visible {
+    border-color: var(--color-accent-soft);
+    box-shadow: 0 0 0 1px var(--color-accent-soft);
+    filter: brightness(1.12);
+  }
+
+  .pj-ring-item:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
   }
 
   .pj-ring-name {

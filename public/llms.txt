@@ -1,0 +1,33 @@
+# 김기현 포트폴리오
+
+> 프론트엔드 개발자 김기현(영문 Kihyeon Kim, GitHub kingkiboots)의 포트폴리오 사이트입니다. 프로젝트별 역할, 기술, 결과를 정리했습니다.
+
+수치는 각 프로젝트 페이지에 적힌 측정 방법이나 단서와 함께 읽어야 합니다. 확인되지 않은 값은 적지 않았습니다.
+
+## 프로젝트 (업무)
+
+- [우리은행 삼성월렛머니 고도화](https://kingkiboots.github.io/portfolio/projects/woori-samsung-wallet-money/): 2026.06부터 참여. 텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발과 오픈 후 안정화. 모바일 웹뷰는 오픈하지 않고 철수.
+- [케이뱅크 서비스 관리자 포털 구축](https://kingkiboots.github.io/portfolio/projects/kbank-admin-portal/): 2025.12 - 2026.05, 프론트엔드 공통 담당. Turborepo와 Module Federation 구조, MDI.
+- [롯데호텔 채널시스템 리뉴얼](https://kingkiboots.github.io/portfolio/projects/lotte-hotel-renewal/): 2024.04 - 2025.05, 프론트엔드 공통 담당.
+- [이포넷 홈페이지 리뉴얼](https://kingkiboots.github.io/portfolio/projects/e4net-homepage-renewal/): 2023.10 - 2023.11, 프론트엔드 구조와 개발 환경 담당.
+- [Pay2.0](https://kingkiboots.github.io/portfolio/projects/sectanine-pay2/): 2023.01 - 2023.07, SPC 관리자 페이지와 웹뷰, MDI 개발 참여.
+- [관리자 페이지 TypeScript 마이그레이션](https://kingkiboots.github.io/portfolio/projects/admin-typescript-migration/): 2023.10.
+
+## 프로젝트 (개인)
+
+- [AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인](https://kingkiboots.github.io/portfolio/projects/portfolio-pipeline/): 2025.09부터.
+- [실시간 경매 시스템](https://kingkiboots.github.io/portfolio/projects/worth-it-auction/): 2026.07 - 2026.08.
+- [glimpse-of-epiphany](https://kingkiboots.github.io/portfolio/projects/glimpse-of-epiphany/): 2026.08.
+- [E4.카드결제시스템실습프로젝트-web](https://kingkiboots.github.io/portfolio/projects/e4-edu-web/): 2022.11.
+- [E4.카드결제시스템실습프로젝트-AOS](https://kingkiboots.github.io/portfolio/projects/e4-edu-aos/): 2022.12.
+- [E4.카드결제시스템실습프로젝트-IOS](https://kingkiboots.github.io/portfolio/projects/e4-edu-ios/): 2022.12 - 2023.01.
+- [Game Matching Site](https://kingkiboots.github.io/portfolio/projects/game-matching-site/): 2022.07.
+- [Ho Eat](https://kingkiboots.github.io/portfolio/projects/ho-eat/): 2022.08.
+- [Mr.강 & Ms.고](https://kingkiboots.github.io/portfolio/projects/mr-dog-ms-cat/): 2022.08 - 2022.09.
+
+## 링크
+
+- [홈](https://kingkiboots.github.io/portfolio/)
+- [GitHub](https://github.com/kingkiboots)
+- [LinkedIn](https://www.linkedin.com/in/kihyeon-kim-4b175b200/)
+- [블로그](https://wheatbeingdeep-codinggiliee.tistory.com/)

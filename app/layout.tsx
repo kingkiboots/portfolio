@@ -4,6 +4,15 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SkipLink } from "@/shared/ui";
 import { AnalyticsProvider } from "@/shared/lib/analytics/AnalyticsProvider";
+import {
+  DEFAULT_OG_IMAGE,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE_SIZE,
+  SITE_NAME,
+  SITE_URL,
+  TITLE_TEMPLATE,
+} from "@/shared/config/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -58,8 +67,32 @@ const blackHanSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "김기현 - Web Frontend Developer",
-  description: "프론트엔드 개발자 김기현의 포트폴리오입니다. 롯데호텔 채널시스템과 케이뱅크 관리자 포털에서 공통 컴포넌트와 개발 환경을 맡았습니다.",
+  // canonical·og:url·og:image의 상대 경로는 모두 이 주소를 기준으로 절대 주소가 된다
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: TITLE_TEMPLATE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: SITE_NAME,
+    url: "./",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        ...OG_IMAGE_SIZE,
+        alt: "김기현 포트폴리오 메인 화면",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
   // 사이트 소유 인증: 모든 페이지 head에 <meta name="pofol-verify" …>로 출력된다
   other: { "pofol-verify": "pofol-verify-312047db2071e05f" },
 };

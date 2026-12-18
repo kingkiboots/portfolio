@@ -65,8 +65,8 @@ const LINE: Record<string, string> = {
   "Module Federation": "M3 4h7v7H3zM14 13h7v7h-7zM10 7.5h4.5V13",
   // FSD: 방법론이라 로고가 없다 → 레이어
   FSD: "M12 3 3 8l9 5 9-5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
-  // Axios-Mock-Adapter: Axios와는 다른 프로젝트라 Axios 로고를 쓰지 않는다 → 주고받는 화살표
-  "Axios-Mock-Adapter": "M4 8h13l-3-3M20 16H7l3 3",
+  // Axios Mock Adapter: Axios와는 다른 프로젝트라 Axios 로고를 쓰지 않는다 → 주고받는 화살표
+  "Axios Mock Adapter": "M4 8h13l-3-3M20 16H7l3 3",
   // i18n: 특정 라이브러리가 아닌 일반 개념 → 지구본
   i18n: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z",
   // SQL: 언어라 로고가 없다 → 데이터베이스
