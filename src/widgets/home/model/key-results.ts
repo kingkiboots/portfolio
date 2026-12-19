@@ -5,10 +5,19 @@ import { getProjectDetailHref } from "./project-format";
 
 interface KeyResultSource {
   value: string;
-  label: string;
+  /** 카드 제목 */
+  title: string;
+  /** 값 옆의 보조 표기 (예: "중복 API 호출") */
+  sub?: string;
+  /** 제목 아래 짧은 설명 */
+  label?: string;
   note?: string;
   /** projects.ts의 slug */
   slug: string;
+  /** 여러 프로젝트를 묶은 카드의 프로젝트 이름 줄 (없으면 slug의 프로젝트에서 만든다) */
+  projectLine?: string;
+  /** 차트 대신 보여 주는 도구 배지 */
+  tools?: string[];
 }
 
 export interface KeyResult extends KeyResultSource {
@@ -19,27 +28,37 @@ export interface KeyResult extends KeyResultSource {
 
 const keyResultSources: KeyResultSource[] = [
   {
-    value: "250 → 2,000",
-    label: "롯데호텔 Puppeteer 프리렌더링 처리량(페이지/시간, 약 8배)",
-    note: "상세 자료 기재 기준",
-    slug: "lotte-hotel-renewal",
-  },
-  {
     value: "2s → 200ms",
-    label: "롯데호텔 링크 호버 청크 프리로딩 적용 화면의 전환 시간",
+    title: "롯데호텔 링크 호버 청크 프리로딩",
     note: "측정 환경: 브라우저 개발자 도구 네트워크 탭",
     slug: "lotte-hotel-renewal",
   },
   {
-    value: "2026.10.26",
-    label: "우리은행 텐페이 해외 QR 결제 연동 오픈",
-    slug: "woori-samsung-wallet-money",
+    value: "250 → 2,000",
+    title: "롯데호텔 프리렌더링 병렬 처리",
+    sub: "페이지/시간, 약 8배",
+    note: "상세 자료 기재 기준",
+    slug: "lotte-hotel-renewal",
   },
   {
-    value: "약 150~200명",
-    label: "실시간 경매 시스템의 실제 행사 이용자",
-    note: "사용자 진술",
-    slug: "worth-it-auction",
+    value: "FCP 79% 감소",
+    title: "관리자 페이지 템플릿 TypeScript 전환과 렌더링 개선",
+    slug: "admin-typescript-migration",
+  },
+  {
+    value: "6회 → 1회",
+    title: "롯데호텔 TanStack Query 캐시 관리",
+    sub: "중복 API 호출",
+    slug: "lotte-hotel-renewal",
+  },
+  {
+    value: "3개 프로젝트",
+    title: "AI 도구 활용 개발",
+    label:
+      "AI 도구로 기획부터 배포까지 진행, 그중 2개는 같은 실제 행사에서 약 150명이 사용",
+    slug: "portfolio-pipeline",
+    projectLine: "포트폴리오 파이프라인, 실시간 경매 시스템, glimpse-of-epiphany",
+    tools: ["Claude Code", "Codex", "Figma MCP", "Playwright"],
   },
 ];
 

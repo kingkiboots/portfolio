@@ -1,50 +1,374 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { projects } from "@/features/project-card";
-import { useMotion } from "@/shared/lib/motion-runtime";
-import { clamp01, lerp, MOTION_QUERY } from "@/shared/lib/motion";
-import { keyResults, type KeyResult } from "../model/key-results";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
 import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 import { useSectionView } from "@/shared/lib/analytics/use-section-view";
-import { animateBackdrop } from "../model/backdrop-stage";
+import { keyResults, type KeyResult } from "../model/key-results";
 import { resultCharts } from "../model/result-charts";
 import { ResultChart } from "./ResultChart";
 import { textLinkClass } from "./link-styles";
 
+// globals.css의 .kp-scrolly 표시 조건과 같아야 한다
+const SCROLLY_QUERY =
+  "(min-width: 900px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
+const GROW_QUERY = "(prefers-reduced-motion: no-preference)";
+
+/** 서버·하이드레이션 첫 렌더는 항상 false. 화면 표시는 CSS가 맡고, 이 값은 스크롤 추적·등장 연출에만 쓴다 */
+function useMediaMatch(query: string): boolean {
+  return useSyncExternalStore(
+    (onChange) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onChange);
+      return () => list.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
 /** 성과가 속한 프로젝트 이름 (개인 프로젝트는 묶어서 표기) */
 function projectNameOf(result: KeyResult) {
+  if (result.projectLine) return result.projectLine;
   const project = projects.find((item) => item.slug === result.slug);
   return project?.category === "personal" ? "개인 프로젝트" : project?.title;
 }
 
-const COUNT = keyResults.length;
-// 스크롤 구간(뷰포트 높이 단위). app/globals.css의 .kp 높이 식과 같은 값이다.
-/** 앞머리: 배경 글자가 내려가기 시작하는 동안 첫 카드가 겹쳐 올라온다 */
-const LEAD = 0.55;
-/** 첫 카드가 올라오는 구간 */
-const INTRO = 0.4;
-const TAIL = 0.5;
-/** 가운데에서 또렷하게 멈춰 있는 구간(카드 간격 대비 비율) */
-const HOLD = 0.22;
+/** 줄 끝에서 갈라지면 안 되는 구절(예: "약 150명")을 nowrap으로 묶는다 */
+function NoBreakLabel({ text }: { text: string }) {
+  return text.split(/(약 [\d~]+명)/).map((part, index) =>
+    index % 2 === 1 ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
 
-/** 멈춤 구간을 뺀 진행 거리: 가운데 근처에서는 0, 벗어나면 -1~1로 */
-function travel(d: number) {
-  const magnitude = clamp01((Math.abs(d) - HOLD) / (1 - HOLD));
-  return Math.sign(d) * magnitude * magnitude * (3 - 2 * magnitude);
+/** 프로젝트 이름 줄: 이름마다 nowrap이라 하이픈 위치에서 끊기지 않는다 */
+function ProjectNames({ text }: { text: string }) {
+  return text.split(", ").map((name, index) => (
+    <span key={name}>
+      {index > 0 ? ", " : null}
+      <span className="whitespace-nowrap">{name}</span>
+    </span>
+  ));
+}
+
+function ToolBadges({ tools }: { tools: string[] }) {
+  return (
+    <ul className="kp-tools" aria-label="사용한 도구">
+      {tools.map((tool) => (
+        <li key={tool}>{tool}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** 카드의 글: 수치, 제목, 보조 표기, 프로젝트명, 주석, 링크 */
+function CardText({
+  result,
+  showValue = true,
+  showSub = true,
+  noteBelow,
+}: {
+  result: KeyResult;
+  showValue?: boolean;
+  showSub?: boolean;
+  /** 차트 없이 주석을 설명 아래에 둔다 */
+  noteBelow: boolean;
+}) {
+  return (
+    <>
+      {showValue ? <p className="kp-value">{result.value}</p> : null}
+      {showSub && result.sub ? <p className="kp-sub">{result.sub}</p> : null}
+      <h3 className="kp-title">{result.title}</h3>
+      {result.label ? (
+        <p className="kp-label mt-2 max-w-xl text-base text-pretty sm:text-lg">
+          <NoBreakLabel text={result.label} />
+        </p>
+      ) : null}
+      <p className="text-subtle mt-1 text-base"><ProjectNames text={projectNameOf(result) ?? ""} />
+      </p>
+      {result.note && noteBelow ? (
+        <p className="text-subtle mt-1 text-sm">※ {result.note}</p>
+      ) : null}
+      <Link
+        href={result.href}
+        className={`${textLinkClass} mt-3 self-start`}
+        {...analyticsAttrs("project_open", {
+          slug: result.slug,
+          source: "key_result",
+        })}
+      >
+        {result.linkLabel}
+      </Link>
+    </>
+  );
+}
+
+/** 쌓인 카드 한 장. 시안 A의 한 줄이자, 시안 B의 모바일·reduced-motion 형태 */
+function StackedCard({ result }: { result: KeyResult }) {
+  const spec = resultCharts[result.value];
+  return (
+    <li className="kp-item">
+      <article className="kp-card on-slate" data-has-chart={spec ? "" : undefined}>
+        <div className="kp-card-text">
+          <CardText result={result} noteBelow={!spec} />
+        </div>
+        {spec ? (
+          <figure className="kp-card-figure">
+            <ResultChart spec={spec} />
+            {/* 주석(측정 환경 등)은 차트 바로 아래에 둔다 */}
+            {result.note ? (
+              <figcaption className="text-subtle mt-3 text-sm">
+                ※ {result.note}
+              </figcaption>
+            ) : null}
+          </figure>
+        ) : result.tools ? (
+          <ToolBadges tools={result.tools} />
+        ) : null}
+      </article>
+    </li>
+  );
+}
+
+/** 포커스로 인한 스크롤이 끝났다고 보는 무스크롤 시간(ms) */
+const FOCUS_SETTLE_MS = 150;
+
+const isTypingTarget = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+
+/** 시안 B 데스크톱: 한쪽은 고정된 무대(수치+차트), 다른 쪽은 스크롤되는 텍스트 단계 */
+function Scrollytelling({ enabled }: { enabled: boolean }) {
+  const [active, setActive] = useState(0);
+  // 무대가 화면에 보이는 동안만 차트 애니메이션을 재생한다
+  const [pinVisible, setPinVisible] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const pinRef = useRef<HTMLDivElement>(null);
+  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
+  // 포커스가 만든 스크롤이 끝날 때까지 스크롤 기준 판정을 멈춘다
+  const focusLockRef = useRef(false);
+  const settleTimerRef = useRef<number | undefined>(undefined);
+  const keyNavRef = useRef(false);
+  const pinVisibleRef = useRef(false);
+  const lastAnnouncedRef = useRef(0);
+
+  useEffect(() => {
+    // 숨겨진 상태(CSS가 display:none)에서는 측정할 것이 없다
+    if (!enabled) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (focusLockRef.current) return;
+      const middle = window.innerHeight * 0.5;
+      let best = 0;
+      let bestDistance = Infinity;
+      stepRefs.current.forEach((step, index) => {
+        if (!step) return;
+        const rect = step.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - middle);
+        if (distance < bestDistance) {
+          best = index;
+          bestDistance = distance;
+        }
+      });
+      setActive(best);
+    };
+    const settle = () => {
+      window.clearTimeout(settleTimerRef.current);
+      settleTimerRef.current = window.setTimeout(() => {
+        focusLockRef.current = false;
+        update();
+      }, FOCUS_SETTLE_MS);
+    };
+    const onScroll = () => {
+      // 포커스 스크롤 중에는 멈출 때까지 기다렸다가 스크롤 기준으로 다시 판정한다
+      if (focusLockRef.current) settle();
+      else if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.clearTimeout(settleTimerRef.current);
+      focusLockRef.current = false;
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [enabled]);
+
+  // 무대가 보일 때만 재생한다. 화면 밖으로 나가면 시작 상태로 돌려 다시 들어올 때 재생한다
+  useEffect(() => {
+    const pin = pinRef.current;
+    if (!enabled || !pin) return;
+    if (typeof IntersectionObserver === "undefined") {
+      pinVisibleRef.current = true;
+      setPinVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        // 40% 이상 보이면 시작, 완전히 벗어나면 정지 (가장자리에서 깜빡이지 않게)
+        const next =
+          entry.intersectionRatio >= 0.4 ? true : entry.isIntersecting ? null : false;
+        if (next === null) return;
+        pinVisibleRef.current = next;
+        setPinVisible(next);
+      },
+      { threshold: [0, 0.4] },
+    );
+    observer.observe(pin);
+    return () => {
+      observer.disconnect();
+      pinVisibleRef.current = false;
+      setPinVisible(false);
+    };
+  }, [enabled]);
+
+  // 활성 단계가 바뀌면 스크린리더에 알린다. 첫 로드와 화면 밖일 때는 알리지 않는다
+  useEffect(() => {
+    if (active === lastAnnouncedRef.current) return;
+    lastAnnouncedRef.current = active;
+    if (!pinVisibleRef.current) return;
+    const result = keyResults[active];
+    setAnnouncement(`${result.value}${result.sub ? ` ${result.sub}` : ""}, ${result.title}`);
+  }, [active]);
+
+  // 키보드로 단계에 포커스가 오면 그 단계를 가운데로 스크롤하고 활성화한다 (마우스 클릭은 제외)
+  const onStepFocus = (index: number, target: EventTarget) => {
+    let visible = keyNavRef.current;
+    if (!visible && target instanceof HTMLElement) {
+      try {
+        visible = target.matches(":focus-visible");
+      } catch {
+        visible = false;
+      }
+    }
+    if (!visible) return;
+    const step = stepRefs.current[index];
+    if (!step) return;
+    focusLockRef.current = true;
+    window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => {
+      focusLockRef.current = false;
+    }, FOCUS_SETTLE_MS);
+    setActive(index);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    step.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  };
+
+  // ArrowDown/Up, PageDown/Up: 다음·이전 단계의 링크로 포커스를 옮긴다. Tab은 건드리지 않는다
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (isTypingTarget(event.target)) return;
+    const forward = event.key === "ArrowDown" || event.key === "PageDown";
+    const backward = event.key === "ArrowUp" || event.key === "PageUp";
+    if (!forward && !backward) return;
+    const current = stepRefs.current.findIndex((step) =>
+      step?.contains(document.activeElement),
+    );
+    if (current < 0) return;
+    const next = current + (forward ? 1 : -1);
+    if (next < 0 || next >= keyResults.length) return; // 끝에서는 페이지 스크롤을 막지 않는다
+    const step = stepRefs.current[next];
+    // 모든 단계에 "사례 보기" 링크가 있어 링크가 포커스 대상이다. 없으면 li(tabIndex 0)
+    const target = step?.querySelector<HTMLElement>("a[href]") ?? step;
+    if (!target) return;
+    event.preventDefault();
+    keyNavRef.current = true;
+    target.focus({ preventScroll: true });
+    keyNavRef.current = false;
+  };
+
+  return (
+    <div className="kp-scrolly" onKeyDown={onKeyDown}>
+      {/* 활성 단계 안내용 live 영역: 시각적으로만 숨기고, aria-hidden인 무대와 따로 하나만 둔다 */}
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {announcement}
+      </div>
+
+      {/* 무대: 장식 복제본이라 보조기기에서는 숨기고, 수치는 단계 쪽에 sr-only로 둔다 */}
+      <div className="kp-pin" ref={pinRef} aria-hidden="true">
+        <div className="kp-pin-card on-slate">
+          {keyResults.map((result, index) => {
+            const spec = resultCharts[result.value];
+            return (
+              <div
+                key={`${result.value}-${index}`}
+                className="kp-panel"
+                data-current={index === active ? "" : undefined}
+                data-play={index === active && pinVisible ? "" : undefined}
+              >
+                <p className="kp-value">{result.value}</p>
+                {result.sub ? <p className="kp-sub">{result.sub}</p> : null}
+                {spec ? (
+                  <figure className="kp-card-figure mt-8">
+                    <ResultChart spec={spec} />
+                    {result.note ? (
+                      <figcaption className="text-subtle mt-3 text-sm">
+                        ※ {result.note}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                ) : result.tools ? (
+                  <div className="mt-8">
+                    <ToolBadges tools={result.tools} />
+                    {result.note ? (
+                      <p className="text-subtle mt-3 text-sm">※ {result.note}</p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <ol className="kp-steps">
+        {keyResults.map((result, index) => (
+          <li
+            key={`${result.value}-${index}`}
+            ref={(node) => {
+              stepRefs.current[index] = node;
+            }}
+            className="kp-step"
+            data-active={index === active ? "" : undefined}
+            onFocus={(event) => onStepFocus(index, event.target)}
+          >
+            <p className="sr-only">
+              {result.value}
+              {result.sub ? ` ${result.sub}` : ""}
+            </p>
+            <CardText
+              result={result}
+              showValue={false}
+              showSub={false}
+              noteBelow={false}
+            />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
 /**
- * 핵심 성과 (reelfolio Comet 템플릿의 연출을 스크롤로 옮긴 것).
- * 카드가 아래에서 기울고 흐린 채 휘어 들어와 가운데에서 또렷하게 멈췄다가 위로 날아간다. 한 번에 한 장.
- * 문구와 수치는 key-results.ts의 keyResults 그대로다. 정적 모드에서는 카드가 세로로 쌓인다.
+ * 핵심 성과. 쌓인 카드와 sticky scrollytelling을 모두 그리고 CSS 미디어쿼리로 하나만 보인다.
+ * >=900px·모션 허용·스크립트 사용 가능이면 scrollytelling, 아니면 쌓인 카드(JS 없이도 내용과 그래프 최종 상태가 보인다).
+ * 문구와 수치는 key-results.ts의 keyResults 그대로다.
  */
 export function AchievementCardsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionView(sectionRef, "summary");
-  const motion = useMotion();
   const backdropRef = useRef<HTMLParagraphElement>(null);
   useTitleReveal(backdropRef, {
     trigger: sectionRef,
@@ -52,138 +376,40 @@ export function AchievementCardsSection() {
     start: "top 60%",
   });
 
+  const useScrolly = useMediaMatch(SCROLLY_QUERY);
+  const grow = useMediaMatch(GROW_QUERY);
+
+  // 쌓인 카드: 차트가 화면에 들어오면 한 번 재생한다 (reduced-motion이면 최종 상태 그대로)
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || !motion) return;
-    const { gsap } = motion;
-
-    const mm = gsap.matchMedia();
-    mm.add(`${MOTION_QUERY} and (min-width: 768px)`, () => {
-      const slots = Array.from(section.querySelectorAll<HTMLElement>(".kp-slot"));
-      const backdrop = section.querySelector<HTMLElement>(".kp-backdrop");
-      const stage = section.querySelector<HTMLElement>(".kp-stage");
-      const total = LEAD + INTRO + (COUNT - 1) + TAIL;
-      const state = { p: 0 };
-
-      // 배경 글자는 카드와 다른 타임라인(더 긴 scrub, 느린 패럴랙스)으로 따로 움직인다
-      const resetBackdrop =
-        backdrop && stage ? animateBackdrop(gsap, backdrop, stage, section) : null;
-
-      // 카드마다 숫자 카운트업 타임라인을 만들어 두고, 카드가 가운데로 오는 정도에 맞춰 진행도를 준다.
-      // 막대는 지연 로딩되는 그림이라 타임라인에 묶지 않고, 매 프레임 그 자리에 있는 rect를 직접 키운다.
-      const charts = slots.map((slot) =>
-        slot.querySelector<HTMLElement>(".kp-chart"),
-      );
-      const chartTimelines = charts.map((chart) => {
-        if (!chart) return null;
-        const counters = Array.from(
-          chart.querySelectorAll<HTMLElement>("[data-count]"),
-        );
-        const timeline = gsap.timeline({ paused: true });
-        counters.forEach((counter, index) => {
-          const target = Number(counter.dataset.count);
-          const finalText = target.toLocaleString("ko-KR");
-          const count = { value: 0 };
-          timeline.to(
-            count,
-            {
-              value: target,
-              duration: 0.7,
-              ease: "power2.out",
-              onUpdate: () => {
-                counter.textContent = Math.round(count.value).toLocaleString("ko-KR");
-              },
-              // 끝에서는 계산값이 아니라 원래 적힌 최종 값을 그대로 쓴다
-              onComplete: () => {
-                counter.textContent = finalText;
-              },
-            },
-            index * 0.15,
-          );
+    if (!section || !grow || useScrolly) return;
+    const charts = Array.from(section.querySelectorAll<HTMLElement>(".kp-cards .kp-chart"));
+    if (typeof IntersectionObserver === "undefined") {
+      charts.forEach((chart) => chart.setAttribute("data-in", ""));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.setAttribute("data-in", "");
+          observer.unobserve(entry.target);
         });
-        return timeline;
-      });
-
-      /** 막대가 자란 정도(0~1)를 그 차트의 rect에 적용한다. 둘째 막대는 조금 늦게 따라온다 */
-      const growBars = (chart: HTMLElement, progress: number) => {
-        const horizontal = chart.dataset.chart === "range";
-        chart
-          .querySelectorAll<SVGRectElement>("svg g > rect")
-          .forEach((bar, barIndex) => {
-            const t = clamp01((progress - barIndex * 0.18) / 0.82);
-            const grown = 1 - Math.pow(1 - t, 3);
-            bar.style.transformBox = "fill-box";
-            bar.style.transformOrigin = horizontal ? "0% 50%" : "50% 100%";
-            bar.style.transform = horizontal
-              ? `scaleX(${grown.toFixed(4)})`
-              : `scaleY(${grown.toFixed(4)})`;
-          });
-      };
-
-      const render = () => {
-        const pos = state.p * total;
-        // 마지막 카드는 날아가지 않고 가운데에 남는다
-        const f = Math.min(COUNT - 1, pos - LEAD - INTRO);
-        const vh = window.innerHeight;
-        const vw = window.innerWidth;
-
-        slots.forEach((slot, index) => {
-          const t = travel(f - index); // -1: 아래에서 오는 중, 0: 가운데, 1: 위로 떠남
-          const away = Math.abs(t);
-          const x = -t * away * vw * 0.1; // 살짝 휘는 궤적
-          const y = -t * vh * 0.95;
-          slot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotateX(${(t * 38).toFixed(2)}deg) rotateZ(${(t * -7).toFixed(2)}deg) scale(${lerp(1, 0.86, away).toFixed(3)})`;
-          slot.style.filter = away > 0.02 ? `blur(${(away * 9).toFixed(1)}px)` : "";
-          slot.style.opacity = clamp01(1.15 - away).toFixed(3);
-          slot.style.visibility = away >= 1 ? "hidden" : "visible";
-          slot.style.pointerEvents = away < 0.3 ? "auto" : "none";
-          slot.style.zIndex = String(10 - Math.round(away * 5));
-          // 가운데에 다다르는 동안 막대가 자라고 숫자가 올라간다
-          // 멈춤 구간에 들어오면(거의 가운데) 반드시 끝까지 간다. 스크럽이 덜 따라와 0.99에서 멈추는 일이 없게 한다
-          const chartProgress =
-            away < 0.04 ? 1 : clamp01((1 - away / 0.4) * 0.98);
-          chartTimelines[index]?.progress(chartProgress);
-          const chart = charts[index];
-          if (chart) growBars(chart, chartProgress);
-        });
-
-      };
-
-      gsap.to(state, {
-        p: 1,
-        ease: "none",
-        onUpdate: render,
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.9,
-        },
-      });
-      render();
-
-      return () => {
-        // 정적 모드로 돌아가면 차트와 숫자를 최종 값으로 되돌린다
-        chartTimelines.forEach((timeline) => timeline?.progress(1).kill());
-        gsap.set(section.querySelectorAll(".kp-chart svg g > rect"), {
-          clearProps: "transform,transformOrigin,transformBox",
-        });
-        gsap.set(slots, {
-          clearProps: "transform,opacity,visibility,filter,pointerEvents,zIndex",
-        });
-        resetBackdrop?.();
-      };
-    });
-    return () => mm.revert();
-  }, [motion]);
+      },
+      { threshold: 0.35 },
+    );
+    charts.forEach((chart) => observer.observe(chart));
+    return () => observer.disconnect();
+  }, [grow, useScrolly]);
 
   return (
     <section
       id="summary"
       ref={sectionRef}
       className="kp"
+      data-grow={grow && !useScrolly ? "" : undefined}
       aria-labelledby="summary-heading"
-      style={{ "--kp-n": COUNT } as React.CSSProperties}
+      style={{ "--kp-n": keyResults.length } as React.CSSProperties}
     >
       <div className="kp-stage">
         <p
@@ -200,52 +426,14 @@ export function AchievementCardsSection() {
           핵심 성과
         </h2>
 
+        {/* 두 레이아웃을 모두 서버 HTML에 그리고 CSS 미디어쿼리가 하나만 보이게 한다(첫 페인트부터 맞다).
+            숨긴 쪽은 display:none이라 보조기기·포커스에서 빠진다. id는 겹치지 않는다 */}
         <ul className="kp-cards">
-          {keyResults.map((result) => (
-            <li key={result.value} className="kp-slot">
-              <article
-                className="kp-card on-slate"
-                data-has-chart={resultCharts[result.value] ? "" : undefined}
-              >
-                <div className="kp-card-text">
-                  <p className="kp-value">{result.value}</p>
-                  <p className="mt-5 max-w-xl text-lg text-pretty sm:text-xl">
-                    {result.label}
-                  </p>
-                  <p className="text-subtle mt-1 text-base">
-                    {projectNameOf(result)}
-                  </p>
-                  {/* 차트가 없는 카드의 주석은 설명 아래에 둔다 */}
-                  {result.note && !resultCharts[result.value] ? (
-                    <p className="text-subtle mt-1 text-sm">※ {result.note}</p>
-                  ) : null}
-                  <Link
-                    href={result.href}
-                    className={`${textLinkClass} mt-3 self-start`}
-                    {...analyticsAttrs("project_open", {
-                      slug: result.slug,
-                      source: "key_result",
-                    })}
-                  >
-                    {result.linkLabel}
-                  </Link>
-                </div>
-
-                {resultCharts[result.value] ? (
-                  <figure className="kp-card-figure">
-                    <ResultChart spec={resultCharts[result.value]} />
-                    {/* 주석(측정 환경 [ ] 등)은 차트 바로 아래에 둔다 */}
-                    {result.note ? (
-                      <figcaption className="text-subtle mt-3 text-sm">
-                        ※ {result.note}
-                      </figcaption>
-                    ) : null}
-                  </figure>
-                ) : null}
-              </article>
-            </li>
+          {keyResults.map((result, index) => (
+            <StackedCard key={`${result.value}-${index}`} result={result} />
           ))}
         </ul>
+        <Scrollytelling enabled={useScrolly} />
       </div>
     </section>
   );
