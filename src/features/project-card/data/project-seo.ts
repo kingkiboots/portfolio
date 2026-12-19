@@ -20,6 +20,11 @@ export const projectSeo: Record<string, ProjectSeo> = {
       "2025.12부터 2026.05까지 케이뱅크 서비스 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo와 Module Federation으로 업무 앱을 런타임에 통합했습니다.",
     temporalCoverage: "2025-12/2026-05",
   },
+  "bccard-bigdata-platform": {
+    description:
+      "2025.09부터 2025.11까지 비씨카드 AI 기반 빅데이터플랫폼 고도화 사업에서 Java, Spring Boot, Thymeleaf로 데이터 경진대회 REST API와 UI의 CRUD 기능을 구현했습니다.",
+    temporalCoverage: "2025-09/2025-11",
+  },
   "lotte-hotel-renewal": {
     description:
       "2024.04부터 2025.05까지 롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다.",
