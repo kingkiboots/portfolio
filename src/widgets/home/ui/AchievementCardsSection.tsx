@@ -344,10 +344,18 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
             data-active={index === active ? "" : undefined}
             onFocus={(event) => onStepFocus(index, event.target)}
           >
-            <p className="sr-only">
-              {result.value}
-              {result.sub ? ` ${result.sub}` : ""}
-            </p>
+            {/* 무대는 aria-hidden이라, 수치·차트 설명·주석·도구를 보조기기용으로 단계 안에 함께 둔다 */}
+            <div className="sr-only">
+              <p>
+                {result.value}
+                {result.sub ? ` ${result.sub}` : ""}
+              </p>
+              {resultCharts[result.value] ? (
+                <ResultChart spec={resultCharts[result.value]} />
+              ) : null}
+              {result.tools ? <ToolBadges tools={result.tools} /> : null}
+              {result.note ? <p>※ {result.note}</p> : null}
+            </div>
             <CardText
               result={result}
               showValue={false}
