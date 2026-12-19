@@ -68,7 +68,7 @@ export const projects: Project[] = [
     links: {},
   },
   // 시트 기타프로젝트_경험정리 9행(사용자 제공 및 확인 2026.12.18). 소속: 이포넷, 회사 프로젝트(work)(사용자 확인 2026.12.20).
-  // 역할 직함은 확인되지 않아 적지 않았다.
+  // 역할: 풀스택 개발, 파견(사용자 확인 2026.12.20).
   {
     slug: "bccard-bigdata-platform",
     category: "work",
@@ -76,6 +76,7 @@ export const projects: Project[] = [
     description:
       "Java, Spring Boot, Thymeleaf 기반으로 데이터 경진대회 REST API와 UI의 CRUD 기능을 구현했습니다.",
     period: "2025.09 - 2025.11",
+    role: "풀스택 개발",
     organization: "비씨카드",
     employer: "이포넷",
     shortName: "비씨카드",
