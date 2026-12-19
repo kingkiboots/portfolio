@@ -1,96 +1,189 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
-import { registerPreload } from "@/shared/lib/motion-runtime";
-import type { ResultChartSpec } from "../model/result-charts";
-
-// 막대 그림(Bklit UI + motion + d3)은 장식이라 첫 화면 JS에서 빼고, 로딩 오버레이 동안 불러온다.
-// 숫자·이름·단위는 아래 DOM에 그대로 있다.
-const ResultChartBars = dynamic(() => import("./ResultChartBars"), {
-  ssr: false,
-});
-registerPreload(() => import("./ResultChartBars"));
+import type {
+  PictogramChartSpec,
+  RaceChartSpec,
+  RequestsChartSpec,
+  ResultChartSpec,
+  RingsChartSpec,
+} from "../model/result-charts";
 
 const formatNumber = (value: number) => value.toLocaleString("ko-KR");
+const style = (vars: Record<string, string | number>) =>
+  vars as React.CSSProperties;
 
 /**
- * 성과 카드 안의 차트. 그림은 Bklit UI의 BarChart(ResultChartBars, 지연 로딩)이고,
- * 등장 연출은 바깥(AchievementCardsSection)이 막대 rect와 [data-count] 숫자를 움직인다.
- * 숫자와 이름은 DOM 텍스트이고 SVG는 장식(aria-hidden)이다. 모션이 꺼진 환경에서는 최종 값이 그대로 보인다.
+ * 성과 카드 안의 차트 (SVG/CSS). 루트가 role="img"와 aria-label로 내용을 전달하고 그림은 aria-hidden이다.
+ * 등장 연출은 CSS가 한다: 바깥(.kp[data-grow] .kp-chart[data-in] 또는 재생 중인 .kp-panel[data-play])일 때만 재생되고,
+ * 그 조건이 없으면(reduced-motion, JS 꺼짐, 서버 HTML) 최종 상태가 그대로 보인다.
  */
 export function ResultChart({ spec }: { spec: ResultChartSpec }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  // 범위 막대: 차트가 축 끝을 넉넉하게 잡으므로, 눈금 글자는 실제 막대 조각의 오른쪽 끝을 재서 맞춘다
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || spec.kind !== "range") return;
-    const align = () => {
-      const segments = root.querySelectorAll<SVGRectElement>("svg g > rect");
-      const marks = root.querySelectorAll<HTMLElement>(".kp-chart-scale > span");
-      const svg = root.querySelector("svg");
-      if (!svg || segments.length < marks.length) return;
-      const unit = root.clientWidth / (svg.viewBox.baseVal.width || root.clientWidth);
-      // 조각이 그려지는 순서에 기대지 않고, 오른쪽 끝이 작은 것부터(최솟값, 최댓값) 짝짓는다
-      const rightEdges = Array.from(segments)
-        .map((segment) => segment.x.baseVal.value + segment.width.baseVal.value)
-        .sort((a, b) => a - b);
-      marks.forEach((mark, index) => {
-        mark.style.left = `${(rightEdges[index] * unit).toFixed(1)}px`;
-      });
-    };
-    align();
-    const observer = new ResizeObserver(align);
-    observer.observe(root);
-    // 차트가 크기를 잰 뒤에 그려지므로 그린 직후에도 한 번 더 맞춘다
-    const mutation = new MutationObserver(align);
-    mutation.observe(root, { childList: true, subtree: true });
-    return () => {
-      observer.disconnect();
-      mutation.disconnect();
-    };
-  }, [spec.kind]);
-
-  if (spec.kind === "range") {
-    const minShare = (spec.min / spec.max) * 100;
-    return (
-      <div ref={rootRef} className="kp-chart kp-chart-range" data-chart="range">
-        {/* 그림이 도착하기 전에도 자리를 잡아 둬서 배치가 밀리지 않게 한다 */}
-        <div aria-hidden="true" style={{ aspectRatio: "12 / 1" }}>
-          <ResultChartBars spec={spec} />
-        </div>
-        <p className="kp-chart-scale">
-          <span style={{ left: `${minShare}%` }}>
-            <span data-count={spec.min}>{formatNumber(spec.min)}</span>
-            {spec.suffix}
-          </span>
-          <span style={{ left: "100%" }}>
-            <span data-count={spec.max}>{formatNumber(spec.max)}</span>
-            {spec.suffix}
-          </span>
-        </p>
-      </div>
-    );
+  switch (spec.kind) {
+    case "race":
+      return <RaceChart spec={spec} />;
+    case "pictogram":
+      return <PictogramChart spec={spec} />;
+    case "rings":
+      return <RingsChart spec={spec} />;
+    case "requests":
+      return <RequestsChart spec={spec} />;
   }
+}
 
+/** 카드 1: 로딩 바 레이스. 채워지는 시간이 실제 10:1 비율(0.4초 : 4초) */
+function RaceChart({ spec }: { spec: RaceChartSpec }) {
+  const label = spec.bars.map((bar) => `${bar.label} ${bar.display}`).join(", ");
   return (
-    <div className="kp-chart kp-chart-compare" data-chart="compare">
-      <div aria-hidden="true" style={{ aspectRatio: "5 / 2" }}>
-        <ResultChartBars spec={spec} />
-      </div>
-      <dl className="kp-chart-legend">
-        {spec.bars.map((bar) => (
-          <div key={bar.label}>
-            <dt>{bar.label}</dt>
-            <dd>
-              <span data-count={bar.display}>{formatNumber(bar.display)}</span>
-              {bar.suffix}
-            </dd>
+    <div className="kp-chart kp-chart-race" role="img" aria-label={label}>
+      {spec.bars.map((bar, index) => (
+        <div key={bar.label} className="kp-race-row">
+          <p className="kp-chart-head">
+            <span>{bar.label}</span>
+            <span className="kp-chart-num">{bar.display}</span>
+          </p>
+          <div className="kp-race-track" aria-hidden="true">
+            <div
+              className="kp-race-fill"
+              data-kind={index === 1 ? "after" : "before"}
+              style={style({ "--d": `${bar.ms / 500}s` })}
+            />
           </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PageIcon({ index }: { index: number }) {
+  return (
+    <svg
+      className="kp-ico"
+      viewBox="0 0 16 20"
+      aria-hidden="true"
+      focusable="false"
+      style={style({ "--i": index })}
+    >
+      <path className="kp-ico-body" d="M2 1h8l4 4v14H2z" />
+      <path className="kp-ico-fold" d="M10 1v4h4z" />
+      <path
+        className="kp-ico-lines"
+        d="M4.5 10h7M4.5 13h7M4.5 16h4.5"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** 카드 2: 픽토그램. 아이콘 1개 = perIcon, 개수는 값에서 그대로 나온다 */
+function PictogramChart({ spec }: { spec: PictogramChartSpec }) {
+  const beforeCount = spec.before.value / spec.perIcon;
+  const afterCount = spec.after.value / spec.perIcon;
+  const label = `${spec.before.label} ${formatNumber(spec.before.value)}, ${spec.after.label} ${formatNumber(spec.after.value)} ${spec.unit}, ${spec.legend}`;
+  return (
+    <div className="kp-chart kp-chart-picto" role="img" aria-label={label}>
+      <div className="kp-picto-group">
+        <p className="kp-chart-head">
+          <span>{spec.before.label}</span>
+          <span className="kp-chart-num">{formatNumber(spec.before.value)}</span>
+        </p>
+        <div className="kp-picto-grid" aria-hidden="true">
+          {Array.from({ length: beforeCount }, (_, index) => (
+            <PageIcon key={index} index={index} />
+          ))}
+        </div>
+      </div>
+      <div className="kp-picto-group">
+        <p className="kp-chart-head">
+          <span>{spec.after.label}</span>
+          <span className="kp-chart-num">{formatNumber(spec.after.value)}</span>
+        </p>
+        <div className="kp-picto-grid" aria-hidden="true">
+          {Array.from({ length: afterCount }, (_, index) => (
+            <PageIcon key={index} index={beforeCount + index} />
+          ))}
+        </div>
+      </div>
+      <p className="kp-chart-unit">
+        {spec.unit} · {spec.legend}
+      </p>
+    </div>
+  );
+}
+
+/** 카드 3: 링 게이지. 링 길이 = 감소율. 개선 전 값은 없으므로 "After" 값만 적는다 */
+function RingsChart({ spec }: { spec: RingsChartSpec }) {
+  const label = `${spec.title}: ${spec.items
+    .map((item) => `${item.label} ${item.percent}% 감소, After ${item.after}`)
+    .join(", ")}`;
+  return (
+    <div className="kp-chart kp-chart-rings" role="img" aria-label={label}>
+      <p className="kp-rings-title">{spec.title}</p>
+      <ul>
+        {spec.items.map((item, index) => (
+          <li key={item.label} style={style({ "--i": index })}>
+            <div className="kp-ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle className="kp-ring-track" cx="50" cy="50" r="42" />
+                <circle
+                  className="kp-ring-fill"
+                  cx="50"
+                  cy="50"
+                  r="42"
+                  pathLength={100}
+                  style={style({ "--off": 100 - item.percent })}
+                />
+              </svg>
+              <p className="kp-ring-value">
+                <span className="kp-chart-num">{item.percent}%</span>
+                <span>감소</span>
+              </p>
+            </div>
+            <p className="kp-ring-name">{item.label}</p>
+            <p className="kp-ring-after">After {item.after}</p>
+          </li>
         ))}
-      </dl>
-      {spec.unit ? <p className="kp-chart-unit">{spec.unit}</p> : null}
+      </ul>
+    </div>
+  );
+}
+
+function RequestRows({ count, offset }: { count: number; offset: number }) {
+  return (
+    <ul className="kp-req-list" aria-hidden="true">
+      {Array.from({ length: count }, (_, index) => (
+        <li
+          key={index}
+          className="kp-req"
+          style={style({ "--i": offset + index })}
+        >
+          <span className="kp-req-dot" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 카드 4: 네트워크 탭 모양 요청 행. 개수만 나타내고 시간은 그리지 않는다 */
+function RequestsChart({ spec }: { spec: RequestsChartSpec }) {
+  const label = `${spec.before.label} ${spec.before.count}회, ${spec.after.label} ${spec.after.count}회 ${spec.unit}`;
+  return (
+    <div className="kp-chart kp-chart-req" role="img" aria-label={label}>
+      <div className="kp-req-cols">
+        <div>
+          <p className="kp-chart-head">
+            <span>{spec.before.label}</span>
+            <span className="kp-chart-num">{spec.before.count}회</span>
+          </p>
+          <RequestRows count={spec.before.count} offset={0} />
+        </div>
+        <div>
+          <p className="kp-chart-head">
+            <span>{spec.after.label}</span>
+            <span className="kp-chart-num">{spec.after.count}회</span>
+          </p>
+          <RequestRows count={spec.after.count} offset={spec.before.count} />
+        </div>
+      </div>
+      <p className="kp-chart-unit">{spec.unit}</p>
     </div>
   );
 }
