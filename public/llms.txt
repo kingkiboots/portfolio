@@ -6,7 +6,7 @@
 
 ## 프로젝트 (업무)
 
-- [우리은행 삼성월렛머니 고도화](https://kingkiboots.github.io/portfolio/projects/woori-samsung-wallet-money/): 2026.06부터 참여. 텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발과 오픈 후 안정화. 모바일 웹뷰는 오픈하지 않고 철수.
+- [우리은행 삼성월렛머니 고도화](https://kingkiboots.github.io/portfolio/projects/woori-samsung-wallet-money/): 2026.06 - 2026.12. 텐페이 해외 QR 결제 연동의 C 계정계 프로그램 개발과 오픈 후 안정화. 모바일 웹뷰는 오픈하지 않고 철수.
 - [케이뱅크 서비스 관리자 포털 구축](https://kingkiboots.github.io/portfolio/projects/kbank-admin-portal/): 2025.12 - 2026.05, 프론트엔드 공통 담당. Turborepo와 Module Federation 구조, MDI.
 - [비씨카드 AI 기반 빅데이터플랫폼 고도화 사업](https://kingkiboots.github.io/portfolio/projects/bccard-bigdata-platform/): 2025.09 - 2025.11. Java, Spring Boot, Thymeleaf로 데이터 경진대회 REST API와 UI의 CRUD 기능 구현.
 - [롯데호텔 채널시스템 리뉴얼](https://kingkiboots.github.io/portfolio/projects/lotte-hotel-renewal/): 2024.04 - 2025.05, 프론트엔드 공통 담당.

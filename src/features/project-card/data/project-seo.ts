@@ -13,7 +13,8 @@ export interface ProjectSeo {
 export const projectSeo: Record<string, ProjectSeo> = {
   "woori-samsung-wallet-money": {
     description:
-      "2026.06부터 우리은행 삼성월렛머니 고도화에서 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 웹뷰에서 개발한 카드번호 조회와 FAQ는 오픈하지 않고 철수했습니다.",
+      "2026.06부터 2026.12까지 우리은행 삼성월렛머니 고도화에서 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 웹뷰에서 개발한 카드번호 조회와 FAQ는 오픈하지 않고 철수했습니다.",
+    temporalCoverage: "2026-06/2026-12",
   },
   "kbank-admin-portal": {
     description:
