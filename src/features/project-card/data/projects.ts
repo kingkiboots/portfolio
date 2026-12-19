@@ -231,7 +231,7 @@ export const projects: Project[] = [
     highlights: [
       "참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황 표시",
       "기획, 아키텍처, 스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩",
-      "실제 행사 이용자 약 150~200명(사용자 진술)",
+      "실제 행사 이용자 약 150명",
     ],
     size: "sm",
     tags: [
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     highlights: [
       "휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리",
       "레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤 iOS 카카오톡에서 사진을 다시 올려 확인했습니다.",
-      "실제 행사 이용자 약 150~200명(사용자 진술)",
+      "실제 행사 이용자 약 150명",
     ],
     size: "sm",
     tags: ["Vite", "Turborepo", "Supabase", "Storybook", "Figma"],
