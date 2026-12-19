@@ -12,7 +12,7 @@ export const projects: Project[] = [
       "텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에서는 카드번호 조회와 FAQ를 개발했습니다. 웹뷰는 오픈하지 않고 철수했습니다.",
     detail:
       "텐페이 해외 QR 결제 연동에서 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에 합류해 카드번호 조회와 FAQ를 담당했습니다. 웹뷰는 오픈하지 않고 철수했습니다.",
-    period: "2026.06 - (웹뷰는 오픈하지 않고 철수)",
+    period: "2026.06 - 2026.12",
     role: "계정계 연동 개발 · 모바일 웹뷰 기능 개발",
     organization: "우리은행",
     employer: "이포넷",
@@ -65,6 +65,28 @@ export const projects: Project[] = [
       "Docker",
       "pnpm",
     ],
+    links: {},
+  },
+  // 시트 기타프로젝트_경험정리 9행(사용자 제공 및 확인 2026.12.18). 소속: 이포넷, 회사 프로젝트(work)(사용자 확인 2026.12.20).
+  // 역할: 풀스택 개발, 파견(사용자 확인 2026.12.20).
+  {
+    slug: "bccard-bigdata-platform",
+    category: "work",
+    title: "비씨카드 AI 기반 빅데이터플랫폼 고도화 사업",
+    description:
+      "Java, Spring Boot, Thymeleaf 기반으로 데이터 경진대회 REST API와 UI의 CRUD 기능을 구현했습니다.",
+    period: "2025.09 - 2025.11",
+    role: "풀스택 개발",
+    organization: "비씨카드",
+    employer: "이포넷",
+    shortName: "비씨카드",
+    highlights: [
+      "데이터 경진대회 REST API와 UI의 CRUD 기능 구현",
+      "MVC 패턴으로 경진대회 목록, 상세 페이지, 데이터 파일 제출, 리더보드 기능 개발",
+      "제공받은 RMSE, MAE, F1 Score, AUC 계산식을 코드로 구현",
+    ],
+    size: "sm",
+    tags: ["Java", "Spring Boot", "Thymeleaf"],
     links: {},
   },
   {

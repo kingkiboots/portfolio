@@ -13,12 +13,18 @@ export interface ProjectSeo {
 export const projectSeo: Record<string, ProjectSeo> = {
   "woori-samsung-wallet-money": {
     description:
-      "2026.06부터 우리은행 삼성월렛머니 고도화에서 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 웹뷰에서 개발한 카드번호 조회와 FAQ는 오픈하지 않고 철수했습니다.",
+      "2026.06부터 2026.12까지 우리은행 삼성월렛머니 고도화에서 텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 웹뷰에서 개발한 카드번호 조회와 FAQ는 오픈하지 않고 철수했습니다.",
+    temporalCoverage: "2026-06/2026-12",
   },
   "kbank-admin-portal": {
     description:
       "2025.12부터 2026.05까지 케이뱅크 서비스 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다. Turborepo와 Module Federation으로 업무 앱을 런타임에 통합했습니다.",
     temporalCoverage: "2025-12/2026-05",
+  },
+  "bccard-bigdata-platform": {
+    description:
+      "2025.09부터 2025.11까지 비씨카드 AI 기반 빅데이터플랫폼 고도화 사업에서 Java, Spring Boot, Thymeleaf로 데이터 경진대회 REST API와 UI의 CRUD 기능을 구현했습니다.",
+    temporalCoverage: "2025-09/2025-11",
   },
   "lotte-hotel-renewal": {
     description:
