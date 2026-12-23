@@ -12,6 +12,9 @@ interface ArchitectureImageProps {
   caption?: string;
   alt?: string;
   isFullWidthString?: "true" | "false";
+  /** 빌드 시 rehypeImageDimensions가 public/ 파일에서 읽어 붙인다. 로드 전 자리를 잡아 둔다 */
+  width?: number | string;
+  height?: number | string;
 }
 
 // 1은 맞춤(fit), 그 외는 라이트박스 뷰포트 너비 기준 배율
@@ -27,6 +30,8 @@ export function ArchitectureImage({
   caption,
   alt,
   isFullWidthString = "true",
+  width,
+  height,
 }: ArchitectureImageProps) {
   const isFullWidth = isFullWidthString === "true";
   const imageAlt = alt || caption || "Architecture diagram";
@@ -44,6 +49,8 @@ export function ArchitectureImage({
             <CommonImage
               src={src}
               alt={imageAlt}
+              width={width}
+              height={height}
               // max-h로 높이를 제한하되 object-contain으로 원본 비율 유지 (세로로 긴 다이어그램 대응)
               // 다크: 밝은 배경(#F8FAFC) SVG가 눈부시지 않게 밝기만 살짝 낮춘다(색이 바뀌는 invert는 쓰지 않는다)
               className={`max-h-[clamp(18rem,68vh,40rem)] object-contain dark:brightness-[0.90] dark:contrast-[1.03] ${
