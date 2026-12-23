@@ -1,0 +1,40 @@
+/* 기술 섹션(벤토 격자). 구분색은 장식용 표식이라 글자 대비와 무관하다. */
+
+.tone {
+  --tone: #2f5bff;
+}
+.tone[data-tone="build"] {
+  --tone: #18a9b8;
+}
+.tone[data-tone="quality"] {
+  --tone: #f0b23e;
+}
+.tone[data-tone="etc"] {
+  --tone: #8b877a;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: var(--tone);
+  flex: none;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .span4 {
+    grid-column: span 4;
+  }
+  .span2 {
+    grid-column: span 2;
+  }
+}
