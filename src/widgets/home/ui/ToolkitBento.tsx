@@ -36,6 +36,23 @@ export function ToolkitBento({
     setCleared(key === null);
   };
 
+  // "선택 해제" 버튼은 누르면 사라지므로, 방금 고른 칩(보이면) 또는 검색 입력으로 포커스를 옮긴다
+  const clearSelection = () => {
+    const prev = selected;
+    select(null);
+    requestAnimationFrame(() => {
+      const root = sectionRef.current;
+      if (!root) return;
+      const chip =
+        prev === null
+          ? null
+          : root.querySelector<HTMLButtonElement>(`button[data-tech-key="${CSS.escape(prev)}"]`);
+      const target =
+        chip && chip.getClientRects().length > 0 ? chip : root.querySelector<HTMLInputElement>("input");
+      target?.focus();
+    });
+  };
+
   const allItems = groups.flatMap((g) => g.items);
   const selectedTech = allItems.find((item) => item.key === selected);
   // 검색에 맞는 칩. 선택된 칩이 가려져도 선택은 유지된다
@@ -122,6 +139,7 @@ export function ToolkitBento({
                       <button
                         type="button"
                         aria-pressed={pressed}
+                        data-tech-key={item.key}
                         onClick={() => select(pressed ? null : item.key)}
                         className={`${filterButton} ${pressed ? selectedClass : ""}`}
                       >
@@ -140,7 +158,7 @@ export function ToolkitBento({
           {selected !== null && (
             <button
               type="button"
-              onClick={() => select(null)}
+              onClick={clearSelection}
               className={filterButton}
             >
               선택 해제
