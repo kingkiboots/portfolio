@@ -92,14 +92,6 @@ interface IndicatorFx {
   bs: number;
 }
 
-interface BarLayout {
-  w: number;
-  h: number;
-  left: number;
-  top: number;
-  edges: Record<string, { l: number; r: number }>;
-}
-
 interface PressState {
   pointerId: number;
   startX: number;
@@ -136,10 +128,6 @@ export const Header = memo(() => {
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const lensRef = useRef<GlassLens | null>(null);
-  /** liquid-glass-js 굴절 맵의 현재 픽셀 크기. 바뀔 때만 set()해 프레임당 재생성을 막는다 */
-  const lensSizeRef = useRef({ w: 80, h: 44 });
-  /** 바·항목의 확대 전 배치 좌표 캐시. 애니메이션·끌기 프레임에서 레이아웃 재계산을 피한다 */
-  const layoutRef = useRef<BarLayout>({ w: 0, h: 0, left: 0, top: 0, edges: {} });
   const edges = useRef<IndicatorFx>({
     l: 0,
     r: 0,
@@ -151,7 +139,7 @@ export const Header = memo(() => {
     bs: 1,
   });
   const pressRef = useRef<PressState | null>(null);
-  /** 끌어서 고르거나 Escape 취소 뒤 브라우저가 뒤이어 보내는 click 한 번을 무시한다 */
+  /** 끌어서 고른 뒤 브라우저가 뒤이어 보내는 click 한 번을 무시한다 */
   const suppressClickRef = useRef(false);
   /** 끌기 도중 스크롤 스파이가 바뀌었는지. 끝나면 활성 항목 위치로 다시 맞춘다 */
   const spyDirtyRef = useRef(false);
@@ -168,43 +156,6 @@ export const Header = memo(() => {
       window.matchMedia(MOTION_QUERY).matches,
     [],
   );
-
-  /** 바와 각 링크의 확대 전 배치 좌표를 한 번 읽어 캐시한다 */
-  const syncLayout = useCallback(() => {
-    const bar = barRef.current;
-    if (!bar) return null;
-    const w = bar.offsetWidth;
-    const h = bar.offsetHeight;
-    if (w <= 0 || h <= 0) return null;
-    const rect = bar.getBoundingClientRect();
-    const k = rect.width / w || 1;
-    // scale은 가운데 기준이므로 확대 전 왼쪽·위 좌표를 역산한다
-    const left = rect.left - (w * (1 - k)) / 2;
-    const top = rect.top - (h * (1 - k)) / 2;
-    const itemEdges: Record<string, { l: number; r: number }> = {};
-    NAV_ITEMS.forEach((item) => {
-      const linkRect = linkRefs.current[item.id]?.getBoundingClientRect();
-      if (!linkRect || linkRect.width <= 0) return;
-      itemEdges[item.id] = {
-        l: (linkRect.left - rect.left) / k,
-        r: (rect.right - linkRect.right) / k,
-      };
-    });
-    const next: BarLayout = { w, h, left, top, edges: itemEdges };
-    layoutRef.current = next;
-    return next;
-  }, []);
-
-  /** 렌즈 굴절 맵 크기를 바꾼다. 이전 값과 같으면 아무 것도 하지 않는다 */
-  const resizeLens = useCallback((w: number, h: number) => {
-    const lens = lensRef.current;
-    if (!lens) return;
-    const nw = Math.max(8, Math.round(w));
-    const nh = Math.max(8, Math.round(h));
-    if (lensSizeRef.current.w === nw && lensSizeRef.current.h === nh) return;
-    lensSizeRef.current = { w: nw, h: nh };
-    lens.set({ width: nw, height: nh });
-  }, []);
 
   /** 하이라이트 층에 줄 보정. 라이브러리가 transform을 다시 써도 유지하도록 ref에 둔다 */
   const glassFixRef = useRef<{ sx: number; sy: number; dx: number; dy: number } | null>(null);
@@ -232,16 +183,15 @@ export const Header = memo(() => {
     fixingRef.current = false;
   }, []);
 
-  /** 인디케이터(와 렌즈)를 현재 edges 값에 맞춘다. 레이아웃 읽기나 굴절 맵 재생성을 하지 않는다 */
+  /** 인디케이터(와 렌즈)를 현재 edges 값에 맞춘다 */
   const paint = useCallback(() => {
+    const bar = barRef.current;
     const indicator = indicatorRef.current;
-    if (!indicator) return;
-    const layout = layoutRef.current.w > 0 ? layoutRef.current : syncLayout();
-    if (!layout || layout.w <= 0) return;
-
+    if (!bar || !indicator) return;
     const s = edges.current;
-    const W = layout.w;
-    const H = layout.h;
+    // 배치 크기. 바가 커져 있어도(transform) 바뀌지 않는다
+    const W = bar.offsetWidth;
+    const H = bar.offsetHeight;
     const baseW = Math.max(8, W - s.l - s.r);
     const baseH = Math.max(8, H - INDICATOR_INSET * 2);
     const w = (baseW + 2 * s.ex) * (1 + s.st);
@@ -257,15 +207,18 @@ export const Header = memo(() => {
 
     const lens = lensRef.current;
     if (lens) {
-      const k = s.bs;
-      const rectLeft = layout.left + (W * (1 - k)) / 2;
-      const rectTop = layout.top + (H * (1 - k)) / 2;
-      const lensW = lensSizeRef.current.w;
-      const lensH = lensSizeRef.current.h;
+      const rect = bar.getBoundingClientRect();
+      // 화면에서 실제로 그려진 배율(바 확대 포함)
+      const k = W > 0 ? rect.width / W : 1;
+      const lensW = Math.max(8, Math.round(w));
+      const lensH = Math.max(8, Math.round(h));
+      lens.set({ width: lensW, height: lensH });
+      // 렌즈 크기는 부푼 인디케이터의 배치 크기로 맞춘다. 남는 배율은 바 확대분(k)뿐이라
+      // 렌즈 안 복제 글자가 실제 글자와 같은 크기로 겹친다(렌즈를 크게 늘리면 글자가 겹쳐 보인다)
       const sx = (w * k) / lensW;
       const sy = (h * k) / lensH;
-      const cx = rectLeft + (left + w / 2) * k;
-      const cy = rectTop + (H / 2) * k;
+      const cx = rect.left + (left + w / 2) * k;
+      const cy = rect.top + (H / 2) * k;
       lens.moveTo(cx - lensW / 2, cy - lensH / 2);
       const scale = `${sx.toFixed(4)} ${sy.toFixed(4)}`;
       glassFixRef.current = {
@@ -277,9 +230,9 @@ export const Header = memo(() => {
       if (lens.lensEl) lens.lensEl.style.scale = scale;
       applyGlassFix();
     }
-  }, [applyGlassFix, syncLayout]);
+  }, [applyGlassFix]);
 
-  /** 바 전체 배율과 인디케이터를 함께 반영한다 */
+  /** 바 전체 배율을 화면에 반영한다 */
   const paintBar = useCallback(() => {
     const bar = barRef.current;
     if (!bar) return;
@@ -298,6 +251,20 @@ export const Header = memo(() => {
       .forEach((el) => el.removeAttribute("aria-current"));
   }, []);
 
+  /** 항목의 인디케이터 가장자리(배치 좌표) */
+  const edgesOf = useCallback((id: string) => {
+    const bar = barRef.current;
+    const link = linkRefs.current[id];
+    const linkRect = link?.getBoundingClientRect();
+    if (!bar || !linkRect || linkRect.width <= 0) return null;
+    const rect = bar.getBoundingClientRect();
+    const k = bar.offsetWidth > 0 ? rect.width / bar.offsetWidth : 1;
+    return {
+      l: (linkRect.left - rect.left) / k,
+      r: (rect.right - linkRect.right) / k,
+    };
+  }, []);
+
   /** 활성 링크 위치로 인디케이터를 옮긴다. animate가 false면 즉시. spring이면 살짝 지나쳤다 돌아온다 */
   const place = useCallback(
     (id: string, animate: boolean, spring = false) => {
@@ -305,9 +272,8 @@ export const Header = memo(() => {
       const indicator = indicatorRef.current;
       if (!bar || !indicator) return;
 
-      const layout = syncLayout();
-      const target = layout?.edges[id] ?? null;
-      const visible = Boolean(layout && target);
+      const target = edgesOf(id);
+      const visible = Boolean(target);
       indicator.toggleAttribute("data-visible", visible);
       // 렌즈는 굴절 층(lensEl)과 하이라이트 층(glassEl) 둘 다 숨겨야 한다
       const lens = lensRef.current;
@@ -315,15 +281,7 @@ export const Header = memo(() => {
         // visibility로는 안쪽 층이 남아 보여서 display로 끈다
         if (el) el.style.display = visible ? "" : "none";
       });
-      if (!visible || !layout || !target) return;
-
-      // 누름 중이 아닐 때만 정착 크기로 굴절 맵을 한 번 맞춘다(누름 중에는 swell이 부푼 크기로 맞춘다)
-      if (!pressRef.current) {
-        resizeLens(
-          layout.w - target.l - target.r,
-          layout.h - INDICATOR_INSET * 2,
-        );
-      }
+      if (!visible || !target) return;
 
       const state = edges.current;
       const gsap = motionRef.current?.gsap;
@@ -364,27 +322,16 @@ export const Header = memo(() => {
         onUpdate: paint,
       });
     },
-    [paint, resizeLens, syncLayout],
+    [edgesOf, paint],
   );
 
   /** 렌즈를 부풀리거나(on) 원래 크기로 되돌린다 */
   const swell = useCallback(
-    (on: boolean, targetId?: string) => {
+    (on: boolean) => {
       const s = edges.current;
       const gsap = motionRef.current?.gsap;
       const bar = barRef.current;
       bar?.toggleAttribute("data-pressed", on);
-      if (on && targetId) {
-        const layout = layoutRef.current;
-        const edge = layout.edges[targetId];
-        if (edge && layout.w > 0) {
-          // 부푼 목표 크기로 굴절 맵을 한 번만 만들어 끌기 중 재생성을 막는다
-          resizeLens(
-            layout.w - edge.l - edge.r + 2 * SWELL_X,
-            layout.h - INDICATOR_INSET * 2 + 2 * SWELL_Y,
-          );
-        }
-      }
       if (!gsap) return;
       gsap.killTweensOf(s, "ex,ey,st,sq,bs");
       if (on) {
@@ -393,6 +340,11 @@ export const Header = memo(() => {
           ey: SWELL_Y,
           st: 0,
           sq: 0,
+          duration: 0.42,
+          ease: "back.out(2)",
+          onUpdate: paint,
+        });
+        gsap.to(s, {
           bs: BAR_PRESS_SCALE,
           duration: 0.42,
           ease: "back.out(2)",
@@ -404,6 +356,11 @@ export const Header = memo(() => {
           ey: 0,
           st: 0,
           sq: 0,
+          duration: 0.55,
+          ease: "back.out(1.6)",
+          onUpdate: paint,
+        });
+        gsap.to(s, {
           bs: 1,
           duration: 0.55,
           ease: "back.out(1.6)",
@@ -411,27 +368,21 @@ export const Header = memo(() => {
         });
       }
     },
-    [paintBar, resizeLens],
+    [paint, paintBar],
   );
 
-  /** 끌기 중 렌즈 아래에 있는 항목. 캐시한 배치 좌표로 계산해 DOM 읽기를 피한다 */
+  /** 끌기 중 렌즈 아래에 있는 항목 */
   const itemAt = useCallback((clientX: number) => {
-    const layout = layoutRef.current;
-    const k = edges.current.bs || 1;
-    const barCenter = layout.left + layout.w / 2;
-    const localX = layout.w / 2 + (clientX - barCenter) / k;
     let best: string = NAV_ITEMS[0].id;
     let bestDist = Infinity;
     NAV_ITEMS.forEach((item) => {
-      const edge = layout.edges[item.id];
-      if (!edge) return;
-      const itemLeft = edge.l;
-      const itemRight = layout.w - edge.r;
+      const rect = linkRefs.current[item.id]?.getBoundingClientRect();
+      if (!rect || rect.width <= 0) return;
       const dist =
-        localX < itemLeft
-          ? itemLeft - localX
-          : localX > itemRight
-            ? localX - itemRight
+        clientX < rect.left
+          ? rect.left - clientX
+          : clientX > rect.right
+            ? clientX - rect.right
             : 0;
       if (dist < bestDist) {
         bestDist = dist;
@@ -453,20 +404,20 @@ export const Header = memo(() => {
   /** 끌기 중 렌즈를 포인터 x에 맞춘다 */
   const followPointer = useCallback(
     (press: PressState, clientX: number) => {
-      const layout = layoutRef.current;
-      const W = layout.w;
-      if (W <= 0) return;
-      const first = layout.edges[NAV_ITEMS[0].id];
-      const last = layout.edges[NAV_ITEMS[NAV_ITEMS.length - 1].id];
+      const bar = barRef.current;
+      if (!bar) return;
+      const rect = bar.getBoundingClientRect();
+      const W = bar.offsetWidth;
+      const k = W > 0 ? rect.width / W : 1;
+      const s = edges.current;
+      const first = edgesOf(NAV_ITEMS[0].id);
+      const last = edgesOf(NAV_ITEMS[NAV_ITEMS.length - 1].id);
       if (!first || !last) return;
 
-      const s = edges.current;
-      const k = s.bs || 1;
-      const rectLeft = layout.left + (W * (1 - k)) / 2;
       const width = W - s.l - s.r;
       const minCenter = first.l + (W - first.l - first.r) / 2;
       const maxCenter = W - last.r - (W - last.l - last.r) / 2;
-      let center = (clientX - rectLeft) / k - press.grabOffset;
+      let center = (clientX - rect.left) / k - press.grabOffset;
       center = Math.min(maxCenter, Math.max(minCenter, center));
       s.l = center - width / 2;
       s.r = W - center - width / 2;
@@ -481,47 +432,13 @@ export const Header = memo(() => {
       paint();
       markDragTarget(itemAt(clientX));
     },
-    [itemAt, markDragTarget, paint],
+    [edgesOf, itemAt, markDragTarget, paint],
   );
 
   // 누르기·끌기: 목록에 건 포인터 이벤트로 처리한다
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
-
-    let decayRaf = 0;
-    const stopDecay = () => {
-      if (!decayRaf) return;
-      cancelAnimationFrame(decayRaf);
-      decayRaf = 0;
-    };
-
-    // 끌다가 멈추면 늘어남이 서서히 풀린다. 끌지 않거나 다 풀리면 rAF를 멈춘다
-    const decay = () => {
-      decayRaf = 0;
-      const press = pressRef.current;
-      if (!press?.dragging) return;
-      const s = edges.current;
-      if (s.st <= 0.001) {
-        s.st = 0;
-        s.sq = 0;
-        return;
-      }
-      if (performance.now() - press.lastMoveAt > 60) {
-        press.velocity *= 0.8;
-        s.st *= 0.85;
-        if (s.st <= 0.001) s.st = 0;
-        s.sq = s.st * SQUASH_RATIO;
-        paint();
-      }
-      if (s.st > 0) {
-        decayRaf = requestAnimationFrame(decay);
-      }
-    };
-
-    const startDecay = () => {
-      if (!decayRaf) decayRaf = requestAnimationFrame(decay);
-    };
 
     const releaseCapture = (press: PressState) => {
       try {
@@ -534,7 +451,6 @@ export const Header = memo(() => {
 
     /** 누름을 끝내고 렌즈를 원래 크기로 되돌린다 */
     const finish = (targetId: string | null, spring: boolean) => {
-      stopDecay();
       const press = pressRef.current;
       pressRef.current = null;
       if (press) releaseCapture(press);
@@ -546,16 +462,6 @@ export const Header = memo(() => {
         place(targetId, !reduced, spring && !reduced);
       } else if (spyDirtyRef.current) {
         place(activeRef.current, !reduced);
-      } else if (press) {
-        // 제자리 클릭: 부푼 굴절 맵을 원래 항목 크기로 되돌린다
-        const layout = layoutRef.current;
-        const edge = layout.edges[press.pressedId];
-        if (edge && layout.w > 0) {
-          resizeLens(
-            layout.w - edge.l - edge.r,
-            layout.h - INDICATOR_INSET * 2,
-          );
-        }
       }
       spyDirtyRef.current = false;
     };
@@ -587,7 +493,22 @@ export const Header = memo(() => {
       press.lastT = event.timeStamp;
       press.lastMoveAt = performance.now();
       followPointer(press, event.clientX);
-      if (edges.current.st > 0.001) startDecay();
+    };
+
+    // 멈춰 있으면 늘어남이 서서히 풀린다
+    let decayRaf = 0;
+    const decay = () => {
+      const press = pressRef.current;
+      if (press?.dragging) {
+        const s = edges.current;
+        if (performance.now() - press.lastMoveAt > 60 && s.st > 0.001) {
+          press.velocity *= 0.8;
+          s.st *= 0.85;
+          s.sq = s.st * SQUASH_RATIO;
+          paint();
+        }
+      }
+      decayRaf = requestAnimationFrame(decay);
     };
 
     const onPointerUp = (event: PointerEvent) => {
@@ -613,12 +534,14 @@ export const Header = memo(() => {
       const press = pressRef.current;
       if (!press) return;
       if (event && event.pointerId !== press.pointerId) return;
-      // 끌기 전 Escape 취소 뒤 손을 뗄 때 발생하는 click도 막는다
-      suppressClickRef.current = true;
-      window.setTimeout(() => {
-        suppressClickRef.current = false;
-      }, 400);
-      finish(press.prevActive, true);
+      const wasDragging = press.dragging;
+      if (wasDragging) {
+        suppressClickRef.current = true;
+        window.setTimeout(() => {
+          suppressClickRef.current = false;
+        }, 400);
+      }
+      finish(wasDragging ? press.prevActive : null, true);
     };
 
     const onPointerCancel = (event: PointerEvent) => onCancel(event);
@@ -626,9 +549,7 @@ export const Header = memo(() => {
       if (event.key === "Escape" && pressRef.current) onCancel();
     };
     const onLostCapture = (event: PointerEvent) => {
-      // 터치에서 눌린 <a>의 암묵 캡처가 list로 넘어오며 올라온 lostpointercapture는 무시한다
-      if (event.target !== list) return;
-      // 끌던 중 list 자신이 캡처를 잃으면 취소로 본다
+      // 끌던 중 캡처를 잃으면 취소로 본다
       if (pressRef.current?.dragging) onCancel(event);
     };
 
@@ -646,14 +567,15 @@ export const Header = memo(() => {
       if (!pressedId) return;
 
       if (pressRef.current) onCancel();
-      const layout = syncLayout();
-      const target0 = layout?.edges[pressedId];
+      const target0 = edgesOf(pressedId);
+      const bar = barRef.current;
       let grabOffset = 0;
-      if (layout && target0) {
-        const k = edges.current.bs || 1;
-        const rectLeft = layout.left + (layout.w * (1 - k)) / 2;
-        const center = target0.l + (layout.w - target0.l - target0.r) / 2;
-        grabOffset = (event.clientX - rectLeft) / k - center;
+      if (target0 && bar) {
+        const rect = bar.getBoundingClientRect();
+        const W = bar.offsetWidth;
+        const k = W > 0 ? rect.width / W : 1;
+        const center = target0.l + (W - target0.l - target0.r) / 2;
+        grabOffset = (event.clientX - rect.left) / k - center;
       }
       pressRef.current = {
         pointerId: event.pointerId,
@@ -671,7 +593,7 @@ export const Header = memo(() => {
       spyDirtyRef.current = false;
       // 누른 항목 아래로 렌즈를 옮기고 부풀린다
       place(pressedId, true, true);
-      swell(true, pressedId);
+      swell(true);
     };
 
     list.addEventListener("pointerdown", onPointerDown);
@@ -680,6 +602,7 @@ export const Header = memo(() => {
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerCancel);
     window.addEventListener("keydown", onKeyDown);
+    decayRaf = requestAnimationFrame(decay);
     return () => {
       list.removeEventListener("pointerdown", onPointerDown);
       list.removeEventListener("lostpointercapture", onLostCapture);
@@ -687,7 +610,7 @@ export const Header = memo(() => {
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerCancel);
       window.removeEventListener("keydown", onKeyDown);
-      stopDecay();
+      cancelAnimationFrame(decayRaf);
       pressRef.current = null;
       const s = edges.current;
       motionRef.current?.gsap.killTweensOf(s);
@@ -698,14 +621,13 @@ export const Header = memo(() => {
     };
   }, [
     canInteract,
+    edgesOf,
     followPointer,
     itemAt,
     markDragTarget,
     paint,
     place,
-    resizeLens,
     swell,
-    syncLayout,
   ]);
 
   // 스크롤 스파이 + 내비가 지나는 면의 밝기
@@ -758,14 +680,13 @@ export const Header = memo(() => {
       try {
         const { default: LiquidGlass } = await import("liquid-glass-js");
         if (cancelled || !mql.matches) return;
-        const initH = list.offsetHeight;
         const lens = new LiquidGlass({
           background: list,
           draggable: false,
           zIndex: 60,
           width: 80,
-          height: initH,
-          radius: initH / 2,
+          height: list.offsetHeight,
+          radius: list.offsetHeight / 2,
           scale: 9,
           depth: 9,
           curvature: 3.2,
@@ -773,7 +694,6 @@ export const Header = memo(() => {
           glow: 0.1,
           edge: 0.75,
         }) as unknown as GlassLens;
-        lensSizeRef.current = { w: 80, h: initH };
         // 복제된 링크가 탭 순서나 보조기술에 잡히지 않게 한다
         lens.lensEl?.setAttribute("inert", "");
         lens.lensEl?.classList.add("glass-nav-lens");
@@ -812,7 +732,7 @@ export const Header = memo(() => {
       mql.removeEventListener("change", sync);
       unmount();
     };
-  }, [applyGlassFix, place, refreshLens]);
+  }, [place, refreshLens]);
 
   // 활성 항목이나 톤이 바뀌면 인디케이터를 옮기고, 렌즈의 복제본을 새로 뜬다
   useEffect(() => {
@@ -886,7 +806,7 @@ export const Header = memo(() => {
     [],
   );
 
-  /** 끌어서 고르거나 취소한 뒤 따라오는 click은 버리고, 프로그램 확정 click만 통과시킨다 */
+  /** 끌어서 고른 뒤 따라오는 click은 버리고, 항목 위에서 시작한 끌기가 아닌 click만 통과시킨다 */
   const handleClickCapture = useCallback((event: MouseEvent<HTMLUListElement>) => {
     if (!suppressClickRef.current) return;
     // 프로그램으로 보낸 click(끌기 확정)은 통과시키고, 뒤따르는 실제 click만 버린다
