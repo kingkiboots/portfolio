@@ -7,9 +7,9 @@ interface ResultCardProps {
 
 const styles = {
   info: "text-primary",
-  warning: "text-warning",
-  success: "text-secondary",
-  error: "text-error",
+  warning: "text-warning-text",
+  success: "text-secondary-text",
+  error: "text-error-text",
 } as const;
 
 export function ResultCard({
