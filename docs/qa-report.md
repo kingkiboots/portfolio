@@ -2843,3 +2843,69 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 
 - 레이아웃/컴포넌트(디자인·개발): 차단 사항 없음. 참고: 데스크톱 정착은 마지막 휠 입력 뒤 약 1.5~1.8초에 끝난다.
 - 텍스트(콘텐츠): 없음.
+## 상단 메뉴 Liquid Glass 동작 QA (기준 커밋 527abbe, 2026-12-24)
+
+- 대상 브랜치·커밋: `pipeline/20261224-nav-liquid-glass` (`527abbe`, 베이스 `c0f3f00`). 검사 위치는 전용 워크트리 `/workspace/portfolio-nav-qa`이며, 로컬 QA 브랜치 `qa/20261224-nav-liquid-glass`에 앞선 QA 기록(`7ac6b0c`, `afc004e`)을 반영한 뒤 본 기록을 추가했다.
+- 변경 범위(`git diff c0f3f00..527abbe --stat`): 2개 파일, +555/−24 (`app/globals.css` +23/−2, `src/widgets/header/ui/Header.tsx` +532/−22). 설명된 범위 밖의 파일은 없다.
+- 빌드·타입·린트:
+  - `rm -rf .next out && GITHUB_ACTIONS=true pnpm build`: 통과 (정적 페이지 17개 + `_not-found`, `robots.txt`, `sitemap.xml`).
+  - `npx tsc --noEmit`: 오류 0건.
+  - `npx eslint src/`: 오류 0건 (기존 `<img>` 경고 4건).
+  - `npx eslint app/`: 오류 0건, 경고 0건.
+  - `out/`을 `/portfolio` 경로로 4791 포트에, 비교용 베이스(`c0f3f00`)를 4792 포트에 서빙해 헤드리스 Chrome(`/usr/bin/google-chrome`)으로 검증했다.
+
+### 상단 메뉴 Liquid Glass (1440·1024 × 라이트/OS 다크)
+
+| 항목 | 결과 | 측정값 |
+| --- | --- | --- |
+| 항목 클릭 이동 (홈·요약·프로젝트·기술·타임라인·연락하기) | 통과 (24/24) | 4조건 × 6개 모두 해시·섹션 상단 오차 ≤1px(타임라인 98px, 풀블리드 0px), `aria-current` 일치 |
+| 활성 항목 클릭 (렌즈 하이라이트 간섭 수정) | 통과 (4/4) | `.lqg-glass` `pointer-events: none`, 중앙 `elementFromPoint`가 `A.glass-nav-link` 반환, 스크롤 600px→0px 이동 |
+| 누를 때 부풂 (Press swell) | 통과 (4/4) | `--t`/`--b` 6px→2px(상하 각 4px 부풂), `--l`/`--r` 각 8px 확장, `.glass-nav-bar` `style.scale` 1→1.04, 1초 뒤 원복(`scale 1`, `--t/--b 6px`) |
+| 5px 미만 미세 이동 클릭 (3px 가로, 3×3px 대각) | 통과 (8/8) | 끌기 모드 미진입(`data-dragging` 없음), 일반 클릭으로 해당 섹션 이동 |
+| 마우스 끌어서 고르기 (전체 횡단·인접 항목·바 밖 릴리스·오른쪽 끝 초과) | 통과 (16/16) | `data-dragging` 활성, 렌즈 아래 항목 `data-drag-target` 굵게 표시, 빠른 끌기 시 렌즈 가로 확장·세로 축소 확인, 놓은 뒤 1초 내 원복(`scale 1`, `--t/--b 6px`) |
+| 끌기 중 취소 (Escape · `pointercancel`) | 통과 (8/8) | 원래 항목(`홈`)·스크롤 0으로 복귀, 이동 없음, 1초 뒤 상태 원복 |
+| 수식 키·가운데 클릭 (Ctrl · Meta · Middle) | 통과 (12/12) | Linux Chrome 기준 Ctrl·가운데 클릭 새 탭 열림(원래 페이지 `y=0` 유지), Meta 클릭은 `handleNavigate` 조기 반환 후 브라우저 기본 앵커 이동 |
+| 스크롤 스파이 · 다크 톤 구간(`#projects`, `#contact`) | 통과 | 하향·상향 스크롤 모두 활성 항목·`data-tone`(`light`/`dark`) 일치, 다크 톤 구간에서 누름·끌기 정상 |
+| 키보드 Tab · Enter | 통과 (4/4) | 포커스 링 `2px solid rgb(36, 71, 214)`, `Enter`로 부풂 없이 섹션 이동·포커스 이동 |
+| 모션 줄이기 (`prefers-reduced-motion: reduce`) | 통과 (2/2) | 1440 라이트·다크에서 누름 부풂(`data-pressed` 없음, `--t 6px`, `scale 1`) 및 끌기 모드 미진입, 일반 클릭 이동 정상 |
+| 상세 페이지 (`/projects/lotte-hotel-renewal/`) | 통과 | 메인 `.glass-nav` 미사용(`ProjectDetailHeader` 유지), 콘솔 오류 0건 |
+| 인터랙션 중 콘솔 오류 | 통과 | 전 조건 오류 0건 |
+
+### 768px 경계 및 태블릿 터치 (390 · 767 · 768 · 1024)
+
+- 390px·767px (라이트/OS 다크): 모바일 메뉴 버튼(`메뉴: 홈` ↔ `메뉴 닫기`) 유지, `.glass-nav-list` 비표시, `.lqg-glass` 0개, `touch-action: auto`. 메뉴 열기→항목 선택(`#skills`)→패널 닫힘, Escape 닫기, 스크롤 스파이 버튼 문구 갱신 모두 통과. 가로 스크롤·콘솔 오류 0건.
+- 768px (라이트/OS 다크): 글래스 내비 표시(`.lqg-glass` 1개), 누름 부풂(`--t 2px`, `scale 1.04`) 및 마우스 끌어서 고르기(`#timeline`) 통과. 가로 스크롤·콘솔 오류 0건.
+- **1024px 태블릿 터치 끌기 (라이트/OS 다크): 실패 (결함)**. 터치 탭(`#summary`)은 통과하나, 터치로 누른 채 5px 넘게 끌면 즉시 끌기가 취소되어 `data-dragging`이 풀리고 이동하지 않는다.
+
+### 끌기 성능 비교 (`c0f3f00` 대비 `527abbe`, 헤드리스 Chrome)
+
+| 조건 | 베이스 `c0f3f00` (4792) | 대상 `527abbe` (4791) |
+| --- | --- | --- |
+| 1440 끌기 (왕복 3회) | long task 0건, p50 17ms / p95 17ms / max 33ms, >50ms 0프레임 | `perf.js`: long task 11건(50~60ms 10건, 655ms 1건), p50 33ms / p95 50ms / max 650ms, >50ms 20/364프레임 (`nav.js` 라이트·다크: long task 7~10건 50~174ms, >50ms 14~24/388~414프레임) |
+| 1024 끌기 (왕복 3회) | long task 0건, p50 17ms / p95 17ms / max 17ms, >50ms 0프레임 | `perf.js`: long task 17건(50~65ms 16건, 697ms 1건), p50 33ms / p95 50ms / max 700ms, >50ms 13/369프레임 (`nav.js` 라이트·다크: long task 6~7건 69~107ms, >50ms 8~9/403~431프레임) |
+| 일반 스크롤 (1440·1024) | long task 0건, p50 17ms / p95 17ms / max 17ms | long task 0건, p50 17ms / p95 17ms / max 17~33ms |
+
+- 원인: `src/widgets/header/ui/Header.tsx:218`에서 부풂·늘어남 프레임마다 `lens.set({ width: lensW, height: lensH })`를 호출해 굴절 SVG 맵을 매 프레임 재생성한다. 일반 스크롤 성능에는 영향이 없다.
+
+### 이전 브랜치 회귀 점검 (`c0f3f00` 항목)
+
+- 전체 매트릭스: sitemap 17 URL × 390/1440 × 라이트/OS 다크 = **68/68 통과** (콘솔 오류·4xx·요청 실패·가로 스크롤·깨진 이미지·넘침 요소 모두 0건). 배경 홈 `rgb(236, 235, 230)`, 상세 다크 `rgb(20, 22, 26)`.
+- 내부 링크: **40개 모두 200**, 프래그먼트 23개 모두 대상 id 존재, basePath 누락 0건 (외부 링크 12개).
+- 핵심 성과 카드 앵커: 해시 URL 직접 열기 **48/48**, 이미지 2.5초 지연 **48/48**, 클릭·탭 **20/20**, 키보드 Enter **20/20**, 뒤로 가기 **40/40** 모두 통과 (카드 1·2·4 제목 상단 192px, 카드 3은 스크롤 하단 한계 1440에서 367px·390에서 309px).
+- 핵심 성과 스크롤 정착 (데스크톱 1440·1024 × 라이트/다크): **40/40 통과** (정착 오차 0px, 위·아래 벗어남 정상).
+- 핵심 성과 모바일 고정 카드 (390·320 × 라이트/다크): 5장 전환(간격 390에서 759~760px, 320에서 720px), 카드 링크 5/5 탭 이동, `reduced-motion` 세로 5장 쌓임, 콘솔 오류 0건 모두 통과.
+- 기술 묶음 영문 라벨 (320·390·1440 × 라이트/다크 6조건): `Frontend`, `Architecture & Build`, `Quality & Docs`, `Others` 한 줄 표시·넘침 0건, 이전 한글 라벨 0건, Turborepo 필터·검색·Enter 선택·해제 통과.
+
+### 발견된 문제
+
+1. **[결함 · 레이아웃/컴포넌트 — 디자인·개발] 768px 이상 태블릿 터치 끌어서 고르기 즉시 취소**
+   - 위치: `src/widgets/header/ui/Header.tsx:478`, `:551-554`, `:600`
+   - 원인: W3C Pointer Events 규격의 터치 암묵적 포인터 캡처(Implicit Pointer Capture)로 인해 터치 `pointerdown` 시 자식 `<a class="glass-nav-link">`가 포인터를 캡처한다. 5px 넘게 움직여 `:478`에서 `list.setPointerCapture(press.pointerId)`를 호출하면 자식 `<a>`의 캡처가 풀리며 `target = <a>`인 `lostpointercapture` 이벤트가 `ul.glass-nav-list`로 버블링된다. `:551-554`의 `onLostCapture`가 `event.target === list`를 확인하지 않고 `pressRef.current?.dragging`만 검사하므로 끌기 시작 직후 `onCancel`이 호출된다. (자식 `<a>`의 `lostpointercapture` 전파를 막아 시뮬레이션하면 1024px 터치 끌기가 `#timeline`까지 정상 동작함.)
+   - 수정 제안: `onLostCapture`(`Header.tsx:551-554`) 첫 줄에 `if (event.target !== list) return;`을 추가해 `list` 본인의 캡처 해제만 취소로 처리한다.
+2. **[성능 참고 · 레이아웃/컴포넌트 — 디자인·개발] 끌기 중 50ms 초과 프레임 및 long task 반복**
+   - 위치: `src/widgets/header/ui/Header.tsx:218` (`lens.set({ width: lensW, height: lensH })`)
+   - 내용: 헤드리스 Chrome(소프트웨어 렌더링)에서 끌기 중 50ms 초과 프레임이 8~24회, long task(50~174ms, 릴리스 직후 최대 655~697ms)가 반복 발생한다. 베이스(`c0f3f00`)에서는 0건이었다. 크기 변경 시 매 프레임 굴절 맵 재생성 대신 CSS `transform: scale()` 위주 처리 또는 `lens.set` 호출 빈도 제한 검토가 필요하다.
+3. **[경미 참고 · 레이아웃/컴포넌트] 정지 누름 중 Escape 후 마우스 릴리스 시 클릭 이동**
+   - 위치: `src/widgets/header/ui/Header.tsx:534-545`
+   - 내용: 끌지 않고 누른 상태에서 `Escape`를 누르면 부풂은 풀리지만 `wasDragging`이 `false`여서 `suppressClickRef`가 켜지지 않는다. 이어서 마우스를 떼면 기본 `click`이 발생해 해당 항목으로 이동한다.
+- 텍스트(콘텐츠): 없음.
