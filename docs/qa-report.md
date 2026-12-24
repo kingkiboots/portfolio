@@ -2961,3 +2961,70 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 
 - 이전 결함 3건(터치 끌기 취소, 끌기 중 long task 반복, 정지 누름 Escape 뒤 클릭 이동)은 모두 해결됐다. 새로 생긴 차단 문제는 없다.
 - 참고(기존 동작): 키보드로 기술 항목을 실행하면 스크롤이 중간에 멈추는 경우가 베이스와 대상 모두에 있다.
+
+
+## 상세 강조 문구 통일 QA (기준 a0f81b0, 2026-12-24)
+
+- 기준: 브랜치 `pipeline/20261224-detail-emphasis` 커밋 `a0f81b0`(main `96647d7` 기준, 앞섬 1). 검사 위치: `/workspace/portfolio-emphasis`. `GITHUB_ACTIONS=true` 빌드 결과를 `/portfolio` 경로로 8794 포트에 서빙했다. 비교용 main `96647d7`은 별도 워크트리 `/workspace/portfolio-emph-main`에서 빌드해 8795 포트에 서빙했다.
+- 변경 범위(`git diff --stat 96647d7 a0f81b0`): 3개 파일, +45/−6. `app/globals.css`, `src/shared/ui/mdx-components/HighlightBox.tsx`, `src/shared/ui/mdx-components/ResultCard.tsx`. MDX와 docs 변경 없음.
+
+### 빌드·타입·린트
+
+| 항목 | 결과 |
+| --- | --- |
+| `npx tsc --noEmit` | 오류 0 |
+| `pnpm run lint` | 오류 0, 기존 `<img>` 경고 4건 |
+| `npx eslint app/` | 오류 0 |
+| `rm -rf .next out && GITHUB_ACTIONS=true pnpm build` | 통과 |
+
+### 전체 매트릭스
+
+- sitemap 17 URL × 390/1440 × 라이트/다크 = 68회. 콘솔 오류·4xx·요청 실패·가로 스크롤·깨진 이미지 0건, 68/68 통과.
+- 내부 링크 모두 200, 프래그먼트 대상 id 존재, basePath 누락 0.
+- 배경: 홈은 라이트·OS 다크 모두 `rgb(236, 235, 230)`, 상세는 라이트 `rgb(236, 235, 230)`, OS 다크 `rgb(20, 22, 26)`.
+- 참고: 라이트 1440 홈 1회에서 화면 오른쪽 밖으로 나간 요소가 잡혔다. 롯데호텔 레이어 연출(`.lh-layer`, 조상 `.lh-stage`가 `overflow: clip`)의 애니메이션 중간 상태이며, 같은 조건으로 3회씩 다시 보면 main과 대상 모두 같은 위치에 있다. 가로 스크롤은 없고 이번 변경과 무관하다.
+
+### 본문 강조(strong) 통일
+
+상세 16개 × 390/1440 × 라이트/다크에서 `.mdx-content` 안 strong·b의 computed 값을 모았다. 상세 1개당 strong 91개(본문 75, 소제목 안 16). 링크 안·코드 안 strong은 0개다.
+
+| 구분 | main `96647d7` | `a0f81b0` |
+| --- | --- | --- |
+| 본문 strong (색 클래스 없음, 71개) | 본문색, 굵기 600, 띠 없음 | 본문색, 굵기 600, 형광펜 띠 |
+| 본문 strong (`text-warning`·`text-secondary`·`text-semibold` 클래스, 4개) | 주황·초록·본문색, 굵기 700, 띠 없음 | 본문색, 굵기 600, 형광펜 띠 (클래스 무효) |
+| 소제목(h4) 안 strong (16개) | 초록 600 15개, 파랑 900 1개 | 소제목과 같은 색·굵기(본문색 600), 띠 없음 |
+
+- `a0f81b0`에서 본문 strong 75개는 라이트 `rgb(42, 45, 52)`/600, 다크 `rgb(241, 242, 245)`/600으로 모두 같고, 띠는 아래쪽 45%에 깔린다(`linear-gradient(transparent 55%, …)`). 네 조건(390/1440 × 라이트/다크) 모두 같다.
+- 소제목 안 strong 16개는 부모 소제목과 색·굵기가 같고 띠가 없다.
+- 링크: `.mdx-content a`는 라이트 `rgb(36, 71, 214)`, 다크 `rgb(130, 170, 255)`에 밑줄이고 띠가 없다. strong은 본문색에 밑줄 없는 띠라서 링크와 구분된다. main과 링크 스타일 차이 없음.
+- 줄바꿈된 본문 strong: 390에서 10곳(롯데호텔 7, 이포넷·우리은행·glimpse 각 1), 320에서 본문 기준 17곳. `box-decoration-break: clone`이 적용되어 각 줄마다 띠가 이어지고, 스크린샷에서 끊김·줄 사이 겹침 없음(라이트·다크).
+
+### 대비
+
+| 대상 | 라이트 main | 라이트 a0f81b0 | 다크 main | 다크 a0f81b0 |
+| --- | --- | --- | --- | --- |
+| 본문 strong 글자 / 페이지 배경 | 11.55 (기본), 2.13 (초록), 2.35 (주황) | 11.55 | 16.18 (기본), 9.42 (초록), 8.00 (주황) | 16.18 |
+| 본문 strong 글자 / 형광펜 띠 위 | — | 8.48 | — | 9.78 |
+| 소제목 안 strong | 2.13 (초록), 5.97 (파랑) | 11.55 | 9.42, 7.89 | 16.18 |
+| 성과 카드 수치 초록 (우리은행·롯데호텔, 2개) | 1.94 | 5.86 | 7.69 | 7.69 |
+| 성과 카드 수치 주황 (롯데호텔, 1개) | 2.14 | 5.58 | 6.53 | 6.53 |
+| 강조 박스 제목 초록 (glimpse "역할 구분", 박스 배경 픽셀 기준) | 2.03 | 6.16 | 7.91 | 7.91 |
+| 강조 박스 제목 파랑 (참고, 변경 없음) | 5.55 | 5.55 | 6.76 | 6.76 |
+
+- 라이트에서 바뀐 색은 모두 4.5:1 이상이다. 다크의 성과 카드 수치·강조 박스 제목 색과 대비는 main과 같다.
+- 형광펜 띠 자체와 배경의 대비는 라이트 1.36, 다크 1.65로 옅다. 강조는 굵기 600과 띠로 함께 표현된다.
+
+### 메인 페이지
+
+- `/portfolio/` 1440/390 × 라이트/다크, 모션 줄이기 상태에서 전체 페이지 스크린샷을 2회씩 비교했다. 8회 모두 main과 픽셀 차이 0. 모든 요소의 computed 스타일·위치·크기와 본문 텍스트도 차이 0.
+
+### 발견된 문제
+
+- 레이아웃/컴포넌트(디자인·개발): 없음.
+- 텍스트(콘텐츠): 없음. 롯데호텔 "수행 업무" 목록처럼 한 목록에 강조가 몰린 곳은 디자인·개발이 제안한 본문 정리 사항이며, 이번 CSS 변경의 결함은 아니다.
+
+### 스크린샷
+
+- `/workspace/portfolio-qa/r-emphasis/lotte-1440-light-body-strong.png`, `lotte-1440-dark-colored-class-strong.png`, `lotte-390-light-body-strong.png`, `lotte-390-dark-body-strong.png`
+- `lotte-1440-light-result-cards.png`, `lotte-390-dark-result-cards.png`, `e4net-1440-light-heading-strong.png`, `glimpse-1440-light-highlight-box.png`
+- 줄바꿈: `wrap-390-light-lotte-hotel-renewal-12.png`, `wrap-390-dark-lotte-hotel-renewal-18.png`, `wrap-320-light-lotte-hotel-renewal-7.png`
