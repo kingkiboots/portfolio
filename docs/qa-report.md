@@ -2994,3 +2994,158 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 
 - 레이아웃/컴포넌트: 차단 사항 없음.
 - 텍스트(콘텐츠): 없음.
+
+## 상세 강조 문구 통일 QA (기준 a0f81b0, 2026-12-24)
+
+- 기준: 브랜치 `pipeline/20261224-detail-emphasis` 커밋 `a0f81b0`(main `96647d7` 기준, 앞섬 1). 검사 위치: `/workspace/portfolio-emphasis`. `GITHUB_ACTIONS=true` 빌드 결과를 `/portfolio` 경로로 8794 포트에 서빙했다. 비교용 main `96647d7`은 별도 워크트리 `/workspace/portfolio-emph-main`에서 빌드해 8795 포트에 서빙했다.
+- 변경 범위(`git diff --stat 96647d7 a0f81b0`): 3개 파일, +45/−6. `app/globals.css`, `src/shared/ui/mdx-components/HighlightBox.tsx`, `src/shared/ui/mdx-components/ResultCard.tsx`. MDX와 docs 변경 없음.
+
+### 빌드·타입·린트
+
+| 항목 | 결과 |
+| --- | --- |
+| `npx tsc --noEmit` | 오류 0 |
+| `pnpm run lint` | 오류 0, 기존 `<img>` 경고 4건 |
+| `npx eslint app/` | 오류 0 |
+| `rm -rf .next out && GITHUB_ACTIONS=true pnpm build` | 통과 |
+
+### 전체 매트릭스
+
+- sitemap 17 URL × 390/1440 × 라이트/다크 = 68회. 콘솔 오류·4xx·요청 실패·가로 스크롤·깨진 이미지 0건, 68/68 통과.
+- 내부 링크 모두 200, 프래그먼트 대상 id 존재, basePath 누락 0.
+- 배경: 홈은 라이트·OS 다크 모두 `rgb(236, 235, 230)`, 상세는 라이트 `rgb(236, 235, 230)`, OS 다크 `rgb(20, 22, 26)`.
+- 참고: 라이트 1440 홈 1회에서 화면 오른쪽 밖으로 나간 요소가 잡혔다. 롯데호텔 레이어 연출(`.lh-layer`, 조상 `.lh-stage`가 `overflow: clip`)의 애니메이션 중간 상태이며, 같은 조건으로 3회씩 다시 보면 main과 대상 모두 같은 위치에 있다. 가로 스크롤은 없고 이번 변경과 무관하다.
+
+### 본문 강조(strong) 통일
+
+상세 16개 × 390/1440 × 라이트/다크에서 `.mdx-content` 안 strong·b의 computed 값을 모았다. 상세 1개당 strong 91개(본문 75, 소제목 안 16). 링크 안·코드 안 strong은 0개다.
+
+| 구분 | main `96647d7` | `a0f81b0` |
+| --- | --- | --- |
+| 본문 strong (색 클래스 없음, 71개) | 본문색, 굵기 600, 띠 없음 | 본문색, 굵기 600, 형광펜 띠 |
+| 본문 strong (`text-warning`·`text-secondary`·`text-semibold` 클래스, 4개) | 주황·초록·본문색, 굵기 700, 띠 없음 | 본문색, 굵기 600, 형광펜 띠 (클래스 무효) |
+| 소제목(h4) 안 strong (16개) | 초록 600 15개, 파랑 900 1개 | 소제목과 같은 색·굵기(본문색 600), 띠 없음 |
+
+- `a0f81b0`에서 본문 strong 75개는 라이트 `rgb(42, 45, 52)`/600, 다크 `rgb(241, 242, 245)`/600으로 모두 같고, 띠는 아래쪽 45%에 깔린다(`linear-gradient(transparent 55%, …)`). 네 조건(390/1440 × 라이트/다크) 모두 같다.
+- 소제목 안 strong 16개는 부모 소제목과 색·굵기가 같고 띠가 없다.
+- 링크: `.mdx-content a`는 라이트 `rgb(36, 71, 214)`, 다크 `rgb(130, 170, 255)`에 밑줄이고 띠가 없다. strong은 본문색에 밑줄 없는 띠라서 링크와 구분된다. main과 링크 스타일 차이 없음.
+- 줄바꿈된 본문 strong: 390에서 10곳(롯데호텔 7, 이포넷·우리은행·glimpse 각 1), 320에서 본문 기준 17곳. `box-decoration-break: clone`이 적용되어 각 줄마다 띠가 이어지고, 스크린샷에서 끊김·줄 사이 겹침 없음(라이트·다크).
+
+### 대비
+
+| 대상 | 라이트 main | 라이트 a0f81b0 | 다크 main | 다크 a0f81b0 |
+| --- | --- | --- | --- | --- |
+| 본문 strong 글자 / 페이지 배경 | 11.55 (기본), 2.13 (초록), 2.35 (주황) | 11.55 | 16.18 (기본), 9.42 (초록), 8.00 (주황) | 16.18 |
+| 본문 strong 글자 / 형광펜 띠 위 | — | 8.48 | — | 9.78 |
+| 소제목 안 strong | 2.13 (초록), 5.97 (파랑) | 11.55 | 9.42, 7.89 | 16.18 |
+| 성과 카드 수치 초록 (우리은행·롯데호텔, 2개) | 1.94 | 5.86 | 7.69 | 7.69 |
+| 성과 카드 수치 주황 (롯데호텔, 1개) | 2.14 | 5.58 | 6.53 | 6.53 |
+| 강조 박스 제목 초록 (glimpse "역할 구분", 박스 배경 픽셀 기준) | 2.03 | 6.16 | 7.91 | 7.91 |
+| 강조 박스 제목 파랑 (참고, 변경 없음) | 5.55 | 5.55 | 6.76 | 6.76 |
+
+- 라이트에서 바뀐 색은 모두 4.5:1 이상이다. 다크의 성과 카드 수치·강조 박스 제목 색과 대비는 main과 같다.
+- 형광펜 띠 자체와 배경의 대비는 라이트 1.36, 다크 1.65로 옅다. 강조는 굵기 600과 띠로 함께 표현된다.
+
+### 메인 페이지
+
+- `/portfolio/` 1440/390 × 라이트/다크, 모션 줄이기 상태에서 전체 페이지 스크린샷을 2회씩 비교했다. 8회 모두 main과 픽셀 차이 0. 모든 요소의 computed 스타일·위치·크기와 본문 텍스트도 차이 0.
+
+### 발견된 문제
+
+- 레이아웃/컴포넌트(디자인·개발): 없음.
+- 텍스트(콘텐츠): 없음. 롯데호텔 "수행 업무" 목록처럼 한 목록에 강조가 몰린 곳은 디자인·개발이 제안한 본문 정리 사항이며, 이번 CSS 변경의 결함은 아니다.
+
+### 스크린샷
+
+- `/workspace/portfolio-qa/r-emphasis/lotte-1440-light-body-strong.png`, `lotte-1440-dark-colored-class-strong.png`, `lotte-390-light-body-strong.png`, `lotte-390-dark-body-strong.png`
+- `lotte-1440-light-result-cards.png`, `lotte-390-dark-result-cards.png`, `e4net-1440-light-heading-strong.png`, `glimpse-1440-light-highlight-box.png`
+- 줄바꿈: `wrap-390-light-lotte-hotel-renewal-12.png`, `wrap-390-dark-lotte-hotel-renewal-18.png`, `wrap-320-light-lotte-hotel-renewal-7.png`
+
+## 3단계 콘텐츠 대조 (상세 강조 표시 정리, 2026-12-24)
+
+기준: `16a8c27`. 기현님이 승인한 디자인·개발 제안 1~4번을 MDX 강조 표시에만 적용했습니다. 문장, 수치, 기간, 회사명, 기술명은 바꾸지 않았습니다. CSS, 컴포넌트, docs/design은 건드리지 않았습니다.
+
+### 적용 내용
+
+1. 롯데호텔 "수행 업무" 목록(23~111행): 강조 37곳 중 핵심 성과와 이어지는 4곳만 남겼습니다. 남긴 곳은 33행 `TanStack Query`, `데이터 캐싱 시스템`(중복 호출 6회 → 1회), 82행 `프리렌더링 전략`, 83행 `프리렌더링`(처리량 250 → 2,000, 약 8배)입니다. 링크 호버 청크 프리로딩(2초 → 200ms)은 수행 업무 목록에 해당 항목이 없어 남길 대상이 없었습니다. 나머지 강조는 제거했습니다.
+2. 롯데호텔 34행 `**Axios** **기반 HTTP 클라이언트**`: 1번에 따라 이 항목의 강조를 모두 제거해 `Axios 기반 HTTP 클라이언트`로 이어진 일반 텍스트가 됐습니다.
+3. 롯데호텔 83행: 문장 대부분을 덮던 강조를 줄이고 핵심어 `프리렌더링`에만 남겼습니다. 같은 줄의 `Puppeteer` 강조도 1번에 따라 제거했습니다.
+4. 이포넷 9곳, 롯데호텔 11곳의 `<strong className=...>`/`<strong class=...>` 색 클래스 강조를 `**...**`로 바꿨습니다. 색 외의 기능이 있는 className은 없었습니다. 소제목 안의 strong은 소제목 모양을 그대로 따릅니다.
+
+### 강조(strong) 개수
+
+| 파일 | 수정 전 (`**` 굵게 + `<strong>`) | 수정 후 | 렌더링된 HTML `<strong>` 수정 전 → 후 |
+|---|---|---|---|
+| lotte-hotel-renewal.mdx | 48 + 11 = 59 (수행 업무 목록 37) | 26 + 0 = 26 (수행 업무 목록 4) | 59 → 26 (수행 업무 목록 37 → 4) |
+| e4net-homepage-renewal.mdx | 3 + 9 = 12 | 12 + 0 = 12 | 12 → 12 |
+
+### 텍스트 동일성 확인
+
+- 두 파일 모두 수정 전(HEAD `16a8c27`)과 수정 후에서 `**`와 `<strong ...>`/`</strong>` 태그를 제거하고 공백을 정규화한 뒤 비교했습니다. 차이 0건입니다.
+- 확인 스크립트가 문구 변경을 잡는지 보려고 단어 하나를 바꾼 대조군을 넣었더니 차이를 검출했습니다.
+- `** **`, 빈 `****` 검색 결과 0건입니다.
+- 렌더링된 HTML에서 글자로 보이는 `**`는 0건이고, 남은 `<strong>`의 클래스는 모두 `text-foreground font-semibold`입니다.
+
+### 빌드
+
+- `pnpm exec tsc --noEmit` 통과, `pnpm lint` 오류 0건(기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 통과.
+- 롯데호텔 상세 1440/390 스크린샷에서 콘솔 오류와 가로 스크롤은 0건입니다.
+
+### 스크린샷
+
+- `/workspace/shots-emphasis-mdx/lotte-tasks-before-1440.png`, `lotte-tasks-after-1440.png`, `lotte-tasks-before-390.png`, `lotte-tasks-after-390.png`
+
+- 추가 정정: 34행은 사용자 승인 2번에 따라 `**Axios 기반 HTTP 클라이언트**` 하나로 합쳐 굵게를 유지했습니다. 롯데호텔 "수행 업무" 목록의 강조는 5곳, 파일 전체는 27곳입니다. 표시를 걷어 낸 텍스트 차이는 여전히 0건입니다.
+
+
+### 재검증 (상세 강조 MDX 정리 `b57aaad`, `2b85e49`, 2026-12-24)
+
+- 대상: `pipeline/20261224-detail-emphasis`의 HEAD `2b85e49`(`16a8c27` 위에 `b57aaad`, `2b85e49`). 검사 위치 `/workspace/portfolio-emphasis`, 빌드 결과를 `/portfolio` 경로로 8794 포트에 서빙했다. 비교용 main `96647d7`(8795)은 콘텐츠가 `16a8c27`과 같다(`git diff 96647d7 16a8c27 -- src/content` 없음).
+- 변경 범위(`git diff --stat 16a8c27 2b85e49`): 3개 파일. `src/content/projects/e4net-homepage-renewal.mdx`(+9/−9), `src/content/projects/lotte-hotel-renewal.mdx`(+41/−41), `docs/qa-report.md`(+36, 3단계 대조 기록). CSS·컴포넌트 변경 없음.
+
+#### 빌드·타입·린트
+
+| 항목 | 결과 |
+| --- | --- |
+| `rm -rf .next out && GITHUB_ACTIONS=true pnpm build` | 통과 |
+| `npx tsc --noEmit` | 오류 0 |
+| `pnpm run lint` | 오류 0, 기존 `<img>` 경고 4건 |
+| `npx eslint app/` | 오류 0 |
+
+#### 텍스트 동일성
+
+- 두 MDX에서 `**`, `<strong …>`/`</strong>`, `<b>`/`</b>`만 지우고 `16a8c27`과 줄 단위로 비교했다. 이포넷 74줄, 롯데호텔 336줄 모두 차이 0줄이고, 공백을 정규화한 전체 텍스트도 같다.
+- 렌더링된 페이지에서도 `main`과 `.mdx-content`의 textContent가 main 빌드와 같다(롯데호텔 8,680자, 이포넷 1,280자). 수치·회사명·기간·기술명 변경 없음.
+
+#### 강조 개수
+
+| 파일 | `16a8c27` MDX | `2b85e49` MDX | 렌더링 strong `16a8c27` → `2b85e49` |
+| --- | --- | --- | --- |
+| 롯데호텔 | `**` 48 + `<strong>` 11 = 59 | `**` 27, `<strong>` 0 | 59 → 27 (소제목 안 11 포함) |
+| 이포넷 | `**` 3 + `<strong>` 9 = 12 | `**` 12, `<strong>` 0 | 12 → 12 (소제목 안 5 포함) |
+
+- 롯데호텔 "수행 업무" 목록(23~111행): 37 → 5곳. 남은 곳은 `TanStack Query`, `데이터 캐싱 시스템`, `Axios 기반 HTTP 클라이언트`, `프리렌더링 전략`, `프리렌더링`이다.
+- 34행: `<strong>Axios 기반 HTTP 클라이언트</strong> 및 인터셉터 시스템 구현`으로 하나의 strong이다. 83행: `Puppeteer 기반 <strong>프리렌더링</strong> 구현을 …`로 핵심어만 강조된다.
+- 색 클래스 strong은 두 파일 모두 0곳이다. 렌더링된 strong의 클래스는 모두 `text-foreground font-semibold`다.
+
+#### 모양 통일
+
+- 상세 16개 × 390/1440 × 라이트/다크에서 모은 결과, 본문 strong 43개는 모두 본문색(라이트 `rgb(42, 45, 52)`, 다크 `rgb(241, 242, 245)`), 굵기 600, 형광펜 띠가 있다. 대비는 라이트 11.55, 다크 16.18이다.
+- 소제목(h4) 안 strong 16개는 소제목과 같은 본문색·굵기 600이고 띠가 없다.
+- 화면 텍스트의 `**`와 리터럴 마크업: 롯데호텔·이포넷 4조건 모두 0건. 다른 상세의 `**`는 코드 예시 안의 주석 구분선(e4-edu-ios)과 `**kwargs`(mr-dog-ms-cat)이며 main에도 같은 수로 있는 기존 내용이다.
+
+#### 전체 매트릭스
+
+- sitemap 17 URL × 390/1440 × 라이트/다크 = 68회, 실패 0. 콘솔 오류·4xx·요청 실패·가로 스크롤·깨진 이미지·화면 밖 요소 0건.
+- 내부 링크 52개 모두 200, 프래그먼트 대상 존재, basePath 누락 0.
+- 배경: 홈 라이트·OS 다크 `rgb(236, 235, 230)`, 상세 라이트 `rgb(236, 235, 230)`, OS 다크 `rgb(20, 22, 26)`.
+
+#### 발견된 문제
+
+- 레이아웃/컴포넌트(디자인·개발): 없음.
+- 텍스트(콘텐츠): 없음.
+
+#### 스크린샷
+
+- `/workspace/portfolio-qa/r-emphasis2/lotte-tasks-1440-light-section.png`, `lotte-tasks-1440-dark.png`, `lotte-tasks-390-light.png`, `lotte-tasks-390-dark.png`
+- `lotte-34-83-1440-light.png`, `lotte-34-83-1440-dark.png`, `e4net-1440-light.png`, `e4net-1440-dark.png`

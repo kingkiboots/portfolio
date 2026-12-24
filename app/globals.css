@@ -30,6 +30,15 @@
   --color-error-light: #f87171; /* Light (Red-400) */
   --color-error-dark: #dc2626; /* Dark (Red-600) */
 
+  /* 밝은 면 위 글자용 상태 색(상세 페이지 ResultCard 수치·HighlightBox 제목).
+     라이트에서 AA(4.5:1) 이상이 되도록 한 단계 어둡게 잡고, 다크에서는 기본 색을 쓴다 */
+  --color-secondary-text: #065f46;
+  --color-warning-text: #9a3412;
+  --color-error-text: #b91c1c;
+
+  /* 상세 본문 강조(strong) 형광펜 띠 색 */
+  --color-emphasis-band: color-mix(in srgb, #2447d6 20%, transparent);
+
   /* 리디자인 팔레트 (src/shared/lib/palette.ts와 같은 값) */
   --color-canvas: #ecebe6; /* 메인: 배경 */
   --color-slate: #2a2d34; /* 세컨드: 어두운 면(.on-slate, 프로젝트·성과 카드·푸터)의 배경 */
@@ -170,6 +179,11 @@
     --color-error: #f87171; /* Base (Red-400) */
     --color-error-light: #fca5a5; /* Light (Red-300) */
     --color-error-dark: #ef4444; /* Dark (Red-500) */
+
+    --color-secondary-text: #34d399;
+    --color-warning-text: #fb923c;
+    --color-error-text: #f87171;
+    --color-emphasis-band: color-mix(in srgb, #82aaff 26%, transparent);
 
     /* Background & Surface */
     --color-background: #14161a;
@@ -532,6 +546,31 @@ img {
 
 .mdx-content img {
   border-radius: 0.5rem;
+}
+
+/* 본문 강조: MDX에서 붙인 색·굵기 클래스와 무관하게 하나의 표현으로 통일한다.
+   (비레이어 규칙이라 Tailwind 유틸리티 클래스보다 항상 우선한다)
+   글자는 foreground + 600, 아래쪽 45%에 primary를 옅게 깐 형광펜 띠.
+   링크(primary 글자 + 밑줄)와는 글자색·밑줄 유무로 구분된다. */
+.mdx-content strong,
+.mdx-content b {
+  color: var(--color-foreground);
+  font-weight: 600;
+  background-image: linear-gradient(
+    transparent 55%,
+    var(--color-emphasis-band) 55%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 제목·링크·코드 안에서는 띠 없이 주변 모양을 따른다 */
+.mdx-content :is(h2, h3, h4, h5, h6) :is(strong, b),
+.mdx-content a :is(strong, b),
+.mdx-content :is(code, pre) :is(strong, b) {
+  background-image: none;
+  color: inherit;
+  font-weight: inherit;
 }
 
 /* ============================================
