@@ -3028,3 +3028,37 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - `/workspace/portfolio-qa/r-emphasis/lotte-1440-light-body-strong.png`, `lotte-1440-dark-colored-class-strong.png`, `lotte-390-light-body-strong.png`, `lotte-390-dark-body-strong.png`
 - `lotte-1440-light-result-cards.png`, `lotte-390-dark-result-cards.png`, `e4net-1440-light-heading-strong.png`, `glimpse-1440-light-highlight-box.png`
 - 줄바꿈: `wrap-390-light-lotte-hotel-renewal-12.png`, `wrap-390-dark-lotte-hotel-renewal-18.png`, `wrap-320-light-lotte-hotel-renewal-7.png`
+
+## 3단계 콘텐츠 대조 (상세 강조 표시 정리, 2026-12-24)
+
+기준: `16a8c27`. 기현님이 승인한 디자인·개발 제안 1~4번을 MDX 강조 표시에만 적용했습니다. 문장, 수치, 기간, 회사명, 기술명은 바꾸지 않았습니다. CSS, 컴포넌트, docs/design은 건드리지 않았습니다.
+
+### 적용 내용
+
+1. 롯데호텔 "수행 업무" 목록(23~111행): 강조 37곳 중 핵심 성과와 이어지는 4곳만 남겼습니다. 남긴 곳은 33행 `TanStack Query`, `데이터 캐싱 시스템`(중복 호출 6회 → 1회), 82행 `프리렌더링 전략`, 83행 `프리렌더링`(처리량 250 → 2,000, 약 8배)입니다. 링크 호버 청크 프리로딩(2초 → 200ms)은 수행 업무 목록에 해당 항목이 없어 남길 대상이 없었습니다. 나머지 강조는 제거했습니다.
+2. 롯데호텔 34행 `**Axios** **기반 HTTP 클라이언트**`: 1번에 따라 이 항목의 강조를 모두 제거해 `Axios 기반 HTTP 클라이언트`로 이어진 일반 텍스트가 됐습니다.
+3. 롯데호텔 83행: 문장 대부분을 덮던 강조를 줄이고 핵심어 `프리렌더링`에만 남겼습니다. 같은 줄의 `Puppeteer` 강조도 1번에 따라 제거했습니다.
+4. 이포넷 9곳, 롯데호텔 11곳의 `<strong className=...>`/`<strong class=...>` 색 클래스 강조를 `**...**`로 바꿨습니다. 색 외의 기능이 있는 className은 없었습니다. 소제목 안의 strong은 소제목 모양을 그대로 따릅니다.
+
+### 강조(strong) 개수
+
+| 파일 | 수정 전 (`**` 굵게 + `<strong>`) | 수정 후 | 렌더링된 HTML `<strong>` 수정 전 → 후 |
+|---|---|---|---|
+| lotte-hotel-renewal.mdx | 48 + 11 = 59 (수행 업무 목록 37) | 26 + 0 = 26 (수행 업무 목록 4) | 59 → 26 (수행 업무 목록 37 → 4) |
+| e4net-homepage-renewal.mdx | 3 + 9 = 12 | 12 + 0 = 12 | 12 → 12 |
+
+### 텍스트 동일성 확인
+
+- 두 파일 모두 수정 전(HEAD `16a8c27`)과 수정 후에서 `**`와 `<strong ...>`/`</strong>` 태그를 제거하고 공백을 정규화한 뒤 비교했습니다. 차이 0건입니다.
+- 확인 스크립트가 문구 변경을 잡는지 보려고 단어 하나를 바꾼 대조군을 넣었더니 차이를 검출했습니다.
+- `** **`, 빈 `****` 검색 결과 0건입니다.
+- 렌더링된 HTML에서 글자로 보이는 `**`는 0건이고, 남은 `<strong>`의 클래스는 모두 `text-foreground font-semibold`입니다.
+
+### 빌드
+
+- `pnpm exec tsc --noEmit` 통과, `pnpm lint` 오류 0건(기존 `<img>` 경고 4건), `GITHUB_ACTIONS=true pnpm build` 통과.
+- 롯데호텔 상세 1440/390 스크린샷에서 콘솔 오류와 가로 스크롤은 0건입니다.
+
+### 스크린샷
+
+- `/workspace/shots-emphasis-mdx/lotte-tasks-before-1440.png`, `lotte-tasks-after-1440.png`, `lotte-tasks-before-390.png`, `lotte-tasks-after-390.png`
