@@ -3064,3 +3064,56 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - `/workspace/shots-emphasis-mdx/lotte-tasks-before-1440.png`, `lotte-tasks-after-1440.png`, `lotte-tasks-before-390.png`, `lotte-tasks-after-390.png`
 
 - 추가 정정: 34행은 사용자 승인 2번에 따라 `**Axios 기반 HTTP 클라이언트**` 하나로 합쳐 굵게를 유지했습니다. 롯데호텔 "수행 업무" 목록의 강조는 5곳, 파일 전체는 27곳입니다. 표시를 걷어 낸 텍스트 차이는 여전히 0건입니다.
+
+
+### 재검증 (상세 강조 MDX 정리 `b57aaad`, `2b85e49`, 2026-12-24)
+
+- 대상: `pipeline/20261224-detail-emphasis`의 HEAD `2b85e49`(`16a8c27` 위에 `b57aaad`, `2b85e49`). 검사 위치 `/workspace/portfolio-emphasis`, 빌드 결과를 `/portfolio` 경로로 8794 포트에 서빙했다. 비교용 main `96647d7`(8795)은 콘텐츠가 `16a8c27`과 같다(`git diff 96647d7 16a8c27 -- src/content` 없음).
+- 변경 범위(`git diff --stat 16a8c27 2b85e49`): 3개 파일. `src/content/projects/e4net-homepage-renewal.mdx`(+9/−9), `src/content/projects/lotte-hotel-renewal.mdx`(+41/−41), `docs/qa-report.md`(+36, 3단계 대조 기록). CSS·컴포넌트 변경 없음.
+
+#### 빌드·타입·린트
+
+| 항목 | 결과 |
+| --- | --- |
+| `rm -rf .next out && GITHUB_ACTIONS=true pnpm build` | 통과 |
+| `npx tsc --noEmit` | 오류 0 |
+| `pnpm run lint` | 오류 0, 기존 `<img>` 경고 4건 |
+| `npx eslint app/` | 오류 0 |
+
+#### 텍스트 동일성
+
+- 두 MDX에서 `**`, `<strong …>`/`</strong>`, `<b>`/`</b>`만 지우고 `16a8c27`과 줄 단위로 비교했다. 이포넷 74줄, 롯데호텔 336줄 모두 차이 0줄이고, 공백을 정규화한 전체 텍스트도 같다.
+- 렌더링된 페이지에서도 `main`과 `.mdx-content`의 textContent가 main 빌드와 같다(롯데호텔 8,680자, 이포넷 1,280자). 수치·회사명·기간·기술명 변경 없음.
+
+#### 강조 개수
+
+| 파일 | `16a8c27` MDX | `2b85e49` MDX | 렌더링 strong `16a8c27` → `2b85e49` |
+| --- | --- | --- | --- |
+| 롯데호텔 | `**` 48 + `<strong>` 11 = 59 | `**` 27, `<strong>` 0 | 59 → 27 (소제목 안 11 포함) |
+| 이포넷 | `**` 3 + `<strong>` 9 = 12 | `**` 12, `<strong>` 0 | 12 → 12 (소제목 안 5 포함) |
+
+- 롯데호텔 "수행 업무" 목록(23~111행): 37 → 5곳. 남은 곳은 `TanStack Query`, `데이터 캐싱 시스템`, `Axios 기반 HTTP 클라이언트`, `프리렌더링 전략`, `프리렌더링`이다.
+- 34행: `<strong>Axios 기반 HTTP 클라이언트</strong> 및 인터셉터 시스템 구현`으로 하나의 strong이다. 83행: `Puppeteer 기반 <strong>프리렌더링</strong> 구현을 …`로 핵심어만 강조된다.
+- 색 클래스 strong은 두 파일 모두 0곳이다. 렌더링된 strong의 클래스는 모두 `text-foreground font-semibold`다.
+
+#### 모양 통일
+
+- 상세 16개 × 390/1440 × 라이트/다크에서 모은 결과, 본문 strong 43개는 모두 본문색(라이트 `rgb(42, 45, 52)`, 다크 `rgb(241, 242, 245)`), 굵기 600, 형광펜 띠가 있다. 대비는 라이트 11.55, 다크 16.18이다.
+- 소제목(h4) 안 strong 16개는 소제목과 같은 본문색·굵기 600이고 띠가 없다.
+- 화면 텍스트의 `**`와 리터럴 마크업: 롯데호텔·이포넷 4조건 모두 0건. 다른 상세의 `**`는 코드 예시 안의 주석 구분선(e4-edu-ios)과 `**kwargs`(mr-dog-ms-cat)이며 main에도 같은 수로 있는 기존 내용이다.
+
+#### 전체 매트릭스
+
+- sitemap 17 URL × 390/1440 × 라이트/다크 = 68회, 실패 0. 콘솔 오류·4xx·요청 실패·가로 스크롤·깨진 이미지·화면 밖 요소 0건.
+- 내부 링크 52개 모두 200, 프래그먼트 대상 존재, basePath 누락 0.
+- 배경: 홈 라이트·OS 다크 `rgb(236, 235, 230)`, 상세 라이트 `rgb(236, 235, 230)`, OS 다크 `rgb(20, 22, 26)`.
+
+#### 발견된 문제
+
+- 레이아웃/컴포넌트(디자인·개발): 없음.
+- 텍스트(콘텐츠): 없음.
+
+#### 스크린샷
+
+- `/workspace/portfolio-qa/r-emphasis2/lotte-tasks-1440-light-section.png`, `lotte-tasks-1440-dark.png`, `lotte-tasks-390-light.png`, `lotte-tasks-390-dark.png`
+- `lotte-34-83-1440-light.png`, `lotte-34-83-1440-dark.png`, `e4net-1440-light.png`, `e4net-1440-dark.png`
