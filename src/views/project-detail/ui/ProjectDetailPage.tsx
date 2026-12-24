@@ -1,6 +1,8 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
+import { rehypeImageDimensions } from "../lib/rehype-image-dimensions";
+import { HashAnchorRealign } from "./HashAnchorRealign";
 import remarkGfm from "remark-gfm";
 import { getProjectThumbnail, type Project } from "@/features/project-card";
 import { type MdxPost } from "@/shared/lib/mdx";
@@ -190,6 +192,7 @@ export default function ProjectDetailPage({
                           },
                         ],
                         rehypeSlug,
+                        rehypeImageDimensions,
                       ],
                     },
                   }}
@@ -322,6 +325,7 @@ export default function ProjectDetailPage({
           </aside>
         </div>
       </article>
+      <HashAnchorRealign />
     </main>
   );
 }

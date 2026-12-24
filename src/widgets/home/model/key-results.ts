@@ -14,6 +14,8 @@ interface KeyResultSource {
   note?: string;
   /** projects.ts의 slug */
   slug: string;
+  /** 상세 페이지에서 이 성과를 설명하는 제목의 id (MDX 제목에서 자동 생성된 값). 없으면 페이지 맨 위 */
+  anchor?: string;
   /** 여러 프로젝트를 묶은 카드의 프로젝트 이름 줄 (없으면 slug의 프로젝트에서 만든다) */
   projectLine?: string;
   /** 차트 대신 보여 주는 도구 배지 */
@@ -32,6 +34,7 @@ const keyResultSources: KeyResultSource[] = [
     title: "롯데호텔 링크 호버 청크 프리로딩",
     note: "측정 환경: 브라우저 개발자 도구 네트워크 탭",
     slug: "lotte-hotel-renewal",
+    anchor: "프리로딩-적용-화면의-전환-시간",
   },
   {
     value: "250 → 2,000",
@@ -39,17 +42,20 @@ const keyResultSources: KeyResultSource[] = [
     sub: "페이지/시간, 약 8배",
     note: "상세 자료 기재 기준",
     slug: "lotte-hotel-renewal",
+    anchor: "처리량-약-8배",
   },
   {
     value: "FCP 79% 감소",
     title: "관리자 페이지 템플릿 TypeScript 전환과 렌더링 개선",
     slug: "admin-typescript-migration",
+    anchor: "구현-내용",
   },
   {
     value: "6회 → 1회",
     title: "롯데호텔 TanStack Query 캐시 관리",
     sub: "중복 API 호출",
     slug: "lotte-hotel-renewal",
+    anchor: "호텔과-언어별-캐시-관리",
   },
   {
     value: "3개 프로젝트",
@@ -66,7 +72,7 @@ export const keyResults: KeyResult[] = keyResultSources.map((result) => {
   const project = projects.find((item) => item.slug === result.slug);
   return {
     ...result,
-    href: getProjectDetailHref(result.slug),
+    href: `${getProjectDetailHref(result.slug)}${result.anchor ? `#${result.anchor}` : ""}`,
     linkLabel: `${project?.shortName ?? project?.title ?? result.slug} 사례 보기`,
   };
 });

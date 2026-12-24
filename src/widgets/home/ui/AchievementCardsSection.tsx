@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { projects } from "@/features/project-card";
+import { useMotion } from "@/shared/lib/motion-runtime";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
 import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 import { useSectionView } from "@/shared/lib/analytics/use-section-view";
@@ -13,7 +14,7 @@ import { textLinkClass } from "./link-styles";
 
 // globals.css의 .kp-scrolly 표시 조건과 같아야 한다
 const SCROLLY_QUERY =
-  "(min-width: 900px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
+  "(prefers-reduced-motion: no-preference) and (scripting: enabled)";
 const GROW_QUERY = "(prefers-reduced-motion: no-preference)";
 
 /** 서버·하이드레이션 첫 렌더는 항상 false. 화면 표시는 CSS가 맡고, 이 값은 스크롤 추적·등장 연출에만 쓴다 */
@@ -141,13 +142,23 @@ function StackedCard({ result }: { result: KeyResult }) {
 /** 포커스로 인한 스크롤이 끝났다고 보는 무스크롤 시간(ms) */
 const FOCUS_SETTLE_MS = 150;
 
+/** 키보드·포커스로 움직인 스크롤 뒤, 자동 정렬을 쉬는 시간(ms). 부드러운 스크롤이 끝날 때까지 */
+const KEY_SCROLL_QUIET_MS = 1500;
+/** 마지막 스크롤 뒤 이만큼 조용해야 정렬한다(ms) */
+const SNAP_IDLE_MS = 120;
+/** 정렬 이동 시간(초). 프로젝트 섹션과 같다 */
+const SNAP_DURATION = 0.5;
+
 const isTypingTarget = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 
 /** 시안 B 데스크톱: 한쪽은 고정된 무대(수치+차트), 다른 쪽은 스크롤되는 텍스트 단계 */
 function Scrollytelling({ enabled }: { enabled: boolean }) {
+  const motion = useMotion();
   const [active, setActive] = useState(0);
+  // 모바일: 키보드 포커스가 있는 단계(보이는 카드의 링크 복제본에 포커스 링을 그린다)
+  const [kbFocus, setKbFocus] = useState<number | null>(null);
   // 무대가 화면에 보이는 동안만 차트 애니메이션을 재생한다
   const [pinVisible, setPinVisible] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -159,6 +170,9 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
   const keyNavRef = useRef(false);
   const pinVisibleRef = useRef(false);
   const lastAnnouncedRef = useRef(0);
+  const lastKeyScrollRef = useRef(0);
+  // 해시 이동(앵커 클릭·주소의 #)으로 스크롤한 뒤, 사용자가 직접 스크롤하기 전까지 true
+  const hashJumpRef = useRef(false);
 
   useEffect(() => {
     // 숨겨진 상태(CSS가 display:none)에서는 측정할 것이 없다
@@ -234,6 +248,95 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
     };
   }, [enabled]);
 
+  // 스크롤이 멈추면 가장 가까운 단계 가운데로 붙인다 (프로젝트 섹션과 같은 방식: 스냅 대신 Lenis 이동)
+  useEffect(() => {
+    if (!enabled) return;
+    let lastScrollAt = 0;
+    let touching = false;
+    let timer: number | undefined;
+
+    const snap = () => {
+      if (focusLockRef.current || hashJumpRef.current || touching) return;
+      if (performance.now() - lastKeyScrollRef.current < KEY_SCROLL_QUIET_MS) return;
+      if (performance.now() - lastScrollAt < SNAP_IDLE_MS) return;
+      if (document.hidden) return;
+      const steps = stepRefs.current.filter((step): step is HTMLLIElement => Boolean(step));
+      if (steps.length === 0) return;
+      const scrollY = window.scrollY;
+      const targets = steps.map((step) => {
+        const rect = step.getBoundingClientRect();
+        return scrollY + rect.top + rect.height / 2 - window.innerHeight / 2;
+      });
+      const pitch =
+        targets.length > 1
+          ? (targets[targets.length - 1] - targets[0]) / (targets.length - 1)
+          : steps[0].getBoundingClientRect().height;
+      // 첫 단계 앞·마지막 단계 뒤로 반 칸 넘게 벗어나면 자유 스크롤(섹션을 벗어날 수 있게)
+      if (scrollY < targets[0] - pitch * 0.5) return;
+      if (scrollY > targets[targets.length - 1] + pitch * 0.5) return;
+      const nearest = targets.reduce((closest, target) =>
+        Math.abs(target - scrollY) < Math.abs(closest - scrollY) ? target : closest,
+      );
+      if (Math.abs(nearest - scrollY) <= 2) return;
+      if (motion) motion.scrollToY(nearest, SNAP_DURATION);
+      else window.scrollTo({ top: nearest, behavior: "smooth" });
+    };
+
+    const onScroll = () => {
+      lastScrollAt = performance.now();
+      // 모션 엔진이 없을 때만 직접 멈춤을 감지한다
+      if (!motion) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(snap, SNAP_IDLE_MS + 60);
+      }
+    };
+    // 사용자가 직접 스크롤을 시작하면 해시 이동으로 인한 정렬 보류를 푼다
+    const onUserScroll = () => {
+      hashJumpRef.current = false;
+    };
+    const onTouchStart = () => {
+      touching = true;
+      onUserScroll();
+    };
+    const onTouchEnd = () => {
+      touching = false;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(snap, SNAP_IDLE_MS + 80);
+    };
+    const markHashJump = () => {
+      hashJumpRef.current = true;
+    };
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest?.("a[href]");
+      if (anchor && anchor.getAttribute("href")?.includes("#")) markHashJump();
+    };
+    if (window.location.hash) markHashJump();
+
+    if (motion) motion.ScrollTrigger.addEventListener("scrollEnd", snap);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onUserScroll, { passive: true });
+    window.addEventListener("pointerdown", onUserScroll, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    window.addEventListener("keydown", onUserScroll);
+    window.addEventListener("hashchange", markHashJump);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      if (motion) motion.ScrollTrigger.removeEventListener("scrollEnd", snap);
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onUserScroll);
+      window.removeEventListener("pointerdown", onUserScroll);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("keydown", onUserScroll);
+      window.removeEventListener("hashchange", markHashJump);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, [enabled, motion]);
+
   // 활성 단계가 바뀌면 스크린리더에 알린다. 첫 로드와 화면 밖일 때는 알리지 않는다
   useEffect(() => {
     if (active === lastAnnouncedRef.current) return;
@@ -256,6 +359,8 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
     if (!visible) return;
     const step = stepRefs.current[index];
     if (!step) return;
+    lastKeyScrollRef.current = performance.now();
+    setKbFocus(index);
     focusLockRef.current = true;
     window.clearTimeout(settleTimerRef.current);
     settleTimerRef.current = window.setTimeout(() => {
@@ -284,6 +389,7 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
     const target = step?.querySelector<HTMLElement>("a[href]") ?? step;
     if (!target) return;
     event.preventDefault();
+    lastKeyScrollRef.current = performance.now();
     keyNavRef.current = true;
     target.focus({ preventScroll: true });
     keyNavRef.current = false;
@@ -310,8 +416,20 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
               >
                 <p className="kp-value">{result.value}</p>
                 {result.sub ? <p className="kp-sub">{result.sub}</p> : null}
+                {/* 모바일 전용: 단계 글을 무대 카드 안에 함께 보여준다(데스크톱은 CSS로 숨김) */}
+                <div className="kp-panel-text">
+                  <h3 className="kp-title">{result.title}</h3>
+                  {result.label ? (
+                    <p className="kp-label mt-2 text-base text-pretty">
+                      <NoBreakLabel text={result.label} />
+                    </p>
+                  ) : null}
+                  <p className="text-subtle mt-1 text-base">
+                    <ProjectNames text={projectNameOf(result) ?? ""} />
+                  </p>
+                </div>
                 {spec ? (
-                  <figure className="kp-card-figure mt-8">
+                  <figure className="kp-card-figure kp-panel-figure mt-8">
                     <ResultChart spec={spec} />
                     {result.note ? (
                       <figcaption className="text-subtle mt-3 text-sm">
@@ -320,13 +438,23 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
                     ) : null}
                   </figure>
                 ) : result.tools ? (
-                  <div className="mt-8">
+                  <div className="kp-panel-figure mt-8">
                     <ToolBadges tools={result.tools} />
                     {result.note ? (
                       <p className="text-subtle mt-3 text-sm">※ {result.note}</p>
                     ) : null}
                   </div>
                 ) : null}
+                {/* 모바일 전용 링크 복제본: 포인터·터치만 받고 실제 단계 링크로 클릭을 넘긴다 */}
+                <span
+                  className={`${textLinkClass} kp-panel-link`}
+                  data-focus={kbFocus === index ? "" : undefined}
+                  onClick={() =>
+                    stepRefs.current[index]?.querySelector<HTMLElement>("a[href]")?.click()
+                  }
+                >
+                  {result.linkLabel}
+                </span>
               </div>
             );
           })}
@@ -343,6 +471,11 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
             className="kp-step"
             data-active={index === active ? "" : undefined}
             onFocus={(event) => onStepFocus(index, event.target)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setKbFocus((current) => (current === index ? null : current));
+              }
+            }}
           >
             {/* 무대는 aria-hidden이라, 수치·차트 설명·주석·도구를 보조기기용으로 단계 안에 함께 둔다 */}
             <div className="sr-only">
@@ -371,7 +504,7 @@ function Scrollytelling({ enabled }: { enabled: boolean }) {
 
 /**
  * 핵심 성과. 쌓인 카드와 sticky scrollytelling을 모두 그리고 CSS 미디어쿼리로 하나만 보인다.
- * >=900px·모션 허용·스크립트 사용 가능이면 scrollytelling, 아니면 쌓인 카드(JS 없이도 내용과 그래프 최종 상태가 보인다).
+ * 모션 허용·스크립트 사용 가능이면 scrollytelling(데스크톱은 좌우 분할, 모바일은 카드 한 장씩 고정), 아니면 쌓인 카드(JS 없이도 내용과 그래프 최종 상태가 보인다).
  * 문구와 수치는 key-results.ts의 keyResults 그대로다.
  */
 export function AchievementCardsSection() {

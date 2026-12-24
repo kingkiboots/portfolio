@@ -21,7 +21,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "구조와 빌드",
+    title: "Architecture & Build",
     evidence: "케이뱅크·롯데호텔·이포넷",
     items: [
       "Turborepo",
@@ -34,12 +34,12 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: "품질과 문서",
+    title: "Quality & Docs",
     evidence: "케이뱅크·롯데호텔",
     items: ["Storybook", "Vitest", "Axios Mock Adapter", "Confluence"],
   },
   {
-    title: "그 외",
+    title: "Others",
     evidence: "롯데호텔·우리은행·이포넷·개인 프로젝트",
     items: [
       "Puppeteer",

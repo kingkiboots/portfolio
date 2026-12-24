@@ -34,19 +34,19 @@ export const mdxComponents: MDXComponents = {
   // HTML tag overrides for consistent typography
   h2: ({ children, ...props }) => (
     <h2
-      className="border-border text-foreground mt-12 mb-4 border-b pb-2 text-2xl font-bold"
+      className="border-border text-foreground mt-12 mb-4 scroll-mt-24 border-b pb-2 text-2xl font-bold"
       {...props}
     >
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
-    <h3 className="text-foreground mt-8 mb-3 text-xl font-semibold" {...props}>
+    <h3 className="text-foreground mt-8 mb-3 scroll-mt-24 text-xl font-semibold" {...props}>
       {children}
     </h3>
   ),
   h4: ({ children, ...props }) => (
-    <h4 className="text-foreground mt-6 mb-2 text-lg font-semibold" {...props}>
+    <h4 className="text-foreground mt-6 mb-2 scroll-mt-24 text-lg font-semibold" {...props}>
       {children}
     </h4>
   ),
