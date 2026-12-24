@@ -3062,3 +3062,5 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 ### 스크린샷
 
 - `/workspace/shots-emphasis-mdx/lotte-tasks-before-1440.png`, `lotte-tasks-after-1440.png`, `lotte-tasks-before-390.png`, `lotte-tasks-after-390.png`
+
+- 추가 정정: 34행은 사용자 승인 2번에 따라 `**Axios 기반 HTTP 클라이언트**` 하나로 합쳐 굵게를 유지했습니다. 롯데호텔 "수행 업무" 목록의 강조는 5곳, 파일 전체는 27곳입니다. 표시를 걷어 낸 텍스트 차이는 여전히 0건입니다.
