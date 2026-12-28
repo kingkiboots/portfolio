@@ -40,7 +40,7 @@ const keyResultSources: KeyResultSource[] = [
     value: "250 → 2,000",
     title: "롯데호텔 프리렌더링 병렬 처리",
     sub: "페이지/시간, 약 8배",
-    note: "상세 자료 기재 기준",
+    note: "대상 약 14,000페이지, Jenkins 실행 로그 기준",
     slug: "lotte-hotel-renewal",
     anchor: "처리량-약-8배",
   },
