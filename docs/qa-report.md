@@ -3390,3 +3390,13 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 | 스택 10개 | React, TypeScript, Next.js, TanStack Query, Zustand, MUI, Vite, Turborepo, Module Federation, Storybook | projects.ts 태그에 모두 존재 | 일치 |
 
 - glimpse-of-epiphany "담당 업무" 복원(fa41475)은 기존 projects.ts detail을 그대로 쓰므로 이전 대조 결과(일치)를 유지합니다.
+
+## 3단계 대조: 인트로 문구 변경 (2026-12-29, 54cd483 기준)
+
+| 항목 | 사이트 | 근거 | 결과 |
+| --- | --- | --- | --- |
+| 인트로 문장 | Developer who builds / better experiences | 사용자 제안 및 승인(2026-12-29 01:27~01:28, 포트폴리오 파이프라인 방) | 일치 |
+| 핵심 역량 4개 | 제거 | 사용자 요청(2026-12-29 01:26) | 반영 |
+| 스택 10개 | 변경 없음 | projects.ts 태그 | 일치 |
+
+- `intro-copy.ts` 머리 주석의 "사용자 확인 전"을 확정 표기로 고쳤습니다(주석만 수정).
