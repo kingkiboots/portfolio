@@ -221,13 +221,20 @@ function detailOverlapsDescription(description: string, detail: string): boolean
   return bigramDice(a, b) >= 0.63;
 }
 
+/**
+ * detail이 description과 겹쳐도 "담당 업무" 단계를 그대로 두는 프로젝트.
+ * glimpse-of-epiphany는 detail에만 있는 "Figma MCP로 기본 틀을 잡은 뒤 ... CSS는 직접 작업" 내용을 보여 주기 위해 남긴다.
+ */
+const KEEP_DETAIL_SLUGS: ReadonlySet<string> = new Set(["glimpse-of-epiphany"]);
+
 function fallbackSteps(project: Project): ProjectTabStep[] {
   const steps: ProjectTabStep[] = [
     { label: "개요", lines: [project.description] },
   ];
   if (
     project.detail &&
-    !detailOverlapsDescription(project.description, project.detail)
+    (KEEP_DETAIL_SLUGS.has(project.slug) ||
+      !detailOverlapsDescription(project.description, project.detail))
   ) {
     steps.push({ label: "담당 업무", lines: [project.detail] });
   }
