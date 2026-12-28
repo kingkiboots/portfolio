@@ -1,5 +1,5 @@
 // 프로젝트 탭 바로가기(ATAD SOLUTIONS 방식)의 뷰 모델. 서버(빌드 시점)에서만 실행된다.
-// 회사 프로젝트(projects.ts category "work")만 다루고, 단계 글은 상세 MDX의 기존 제목 아래에서
+// 주요 프로젝트 5개(TAB_SLUGS)만 다루고, 단계 글은 상세 MDX의 기존 제목 아래에서
 // 그대로 가져온다(문구를 새로 쓰지 않는다). MDX에 해당 제목이 없으면 projects.ts의 기존 필드로 채우고
 // 단계 이름도 그 내용에 맞는 이름(개요, 주요 성과)을 쓴다.
 import {
@@ -31,9 +31,18 @@ export interface ProjectTab {
   image?: string;
   href: string;
   linkLabel: string;
-  /** 쇼케이스(#projects)에서 이 프로젝트 article의 id */
-  showcaseId: string;
+  /** 쇼케이스(#projects)에서 이 프로젝트 article의 id. 쇼케이스에 없으면 없음 */
+  showcaseId?: string;
 }
+
+/** 탭에 보여 줄 주요 프로젝트와 순서 */
+const TAB_SLUGS: readonly string[] = [
+  "lotte-hotel-renewal",
+  "kbank-admin-portal",
+  "admin-typescript-migration",
+  "worth-it-auction",
+  "glimpse-of-epiphany",
+];
 
 const PROBLEM = /^문제\s*상황$/;
 const SOLUTION = /^해결\s*방안$|^해결\s*방법$/;
@@ -183,11 +192,10 @@ function fallbackSteps(project: Project): ProjectTabStep[] {
 }
 
 export function getProjectTabs(): ProjectTab[] {
-  // 쇼케이스와 같은 순서로 회사 프로젝트만 고른다
-  const order = getShowcaseProjects().map((item) => item.slug);
-  return projects
-    .filter((project) => project.category === "work")
-    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
+  // 주요 프로젝트 5개를 정해진 순서로 보여 준다
+  const showcaseSlugs = new Set(getShowcaseProjects().map((item) => item.slug));
+  return TAB_SLUGS.map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project): project is Project => Boolean(project))
     .map((project) => {
       const shortName = project.shortName ?? project.title;
       return {
@@ -200,7 +208,10 @@ export function getProjectTabs(): ProjectTab[] {
         image: getProjectThumbnail(project),
         href: getProjectDetailHref(project.slug),
         linkLabel: `${shortName} 사례 보기`,
-        showcaseId: `project-${project.slug}`,
+        // 쇼케이스에 있는 프로젝트만 "쇼케이스에서 보기" 링크를 건다
+        showcaseId: showcaseSlugs.has(project.slug)
+          ? `project-${project.slug}`
+          : undefined,
       };
     });
 }

@@ -1231,7 +1231,7 @@ section[tabindex="-1"]:focus {
 /* 모션 모드(데스크톱): 무대를 고정하고 스크롤로 판을 벌린다 */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) and (min-height: 620px) {
   .lh {
-    height: 160svh; /* 고정 구간을 줄여 다음 섹션(회사 프로젝트 요약)이 스크롤 한 번 안에 보이게 한다 */
+    height: 160svh; /* 고정 구간을 줄여 다음 섹션(주요 프로젝트 바로가기)이 스크롤 한 번 안에 보이게 한다 */
   }
 
   .lh-stage {
@@ -2908,121 +2908,7 @@ section[tabindex="-1"]:focus {
   --chart-segment-line: oklch(1 0 0 / 0.25);
 }
 
-/* ── 회사 프로젝트 요약 카드 (히어로 바로 아래) ───────────────────────── */
-.cs {
-  padding: clamp(3rem, 6vw, 5rem) 0;
-  background: var(--color-canvas);
-  color: var(--color-ink);
-}
-
-.cs-inner {
-  width: min(100% - 3rem, 1200px);
-  margin-inline: auto;
-}
-
-.cs-heading {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.cs-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .cs-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.cs-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-surface);
-}
-
-.cs-thumb {
-  display: grid;
-  aspect-ratio: 16 / 9;
-  place-items: center;
-  overflow: hidden;
-  background: var(--color-surface-elevated);
-}
-
-.cs-thumb-name {
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-.cs-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1.25rem 1.25rem 0.75rem;
-}
-
-.cs-company {
-  color: var(--color-accent-ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.cs-title {
-  margin-top: 0.25rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.cs-meta {
-  display: grid;
-  gap: 0.25rem;
-  margin-top: 0.75rem;
-  color: var(--color-subtle);
-  font-size: 0.875rem;
-}
-
-.cs-meta > div {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.cs-meta dt {
-  flex: none;
-  color: var(--color-tertiary);
-}
-
-.cs-results {
-  display: grid;
-  gap: 0.375rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-border);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.cs-results li + li {
-  color: var(--color-subtle);
-  font-weight: 500;
-}
-
-.cs-link {
-  align-self: flex-start;
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-
-/* ── 회사 프로젝트 탭 바로가기 (프로젝트 쇼케이스 앞) ─────────────────── */
+/* ── 주요 프로젝트 탭 바로가기 (히어로 바로 아래) ─────────────────── */
 .pt {
   padding: clamp(3rem, 6vw, 5rem) 0;
   background: var(--color-canvas);

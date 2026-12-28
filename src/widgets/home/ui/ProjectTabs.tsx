@@ -47,10 +47,10 @@ export function ProjectTabs({ tabs }: { tabs: ProjectTab[] }) {
     >
       <div className="pt-inner">
         <h2 id="project-tabs-heading" className="pt-heading">
-          회사 프로젝트 바로가기
+          주요 프로젝트 바로가기
         </h2>
 
-        <div className="pt-tablist" role="tablist" aria-label="회사 프로젝트">
+        <div className="pt-tablist" role="tablist" aria-label="주요 프로젝트">
           {tabs.map((item, index) => (
             <button
               key={item.slug}
@@ -132,9 +132,11 @@ export function ProjectTabs({ tabs }: { tabs: ProjectTab[] }) {
               <Link href={tab.href} className={textLinkClass}>
                 {tab.linkLabel}
               </Link>
-              <a href={`#${tab.showcaseId}`} className={textLinkClass}>
-                쇼케이스에서 보기
-              </a>
+              {tab.showcaseId ? (
+                <a href={`#${tab.showcaseId}`} className={textLinkClass}>
+                  쇼케이스에서 보기
+                </a>
+              ) : null}
             </div>
           </div>
 
