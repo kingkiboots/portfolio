@@ -18,7 +18,7 @@ const homeJsonLd = {
       url: SITE_URL,
       sameAs: [
         "https://github.com/kingkiboots",
-        "https://www.linkedin.com/in/kihyeon-kim-4b175b200/",
+        "https://www.linkedin.com/in/%EA%B8%B0%ED%98%84-%EA%B9%80-584a44228/",
         "https://wheatbeingdeep-codinggiliee.tistory.com/",
       ],
       knowsAbout: [

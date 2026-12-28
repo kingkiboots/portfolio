@@ -3149,3 +3149,13 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 
 - `/workspace/portfolio-qa/r-emphasis2/lotte-tasks-1440-light-section.png`, `lotte-tasks-1440-dark.png`, `lotte-tasks-390-light.png`, `lotte-tasks-390-dark.png`
 - `lotte-34-83-1440-light.png`, `lotte-34-83-1440-dark.png`, `e4net-1440-light.png`, `e4net-1440-dark.png`
+
+## 2026-12-28 LinkedIn 주소 변경 검증
+
+- 대상: `pipeline/20261228-linkedin-url` `0dbd9e4` (main `7ebcfb9` 기준)
+- 변경: `.env` `URL_LINKEDIN`, `app/(main)/page.tsx` Person sameAs, `public/llms.txt`
+- 새 주소: https://www.linkedin.com/in/%EA%B8%B0%ED%98%84-%EA%B9%80-584a44228/
+- `GITHUB_ACTIONS=true` 빌드: 통과. `out/` 안의 LinkedIn 주소 7곳 모두 새 주소, 기존 주소 0곳.
+- 홈 390/1440 × 라이트/다크: 응답 200, 연락처 링크 href 새 주소(target `_blank`, rel `noopener noreferrer`), JSON-LD sameAs 새 주소, 콘솔 에러 0, 가로 스크롤 없음.
+- 새 프로필 페이지가 열리는지는 LinkedIn의 자동화 차단 때문에 확인하지 못함.
+- 스크린샷: `/workspace/portfolio-qa/r-linkedin/`
