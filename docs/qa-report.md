@@ -3400,3 +3400,18 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 | 스택 10개 | 변경 없음 | projects.ts 태그 | 일치 |
 
 - `intro-copy.ts` 머리 주석의 "사용자 확인 전"을 확정 표기로 고쳤습니다(주석만 수정).
+
+## 2026-12-29 4단계 재검증: 섹션 순서, glimpse 담당 업무, 인트로 (`066be76` 기준)
+
+- 빌드: `GITHUB_ACTIONS=true pnpm build` 통과. `out`을 `/portfolio` 경로로 정적 서빙해 확인했다.
+- 전체 매트릭스: sitemap 17개 URL을 390/1440 × 라이트/다크로 68회 방문했다. 모두 200이고 콘솔 에러 0, 실패 요청 0, 깨진 이미지 0, 가로 스크롤 0이다. 내부 링크 41개와 앵커는 모두 정상이다. 390 홈에서 03~05 탭 버튼이 화면 밖으로 잡히는 것은 탭 목록 자체의 가로 스크롤(의도된 동작)이고 페이지 가로 스크롤은 없다.
+- 섹션 순서: about(히어로), summary(Key Performances), project-tabs(주요 프로젝트), projects, skills, timeline, contact. 사용자가 요청한 순서와 같다.
+- 인트로(1440, 390, 라이트, 다크 모두 확인):
+  - 문구는 "Developer who builds" / "better experiences"이고 `lang="en"`이 붙어 있다.
+  - 표시 시간은 실측 약 2.0~2.2초(나타남 후 2.2초 안에 사라짐).
+  - 표시 중 휠과 PageDown 스크롤이 막히고(scrollY 0 유지), Skip 버튼에 포커스가 간다. Skip 클릭과 Esc 모두 약 0.25초 안에 닫힌다.
+  - 같은 탭에서 새로고침하면 다시 나오지 않는다. sessionStorage 기준이라 새 탭에서는 다시 나온다.
+  - 모션 줄이기 설정에서는 나오지 않는다. JS를 끄면 인트로 없이 이름과 스택 배지가 그대로 보인다.
+  - 인트로 뒤 핵심 역량 카드 4개는 없다. 스택 배지 10개는 첫 화면에 보이고 이름, 메뉴와 겹치지 않는다.
+- 스크린샷: `/workspace/portfolio-qa/r-ref-features/r4/` (hero-*, intro-*).
+- 판정: 수정 요청 없음.
