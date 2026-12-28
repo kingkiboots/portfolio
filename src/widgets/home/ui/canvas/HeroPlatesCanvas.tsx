@@ -14,6 +14,15 @@ const PLATE_T = 0.03;
 const STACK_GAP = 0.034;
 const SPREAD_GAP = 0.4;
 const PLATE_COUNT = heroLayers.length;
+/** 포인터 기울임 최대 각도(라디안, 약 3.5도) */
+const POINTER_TILT_MAX = 0.08;
+
+export interface PointerTilt {
+  targetX: number;
+  targetY: number;
+  x: number;
+  y: number;
+}
 /** 라벨 사이 최소 세로 간격(px). 라벨은 최대 3줄 */
 const LABEL_MIN_GAP = 104;
 
@@ -98,6 +107,8 @@ export interface HeroPlatesCanvasProps {
   labelEls: RefObject<(HTMLElement | null)[]>;
   /** 진행도가 바뀔 때 바깥에서 한 프레임을 요청하는 함수를 받아 간다 */
   invalidateRef: RefObject<(() => void) | null>;
+  /** 포인터 기울임 목표·현재 값(-1~1). 없으면 기울이지 않는다 */
+  pointerRef?: RefObject<PointerTilt>;
   onReady: () => void;
 }
 
@@ -105,6 +116,7 @@ function PlateStack({
   progressRef,
   labelEls,
   invalidateRef,
+  pointerRef,
   onReady,
 }: HeroPlatesCanvasProps) {
   const groupRef = useRef<THREE.Group>(null);
@@ -144,7 +156,30 @@ function PlateStack({
       viewport.height * lerp(0.13, 0.03, tilt),
       0,
     );
-    group.rotation.set(-1.0 * tilt, 0, 0.52 * tilt);
+    // 데스크톱 포인터 기울임: 목표값으로 조금씩 다가가고, 아직 움직이는 중이면 다음 프레임을 요청한다
+    let pointerX = 0;
+    let pointerY = 0;
+    const pointer = pointerRef?.current;
+    if (pointer) {
+      pointer.x += (pointer.targetX - pointer.x) * 0.12;
+      pointer.y += (pointer.targetY - pointer.y) * 0.12;
+      if (
+        Math.abs(pointer.targetX - pointer.x) > 0.001 ||
+        Math.abs(pointer.targetY - pointer.y) > 0.001
+      ) {
+        invalidate();
+      } else {
+        pointer.x = pointer.targetX;
+        pointer.y = pointer.targetY;
+      }
+      pointerX = pointer.x;
+      pointerY = pointer.y;
+    }
+    group.rotation.set(
+      -1.0 * tilt + pointerY * POINTER_TILT_MAX,
+      pointerX * POINTER_TILT_MAX,
+      0.52 * tilt,
+    );
 
     // 정면에서는 유리를 옅게 해서 아래 판의 조각까지 비쳐 화면 한 장으로 읽히게 한다
     const glassOpacity = lerp(0.3, 0.62, tilt);

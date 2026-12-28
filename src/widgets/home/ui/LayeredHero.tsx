@@ -49,6 +49,12 @@ export function LayeredHero() {
   const giantRef = useRef<HTMLHeadingElement>(null);
   const progressRef = useRef(0);
   const invalidateRef = useRef<(() => void) | null>(null);
+  const pointerRef = useRef({
+    targetX: 0,
+    targetY: 0,
+    x: 0,
+    y: 0,
+  });
 
   const [pinned, setPinned] = useState(false);
   const [gradientAllowed, setGradientAllowed] = useState(false);
@@ -156,6 +162,49 @@ export function LayeredHero() {
   // 부트가 끝나기 전에는 캔버스를 올리지 않는다(멈춘 히어로: CSS 배경과 정적 판 그림)
   const showPlates = bootReady && pinned && near;
   const showGradient = bootReady && gradientAllowed && near;
+  // 데스크톱 포인터 기울임: 마우스(fine pointer)이고 reduced-motion이 아닐 때만.
+  // 상태는 쓰지 않고 ref만 갱신해 다시 그리지 않는다.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !showPlates) return;
+    const fine = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    if (!fine.matches) return;
+    const pointer = pointerRef.current;
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = section.getBoundingClientRect();
+      if (rect.height === 0 || rect.width === 0) return;
+      pointer.targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      // 히어로 섹션은 고정 구간 때문에 여러 화면 높이라, 세로는 보이는 화면 기준으로 잰다
+      pointer.targetY = Math.max(-1, Math.min(1, (event.clientY / window.innerHeight) * 2 - 1));
+      if (!frame) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          invalidateRef.current?.();
+        });
+      }
+    };
+    const onLeave = () => {
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+      invalidateRef.current?.();
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      if (frame) cancelAnimationFrame(frame);
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+      pointer.x = 0;
+      pointer.y = 0;
+    };
+  }, [showPlates]);
+
   const anchored = showPlates && canvasReady;
 
   return (
@@ -184,6 +233,7 @@ export function LayeredHero() {
                 progressRef={progressRef}
                 labelEls={labelEls}
                 invalidateRef={invalidateRef}
+                pointerRef={pointerRef}
                 onReady={handleCanvasReady}
               />
             </CanvasBoundary>
