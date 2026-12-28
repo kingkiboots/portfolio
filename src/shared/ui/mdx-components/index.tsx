@@ -14,6 +14,36 @@ import { Caption } from "./Caption";
 
 export { HighlightBox, ArchitectureImage, ImageGroup, ResultCard, Caption };
 
+
+/**
+ * 상세 페이지 문제 → 해결 → 결과 단계 표시(01/02/03).
+ * 제목 글자가 아래 단계 이름과 같을 때만 번호를 붙인다. 번호는 장식(aria-hidden)이라
+ * 제목 id(앵커)와 보조기기 이름은 바뀌지 않는다. 고정(pin) 없이 기존 세로 흐름 그대로다.
+ */
+const STEP_NUMBERS: Record<string, string> = {
+  "문제 상황": "01",
+  "해결 방법": "02",
+  "해결 방안": "02",
+  해결방안: "02",
+  "성과 및 결과": "03",
+  "성과 및 기대 효과": "03",
+  "성과 및 기대효과": "03",
+};
+
+function headingText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(headingText).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return headingText(node.props.children);
+  }
+  return "";
+}
+
+function stepNumber(children: React.ReactNode): string | undefined {
+  const text = headingText(children).replace(/\s+/g, " ").trim();
+  return STEP_NUMBERS[text];
+}
+
 export const mdxComponents: MDXComponents = {
   // Custom components
   HighlightBox,
@@ -40,11 +70,22 @@ export const mdxComponents: MDXComponents = {
       {children}
     </h2>
   ),
-  h3: ({ children, ...props }) => (
-    <h3 className="text-foreground mt-8 mb-3 scroll-mt-24 text-xl font-semibold" {...props}>
-      {children}
-    </h3>
-  ),
+  h3: ({ children, className, ...props }) => {
+    const step = stepNumber(children);
+    return (
+      <h3
+        className={`text-foreground mt-8 mb-3 scroll-mt-24 text-xl font-semibold${step ? " mdx-step" : ""}${className ? ` ${className}` : ""}`}
+        {...props}
+      >
+        {step ? (
+          <span className="mdx-step-num" aria-hidden="true">
+            {step}
+          </span>
+        ) : null}
+        {children}
+      </h3>
+    );
+  },
   h4: ({ children, ...props }) => (
     <h4 className="text-foreground mt-6 mb-2 scroll-mt-24 text-lg font-semibold" {...props}>
       {children}
