@@ -17,7 +17,6 @@ import {
   heroLayers,
 } from "../model/hero-layers";
 import { primaryButtonClass, textLinkClass } from "./link-styles";
-import { HeroIntroPills } from "./HeroIntroPills";
 
 // WebGL은 클라이언트에서만, 필요할 때 불러온다(정적 export라 서버 렌더가 없다).
 const HeroPlatesCanvas = dynamic(() => import("./canvas/HeroPlatesCanvas"), {
@@ -226,9 +225,6 @@ export function LayeredHero() {
           ) : null}
           <div className="lh-scrim" />
         </div>
-
-        {/* 인트로 뒤 나타나는 주요 스택 */}
-        <HeroIntroPills />
 
         {showPlates ? (
           <div className="lh-canvas" aria-hidden="true">
