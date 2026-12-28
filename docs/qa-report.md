@@ -3375,3 +3375,18 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 탭 5개: 01 롯데호텔, 02 케이뱅크(문제/해결/결과), 03 관리자 페이지 TypeScript 마이그레이션, 04 실시간 경매 시스템, 05 glimpse-of-epiphany(개요/주요 성과). 빈 단계 0. 상세 링크와 쇼케이스 앵커 5개 모두 대상 id 존재, 쇼케이스 링크 클릭 시 대상이 화면 위 192px에 위치.
 - 스크린샷: `/workspace/portfolio-qa/r-ref-features/r2/`
 - 결과: 수정 필요 항목 없음.
+
+## 3단계 대조: 인트로 문구 intro-copy.ts (2026-12-29, 5db02f9 기준)
+
+- `intro-copy.ts`는 경험 정리 봇이 방에 올린 초안과 글자 단위로 같습니다. 문구는 사용자 확정 전입니다.
+
+| 항목 | 사이트 | 근거 | 결과 |
+| --- | --- | --- | --- |
+| 소개 문구 | 여러 업무 화면이 함께 쓰는 / 공통 기반을 만드는 프론트엔드 개발자 김기현입니다 | 기존 히어로 문장(여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발) | 일치 |
+| 역량 1 | Turborepo와 Module Federation으로 관리자 포털 구성 | 케이뱅크_경험정리 2, 26~28행 | 일치 |
+| 역량 2 | 탭을 전환해도 입력값과 조회 상태 유지 | 케이뱅크_경험정리 7~9, 29행 | 일치 |
+| 역량 3 | Figma 토큰을 MUI 테마에 적용하고 Storybook 가이드 제공 | 케이뱅크_경험정리 10, 31행 | 일치 |
+| 역량 4 | 화면 전환 2초에서 200ms, 프리렌더링 처리량 약 8배 | 경험 리스트업 F21, 22행, 롯데호텔_경험정리 D13 | 일치 |
+| 스택 10개 | React, TypeScript, Next.js, TanStack Query, Zustand, MUI, Vite, Turborepo, Module Federation, Storybook | projects.ts 태그에 모두 존재 | 일치 |
+
+- glimpse-of-epiphany "담당 업무" 복원(fa41475)은 기존 projects.ts detail을 그대로 쓰므로 이전 대조 결과(일치)를 유지합니다.
