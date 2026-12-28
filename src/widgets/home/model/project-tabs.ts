@@ -1,0 +1,173 @@
+// 프로젝트 탭 바로가기(ATAD SOLUTIONS 방식)의 뷰 모델. 서버(빌드 시점)에서만 실행된다.
+// 회사 프로젝트(projects.ts category "work")만 다루고, 단계 글은 상세 MDX의 기존 제목 아래에서
+// 그대로 가져온다(문구를 새로 쓰지 않는다). MDX에 해당 제목이 없으면 projects.ts의 기존 필드로 채우고
+// 단계 이름도 그 내용에 맞는 이름(개요, 주요 성과)을 쓴다.
+import {
+  getProjectThumbnail,
+  projects,
+  type Project,
+} from "@/features/project-card";
+import { getPostBySlug } from "@/shared/lib/mdx";
+import {
+  formatPeriod,
+  getProjectDetailHref,
+  splitMeta,
+  UNKNOWN_PERIOD,
+} from "./project-format";
+import { getShowcaseProjects } from "./showcase-projects";
+
+export interface ProjectTabStep {
+  label: string;
+  lines: string[];
+}
+
+export interface ProjectTab {
+  slug: string;
+  shortName: string;
+  title: string;
+  period: string;
+  roleParts: string[];
+  steps: ProjectTabStep[];
+  image?: string;
+  href: string;
+  linkLabel: string;
+  /** 쇼케이스(#projects)에서 이 프로젝트 article의 id */
+  showcaseId: string;
+}
+
+const PROBLEM = /^문제\s*상황$/;
+const SOLUTION = /^해결\s*방안$|^해결\s*방법$/;
+const RESULT = /^성과\s*및\s*(결과|기대\s*효과)$/;
+
+interface Heading {
+  level: number;
+  text: string;
+  line: number;
+}
+
+/** MDX 한 줄을 화면 글자로 바꾼다. 링크·강조·코드 표시만 벗기고 단어는 그대로 둔다 */
+function plainText(line: string): string {
+  return line
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    // <Route /> 같은 코드 표기는 이름만 남기고, 그 밖의 태그는 벗긴다
+    .replace(/<([A-Z][\w.]*)[^>]*>/g, "$1")
+    .replace(/<\/?[a-z][^>]*>/g, "")
+    .replace(/\*\*|__|`/g, "")
+    .replace(/^\s*(?:[-*+]\s+)?#{1,6}\s+/, "")
+    .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, "")
+    .replace(/&nbsp;/g, " ")
+    .trim();
+}
+
+function readHeadings(lines: string[]): Heading[] {
+  const headings: Heading[] = [];
+  let inCode = false;
+  lines.forEach((line, index) => {
+    if (/^\s*```/.test(line)) inCode = !inCode;
+    if (inCode) return;
+    const match = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
+    if (match) {
+      headings.push({
+        level: match[1].length,
+        text: plainText(match[2]),
+        line: index,
+      });
+    }
+  });
+  return headings;
+}
+
+/** 제목 바로 아래부터 다음 제목 전까지의 글 줄(목록 항목 포함, 최대 max줄) */
+function sectionLines(
+  lines: string[],
+  headings: Heading[],
+  heading: Heading,
+  max = 4,
+): string[] {
+  // 하위 제목(####)은 이 단계에 속하므로, 같거나 더 높은 단계의 제목까지 읽는다
+  const next = headings.find(
+    (item) => item.line > heading.line && item.level <= heading.level,
+  );
+  const end = next ? next.line : lines.length;
+  const out: string[] = [];
+  let inCode = false;
+  let inJsx = false;
+  for (let i = heading.line + 1; i < end && out.length < max; i += 1) {
+    const raw = lines[i];
+    // 여러 줄 JSX 컴포넌트(<ArchitectureImage ... />)의 속성 줄은 글이 아니므로 건너뛴다
+    if (inJsx) {
+      if (/\/?>\s*$/.test(raw)) inJsx = false;
+      continue;
+    }
+    if (/^\s*<[A-Z]/.test(raw) && !/\/?>\s*$/.test(raw)) {
+      inJsx = true;
+      continue;
+    }
+    if (/^\s*```/.test(raw)) {
+      inCode = !inCode;
+      continue;
+    }
+    if (inCode) continue;
+    if (/^\s*(<|\||---|import |export )/.test(raw)) continue;
+    const text = plainText(raw);
+    if (text) out.push(text);
+  }
+  return out;
+}
+
+function stepsFromMdx(slug: string): ProjectTabStep[] | null {
+  const post = getPostBySlug(slug);
+  if (!post) return null;
+  const lines = post.content.split("\n");
+  const headings = readHeadings(lines);
+  const problem = headings.find((h) => PROBLEM.test(h.text));
+  if (!problem) return null;
+  const after = headings.filter((h) => h.line > problem.line);
+  const solution = after.find((h) => SOLUTION.test(h.text));
+  const result = after.find((h) => RESULT.test(h.text));
+  if (!solution || !result) return null;
+
+  const steps: ProjectTabStep[] = [
+    { label: "문제", lines: sectionLines(lines, headings, problem) },
+    { label: "해결", lines: sectionLines(lines, headings, solution) },
+    { label: "결과", lines: sectionLines(lines, headings, result) },
+  ];
+  return steps.every((step) => step.lines.length > 0) ? steps : null;
+}
+
+function fallbackSteps(project: Project): ProjectTabStep[] {
+  const steps: ProjectTabStep[] = [
+    { label: "개요", lines: [project.description] },
+  ];
+  if (project.detail && project.detail !== project.description) {
+    steps.push({ label: "담당 업무", lines: [project.detail] });
+  }
+  if (project.highlights && project.highlights.length > 0) {
+    steps.push({ label: "주요 성과", lines: project.highlights.slice(0, 3) });
+  }
+  return steps;
+}
+
+export function getProjectTabs(): ProjectTab[] {
+  // 쇼케이스와 같은 순서로 회사 프로젝트만 고른다
+  const order = getShowcaseProjects().map((item) => item.slug);
+  return projects
+    .filter((project) => project.category === "work")
+    .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
+    .map((project) => {
+      const shortName = project.shortName ?? project.title;
+      return {
+        slug: project.slug,
+        shortName,
+        title: project.title,
+        period: project.period ? formatPeriod(project.period) : UNKNOWN_PERIOD,
+        roleParts: project.role ? splitMeta(project.role) : [],
+        steps: stepsFromMdx(project.slug) ?? fallbackSteps(project),
+        image: getProjectThumbnail(project),
+        href: getProjectDetailHref(project.slug),
+        linkLabel: `${shortName} 사례 보기`,
+        showcaseId: `project-${project.slug}`,
+      };
+    });
+}

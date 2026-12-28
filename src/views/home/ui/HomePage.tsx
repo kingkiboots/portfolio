@@ -5,6 +5,7 @@ import {
   ContactLinksSection,
   LayeredHero,
   ProjectShowcaseSection,
+  ProjectTabsSection,
   ToolkitSection,
 } from "@/widgets/home";
 
@@ -16,6 +17,7 @@ export default function HomePage() {
       <LayeredHero />
       <CompanySummarySection />
       <AchievementCardsSection />
+      <ProjectTabsSection />
       <ProjectShowcaseSection />
       <ToolkitSection />
       <CareerTimelineSection />

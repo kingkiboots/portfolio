@@ -2,6 +2,7 @@
 export { LayeredHero } from "./ui/LayeredHero";
 export { CompanySummarySection } from "./ui/CompanySummarySection";
 export { AchievementCardsSection } from "./ui/AchievementCardsSection";
+export { ProjectTabsSection } from "./ui/ProjectTabsSection";
 export { ProjectShowcaseSection } from "./ui/ProjectShowcaseSection";
 export { ToolkitSection } from "./ui/ToolkitSection";
 export { CareerTimelineSection } from "./ui/CareerTimelineSection";
