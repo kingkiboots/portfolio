@@ -178,11 +178,57 @@ function stepsFromMdx(slug: string): ProjectTabStep[] | null {
   return steps.every((step) => step.lines.length > 0) ? steps : null;
 }
 
+/** 비교용: 문장 부호·공백을 빼고 글자만 남긴다 */
+function normalizeForCompare(text: string): string {
+  return text.replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+function charBigrams(text: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (let i = 0; i < text.length - 1; i += 1) {
+    const gram = text.slice(i, i + 2);
+    counts.set(gram, (counts.get(gram) ?? 0) + 1);
+  }
+  return counts;
+}
+
+/** 글자 2-gram Dice 계수. 1이면 같고, 0이면 겹치는 부분이 없다 */
+function bigramDice(a: string, b: string): number {
+  if (a === b) return 1;
+  if (a.length < 2 || b.length < 2) return 0;
+  const left = charBigrams(a);
+  const right = charBigrams(b);
+  let shared = 0;
+  let leftTotal = 0;
+  let rightTotal = 0;
+  for (const count of left.values()) leftTotal += count;
+  for (const count of right.values()) rightTotal += count;
+  for (const [gram, count] of left) {
+    shared += Math.min(count, right.get(gram) ?? 0);
+  }
+  return (2 * shared) / (leftTotal + rightTotal);
+}
+
+/**
+ * detail이 description과 같거나 대부분 겹치는지.
+ * 한쪽이 다른 쪽을 포함하거나, 글자 2-gram Dice 계수가 0.63 이상이면 겹친다고 본다.
+ */
+function detailOverlapsDescription(description: string, detail: string): boolean {
+  const a = normalizeForCompare(description);
+  const b = normalizeForCompare(detail);
+  if (!a || !b) return false;
+  if (a === b || a.includes(b) || b.includes(a)) return true;
+  return bigramDice(a, b) >= 0.63;
+}
+
 function fallbackSteps(project: Project): ProjectTabStep[] {
   const steps: ProjectTabStep[] = [
     { label: "개요", lines: [project.description] },
   ];
-  if (project.detail && project.detail !== project.description) {
+  if (
+    project.detail &&
+    !detailOverlapsDescription(project.description, project.detail)
+  ) {
     steps.push({ label: "담당 업무", lines: [project.detail] });
   }
   if (project.highlights && project.highlights.length > 0) {
