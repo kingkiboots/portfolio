@@ -1231,7 +1231,7 @@ section[tabindex="-1"]:focus {
 /* 모션 모드(데스크톱): 무대를 고정하고 스크롤로 판을 벌린다 */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) and (min-height: 620px) {
   .lh {
-    height: 320svh;
+    height: 160svh; /* 고정 구간을 줄여 다음 섹션(회사 프로젝트 요약)이 스크롤 한 번 안에 보이게 한다 */
   }
 
   .lh-stage {
