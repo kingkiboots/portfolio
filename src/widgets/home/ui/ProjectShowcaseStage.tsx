@@ -372,6 +372,10 @@ export function ProjectShowcaseStage({
                 ) : (
                   <span className="pj-ring-name">{project.shortName}</span>
                 )}
+                {/* 누를 수 있다는 표시. 데스크톱은 hover·focus 때, 터치 기기는 항상 보인다(CSS) */}
+                <span className="pj-ring-hint" aria-hidden="true">
+                  자세히 보기
+                </span>
               </button>
             ))}
           </div>
