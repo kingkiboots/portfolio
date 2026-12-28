@@ -121,9 +121,10 @@ export function IntroOverlay() {
       data-testid="intro-overlay"
       role="dialog"
       aria-modal="true"
+      lang="en"
       aria-label={`${introLine.left} ${introLine.right}`}
     >
-      <p className="intro-line">
+      <p className="intro-line" lang="en">
         <span className="intro-line-left">{introLine.left}</span>{" "}
         <span className="intro-line-right">{introLine.right}</span>
       </p>

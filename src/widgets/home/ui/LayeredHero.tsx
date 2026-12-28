@@ -227,7 +227,7 @@ export function LayeredHero() {
           <div className="lh-scrim" />
         </div>
 
-        {/* 인트로 뒤 나타나는 핵심 역량과 주요 스택 */}
+        {/* 인트로 뒤 나타나는 주요 스택 */}
         <HeroIntroPills />
 
         {showPlates ? (
