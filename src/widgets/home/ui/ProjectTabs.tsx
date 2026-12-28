@@ -86,7 +86,7 @@ export function ProjectTabs({ tabs }: { tabs: ProjectTab[] }) {
             <p className="pt-period">{tab.period}</p>
             <h3 className="pt-title">{tab.title}</h3>
             {tab.roleParts.length > 0 ? (
-              <p className="pt-role">{tab.roleParts.join(" · ")}</p>
+              <p className="pt-role">{tab.roleParts.join(", ")}</p>
             ) : null}
 
             <ol className="pt-steps">

@@ -46,7 +46,7 @@ export function CompanySummarySection() {
                   {card.roleParts.length > 0 ? (
                     <div>
                       <dt>역할</dt>
-                      <dd>{card.roleParts.join(" · ")}</dd>
+                      <dd>{card.roleParts.join(", ")}</dd>
                     </div>
                   ) : null}
                 </dl>
