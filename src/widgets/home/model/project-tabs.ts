@@ -60,6 +60,38 @@ function plainText(line: string): string {
     .trim();
 }
 
+/** 바로 뒤에 오는 코드 블록·이미지·다이어그램을 가리키기만 하는 문장인지 */
+const POINTS_TO_EXAMPLE =
+  /(예시입니다|예시이다|예시는 다음과 같습니다|다음과 같습니다|아래와 같습니다)[.!]?$|^아래는\s/;
+
+function isMediaStart(line: string): boolean {
+  return (
+    /^\s*```/.test(line) ||
+    /^\s*!\[/.test(line) ||
+    /^\s*<(ArchitectureImage|ImageGroup|CommonImage|img)\b/.test(line)
+  );
+}
+
+/** from 줄 다음의 첫 내용 줄이 코드 블록·이미지인지 (빈 줄은 건너뛴다) */
+function nextContentIsMedia(lines: string[], from: number, end: number): boolean {
+  for (let i = from + 1; i < end; i += 1) {
+    if (lines[i].trim() === "") continue;
+    return isMediaStart(lines[i]);
+  }
+  return false;
+}
+
+/**
+ * 코드 블록·이미지 바로 앞의 줄에서, 그 예시를 가리키기만 하는 마지막 문장을 뺀다.
+ * 같은 줄의 앞 문장은 남기고, 줄 전체가 그런 문장이면 빈 문자열을 돌려준다.
+ */
+function dropExamplePointer(text: string): string {
+  const sentences = text.match(/[^.!?]+[.!?]*\s*/g) ?? [text];
+  const last = sentences[sentences.length - 1]?.trim() ?? "";
+  if (!POINTS_TO_EXAMPLE.test(last)) return text;
+  return sentences.slice(0, -1).join("").trim();
+}
+
 function readHeadings(lines: string[]): Heading[] {
   const headings: Heading[] = [];
   let inCode = false;
@@ -110,7 +142,8 @@ function sectionLines(
     }
     if (inCode) continue;
     if (/^\s*(<|\||---|import |export )/.test(raw)) continue;
-    const text = plainText(raw);
+    let text = plainText(raw);
+    if (text && nextContentIsMedia(lines, i, end)) text = dropExamplePointer(text);
     if (text) out.push(text);
   }
   return out;
