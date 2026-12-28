@@ -3171,3 +3171,205 @@ section[tabindex="-1"]:focus {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.06em;
 }
+
+/* ── 메인 첫 방문 인트로 (클라이언트에서만 붙는다) ─────────────────────── */
+.intro-overlay {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: #ecebe6;
+  color: #2a2d34;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.intro-overlay[data-phase="in"] {
+  opacity: 1;
+}
+
+.intro-overlay[data-phase="out"] {
+  opacity: 0;
+  transition-duration: 450ms;
+  pointer-events: none;
+}
+
+.intro-overlay[data-skip] {
+  transition-duration: 250ms;
+}
+
+.intro-line {
+  max-width: 18ch;
+  margin: 0;
+  font-family: var(--font-pretendard), system-ui, sans-serif;
+  font-size: clamp(2rem, 6.4vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  text-align: center;
+  word-break: keep-all;
+}
+
+@media (min-width: 768px) {
+  .intro-line {
+    max-width: 22ch;
+  }
+}
+
+.intro-line-left {
+  color: #2a2d34;
+}
+
+.intro-line-right {
+  color: color-mix(in oklab, #2a2d34 46%, #ecebe6);
+}
+
+.intro-skip {
+  position: absolute;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding: 0.45rem 1rem;
+  border: 1px solid color-mix(in oklab, #2a2d34 28%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in oklab, #ffffff 55%, transparent);
+  color: #2a2d34;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid #2f5bff;
+  outline-offset: 3px;
+}
+
+/* ── 히어로: 인트로 뒤 핵심 역량과 주요 스택 ─────────────────────────── */
+.hi {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.hi-competencies,
+.hi-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-competency,
+.hi-pill {
+  max-width: 100%;
+}
+
+.hi-float {
+  display: block;
+}
+
+.hi-competency .hi-float {
+  padding: 0.55rem 0.8rem 0.6rem;
+  border: 1px solid color-mix(in oklab, #2a2d34 14%, transparent);
+  border-radius: 0.9rem;
+  background: color-mix(in oklab, #ffffff 62%, transparent);
+}
+
+.hi-competency-title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.hi-competency-desc {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: color-mix(in oklab, #2a2d34 72%, transparent);
+}
+
+.hi-pill .hi-float {
+  padding: 0.28rem 0.7rem;
+  border: 1px solid color-mix(in oklab, #2a2d34 18%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in oklab, #ffffff 48%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* 데스크톱 모션 모드: 왼쪽 위, 큰 이름과 오른쪽 판 사이가 아닌 위쪽 빈 자리 */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) and (min-height: 620px) {
+  .hi {
+    position: absolute;
+    top: 7.25rem;
+    left: max(1.5rem, calc((100% - 1320px) / 2 + 1.5rem));
+    width: min(40rem, 48vw);
+  }
+
+  .hi-competencies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+/* JS가 켜져 있고 움직임을 허용하면, 인트로가 끝나기 전에는 숨겨 두었다가 가운데에서 바깥으로 나타난다 */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hi .hi-competency,
+  .hi .hi-pill {
+    opacity: 0;
+    transform: translate3d(0, 0.6rem, 0) scale(0.96);
+  }
+
+  .hi[data-shown] .hi-competency,
+  .hi[data-shown] .hi-pill {
+    animation: hi-in 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--d) * 160ms);
+  }
+
+  .hi[data-shown] .hi-float {
+    animation: hi-drift 7.5s ease-in-out infinite alternate;
+    animation-delay: calc(1.8s + var(--f) * 180ms);
+  }
+}
+
+@keyframes hi-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6rem, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hi-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi .hi-competency,
+  .hi .hi-pill,
+  .hi .hi-float {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
