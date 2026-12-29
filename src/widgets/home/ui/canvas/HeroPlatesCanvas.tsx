@@ -4,9 +4,20 @@ import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
-import { lerp } from "@/shared/lib/motion";
+import {
+  clamp01,
+  easeInOut,
+  easeOut,
+  lerp,
+  range,
+} from "@/shared/lib/motion";
 import { PALETTE } from "@/shared/lib/palette";
 import { heroLayers, heroSpread, heroTilt } from "../../model/hero-layers";
+import {
+  getIntroState,
+  INTRO_TIMING,
+  subscribeIntro,
+} from "../../model/intro-state";
 
 const PLATE_W = 1.6;
 const PLATE_H = 1;
@@ -16,6 +27,41 @@ const SPREAD_GAP = 0.4;
 const PLATE_COUNT = heroLayers.length;
 /** 포인터 기울임 최대 각도(라디안, 약 3.5도) */
 const POINTER_TILT_MAX = 0.08;
+
+/** 인트로 1~2단계: 화면 가운데에 비스듬히 쌓인 자세 */
+const INTRO_POSE = {
+  posXRatio: 0,
+  posYRatio: 0.02,
+  rotX: -0.54,
+  rotY: -0.18,
+  rotZ: 0.24,
+  widthShare: 0.34,
+  heightShare: 0.42,
+  glassOpacity: 0.46,
+};
+
+/** 히어로 기본(p=0) 자세 */
+const HERO_REST_POSE = {
+  posXRatio: 0.17,
+  posYRatio: 0.13,
+  rotX: 0,
+  rotY: 0,
+  rotZ: 0,
+  widthShare: 0.31,
+  heightShare: 0.36,
+  glassOpacity: 0.3,
+};
+
+interface PoseSnapshot {
+  posXRatio: number;
+  posYRatio: number;
+  rotX: number;
+  rotY: number;
+  rotZ: number;
+  widthShare: number;
+  heightShare: number;
+  glassOpacity: number;
+}
 
 export interface PointerTilt {
   targetX: number;
@@ -122,6 +168,12 @@ function PlateStack({
   const groupRef = useRef<THREE.Group>(null);
   const plateRefs = useRef<(THREE.Group | null)[]>([]);
   const glassRefs = useRef<(THREE.MeshPhysicalMaterial | null)[]>([]);
+  const partMatRefs = useRef<(THREE.MeshBasicMaterial | null)[][]>(
+    PLATE_PARTS.map(() => []),
+  );
+  const lastPoseRef = useRef<PoseSnapshot>({ ...INTRO_POSE });
+  const skipFromRef = useRef<PoseSnapshot>({ ...INTRO_POSE });
+  const skipCapturedAtRef = useRef<number>(-1);
   const invalidate = useThree((state) => state.invalidate);
   const geometry = useMemo(createPlateGeometry, []);
   const anchor = useMemo(() => new THREE.Vector3(), []);
@@ -132,7 +184,9 @@ function PlateStack({
     invalidateRef.current = invalidate;
     invalidate();
     onReady();
+    const unsub = subscribeIntro(() => invalidate());
     return () => {
+      unsub();
       invalidateRef.current = null;
     };
   }, [invalidate, invalidateRef, onReady]);
@@ -140,20 +194,161 @@ function PlateStack({
   useFrame(({ viewport, size, camera }) => {
     const group = groupRef.current;
     if (!group) return;
+
+    const intro = getIntroState();
+    const inIntro3d =
+      intro.mode === "3d" &&
+      intro.phase !== "idle" &&
+      intro.phase !== "done";
+
+    if (inIntro3d) {
+      const now = performance.now();
+      const elapsed = Math.max(0, now - intro.phaseStartedAt);
+      let pose: PoseSnapshot = INTRO_POSE;
+
+      if (intro.phase === "waiting") {
+        pose = INTRO_POSE;
+        plateRefs.current.forEach((plate, index) => {
+          if (!plate) return;
+          const order = PLATE_COUNT - 1 - index;
+          plate.position.set(0, 0.42, order * STACK_GAP + 1.15);
+          const glass = glassRefs.current[index];
+          if (glass) glass.opacity = 0;
+          partMatRefs.current[index]?.forEach((mat) => {
+            if (mat) mat.opacity = 0;
+          });
+        });
+      } else if (intro.phase === "stacking") {
+        const t = clamp01(elapsed / INTRO_TIMING.stackMs);
+        pose = INTRO_POSE;
+        plateRefs.current.forEach((plate, index) => {
+          if (!plate) return;
+          const order = PLATE_COUNT - 1 - index; // 0 = 맨 아래(앱 셸)부터 위로 쌓인다
+          const start = order * 0.16;
+          const end = start + 0.48;
+          const pt = range(t, start, end);
+          const eased = easeOut(pt);
+          plate.position.set(
+            0,
+            (1 - eased) * 0.42,
+            order * STACK_GAP + (1 - eased) * 1.15,
+          );
+          const alpha = clamp01(pt * 2.2);
+          const glass = glassRefs.current[index];
+          if (glass) glass.opacity = pose.glassOpacity * alpha;
+          const parts = PLATE_PARTS[index];
+          partMatRefs.current[index]?.forEach((mat, partIndex) => {
+            if (mat && parts[partIndex]) {
+              mat.opacity = parts[partIndex].opacity * alpha;
+            }
+          });
+        });
+        invalidate();
+      } else if (intro.phase === "sentence") {
+        pose = INTRO_POSE;
+        plateRefs.current.forEach((plate, index) => {
+          if (!plate) return;
+          const order = PLATE_COUNT - 1 - index;
+          plate.position.set(0, 0, order * STACK_GAP);
+          const glass = glassRefs.current[index];
+          if (glass) glass.opacity = pose.glassOpacity;
+          const parts = PLATE_PARTS[index];
+          partMatRefs.current[index]?.forEach((mat, partIndex) => {
+            if (mat && parts[partIndex]) {
+              mat.opacity = parts[partIndex].opacity;
+            }
+          });
+        });
+      } else if (intro.phase === "moving") {
+        const m = easeInOut(clamp01(elapsed / INTRO_TIMING.moveMs));
+        pose = {
+          posXRatio: lerp(INTRO_POSE.posXRatio, HERO_REST_POSE.posXRatio, m),
+          posYRatio: lerp(INTRO_POSE.posYRatio, HERO_REST_POSE.posYRatio, m),
+          rotX: lerp(INTRO_POSE.rotX, HERO_REST_POSE.rotX, m),
+          rotY: lerp(INTRO_POSE.rotY, HERO_REST_POSE.rotY, m),
+          rotZ: lerp(INTRO_POSE.rotZ, HERO_REST_POSE.rotZ, m),
+          widthShare: lerp(INTRO_POSE.widthShare, HERO_REST_POSE.widthShare, m),
+          heightShare: lerp(INTRO_POSE.heightShare, HERO_REST_POSE.heightShare, m),
+          glassOpacity: lerp(INTRO_POSE.glassOpacity, HERO_REST_POSE.glassOpacity, m),
+        };
+        plateRefs.current.forEach((plate, index) => {
+          if (!plate) return;
+          const order = PLATE_COUNT - 1 - index;
+          plate.position.set(0, 0, order * STACK_GAP);
+          const glass = glassRefs.current[index];
+          if (glass) glass.opacity = pose.glassOpacity;
+          const parts = PLATE_PARTS[index];
+          partMatRefs.current[index]?.forEach((mat, partIndex) => {
+            if (mat && parts[partIndex]) {
+              mat.opacity = parts[partIndex].opacity;
+            }
+          });
+        });
+        invalidate();
+      } else if (intro.phase === "skipping") {
+        if (skipCapturedAtRef.current !== intro.phaseStartedAt) {
+          skipCapturedAtRef.current = intro.phaseStartedAt;
+          skipFromRef.current = { ...lastPoseRef.current };
+        }
+        const from = skipFromRef.current;
+        const m = easeOut(clamp01(elapsed / INTRO_TIMING.skipMs));
+        pose = {
+          posXRatio: lerp(from.posXRatio, HERO_REST_POSE.posXRatio, m),
+          posYRatio: lerp(from.posYRatio, HERO_REST_POSE.posYRatio, m),
+          rotX: lerp(from.rotX, HERO_REST_POSE.rotX, m),
+          rotY: lerp(from.rotY, HERO_REST_POSE.rotY, m),
+          rotZ: lerp(from.rotZ, HERO_REST_POSE.rotZ, m),
+          widthShare: lerp(from.widthShare, HERO_REST_POSE.widthShare, m),
+          heightShare: lerp(from.heightShare, HERO_REST_POSE.heightShare, m),
+          glassOpacity: lerp(from.glassOpacity, HERO_REST_POSE.glassOpacity, m),
+        };
+        plateRefs.current.forEach((plate, index) => {
+          if (!plate) return;
+          const order = PLATE_COUNT - 1 - index;
+          plate.position.set(0, 0, order * STACK_GAP);
+          const glass = glassRefs.current[index];
+          if (glass) glass.opacity = pose.glassOpacity;
+          const parts = PLATE_PARTS[index];
+          partMatRefs.current[index]?.forEach((mat, partIndex) => {
+            if (mat && parts[partIndex]) {
+              mat.opacity = parts[partIndex].opacity;
+            }
+          });
+        });
+        invalidate();
+      }
+
+      lastPoseRef.current = pose;
+
+      const scale = Math.min(
+        (viewport.width * pose.widthShare) / PLATE_W,
+        (viewport.height * pose.heightShare) / PLATE_H,
+      );
+      group.scale.setScalar(scale);
+      group.position.set(
+        viewport.width * pose.posXRatio,
+        viewport.height * pose.posYRatio,
+        0,
+      );
+      group.rotation.set(pose.rotX, pose.rotY, pose.rotZ);
+      group.updateMatrixWorld(true);
+      return;
+    }
+
     const p = progressRef.current;
     const tilt = heroTilt(p);
 
     // 정면일 때는 크게(화면 한 장), 눕힌 뒤에는 라벨 자리를 남기려고 조금 작게
-    const widthShare = lerp(0.31, 0.27, tilt);
+    const widthShare = lerp(HERO_REST_POSE.widthShare, 0.27, tilt);
     const scale = Math.min(
       (viewport.width * widthShare) / PLATE_W,
-      (viewport.height * lerp(0.36, 0.5, tilt)) / PLATE_H,
+      (viewport.height * lerp(HERO_REST_POSE.heightShare, 0.5, tilt)) / PLATE_H,
     );
     group.scale.setScalar(scale);
     // 정면일 때는 오른쪽 위(그라디언트 한가운데), 눕힌 뒤에는 가운데 쪽으로 온다
     group.position.set(
-      viewport.width * lerp(0.17, 0.03, tilt),
-      viewport.height * lerp(0.13, 0.03, tilt),
+      viewport.width * lerp(HERO_REST_POSE.posXRatio, 0.03, tilt),
+      viewport.height * lerp(HERO_REST_POSE.posYRatio, 0.03, tilt),
       0,
     );
     // 데스크톱 포인터 기울임: 목표값으로 조금씩 다가가고, 아직 움직이는 중이면 다음 프레임을 요청한다
@@ -182,7 +377,7 @@ function PlateStack({
     );
 
     // 정면에서는 유리를 옅게 해서 아래 판의 조각까지 비쳐 화면 한 장으로 읽히게 한다
-    const glassOpacity = lerp(0.3, 0.62, tilt);
+    const glassOpacity = lerp(HERO_REST_POSE.glassOpacity, 0.62, tilt);
     glassRefs.current.forEach((glass) => {
       if (glass) glass.opacity = glassOpacity;
     });
@@ -191,8 +386,17 @@ function PlateStack({
       if (!plate) return;
       const order = PLATE_COUNT - 1 - index; // 0 = 맨 아래
       const spread = heroSpread(p, index);
-      plate.position.z =
-        order * STACK_GAP + (order - (PLATE_COUNT - 1) / 2) * SPREAD_GAP * spread;
+      plate.position.set(
+        0,
+        0,
+        order * STACK_GAP + (order - (PLATE_COUNT - 1) / 2) * SPREAD_GAP * spread,
+      );
+      const parts = PLATE_PARTS[index];
+      partMatRefs.current[index]?.forEach((mat, partIndex) => {
+        if (mat && parts[partIndex]) {
+          mat.opacity = parts[partIndex].opacity;
+        }
+      });
     });
 
     group.updateMatrixWorld(true);
@@ -254,6 +458,12 @@ function PlateStack({
               >
                 <planeGeometry args={[part.w, part.h]} />
                 <meshBasicMaterial
+                  ref={(node) => {
+                    if (!partMatRefs.current[index]) {
+                      partMatRefs.current[index] = [];
+                    }
+                    partMatRefs.current[index][partIndex] = node;
+                  }}
                   color={part.color}
                   transparent
                   opacity={part.opacity}

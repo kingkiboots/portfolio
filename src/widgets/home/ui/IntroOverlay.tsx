@@ -2,16 +2,23 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { HERO_MOTION_QUERY } from "@/shared/lib/motion";
+import { useBoot } from "@/shared/lib/motion-runtime";
 import { introLine, introSkipLabel } from "../model/intro-copy";
-import { INTRO_SESSION_KEY, markIntroDone } from "../model/intro-state";
+import {
+  getIntroState,
+  INTRO_SESSION_KEY,
+  INTRO_TIMING,
+  markIntroDone,
+  setIntroPhase,
+  setIntroRevealHero,
+  subscribeIntro,
+  type IntroMode,
+  type IntroPhase,
+} from "../model/intro-state";
 
-// 전체 2.5초 이하: 나타남 0.4초 + 머묾 1.3초 + 사라짐 0.45초
-const FADE_IN_MS = 400;
-const HOLD_MS = 1300;
-const FADE_OUT_MS = 450;
-const SKIP_FADE_MS = 250;
-
-type Phase = "hidden" | "in" | "out";
+/** 데스크톱에서 부트 뒤 캔버스 준비를 기다리는 최대 시간. 넘기면 텍스트 전용 인트로로 폴백한다 */
+const CANVAS_WAIT_FALLBACK_MS = 1500;
 
 function seenThisSession(): boolean {
   try {
@@ -30,50 +37,162 @@ function rememberSeen() {
 }
 
 /**
- * 메인 첫 방문 인트로. 서버 HTML에는 없고(하이드레이션 뒤 클라이언트에서만 붙인다),
- * 세션당 한 번만, reduced-motion에서는 띄우지 않는다. 떠 있는 동안에만 뒤 화면 조작을 막는다.
+ * 메인 첫 방문 인트로.
+ * - 데스크톱(3D 판 가능): 판이 가운데에 쌓임 → 문구 2단계 등장(ATAD 방식) → 문구 사라지며 판이 히어로 위치로 이동 → 이름·소개 등장.
+ * - 모바일·WebGL 실패 폴백: 텍스트 전용 2단계 페이드(ATAD 방식).
+ * - 서버 HTML에는 없고(클라이언트 전용), 세션당 한 번만, reduced-motion에서는 띄우지 않는다.
  */
 export function IntroOverlay() {
-  const [phase, setPhase] = useState<Phase>("hidden");
+  const { ready: bootReady } = useBoot();
+  const [phase, setPhase] = useState<IntroPhase>("idle");
+  const [mode, setMode] = useState<IntroMode>("text");
   const [skipping, setSkipping] = useState(false);
   const skipRef = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
+  const rafRef = useRef<number>(0);
+  const sequenceStartedRef = useRef(false);
+  const finishedRef = useRef(false);
 
-  const finish = useCallback(() => {
+  const clearScheduled = useCallback(() => {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
-    setPhase("hidden");
-    markIntroDone();
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
   }, []);
 
-  const skip = useCallback(() => {
-    timers.current.forEach((id) => window.clearTimeout(id));
-    timers.current = [];
-    setSkipping(true);
-    setPhase("out");
-    timers.current.push(window.setTimeout(finish, SKIP_FADE_MS));
-  }, [finish]);
+  const finish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    clearScheduled();
+    setPhase("done");
+    markIntroDone();
+  }, [clearScheduled]);
 
+  const startTextSequence = useCallback(() => {
+    if (sequenceStartedRef.current || finishedRef.current) return;
+    sequenceStartedRef.current = true;
+    clearScheduled();
+    setMode("text");
+    // 첫 페인트(opacity: 0) 뒤에 sentence로 넘겨 CSS 2단계 트랜지션이 확실히 돌게 한다
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      if (finishedRef.current) return;
+      setPhase("sentence");
+      setIntroPhase("sentence", { mode: "text", revealHero: false });
+      timers.current.push(
+        window.setTimeout(() => {
+          setPhase("moving");
+          setIntroPhase("moving", { mode: "text", revealHero: true });
+        }, INTRO_TIMING.textSentenceMs),
+        window.setTimeout(
+          finish,
+          INTRO_TIMING.textSentenceMs + INTRO_TIMING.textFadeOutMs,
+        ),
+      );
+    });
+  }, [clearScheduled, finish]);
+
+  const start3dSequence = useCallback(() => {
+    if (sequenceStartedRef.current || finishedRef.current) return;
+    sequenceStartedRef.current = true;
+    clearScheduled();
+    setMode("3d");
+    setPhase("stacking");
+    setIntroPhase("stacking", { mode: "3d", revealHero: false });
+
+    const sentenceAt = INTRO_TIMING.stackMs;
+    const moveAt = sentenceAt + INTRO_TIMING.sentenceMs;
+    const revealAt = moveAt + INTRO_TIMING.heroRevealOffsetMs;
+    const doneAt = moveAt + INTRO_TIMING.moveMs;
+
+    timers.current.push(
+      window.setTimeout(() => {
+        setPhase("sentence");
+        setIntroPhase("sentence", { mode: "3d", revealHero: false });
+      }, sentenceAt),
+      window.setTimeout(() => {
+        setPhase("moving");
+        setIntroPhase("moving", { mode: "3d", revealHero: false });
+      }, moveAt),
+      window.setTimeout(() => {
+        setIntroRevealHero(true);
+      }, revealAt),
+      window.setTimeout(finish, doneAt),
+    );
+  }, [clearScheduled, finish]);
+
+  const skip = useCallback(() => {
+    if (finishedRef.current) return;
+    clearScheduled();
+    sequenceStartedRef.current = true;
+    setSkipping(true);
+    setPhase("skipping");
+    setIntroPhase("skipping", { revealHero: true });
+    timers.current.push(window.setTimeout(finish, INTRO_TIMING.skipMs));
+  }, [clearScheduled, finish]);
+
+  // 첫 마운트에서 인트로 실행 여부와 모드 결정
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || seenThisSession()) {
+      finishedRef.current = true;
+      setPhase("done");
       markIntroDone();
       return;
     }
     rememberSeen();
-    setPhase("in");
-    const outAt = FADE_IN_MS + HOLD_MS;
-    timers.current.push(
-      window.setTimeout(() => setPhase("out"), outAt),
-      window.setTimeout(finish, outAt + FADE_OUT_MS),
-    );
-    const pending = timers.current;
-    return () => {
-      pending.forEach((id) => window.clearTimeout(id));
-    };
-  }, [finish]);
+    const canUse3d =
+      window.matchMedia(HERO_MOTION_QUERY).matches && window.scrollY <= 40;
+    const initialMode: IntroMode = canUse3d ? "3d" : "text";
+    setMode(initialMode);
+    setPhase("waiting");
+    setIntroPhase("waiting", { mode: initialMode, revealHero: false });
+    return () => clearScheduled();
+  }, [clearScheduled]);
 
-  const visible = phase !== "hidden";
+  // 부트·3D 캔버스 준비에 맞춰 시퀀스 시작 (WebGL 실패·지연 시 텍스트 전용 폴백)
+  useEffect(() => {
+    if (phase !== "waiting" || !bootReady || sequenceStartedRef.current) return;
+
+    if (mode === "text") {
+      startTextSequence();
+      return;
+    }
+
+    const checkCanvas = () => {
+      const current = getIntroState();
+      if (current.canvasFailed) {
+        startTextSequence();
+        return true;
+      }
+      if (current.canvasReady) {
+        start3dSequence();
+        return true;
+      }
+      return false;
+    };
+
+    if (checkCanvas()) return;
+
+    const unsub = subscribeIntro(() => {
+      if (checkCanvas()) unsub();
+    });
+    const fallbackTimer = window.setTimeout(() => {
+      unsub();
+      if (!sequenceStartedRef.current && !finishedRef.current) {
+        startTextSequence();
+      }
+    }, CANVAS_WAIT_FALLBACK_MS);
+
+    return () => {
+      unsub();
+      window.clearTimeout(fallbackTimer);
+    };
+  }, [phase, mode, bootReady, start3dSequence, startTextSequence]);
+
+  const visible = phase !== "idle" && phase !== "done";
 
   useEffect(() => {
     if (!visible) return;
@@ -117,6 +236,7 @@ export function IntroOverlay() {
     <div
       className="intro-overlay"
       data-phase={phase}
+      data-mode={mode}
       data-skip={skipping ? "" : undefined}
       data-testid="intro-overlay"
       role="dialog"

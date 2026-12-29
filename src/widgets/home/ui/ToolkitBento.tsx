@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useSectionView } from "@/shared/lib/analytics/use-section-view";
+import { useHeadingReveal } from "@/shared/lib/use-heading-reveal";
 import type { BentoProject, MappedGroup } from "../model/toolkit-mapping";
 import { TechGlyph } from "./TechGlyph";
 import { TechSearch, matchesTech } from "./TechSearch";
@@ -27,6 +28,8 @@ export function ToolkitBento({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   useSectionView(sectionRef, "skills");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useHeadingReveal(headingRef);
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [cleared, setCleared] = useState(false);
@@ -79,7 +82,7 @@ export function ToolkitBento({
       aria-labelledby="skills-heading"
     >
       <div className="container">
-        <h2 id="skills-heading" className="sec-title mb-10 md:mb-14">
+        <h2 ref={headingRef} id="skills-heading" className="sec-title mb-10 md:mb-14">
           기술
         </h2>
 

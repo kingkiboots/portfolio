@@ -3180,27 +3180,62 @@ section[tabindex="-1"]:focus {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: #ecebe6;
   color: #2a2d34;
-  opacity: 0;
-  transition: opacity 400ms ease;
+  transition: opacity 420ms ease;
 }
 
-.intro-overlay[data-phase="in"] {
+/* 텍스트 전용 모드(모바일·WebGL 실패 폴백): 불투명 밝은 배경 */
+.intro-overlay[data-mode="text"] {
+  background: #ecebe6;
   opacity: 1;
 }
 
-.intro-overlay[data-phase="out"] {
+.intro-overlay[data-mode="text"][data-phase="moving"] {
   opacity: 0;
   transition-duration: 450ms;
   pointer-events: none;
 }
 
+/* 3D 판 모드(데스크톱): 배경을 투명하게 두어 뒤의 3D 판이 그대로 보이게 한다 */
+.intro-overlay[data-mode="3d"] {
+  background: transparent;
+  opacity: 1;
+}
+
+/* 문구가 떠 있는 동안만 판 위의 글자 대비를 돕는 옅은 방사형 막 */
+.intro-overlay[data-mode="3d"]::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 64% 44% at 50% 50%,
+    color-mix(in oklab, #ecebe6 62%, transparent) 0%,
+    color-mix(in oklab, #ecebe6 20%, transparent) 62%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 420ms ease;
+  content: "";
+  pointer-events: none;
+}
+
+.intro-overlay[data-mode="3d"][data-phase="sentence"]::before {
+  opacity: 1;
+}
+
+.intro-overlay[data-mode="3d"][data-phase="moving"],
+.intro-overlay[data-mode="3d"][data-phase="skipping"] {
+  pointer-events: none;
+}
+
 .intro-overlay[data-skip] {
+  opacity: 0;
   transition-duration: 250ms;
+  pointer-events: none;
 }
 
 .intro-line {
+  position: relative;
+  z-index: 1;
   max-width: 18ch;
   margin: 0;
   font-family: var(--font-pretendard), system-ui, sans-serif;
@@ -3218,32 +3253,123 @@ section[tabindex="-1"]:focus {
   }
 }
 
+.intro-line-left,
+.intro-line-right {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  will-change: opacity, transform;
+}
+
 .intro-line-left {
   color: #2a2d34;
 }
 
 .intro-line-right {
-  color: color-mix(in oklab, #2a2d34 46%, #ecebe6);
+  color: color-mix(in oklab, #2a2d34 50%, #ecebe6);
   /* 오른쪽 흐린 문구가 줄 중간에서 갈라지지 않게 통째로 다음 줄로 넘긴다 */
   white-space: nowrap;
 }
 
+/* ATAD 방식 2단계 등장: 왼쪽 문구가 먼저 올라오며 나타나고, 0.55초 뒤 오른쪽 문구가 따라온다 */
+.intro-overlay[data-phase="sentence"] .intro-line-left {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay[data-phase="sentence"] .intro-line-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) 550ms,
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 550ms;
+}
+
+/* 3단계 이동 또는 건너뛰기: 두 문구가 함께 사라진다 */
+.intro-overlay[data-phase="moving"] .intro-line-left,
+.intro-overlay[data-phase="moving"] .intro-line-right {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease;
+}
+
+.intro-overlay[data-phase="skipping"] .intro-line-left,
+.intro-overlay[data-phase="skipping"] .intro-line-right {
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
 .intro-skip {
   position: absolute;
+  z-index: 2;
   right: max(1.25rem, env(safe-area-inset-right));
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   padding: 0.45rem 1rem;
   border: 1px solid color-mix(in oklab, #2a2d34 28%, transparent);
   border-radius: 9999px;
-  background: color-mix(in oklab, #ffffff 55%, transparent);
+  background: color-mix(in oklab, #ffffff 65%, transparent);
   color: #2a2d34;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .intro-skip:focus-visible {
   outline: 2px solid #2f5bff;
   outline-offset: 3px;
+}
+
+/* 히어로 이름·소개 등장: 인트로가 진행되는 동안 숨겼다가 판 이동 마무리 시점에 올라오며 나타난다.
+   JS 꺼짐·reduced-motion에서는 data-intro-phase가 붙지 않아 처음부터 그대로 보인다. */
+.lh-reveal-inner {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  html[data-intro-phase="waiting"] .lh-reveal-inner,
+  html[data-intro-phase="stacking"] .lh-reveal-inner,
+  html[data-intro-phase="sentence"] .lh-reveal-inner,
+  html[data-intro-phase="moving"]:not([data-intro-reveal]) .lh-reveal-inner {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    pointer-events: none;
+  }
+
+  html[data-intro-reveal] .lh-reveal-inner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 데스크톱 3D 인트로 대기 중에는 정적 CSS 폴백 판이 잠깐 비치지 않게 숨긴다 */
+  html[data-intro-mode="3d"][data-intro-phase] .lh-plates {
+    opacity: 0;
+  }
+
+  /* ── 섹션 제목 등장 (ATAD 방식: 뷰포트 진입 시 1회 아래→위 + 페이드) ── */
+  [data-heading-reveal="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    will-change: opacity, transform;
+  }
+
+  [data-heading-reveal="shown"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }

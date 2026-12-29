@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { CommonImage } from "@/shared/ui/CommonImage";
+import { useHeadingReveal } from "@/shared/lib/use-heading-reveal";
 import type { ProjectTab } from "../model/project-tabs";
 import { textLinkClass } from "./link-styles";
 
@@ -17,6 +18,8 @@ export function ProjectTabs({ tabs }: { tabs: ProjectTab[] }) {
   const [activeTab, setActiveTab] = useState(0);
   const [openStep, setOpenStep] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useHeadingReveal(headingRef);
 
   const selectTab = (index: number) => {
     setActiveTab(index);
@@ -46,7 +49,7 @@ export function ProjectTabs({ tabs }: { tabs: ProjectTab[] }) {
       aria-labelledby="project-tabs-heading"
     >
       <div className="pt-inner">
-        <h2 id="project-tabs-heading" className="pt-heading">
+        <h2 ref={headingRef} id="project-tabs-heading" className="pt-heading">
           주요 프로젝트 바로가기
         </h2>
 
