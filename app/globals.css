@@ -3172,6 +3172,20 @@ section[tabindex="-1"]:focus {
   letter-spacing: 0.06em;
 }
 
+
+/* 첫 방문 인트로 전 깜빡임 방지: 루트 레이아웃의 인라인 스크립트가 첫 페인트 전에 html[data-intro="pending"]을 붙이고,
+   IntroOverlay가 인트로를 끝내거나 실행하지 않기로 하면 지운다(스크립트의 6초 안전장치도 지운다).
+   JS가 꺼진 환경에서는 속성이 붙지 않아 히어로가 그대로 보인다. */
+@media (scripting: enabled) {
+  html[data-intro="pending"] .lh-heading,
+  html[data-intro="pending"] .lh-copy,
+  html[data-intro="pending"] .lh-canvas,
+  html[data-intro="pending"] .lh-plates,
+  html[data-intro="pending"] .lh-layer-list {
+    opacity: 0;
+  }
+}
+
 /* ── 메인 첫 방문 인트로 (클라이언트에서만 붙는다) ─────────────────────── */
 .intro-overlay {
   position: fixed;
@@ -3266,7 +3280,8 @@ section[tabindex="-1"]:focus {
 }
 
 .intro-line-right {
-  color: color-mix(in oklab, #2a2d34 50%, #ecebe6);
+  /* 흐린 톤은 유지하되, 3D 판 위에서도 대비가 남도록 기존 50%보다 진하게 둔다 */
+  color: color-mix(in oklab, #2a2d34 68%, #ecebe6);
   /* 오른쪽 흐린 문구가 줄 중간에서 갈라지지 않게 통째로 다음 줄로 넘긴다 */
   white-space: nowrap;
 }

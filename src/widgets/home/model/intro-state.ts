@@ -6,7 +6,7 @@ export const INTRO_SESSION_KEY = "home-intro-seen";
 
 export const INTRO_TIMING = {
   stackMs: 1150,
-  sentenceMs: 1850,
+  sentenceMs: 2000,
   moveMs: 1050,
   heroRevealOffsetMs: 620,
   textSentenceMs: 2050,
@@ -109,7 +109,14 @@ export function markHeroCanvasFailed() {
   notify();
 }
 
+/** 첫 페인트 전에 인라인 스크립트가 붙인 data-intro="pending"을 지운다 */
+export function clearIntroPending() {
+  if (typeof document === "undefined") return;
+  document.documentElement.removeAttribute("data-intro");
+}
+
 export function markIntroDone() {
+  clearIntroPending();
   state.phase = "done";
   state.revealHero = true;
   syncDocumentAttrs();

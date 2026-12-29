@@ -66,6 +66,11 @@ const blackHanSans = localFont({
   preload: false,
 });
 
+// 메인 첫 방문 인트로가 붙기 전(하이드레이션 전) 서버 HTML의 히어로 이름·소개·판이 잠깐 보이지 않게,
+// 첫 페인트 전에 html에 data-intro="pending"을 붙인다. 인트로가 끝나거나 실행하지 않기로 하면 IntroOverlay가 지운다.
+// 하이드레이션이 실패해도 내용이 계속 숨지 않도록 6초 뒤 스스로 지운다. JS가 꺼져 있으면 실행되지 않는다.
+const INTRO_PENDING_SCRIPT = `(function(){try{var p=location.pathname.replace(/index\\.html$/,"");if(p.charAt(p.length-1)!=="/")p+="/";if(p!=="/"&&p!=="/portfolio/")return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;try{if(sessionStorage.getItem("home-intro-seen")==="1")return;}catch(e){}var r=document.documentElement;r.setAttribute("data-intro","pending");setTimeout(function(){r.removeAttribute("data-intro");},6000);}catch(e){}})();`;
+
 export const metadata: Metadata = {
   // canonical·og:url·og:image의 상대 경로는 모두 이 주소를 기준으로 절대 주소가 된다
   metadataBase: new URL(SITE_URL),
@@ -106,7 +111,11 @@ export default function RootLayout({
     <html
       lang="ko"
       className="bg-background scheme-light dark:scheme-dark"
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_PENDING_SCRIPT }} />
+      </head>
       <body
         className={`${inter.variable} ${pretendard.variable} ${bricolage.variable} ${blackHanSans.variable} antialiased`}
       >

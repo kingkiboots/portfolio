@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { HERO_MOTION_QUERY } from "@/shared/lib/motion";
-import { useBoot } from "@/shared/lib/motion-runtime";
 import { introLine, introSkipLabel } from "../model/intro-copy";
 import {
   getIntroState,
   INTRO_SESSION_KEY,
   INTRO_TIMING,
+  clearIntroPending,
   markIntroDone,
   setIntroPhase,
   setIntroRevealHero,
@@ -17,8 +17,8 @@ import {
   type IntroPhase,
 } from "../model/intro-state";
 
-/** 데스크톱에서 부트 뒤 캔버스 준비를 기다리는 최대 시간. 넘기면 텍스트 전용 인트로로 폴백한다 */
-const CANVAS_WAIT_FALLBACK_MS = 1500;
+/** 데스크톱에서 3D 캔버스 첫 프레임을 기다리는 최대 시간(인트로 마운트 기준). 넘기면 텍스트 전용 인트로로 폴백한다 */
+const CANVAS_WAIT_FALLBACK_MS = 1200;
 
 function seenThisSession(): boolean {
   try {
@@ -43,7 +43,6 @@ function rememberSeen() {
  * - 서버 HTML에는 없고(클라이언트 전용), 세션당 한 번만, reduced-motion에서는 띄우지 않는다.
  */
 export function IntroOverlay() {
-  const { ready: bootReady } = useBoot();
   const [phase, setPhase] = useState<IntroPhase>("idle");
   const [mode, setMode] = useState<IntroMode>("text");
   const [skipping, setSkipping] = useState(false);
@@ -102,24 +101,28 @@ export function IntroOverlay() {
     setPhase("stacking");
     setIntroPhase("stacking", { mode: "3d", revealHero: false });
 
-    const sentenceAt = INTRO_TIMING.stackMs;
-    const moveAt = sentenceAt + INTRO_TIMING.sentenceMs;
-    const revealAt = moveAt + INTRO_TIMING.heroRevealOffsetMs;
-    const doneAt = moveAt + INTRO_TIMING.moveMs;
-
+    // 단계마다 "실제로 그 단계가 시작된 뒤" 다음 단계까지의 시간을 잰다.
+    // 시작 시점 기준 절대 시각으로 잡으면, 판 첫 프레임의 긴 작업에 앞 단계 타이머만 밀렸을 때
+    // 문구 단계가 짧아져 오른쪽 문구가 다 나타나기 전에 사라진다.
     timers.current.push(
       window.setTimeout(() => {
+        if (finishedRef.current) return;
         setPhase("sentence");
         setIntroPhase("sentence", { mode: "3d", revealHero: false });
-      }, sentenceAt),
-      window.setTimeout(() => {
-        setPhase("moving");
-        setIntroPhase("moving", { mode: "3d", revealHero: false });
-      }, moveAt),
-      window.setTimeout(() => {
-        setIntroRevealHero(true);
-      }, revealAt),
-      window.setTimeout(finish, doneAt),
+        timers.current.push(
+          window.setTimeout(() => {
+            if (finishedRef.current) return;
+            setPhase("moving");
+            setIntroPhase("moving", { mode: "3d", revealHero: false });
+            timers.current.push(
+              window.setTimeout(() => {
+                if (!finishedRef.current) setIntroRevealHero(true);
+              }, INTRO_TIMING.heroRevealOffsetMs),
+              window.setTimeout(finish, INTRO_TIMING.moveMs),
+            );
+          }, INTRO_TIMING.sentenceMs),
+        );
+      }, INTRO_TIMING.stackMs),
     );
   }, [clearScheduled, finish]);
 
@@ -140,6 +143,7 @@ export function IntroOverlay() {
       finishedRef.current = true;
       setPhase("done");
       markIntroDone();
+      clearIntroPending();
       return;
     }
     rememberSeen();
@@ -149,12 +153,14 @@ export function IntroOverlay() {
     setMode(initialMode);
     setPhase("waiting");
     setIntroPhase("waiting", { mode: initialMode, revealHero: false });
+    // 이제부터는 data-intro-phase가 히어로 글자를 숨기므로, 첫 페인트 전 숨김 속성은 넘기고 지운다(판은 쌓임 단계에서 보여야 한다)
+    clearIntroPending();
     return () => clearScheduled();
   }, [clearScheduled]);
 
   // 부트·3D 캔버스 준비에 맞춰 시퀀스 시작 (WebGL 실패·지연 시 텍스트 전용 폴백)
   useEffect(() => {
-    if (phase !== "waiting" || !bootReady || sequenceStartedRef.current) return;
+    if (phase !== "waiting" || sequenceStartedRef.current) return;
 
     if (mode === "text") {
       startTextSequence();
@@ -190,7 +196,7 @@ export function IntroOverlay() {
       unsub();
       window.clearTimeout(fallbackTimer);
     };
-  }, [phase, mode, bootReady, start3dSequence, startTextSequence]);
+  }, [phase, mode, start3dSequence, startTextSequence]);
 
   const visible = phase !== "idle" && phase !== "done";
 

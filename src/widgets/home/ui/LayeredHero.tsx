@@ -61,6 +61,8 @@ export function LayeredHero() {
   });
 
   const [pinned, setPinned] = useState(false);
+  // 히어로 3D 미디어 쿼리 일치 여부. 부트(무거운 JS 프리로드)를 기다리지 않고 판 캔버스를 먼저 올리려고 따로 본다
+  const [heroMotion, setHeroMotion] = useState(false);
   const [gradientAllowed, setGradientAllowed] = useState(false);
   const [near, setNear] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -93,6 +95,14 @@ export function LayeredHero() {
     );
     observer.observe(section);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mql = window.matchMedia(HERO_MOTION_QUERY);
+    const sync = () => setHeroMotion(mql.matches);
+    sync();
+    mql.addEventListener("change", sync);
+    return () => mql.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -166,8 +176,9 @@ export function LayeredHero() {
     return () => mm.revert();
   }, [motion]);
 
-  // 부트가 끝나기 전에는 캔버스를 올리지 않는다(멈춘 히어로: CSS 배경과 정적 판 그림)
-  const showPlates = bootReady && pinned && near;
+  // 판 캔버스는 부트(모션 엔진·프리로드)를 기다리지 않고, 히어로 3D 조건이 맞으면 바로 올린다.
+  // 인트로 판 쌓임이 부트 완료를 기다리지 않게 하기 위해서다. pinned는 부트 뒤 GSAP이 켜므로 둘 중 하나면 올린다.
+  const showPlates = (pinned || heroMotion) && near;
   const showGradient = bootReady && gradientAllowed && near;
   // 데스크톱 포인터 기울임: 마우스(fine pointer)이고 reduced-motion이 아닐 때만.
   // 상태는 쓰지 않고 ref만 갱신해 다시 그리지 않는다.
