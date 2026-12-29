@@ -3159,3 +3159,11 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 홈 390/1440 × 라이트/다크: 응답 200, 연락처 링크 href 새 주소(target `_blank`, rel `noopener noreferrer`), JSON-LD sameAs 새 주소, 콘솔 에러 0, 가로 스크롤 없음.
 - 새 프로필 페이지가 열리는지는 LinkedIn의 자동화 차단 때문에 확인하지 못함.
 - 스크린샷: `/workspace/portfolio-qa/r-linkedin/`
+
+## 2026-12-28 롯데호텔 페이지 수·Jenkins 근거, 케이뱅크 교육 기간 정정 검증
+
+- 대상: `pipeline/20261228-lotte-pagecount` (main `c35ee5a` 기준) `e71f748`, `060e64c`
+- 롯데호텔: 처리량 문단에 "약 14,000개 페이지를 대상으로", "Jenkins 실행 로그로 확인했습니다", 결과 카드 "(Jenkins 실행 로그 기준)". 기존 "실행 로그는 확인하지 못했습니다", "상세 자료 기재 기준" 0건.
+- 롯데 상세 390/1440 × 라이트/다크: 200, 콘솔 에러 0, 가로 스크롤 없음, `#처리량-약-8배` 제목 top 192px.
+- 케이뱅크: "2주 예상에서 이틀로" → "일주일 예상에서 이틀로" (시트 12/20 정정 기준). 빌드 결과에 "2주 예상" 0건.
+- `GITHUB_ACTIONS=true` 빌드 통과. 스크린샷: `/workspace/portfolio-qa/r-lotte-pages/`
