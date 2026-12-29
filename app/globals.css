@@ -1142,10 +1142,11 @@ section[tabindex="-1"]:focus {
   margin: -1.5rem 0 0 -6rem;
   border: 1px solid color-mix(in oklab, var(--color-ink) 40%, transparent);
   border-radius: 0.75rem;
+  /* iOS Safari에서 그라데이션 안의 color-mix가 비어 그려져, 같은 색을 rgba로 직접 쓴다 (accent 30%, cloud 78%) */
   background: linear-gradient(
     135deg,
-    color-mix(in oklab, var(--color-accent) 30%, transparent),
-    color-mix(in oklab, var(--color-cloud) 78%, transparent)
+    rgba(47, 91, 255, 0.3),
+    rgba(246, 245, 241, 0.78)
   );
   transform: rotateX(58deg) rotateZ(-30deg)
     translateZ(calc(var(--i) * 2.25rem));
