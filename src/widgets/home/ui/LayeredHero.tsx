@@ -16,6 +16,10 @@ import {
   heroLabelOpacity,
   heroLayers,
 } from "../model/hero-layers";
+import {
+  markHeroCanvasFailed,
+  markHeroCanvasReady,
+} from "../model/intro-state";
 import { primaryButtonClass, textLinkClass } from "./link-styles";
 
 // WebGL은 클라이언트에서만, 필요할 때 불러온다(정적 export라 서버 렌더가 없다).
@@ -49,8 +53,16 @@ export function LayeredHero() {
   const giantRef = useRef<HTMLHeadingElement>(null);
   const progressRef = useRef(0);
   const invalidateRef = useRef<(() => void) | null>(null);
+  const pointerRef = useRef({
+    targetX: 0,
+    targetY: 0,
+    x: 0,
+    y: 0,
+  });
 
   const [pinned, setPinned] = useState(false);
+  // 히어로 3D 미디어 쿼리 일치 여부. 부트(무거운 JS 프리로드)를 기다리지 않고 판 캔버스를 먼저 올리려고 따로 본다
+  const [heroMotion, setHeroMotion] = useState(false);
   const [gradientAllowed, setGradientAllowed] = useState(false);
   const [near, setNear] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
@@ -68,7 +80,10 @@ export function LayeredHero() {
   const { ready: bootReady, runtime } = useBoot();
   const motion = bootReady ? runtime : null;
 
-  const handleCanvasReady = useCallback(() => setCanvasReady(true), []);
+  const handleCanvasReady = useCallback(() => {
+    setCanvasReady(true);
+    markHeroCanvasReady();
+  }, []);
 
   // 화면 근처에 있을 때만 캔버스를 올린다(멀어지면 내려서 GPU를 쉬게 한다)
   useEffect(() => {
@@ -80,6 +95,14 @@ export function LayeredHero() {
     );
     observer.observe(section);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mql = window.matchMedia(HERO_MOTION_QUERY);
+    const sync = () => setHeroMotion(mql.matches);
+    sync();
+    mql.addEventListener("change", sync);
+    return () => mql.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -153,9 +176,53 @@ export function LayeredHero() {
     return () => mm.revert();
   }, [motion]);
 
-  // 부트가 끝나기 전에는 캔버스를 올리지 않는다(멈춘 히어로: CSS 배경과 정적 판 그림)
-  const showPlates = bootReady && pinned && near;
+  // 판 캔버스는 부트(모션 엔진·프리로드)를 기다리지 않고, 히어로 3D 조건이 맞으면 바로 올린다.
+  // 인트로 판 쌓임이 부트 완료를 기다리지 않게 하기 위해서다. pinned는 부트 뒤 GSAP이 켜므로 둘 중 하나면 올린다.
+  const showPlates = (pinned || heroMotion) && near;
   const showGradient = bootReady && gradientAllowed && near;
+  // 데스크톱 포인터 기울임: 마우스(fine pointer)이고 reduced-motion이 아닐 때만.
+  // 상태는 쓰지 않고 ref만 갱신해 다시 그리지 않는다.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !showPlates) return;
+    const fine = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    if (!fine.matches) return;
+    const pointer = pointerRef.current;
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = section.getBoundingClientRect();
+      if (rect.height === 0 || rect.width === 0) return;
+      pointer.targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      // 히어로 섹션은 고정 구간 때문에 여러 화면 높이라, 세로는 보이는 화면 기준으로 잰다
+      pointer.targetY = Math.max(-1, Math.min(1, (event.clientY / window.innerHeight) * 2 - 1));
+      if (!frame) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          invalidateRef.current?.();
+        });
+      }
+    };
+    const onLeave = () => {
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+      invalidateRef.current?.();
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      if (frame) cancelAnimationFrame(frame);
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+      pointer.x = 0;
+      pointer.y = 0;
+    };
+  }, [showPlates]);
+
   const anchored = showPlates && canvasReady;
 
   return (
@@ -179,11 +246,12 @@ export function LayeredHero() {
 
         {showPlates ? (
           <div className="lh-canvas" aria-hidden="true">
-            <CanvasBoundary>
+            <CanvasBoundary onError={markHeroCanvasFailed}>
               <HeroPlatesCanvas
                 progressRef={progressRef}
                 labelEls={labelEls}
                 invalidateRef={invalidateRef}
+                pointerRef={pointerRef}
                 onReady={handleCanvasReady}
               />
             </CanvasBoundary>
@@ -192,41 +260,43 @@ export function LayeredHero() {
 
         {/* 이름이 곧 큰 타이포다. 왼쪽 아래에 놓고, 유리판은 그 앞을 지나간다 */}
         <h1 id="hero-heading" ref={giantRef} className="lh-heading">
-          김기현
+          <span className="lh-reveal-inner">김기현</span>
         </h1>
 
         <div ref={copyRef} className="lh-copy">
-          <p lang="en" className="lh-role">
-            Web Frontend Developer
-          </p>
-          <p className="lh-lead">
-            프론트엔드 개발자로서 여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발했습니다.
-          </p>
+          <div className="lh-reveal-inner">
+            <p lang="en" className="lh-role">
+              Web Frontend Developer
+            </p>
+            <p className="lh-lead">
+              프론트엔드 개발자로서 여러 업무 화면이 함께 쓰는 컴포넌트와 라우팅을 개발했습니다.
+            </p>
 
-          <div
-            className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"
-            role="group"
-            aria-label="주요 링크"
-          >
-            <a
-              href="#projects"
-              className={primaryButtonClass}
-              {...analyticsAttrs("cta_click", { label: "hero_projects" })}
+            <div
+              className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"
+              role="group"
+              aria-label="주요 링크"
             >
-              프로젝트 보기
-            </a>
-            {ENV.EMAIL ? (
               <a
-                href={`mailto:${ENV.EMAIL}`}
-                className={textLinkClass}
-                {...analyticsAttrs("contact_click", {
-                  method: "email",
-                  location: "hero",
-                })}
+                href="#projects"
+                className={primaryButtonClass}
+                {...analyticsAttrs("cta_click", { label: "hero_projects" })}
               >
-                이메일 보내기
+                프로젝트 보기
               </a>
-            ) : null}
+              {ENV.EMAIL ? (
+                <a
+                  href={`mailto:${ENV.EMAIL}`}
+                  className={textLinkClass}
+                  {...analyticsAttrs("contact_click", {
+                    method: "email",
+                    location: "hero",
+                  })}
+                >
+                  이메일 보내기
+                </a>
+              ) : null}
+            </div>
           </div>
         </div>
 
