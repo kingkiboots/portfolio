@@ -1256,12 +1256,15 @@ section[tabindex="-1"]:focus {
       radial-gradient(60% 70% at 0% 100%, var(--color-canvas), transparent 75%);
   }
 
-  .lh-heading {
+  .lh-identity {
     position: absolute;
     bottom: 5svh;
     left: max(1.5rem, calc((100% - 1320px) / 2 + 1.5rem));
-    font-size: clamp(8rem, 17vw, 17rem);
     will-change: transform;
+  }
+
+  .lh-heading {
+    font-size: clamp(8rem, 17vw, 17rem);
   }
 
   .lh-copy {
@@ -1312,6 +1315,66 @@ section[tabindex="-1"]:focus {
 
   .lh-layers[data-anchored] .lh-plates {
     display: none;
+  }
+}
+
+/* ---------- 히어로 이름 위 재직 정보 줄 (A안) ---------- */
+.lh-identity {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.lh-meta {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.lh-meta-tenure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.lh-meta-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  color: var(--color-subtle);
+}
+
+.lh-meta-projects {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-subtle);
+}
+
+.lh-meta-projects b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) and (min-height: 620px) {
+  .lh-meta {
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .lh-meta-tenure {
+    font-size: 1.0625rem;
+  }
+
+  .lh-meta-projects {
+    font-size: 1rem;
   }
 }
 
@@ -3178,6 +3241,7 @@ section[tabindex="-1"]:focus {
    IntroOverlay가 인트로를 끝내거나 실행하지 않기로 하면 지운다(스크립트의 6초 안전장치도 지운다).
    JS가 꺼진 환경에서는 속성이 붙지 않아 히어로가 그대로 보인다. */
 @media (scripting: enabled) {
+  html[data-intro="pending"] .lh-meta,
   html[data-intro="pending"] .lh-heading,
   html[data-intro="pending"] .lh-copy,
   html[data-intro="pending"] .lh-canvas,
