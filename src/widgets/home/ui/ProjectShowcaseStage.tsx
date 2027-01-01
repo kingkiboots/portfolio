@@ -57,6 +57,10 @@ const INTRO_MOBILE = 0.6;
 const TAIL = 0.3;
 /** 인트로(확대)가 끝났다고 보는 여유. 첫 프로젝트 위치에 멈췄을 때의 소수 오차를 흡수한다 */
 const EXPANDED_SLACK = 0.05;
+/** 데스크톱 링을 좌우로 넓히는 비율(1.5배)과 아래로 내리는 거리(뷰포트 높이 비율, 최대 px) */
+const RING_SPREAD_X = 0.5;
+const RING_DROP_VH = 0.095;
+const RING_DROP_MAX = 96;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -71,6 +75,20 @@ interface PendingEnter {
   enteringSlugs: Set<string>;
   prevRingPoses: Map<string, RingPose>;
   wasInIntro: boolean;
+}
+
+/**
+ * 필터 전환이 중간에 끊기면 GSAP가 인라인으로 남긴 시작 상태(opacity 0 등)가 그대로 멈춘다.
+ * 카드 안쪽 래퍼와 목록 버튼의 인라인 opacity·transform을 지워 원래 보이는 상태로 되돌린다.
+ * 스크롤 배치용 opacity·transform은 바깥 요소(.pj-ring-item, .pj-card)에 쓰므로 건드리지 않는다.
+ */
+function resetFilterMotionStyles(section: HTMLElement) {
+  section
+    .querySelectorAll<HTMLElement>(".pj-ring-anim, .pj-card-anim, .pj-list-button")
+    .forEach((el) => {
+      el.style.removeProperty("opacity");
+      el.style.removeProperty("transform");
+    });
 }
 
 function prefersReducedMotion(): boolean {
@@ -270,9 +288,15 @@ export function ProjectShowcaseStage({
             (index / Math.max(1, COUNT)) * Math.PI * 2 -
             Math.PI / 2 +
             ringRotation;
+          // 가운데 제목 아래의 필터 탭 묶음과 링 카드가 겹치지 않도록,
+          // 데스크톱 링은 좌우로 넓히고 아래로 조금 내린 타원으로 둔다. 확대(zoom)가 진행되면 원래 원으로 돌아간다.
+          const ringSpreadX = desktop ? 1 + RING_SPREAD_X * (1 - zoom) : 1;
+          const ringDrop = desktop
+            ? Math.min(vh * RING_DROP_VH, RING_DROP_MAX) * (1 - zoom)
+            : 0;
           const targetPose: RingPose = {
-            x: Math.cos(angle) * radius,
-            y: Math.sin(angle) * radius,
+            x: Math.cos(angle) * radius * ringSpreadX,
+            y: Math.sin(angle) * radius + ringDrop,
             rot: angle + Math.PI / 2,
             scale: 1 + zoom * 1.2,
           };
@@ -506,13 +530,21 @@ export function ProjectShowcaseStage({
     pendingEnterRef.current = null;
 
     const section = sectionRef.current;
-    if (!section || !motion || prefersReducedMotion()) return;
+    if (!section || !motion || prefersReducedMotion()) {
+      if (section) resetFilterMotionStyles(section);
+      return;
+    }
+
+    // 이전 전환이 끊기며 남은 중간 상태를 지우고, 새 등장 애니메이션을 처음 상태부터 시작한다
+    resetFilterMotionStyles(section);
 
     const { gsap } = motion;
     const isDesktop = window.matchMedia(DESKTOP_QUERY).matches;
     const tl = gsap.timeline({
       onComplete: () => {
         flipOverridesRef.current.clear();
+        // 최종적으로 보이는 카드는 불투명도 1, transform 없음으로 맞춘다
+        resetFilterMotionStyles(section);
         renderStageRef.current?.();
       },
     });
@@ -554,7 +586,7 @@ export function ProjectShowcaseStage({
               y: targetPose.y,
               rot: prevPose.rot + deltaRot,
               scale: targetPose.scale,
-              duration: 0.36,
+              duration: 0.26,
               ease: "power2.out",
               onUpdate: () => {
                 flipOverridesRef.current.set(slug, { ...proxy });
@@ -567,8 +599,8 @@ export function ProjectShowcaseStage({
       });
 
       if (enteringAnims.length > 0) {
-        const stagger = Math.min(0.04, 0.28 / enteringAnims.length);
-        const enterStart = pending.prevRingPoses.size > 0 ? 0.08 : 0;
+        const stagger = Math.min(0.02, 0.1 / enteringAnims.length);
+        const enterStart = pending.prevRingPoses.size > 0 ? 0.02 : 0;
         tl.fromTo(
           enteringAnims,
           { opacity: 0, scale: 0.45, y: 26 },
@@ -576,7 +608,7 @@ export function ProjectShowcaseStage({
             opacity: 1,
             scale: 1,
             y: 0,
-            duration: 0.44,
+            duration: 0.3,
             stagger,
             ease: "back.out(1.257)",
             clearProps: "transform,opacity",
@@ -677,8 +709,11 @@ export function ProjectShowcaseStage({
       activeTimelineRef.current?.kill();
       activeTimelineRef.current = null;
       flipOverridesRef.current.clear();
+      pendingEnterRef.current = null;
 
       const section = sectionRef.current;
+      // 끊긴 전환이 남긴 반투명·축소 상태를 먼저 되돌린다
+      if (section) resetFilterMotionStyles(section);
       const currentList = filterShowcaseProjects(allProjects, renderedFilter);
       const nextList = filterShowcaseProjects(allProjects, nextFilter);
 
@@ -736,14 +771,14 @@ export function ProjectShowcaseStage({
           return;
         }
 
-        const stagger = Math.min(0.035, 0.2 / leavingAnims.length);
+        const stagger = Math.min(0.02, 0.06 / leavingAnims.length);
         const exitTl = gsap.timeline({ onComplete: snapshotAndSwap });
         activeTimelineRef.current = exitTl;
         exitTl.to(leavingAnims, {
           opacity: 0,
           scale: 0.52,
           y: 22,
-          duration: 0.2,
+          duration: 0.14,
           stagger,
           ease: "power2.in",
         });
