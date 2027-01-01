@@ -1,10 +1,19 @@
 export type ProjectCategory = "work" | "personal";
 
+/**
+ * 프로젝트 성격 분류.
+ * - work: 회사 실무 프로젝트
+ * - personal: 개인 프로젝트
+ * - education: 교육·부트캠프·실습 과정 프로젝트
+ */
+export type ProjectKind = "work" | "personal" | "education";
+
 import type { EmployerName } from "../data/employers";
 
 export interface Project {
   slug: string;
   category: ProjectCategory;
+  kind: ProjectKind;
   title: string;
   description: string;
   detail?: string;

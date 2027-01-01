@@ -1,6 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import Link from "next/link";
 import { ProjectMedia } from "@/entities/project";
 import { CommonImage } from "@/shared/ui/CommonImage";
@@ -13,7 +22,15 @@ import {
   MOTION_QUERY,
   range,
 } from "@/shared/lib/motion";
-import type { ShowcaseProject } from "../model/showcase-projects";
+import {
+  DEFAULT_PROJECT_FILTER,
+  filterShowcaseProjects,
+  parseProjectFilter,
+  PROJECT_FILTER_QUERY_KEY,
+  PROJECT_FILTERS,
+  type ProjectFilterId,
+  type ShowcaseProject,
+} from "../model/showcase-projects";
 import { useTitleReveal } from "@/shared/lib/use-title-reveal";
 import { analyticsAttrs } from "@/shared/lib/analytics/attrs";
 import { useSectionView } from "@/shared/lib/analytics/use-section-view";
@@ -43,31 +60,143 @@ const EXPANDED_SLACK = 0.05;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+interface RingPose {
+  x: number;
+  y: number;
+  rot: number;
+  scale: number;
+}
+
+interface PendingEnter {
+  enteringSlugs: Set<string>;
+  prevRingPoses: Map<string, RingPose>;
+  wasInIntro: boolean;
+}
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return true;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function canFinePointerTilt(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !prefersReducedMotion()
+  );
+}
+
 /**
  * 프로젝트 쇼케이스 (reelfolio Viscose 템플릿의 연출을 스크롤로 옮긴 것).
  * - 모션 모드: 무대가 고정되고, 스크롤 진행도로 링 인트로 → 카드 스택 전환을 그린다.
  * - 정적 모드(reduced-motion, JS 꺼짐): 같은 DOM이 세로 목록으로 보인다.
- * 텍스트는 전부 DOM이고, 여기에는 WebGL이 없다(배경 글로우는 CSS).
- * gif: 확대 전이거나 현재 슬라이드가 아닌 카드는 정지 썸네일이고, 확대된 뒤 현재 슬라이드가 된 카드만
- * gif를 불러와 재생한다(호버와 무관, 모바일도 같다). 정적 모드에서는 썸네일만 보인다.
+ * - 필터(Work / Side Projects / Training / All): 기본 Work. 전환 시 퇴장(stagger) → FLIP 재배치 → 바운스 입장(stagger).
+ * - 호버(pointer: fine, reduced-motion 아님): 원근 기울기·떠오름·테두리 강조·z-index 상승·부드러운 복귀.
  */
 export function ProjectShowcaseStage({
-  projects: showcaseProjects,
+  projects: allProjects,
 }: {
   projects: ShowcaseProject[];
 }) {
+  const [selectedFilter, setSelectedFilter] = useState<ProjectFilterId>(
+    DEFAULT_PROJECT_FILTER,
+  );
+  const [renderedFilter, setRenderedFilter] = useState<ProjectFilterId>(
+    DEFAULT_PROJECT_FILTER,
+  );
+
+  const filterCounts = useMemo(() => {
+    const counts = {} as Record<ProjectFilterId, number>;
+    for (const option of PROJECT_FILTERS) {
+      counts[option.id] = filterShowcaseProjects(allProjects, option.id).length;
+    }
+    return counts;
+  }, [allProjects]);
+
+  const showcaseProjects = useMemo(
+    () => filterShowcaseProjects(allProjects, renderedFilter),
+    [allProjects, renderedFilter],
+  );
+  const selectedFilterOption = useMemo(
+    () =>
+      PROJECT_FILTERS.find((item) => item.id === selectedFilter) ??
+      PROJECT_FILTERS[0],
+    [selectedFilter],
+  );
+  const selectedCount = filterCounts[selectedFilter];
+
   const COUNT = showcaseProjects.length;
   const sectionRef = useRef<HTMLElement>(null);
   useSectionView(sectionRef, "projects");
   const motion = useMotion();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useTitleReveal(headingRef, { trigger: sectionRef, start: "top 55%" });
+  const filterButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const scrollToIndexRef = useRef<((index: number) => void) | null>(null);
   const activeRef = useRef(0);
   const [active, setActive] = useState(0);
   /** gif를 재생할 카드. 확대 전·섹션 밖·정적 모드에서는 -1 */
   const playingRef = useRef(-1);
   const [playing, setPlaying] = useState(-1);
+
+  // 필터 전환·FLIP용 상태 참조
+  const transitionIdRef = useRef(0);
+  const activeTimelineRef = useRef<{ kill: () => void } | null>(null);
+  const pendingEnterRef = useRef<PendingEnter | null>(null);
+  const ringPosesRef = useRef<Map<string, RingPose>>(new Map());
+  const flipOverridesRef = useRef<Map<string, RingPose>>(new Map());
+  const inIntroRef = useRef(true);
+  const renderStageRef = useRef<(() => void) | null>(null);
+
+  // 클라이언트 마운트 후 URL ?projects= 쿼리 반영 (SSR 기본값 Work와 하이드레이션 불일치 방지)
+  useEffect(() => {
+    const queryFilter = parseProjectFilter(
+      new URLSearchParams(window.location.search).get(PROJECT_FILTER_QUERY_KEY),
+    );
+    if (queryFilter && queryFilter !== DEFAULT_PROJECT_FILTER) {
+      setSelectedFilter(queryFilter);
+      setRenderedFilter(queryFilter);
+    }
+  }, []);
+
+  // 3D 호버 기울기 + 떠오름 핸들러 (pointer: fine & reduced-motion 아님)
+  const handleTiltMove = useCallback(
+    (maxDeg: number, maxTranslate: number) =>
+      (event: ReactPointerEvent<HTMLElement>) => {
+        if (event.pointerType !== "mouse" || !canFinePointerTilt()) return;
+        const target = event.currentTarget;
+        const rect = target.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const nx = clamp01((event.clientX - rect.left) / rect.width) - 0.5;
+        const ny = clamp01((event.clientY - rect.top) / rect.height) - 0.5;
+        target.style.setProperty("--pj-rx", (-ny * 2 * maxDeg).toFixed(2) + "deg");
+        target.style.setProperty("--pj-ry", (nx * 2 * maxDeg).toFixed(2) + "deg");
+        target.style.setProperty("--pj-tx", (nx * maxTranslate).toFixed(1) + "px");
+        target.style.setProperty("--pj-ty", (ny * maxTranslate).toFixed(1) + "px");
+        target.style.setProperty("--pj-mx", ((nx + 0.5) * 100).toFixed(1) + "%");
+        target.style.setProperty("--pj-my", ((ny + 0.5) * 100).toFixed(1) + "%");
+      },
+    [],
+  );
+
+  const handleTiltEnter = useCallback((event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || !canFinePointerTilt()) return;
+    event.currentTarget.dataset.tilting = "true";
+  }, []);
+
+  const handleTiltLeave = useCallback((event: ReactPointerEvent<HTMLElement>) => {
+    const target = event.currentTarget;
+    delete target.dataset.tilting;
+    target.style.setProperty("--pj-rx", "0deg");
+    target.style.setProperty("--pj-ry", "0deg");
+    target.style.setProperty("--pj-tx", "0px");
+    target.style.setProperty("--pj-ty", "0px");
+    target.style.setProperty("--pj-mx", "50%");
+    target.style.setProperty("--pj-my", "50%");
+  }, []);
+
+  const onRingTiltMove = useMemo(() => handleTiltMove(7.5, 6), [handleTiltMove]);
+  const onCardTiltMove = useMemo(() => handleTiltMove(6.5, 8), [handleTiltMove]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -79,11 +208,11 @@ export function ProjectShowcaseStage({
 
     const mm = gsap.matchMedia();
     mm.add({ motion: MOTION_QUERY, desktop: DESKTOP_QUERY }, (context) => {
-      const { motion, desktop } = context.conditions as {
+      const { motion: allowMotion, desktop } = context.conditions as {
         motion: boolean;
         desktop: boolean;
       };
-      if (!motion) return;
+      if (!allowMotion) return;
 
       const heading = section.querySelector<HTMLElement>(".pj-heading");
       const list = section.querySelector<HTMLElement>(".pj-list");
@@ -96,7 +225,7 @@ export function ProjectShowcaseStage({
       const lefts = all(".pj-left");
 
       const intro = desktop ? INTRO_DESKTOP : INTRO_MOBILE;
-      const total = intro + (COUNT - 1) + TAIL;
+      const total = Math.max(0.01, intro + Math.max(0, COUNT - 1) + TAIL);
       const stops = showcaseProjects.map((_, index) => (intro + index) / total);
       const state = { p: 0 };
       /** 무대가 화면에 고정되어 있는 동안만 true (섹션을 지나가면 gif를 멈춘다) */
@@ -105,9 +234,9 @@ export function ProjectShowcaseStage({
       const listStep = Math.min(10, 60 / Math.max(1, COUNT - 1));
 
       // CSS의 scroll-behavior: smooth 는 scrub·snap·ScrollTo와 겹쳐 버벅이므로 모션 중에는 끈다
-      const root = document.documentElement;
-      const previousScrollBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
+      const rootEl = document.documentElement;
+      const previousScrollBehavior = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = "auto";
 
       const setPanel = (el: HTMLElement | undefined, opacity: number) => {
         if (!el) return;
@@ -120,7 +249,8 @@ export function ProjectShowcaseStage({
         const f = pos - intro; // 프로젝트 실수 인덱스. 인트로 동안은 음수
         const u = clamp01(pos / intro); // 인트로 진행도
         const inIntro = f < 0;
-        const f0 = Math.min(COUNT - 1, Math.max(0, f));
+        inIntroRef.current = inIntro;
+        const f0 = Math.min(Math.max(0, COUNT - 1), Math.max(0, f));
         const vh = window.innerHeight;
         const vw = window.innerWidth;
 
@@ -134,10 +264,22 @@ export function ProjectShowcaseStage({
         const ringRotation = lerp(-0.6, 0, expand) + zoom * 0.5;
         const ringOpacity = clamp01(1 - zoom * 1.5);
         ringItems.forEach((item, index) => {
-          const angle = (index / COUNT) * Math.PI * 2 - Math.PI / 2 + ringRotation;
-          const x = Math.cos(angle) * radius;
-          const y = Math.sin(angle) * radius;
-          item.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${(angle + Math.PI / 2).toFixed(3)}rad) scale(${(1 + zoom * 1.2).toFixed(3)})`;
+          const slug = item.dataset.slug ?? "";
+          const angle =
+            (index / Math.max(1, COUNT)) * Math.PI * 2 -
+            Math.PI / 2 +
+            ringRotation;
+          const targetPose: RingPose = {
+            x: Math.cos(angle) * radius,
+            y: Math.sin(angle) * radius,
+            rot: angle + Math.PI / 2,
+            scale: 1 + zoom * 1.2,
+          };
+          ringPosesRef.current.set(slug, targetPose);
+          const pose = flipOverridesRef.current.get(slug) ?? targetPose;
+          item.style.transform =
+            "translate3d(" + pose.x.toFixed(1) + "px, " + pose.y.toFixed(1) + "px, 0) " +
+            "translate(-50%, -50%) rotate(" + pose.rot.toFixed(3) + "rad) scale(" + pose.scale.toFixed(3) + ")";
           item.style.opacity = ringOpacity.toFixed(3);
           // 거의 안 보이는 링 버튼은 클릭·포커스되지 않게 한다 (setPanel과 같은 기준)
           item.style.pointerEvents = ringOpacity > 0.5 ? "auto" : "none";
@@ -148,7 +290,7 @@ export function ProjectShowcaseStage({
             ? clamp01(1 - zoom * 2).toFixed(3)
             : (1 - range(u, 0.2, 0.5)).toFixed(3);
           heading.style.transform = desktop
-            ? `scale(${(1 + zoom * 2.2).toFixed(3)})`
+            ? "scale(" + (1 + zoom * 2.2).toFixed(3) + ")"
             : "";
         }
 
@@ -181,7 +323,8 @@ export function ProjectShowcaseStage({
           }
           // 축소는 카드 중심 기준이라 윗변이 (1 - scale) * 높이 / 2 만큼 내려온다
           cardTopShift[index] = y + ((1 - scale) * card.offsetHeight) / 2;
-          card.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+          card.style.transform =
+            "translate3d(0, " + y.toFixed(1) + "px, 0) scale(" + scale.toFixed(3) + ")";
           card.style.opacity = opacity.toFixed(3);
           card.style.visibility = opacity < 0.01 ? "hidden" : "visible";
         });
@@ -200,7 +343,7 @@ export function ProjectShowcaseStage({
             (shift / 100) * title.offsetHeight,
             cardTopShift[index] ?? Infinity,
           );
-          title.style.transform = `translate3d(0, ${shiftPx.toFixed(1)}px, 0)`;
+          title.style.transform = "translate3d(0, " + shiftPx.toFixed(1) + "px, 0)";
           title.style.opacity = opacity.toFixed(3);
         });
 
@@ -214,7 +357,10 @@ export function ProjectShowcaseStage({
         // 5) 우측 목록: 활성 항목이 세로 중앙 쪽에 오도록 조금씩 이동
         if (list) {
           list.style.opacity = introReveal.toFixed(3);
-          list.style.transform = `translate3d(0, calc(-50% + ${(-(f0 - (COUNT - 1) / 2) * listStep).toFixed(1)}px), 0)`;
+          list.style.transform =
+            "translate3d(0, calc(-50% + " +
+            (-(f0 - (COUNT - 1) / 2) * listStep).toFixed(1) +
+            "px), 0)";
         }
 
         // 6) 배경 글로우: 프로젝트마다 청록과 황동 쪽으로 번갈아 기운다
@@ -242,6 +388,8 @@ export function ProjectShowcaseStage({
           setPlaying(nextPlaying);
         }
       };
+
+      renderStageRef.current = render;
 
       const tween = gsap.to(state, {
         p: 1,
@@ -291,13 +439,24 @@ export function ProjectShowcaseStage({
       };
 
       return () => {
+        renderStageRef.current = null;
         scrollToIndexRef.current = null;
         playingRef.current = -1;
         setPlaying(-1);
         ScrollTrigger.removeEventListener("scrollEnd", snapToNearest);
-        root.style.scrollBehavior = previousScrollBehavior;
+        rootEl.style.scrollBehavior = previousScrollBehavior;
         gsap.set(
-          [heading, list, glowA, glowB, ...ringItems, ...titles, ...cards, ...metas, ...lefts].filter(Boolean),
+          [
+            heading,
+            list,
+            glowA,
+            glowB,
+            ...ringItems,
+            ...titles,
+            ...cards,
+            ...metas,
+            ...lefts,
+          ].filter(Boolean),
           { clearProps: "transform,opacity,visibility,pointerEvents" },
         );
       };
@@ -315,16 +474,348 @@ export function ProjectShowcaseStage({
     };
   }, [motion, showcaseProjects, COUNT]);
 
-  /** 목록 클릭·패널 포커스: 해당 프로젝트 위치로 스크롤 */
-  const goToProject = useCallback((index: number) => {
-    if (scrollToIndexRef.current) {
-      scrollToIndexRef.current(index);
+  // 필터 변경 후 입장(staggered bounce) + 잔류 카드 FLIP 재배치
+  useLayoutEffect(() => {
+    const pending = pendingEnterRef.current;
+    if (!pending) return;
+    pendingEnterRef.current = null;
+
+    const section = sectionRef.current;
+    if (!section || !motion || prefersReducedMotion()) return;
+
+    const { gsap } = motion;
+    const isDesktop = window.matchMedia(DESKTOP_QUERY).matches;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        flipOverridesRef.current.clear();
+        renderStageRef.current?.();
+      },
+    });
+    activeTimelineRef.current = tl;
+
+    // 1) 데스크톱 링 인트로 뷰: 잔류 카드 원호 FLIP + 신규 카드 순차 바운스 입장
+    if (isDesktop && pending.wasInIntro) {
+      renderStageRef.current?.();
+
+      const ringItems = Array.from(
+        section.querySelectorAll<HTMLElement>(".pj-ring-item"),
+      );
+      const enteringAnims: HTMLElement[] = [];
+
+      ringItems.forEach((item) => {
+        const slug = item.dataset.slug ?? "";
+        const animEl = item.querySelector<HTMLElement>(".pj-ring-anim");
+        const targetPose = ringPosesRef.current.get(slug);
+        const prevPose = pending.prevRingPoses.get(slug);
+
+        if (pending.enteringSlugs.has(slug)) {
+          if (animEl) enteringAnims.push(animEl);
+        } else if (prevPose && targetPose) {
+          // 잔류 카드 FLIP: 이전 원형 좌표/각도에서 새 원형 좌표/각도로 부드럽게 이동
+          let deltaRot = targetPose.rot - prevPose.rot;
+          if (deltaRot > Math.PI) deltaRot -= Math.PI * 2;
+          if (deltaRot < -Math.PI) deltaRot += Math.PI * 2;
+          const proxy = {
+            x: prevPose.x,
+            y: prevPose.y,
+            rot: prevPose.rot,
+            scale: prevPose.scale,
+          };
+          flipOverridesRef.current.set(slug, { ...proxy });
+          tl.to(
+            proxy,
+            {
+              x: targetPose.x,
+              y: targetPose.y,
+              rot: prevPose.rot + deltaRot,
+              scale: targetPose.scale,
+              duration: 0.36,
+              ease: "power2.out",
+              onUpdate: () => {
+                flipOverridesRef.current.set(slug, { ...proxy });
+                renderStageRef.current?.();
+              },
+            },
+            0,
+          );
+        }
+      });
+
+      if (enteringAnims.length > 0) {
+        const stagger = Math.min(0.04, 0.28 / enteringAnims.length);
+        const enterStart = pending.prevRingPoses.size > 0 ? 0.08 : 0;
+        tl.fromTo(
+          enteringAnims,
+          { opacity: 0, scale: 0.45, y: 26 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.44,
+            stagger,
+            ease: "back.out(1.85)",
+            clearProps: "transform,opacity",
+          },
+          enterStart,
+        );
+      }
+
+      renderStageRef.current?.();
       return;
     }
-    document
-      .getElementById(`project-${showcaseProjects[index].slug}`)
-      ?.scrollIntoView({ block: "start" });
-  }, [showcaseProjects]);
+
+    // 2) 데스크톱 확대 무대 및 모바일(390px): 활성 카드·메타·목록 순차 바운스 입장
+    const activeIdx = Math.min(activeRef.current, Math.max(0, COUNT - 1));
+    const activeCardAnim = section.querySelector<HTMLElement>(
+      ".pj-item:nth-child(" + (activeIdx + 1) + ") .pj-card-anim",
+    );
+    const activeMeta = section.querySelector<HTMLElement>(
+      ".pj-item:nth-child(" + (activeIdx + 1) + ") .pj-meta",
+    );
+    const listButtons = Array.from(
+      section.querySelectorAll<HTMLElement>(".pj-list-button"),
+    );
+
+    if (activeCardAnim) {
+      tl.fromTo(
+        activeCardAnim,
+        { opacity: 0, scale: 0.78, y: 30 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.44,
+          ease: "back.out(1.75)",
+          clearProps: "transform,opacity",
+        },
+        0,
+      );
+    }
+
+    if (activeMeta) {
+      tl.fromTo(
+        activeMeta,
+        { y: 16 },
+        {
+          y: 0,
+          duration: 0.34,
+          ease: "power2.out",
+          clearProps: "transform",
+        },
+        0.06,
+      );
+    }
+
+    if (isDesktop && listButtons.length > 0) {
+      const enteringButtons = listButtons.filter((btn) =>
+        pending.enteringSlugs.has(btn.dataset.slug ?? ""),
+      );
+      if (enteringButtons.length > 0) {
+        const stagger = Math.min(0.035, 0.22 / enteringButtons.length);
+        tl.fromTo(
+          enteringButtons,
+          { opacity: 0, x: 14 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.32,
+            stagger,
+            ease: "back.out(1.6)",
+            clearProps: "transform,opacity",
+          },
+          0.04,
+        );
+      }
+    }
+  }, [renderedFilter, motion, COUNT]);
+
+  // 필터 선택 핸들러: 퇴장(stagger) → 상태 교체 → FLIP + 바운스 입장
+  const selectFilter = useCallback(
+    (nextFilter: ProjectFilterId) => {
+      if (nextFilter === selectedFilter) return;
+
+      // URL ?projects= 쿼리 반영 (정적 내보내기 호환, 클라이언트 전용)
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        if (nextFilter === DEFAULT_PROJECT_FILTER) {
+          url.searchParams.delete(PROJECT_FILTER_QUERY_KEY);
+        } else {
+          url.searchParams.set(PROJECT_FILTER_QUERY_KEY, nextFilter);
+        }
+        window.history.replaceState(null, "", url.toString());
+      }
+
+      setSelectedFilter(nextFilter);
+
+      // 진행 중인 이전 전환이 있으면 즉시 정리
+      const myId = ++transitionIdRef.current;
+      activeTimelineRef.current?.kill();
+      activeTimelineRef.current = null;
+      flipOverridesRef.current.clear();
+
+      const section = sectionRef.current;
+      const currentList = filterShowcaseProjects(allProjects, renderedFilter);
+      const nextList = filterShowcaseProjects(allProjects, nextFilter);
+
+      // reduced-motion 또는 모션 엔진 미준비: 즉시 교체
+      if (!section || !motion || prefersReducedMotion()) {
+        pendingEnterRef.current = null;
+        activeRef.current = 0;
+        setActive(0);
+        setRenderedFilter(nextFilter);
+        return;
+      }
+
+      const { gsap } = motion;
+      const currentSlugs = new Set(currentList.map((p) => p.slug));
+      const nextSlugs = new Set(nextList.map((p) => p.slug));
+      const leavingSlugs = new Set(
+        currentList.filter((p) => !nextSlugs.has(p.slug)).map((p) => p.slug),
+      );
+      const enteringSlugs = new Set(
+        nextList.filter((p) => !currentSlugs.has(p.slug)).map((p) => p.slug),
+      );
+
+      const isDesktop = window.matchMedia(DESKTOP_QUERY).matches;
+      const wasInIntro = isDesktop && inIntroRef.current;
+
+      const snapshotAndSwap = () => {
+        if (transitionIdRef.current !== myId) return;
+        const prevRingPoses = new Map<string, RingPose>();
+        ringPosesRef.current.forEach((pose, slug) => {
+          if (nextSlugs.has(slug)) {
+            prevRingPoses.set(slug, { ...pose });
+          }
+        });
+        pendingEnterRef.current = {
+          enteringSlugs,
+          prevRingPoses,
+          wasInIntro,
+        };
+        activeRef.current = 0;
+        setActive(0);
+        setRenderedFilter(nextFilter);
+      };
+
+      // 퇴장 애니메이션 대상 수집
+      if (wasInIntro) {
+        const leavingAnims = Array.from(
+          section.querySelectorAll<HTMLElement>(".pj-ring-item"),
+        )
+          .filter((el) => leavingSlugs.has(el.dataset.slug ?? ""))
+          .map((el) => el.querySelector<HTMLElement>(".pj-ring-anim"))
+          .filter((el): el is HTMLElement => Boolean(el));
+
+        if (leavingAnims.length === 0) {
+          snapshotAndSwap();
+          return;
+        }
+
+        const stagger = Math.min(0.035, 0.2 / leavingAnims.length);
+        const exitTl = gsap.timeline({ onComplete: snapshotAndSwap });
+        activeTimelineRef.current = exitTl;
+        exitTl.to(leavingAnims, {
+          opacity: 0,
+          scale: 0.52,
+          y: 22,
+          duration: 0.2,
+          stagger,
+          ease: "power2.in",
+        });
+        return;
+      }
+
+      // 데스크톱 확대 무대 또는 모바일(390px): 활성 카드가 퇴장할 때 먼저 빠지고 교체
+      const activeIdx = Math.min(
+        activeRef.current,
+        Math.max(0, currentList.length - 1),
+      );
+      const activeCardAnim = section.querySelector<HTMLElement>(
+        ".pj-item:nth-child(" + (activeIdx + 1) + ") .pj-card-anim",
+      );
+      const leavingButtons = isDesktop
+        ? Array.from(
+            section.querySelectorAll<HTMLElement>(".pj-list-button"),
+          ).filter((btn) => leavingSlugs.has(btn.dataset.slug ?? ""))
+        : [];
+
+      const exitTargets: HTMLElement[] = [];
+      if (activeCardAnim && leavingSlugs.size > 0) {
+        exitTargets.push(activeCardAnim);
+      }
+
+      if (exitTargets.length === 0 && leavingButtons.length === 0) {
+        snapshotAndSwap();
+        return;
+      }
+
+      const exitTl = gsap.timeline({ onComplete: snapshotAndSwap });
+      activeTimelineRef.current = exitTl;
+      if (exitTargets.length > 0) {
+        exitTl.to(
+          exitTargets,
+          {
+            opacity: 0,
+            scale: 0.86,
+            y: 22,
+            duration: 0.2,
+            ease: "power2.in",
+          },
+          0,
+        );
+      }
+      if (leavingButtons.length > 0) {
+        const stagger = Math.min(0.03, 0.16 / leavingButtons.length);
+        exitTl.to(
+          leavingButtons,
+          {
+            opacity: 0,
+            x: -12,
+            duration: 0.18,
+            stagger,
+            ease: "power2.in",
+          },
+          0,
+        );
+      }
+    },
+    [allProjects, motion, renderedFilter, selectedFilter],
+  );
+
+  const handleFilterKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+      const last = PROJECT_FILTERS.length - 1;
+      let next: number | null = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        next = index === last ? 0 : index + 1;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        next = index === 0 ? last : index - 1;
+      } else if (event.key === "Home") {
+        next = 0;
+      } else if (event.key === "End") {
+        next = last;
+      }
+      if (next === null) return;
+      event.preventDefault();
+      selectFilter(PROJECT_FILTERS[next].id);
+      filterButtonRefs.current[next]?.focus();
+    },
+    [selectFilter],
+  );
+
+  /** 목록 클릭·패널 포커스: 해당 프로젝트 위치로 스크롤 */
+  const goToProject = useCallback(
+    (index: number) => {
+      if (scrollToIndexRef.current) {
+        scrollToIndexRef.current(index);
+        return;
+      }
+      document
+        .getElementById("project-" + showcaseProjects[index].slug)
+        ?.scrollIntoView({ block: "start" });
+    },
+    [showcaseProjects],
+  );
 
   /** 보이지 않는 프로젝트의 링크로 포커스가 가면 그 프로젝트를 화면에 올린다 */
   const handlePanelFocus = useCallback((index: number) => {
@@ -353,6 +844,41 @@ export function ProjectShowcaseStage({
             </h2>
           </div>
 
+          {/* 프로젝트 분류 필터 (Work / Side Projects / Training / All) */}
+          <div className="pj-filter-bar">
+            <div
+              className="pj-filter-group"
+              role="group"
+              aria-label="프로젝트 분류 필터"
+            >
+              {PROJECT_FILTERS.map((option, index) => {
+                const isSelected = option.id === selectedFilter;
+                return (
+                  <button
+                    key={option.id}
+                    ref={(el) => {
+                      filterButtonRefs.current[index] = el;
+                    }}
+                    type="button"
+                    className="pj-filter-btn"
+                    aria-pressed={isSelected}
+                    onClick={() => selectFilter(option.id)}
+                    onKeyDown={(event) => handleFilterKeyDown(event, index)}
+                  >
+                    <span lang="en">{option.label}</span>
+                    <span className="pj-filter-badge" aria-hidden="true">
+                      {filterCounts[option.id]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="pj-filter-count" role="status" aria-live="polite">
+              <span lang="en">{selectedFilterOption.label}</span> 프로젝트{" "}
+              {selectedCount}개
+            </p>
+          </div>
+
           {/* 섹션 진입 인트로용 썸네일 링. 누르면 아래 쇼케이스가 그 프로젝트로 이동한다 */}
           <div className="pj-ring">
             {showcaseProjects.map((project, index) => (
@@ -360,21 +886,32 @@ export function ProjectShowcaseStage({
                 key={project.slug}
                 type="button"
                 className="pj-ring-item"
-                aria-label={`${project.shortName} 보기`}
+                data-slug={project.slug}
+                aria-label={project.shortName + " 보기"}
                 onClick={() => goToProject(index)}
+                onPointerEnter={handleTiltEnter}
+                onPointerMove={onRingTiltMove}
+                onPointerLeave={handleTiltLeave}
               >
-                {project.image ? (
-                  <CommonImage
-                    src={project.image}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <span className="pj-ring-name">{project.shortName}</span>
-                )}
-                {/* 누를 수 있다는 표시. 데스크톱은 hover·focus 때, 터치 기기는 항상 보인다(CSS) */}
-                <span className="pj-ring-hint" aria-hidden="true">
-                  자세히 보기
+                <span className="pj-ring-anim">
+                  <span className="pj-ring-surface">
+                    <span className="pj-ring-float">
+                      {project.image ? (
+                        <CommonImage
+                          src={project.image}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <span className="pj-ring-name">{project.shortName}</span>
+                      )}
+                      <span className="pj-ring-glare" aria-hidden="true" />
+                      {/* 누를 수 있다는 표시. 데스크톱은 hover·focus 때, 터치 기기는 항상 보인다(CSS) */}
+                      <span className="pj-ring-hint" aria-hidden="true">
+                        자세히 보기
+                      </span>
+                    </span>
+                  </span>
                 </span>
               </button>
             ))}
@@ -382,11 +919,11 @@ export function ProjectShowcaseStage({
 
           <div className="pj-items">
             {showcaseProjects.map((project, index) => {
-              const headingId = `project-${project.slug}-title`;
+              const headingId = "project-" + project.slug + "-title";
               return (
                 <article
                   key={project.slug}
-                  id={`project-${project.slug}`}
+                  id={"project-" + project.slug}
                   className="pj-item"
                   aria-labelledby={headingId}
                   onFocus={() => handlePanelFocus(index)}
@@ -398,7 +935,9 @@ export function ProjectShowcaseStage({
                       project.shortName.length > LONG_NAME_LENGTH ? "" : undefined
                     }
                     style={
-                      { "--pj-len": titleWidthEm(project.shortName) } as React.CSSProperties
+                      {
+                        "--pj-len": titleWidthEm(project.shortName),
+                      } as React.CSSProperties
                     }
                   >
                     {project.shortName}
@@ -422,7 +961,7 @@ export function ProjectShowcaseStage({
                     ) : null}
                     <Link
                       href={project.href}
-                      className={`${textLinkClass} mt-2`}
+                      className={textLinkClass + " mt-2"}
                       {...analyticsAttrs("project_open", {
                         slug: project.slug,
                         source: "showcase",
@@ -461,18 +1000,28 @@ export function ProjectShowcaseStage({
                   <div
                     className="pj-card"
                     style={{ "--i": index } as React.CSSProperties}
+                    onPointerEnter={handleTiltEnter}
+                    onPointerMove={onCardTiltMove}
+                    onPointerLeave={handleTiltLeave}
                   >
-                    <ProjectMedia
-                      thumbnail={project.image}
-                      gif={project.gif}
-                      playing={index === playing}
-                      alt={`${project.title} 화면`}
-                    >
-                      {/* 썸네일이 없는 프로젝트: 가짜 이미지를 만들지 않고 이름만 둔다 */}
-                      <span className="pj-card-name" aria-hidden="true">
-                        {project.shortName}
-                      </span>
-                    </ProjectMedia>
+                    <div className="pj-card-anim">
+                      <div className="pj-card-surface">
+                        <div className="pj-card-float">
+                          <ProjectMedia
+                            thumbnail={project.image}
+                            gif={project.gif}
+                            playing={index === playing}
+                            alt={project.title + " 화면"}
+                          >
+                            {/* 썸네일이 없는 프로젝트: 가짜 이미지를 만들지 않고 이름만 둔다 */}
+                            <span className="pj-card-name" aria-hidden="true">
+                              {project.shortName}
+                            </span>
+                          </ProjectMedia>
+                          <span className="pj-card-glare" aria-hidden="true" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </article>
               );
@@ -487,6 +1036,7 @@ export function ProjectShowcaseStage({
                   <button
                     type="button"
                     className="pj-list-button"
+                    data-slug={project.slug}
                     aria-pressed={index === active}
                     onClick={() => goToProject(index)}
                   >

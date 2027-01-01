@@ -3389,3 +3389,334 @@ section[tabindex="-1"]:focus {
       transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
+
+/* ── 프로젝트 쇼케이스 필터 & 3D 호버 기울기·떠오름 ─────────────────── */
+.pj-filter-bar {
+  order: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-top: 1.25rem;
+}
+
+.pj-filter-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(236, 235, 230, 0.16);
+  border-radius: 9999px;
+  background: rgba(31, 34, 40, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+.pj-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: transparent;
+  color: #c8cbd2;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pj-filter-btn:hover {
+  color: #ffffff;
+  background: rgba(236, 235, 230, 0.08);
+}
+
+.pj-filter-btn[aria-pressed="true"] {
+  border-color: rgba(114, 146, 255, 0.65);
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px -4px rgba(47, 91, 255, 0.55);
+}
+
+.pj-filter-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.pj-filter-badge {
+  display: inline-flex;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgba(236, 235, 230, 0.12);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pj-filter-btn[aria-pressed="true"] .pj-filter-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.pj-filter-count {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: #b9bcc4;
+}
+
+/* 카드 내부 래퍼: 스크롤 배치(.pj-card/.pj-ring-item)와 필터·호버 변형을 분리한다 */
+.pj-card {
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.pj-card-anim,
+.pj-card-surface,
+.pj-card-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pj-card-surface {
+  border-radius: 0.875rem;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+
+.pj-card-float {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(236, 235, 230, 0.16);
+  border-radius: 0.875rem;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-accent) 38%, var(--color-slate)),
+    #353943 70%
+  );
+  transition:
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.pj-card-glare,
+.pj-ring-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--pj-mx, 50%) var(--pj-my, 50%),
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(130, 162, 255, 0.12) 32%,
+    transparent 68%
+  );
+  transition: opacity 220ms ease;
+}
+
+/* 링 카드 내부 래퍼 */
+.pj-ring-item {
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.pj-ring-anim,
+.pj-ring-surface,
+.pj-ring-float {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pj-ring-surface {
+  border-radius: 0.5rem;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1.38, 0.36, 1);
+}
+
+.pj-ring-float {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(236, 235, 230, 0.18);
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-accent) 38%, var(--color-slate)),
+    #353943 70%
+  );
+  transition:
+    border-color 200ms ease,
+    box-shadow 240ms ease,
+    filter 200ms ease;
+}
+
+.pj-ring-float > img {
+  border-radius: calc(0.5rem - 1px);
+}
+
+.pj-ring-item:focus-visible {
+  z-index: 20;
+}
+
+.pj-ring-item:focus-visible .pj-ring-float {
+  border-color: var(--color-accent-soft);
+  box-shadow: 0 0 0 2px var(--color-accent-soft);
+}
+
+@keyframes pj-float-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+/* 모션 모드에서 필터 바 고정 위치 */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .pj-filter-bar {
+    position: absolute;
+    z-index: 30;
+    top: 4.75rem;
+    right: 1.25rem;
+    left: 1.25rem;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 1023.98px) {
+  .pj-filter-bar {
+    top: 5.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  .pj-filter-group {
+    max-width: 100%;
+    padding: 0.2rem;
+    gap: 0.15rem;
+  }
+
+  .pj-filter-btn {
+    min-height: 2rem;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .pj-filter-badge {
+    min-width: 1.1rem;
+    height: 1.1rem;
+    font-size: 0.625rem;
+  }
+
+  .pj-heading-wrap {
+    top: 10.5rem;
+  }
+
+  .pj-item {
+    padding-top: 10.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) {
+  .pj-filter-bar {
+    top: 5.25rem;
+    right: auto;
+    left: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+}
+
+/* pointer: fine + 모션 허용 환경에서만 3D 기울기·떠오름·그림자·광택 적용 */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pj-ring-item:hover {
+    z-index: 20;
+  }
+
+  .pj-ring-item[data-tilting="true"] .pj-ring-surface {
+    transition: transform 90ms cubic-bezier(0.03, 0.98, 0.52, 0.99);
+    transform: perspective(900px)
+      translate3d(var(--pj-tx, 0px), calc(var(--pj-ty, 0px) - 8px), 24px)
+      rotateX(var(--pj-rx, 0deg))
+      rotateY(var(--pj-ry, 0deg))
+      scale(1.08);
+  }
+
+  .pj-ring-item:hover .pj-ring-float {
+    border-color: var(--color-accent-soft);
+    box-shadow:
+      0 20px 38px -12px rgba(0, 0, 0, 0.62),
+      0 0 0 1px var(--color-accent-soft),
+      0 0 24px -6px rgba(47, 91, 255, 0.45);
+    filter: brightness(1.08);
+    animation: pj-float-bob 2.4s ease-in-out infinite;
+  }
+
+  .pj-ring-item:hover .pj-ring-glare {
+    opacity: 1;
+  }
+
+  .pj-card:hover {
+    z-index: 22;
+  }
+
+  .pj-card[data-tilting="true"] .pj-card-surface {
+    transition: transform 110ms cubic-bezier(0.03, 0.98, 0.52, 0.99);
+    transform: perspective(1000px)
+      translate3d(var(--pj-tx, 0px), calc(var(--pj-ty, 0px) - 6px), 18px)
+      rotateX(var(--pj-rx, 0deg))
+      rotateY(var(--pj-ry, 0deg))
+      scale(1.025);
+  }
+
+  .pj-card:hover .pj-card-float {
+    border-color: var(--color-accent-soft);
+    box-shadow:
+      0 28px 56px -16px rgba(0, 0, 0, 0.65),
+      0 0 0 1px var(--color-accent-soft),
+      0 0 32px -8px rgba(47, 91, 255, 0.35);
+    animation: pj-float-bob 2.8s ease-in-out infinite;
+  }
+
+  .pj-card:hover .pj-card-glare {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-filter-btn,
+  .pj-card-surface,
+  .pj-card-float,
+  .pj-ring-surface,
+  .pj-ring-float,
+  .pj-card-glare,
+  .pj-ring-glare {
+    transition: none;
+    animation: none;
+  }
+}
