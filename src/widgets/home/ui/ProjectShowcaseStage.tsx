@@ -91,6 +91,55 @@ function resetFilterMotionStyles(section: HTMLElement) {
     });
 }
 
+interface FilterArea {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** 회전한 링 카드의 외곽 사각형이 탭·개수 문구 영역에 들어오면,
+ * 그 영역의 중심에서 바깥쪽으로 밀어 영역을 벗어난 위치에 둔다 */
+function keepRingItemOffFilter(
+  pose: RingPose,
+  width: number,
+  height: number,
+  area: FilterArea,
+): RingPose {
+  const c = Math.abs(Math.cos(pose.rot));
+  const s = Math.abs(Math.sin(pose.rot));
+  const gap = 8;
+  const ex = ((c * width + s * height) * pose.scale) / 2 + gap;
+  const ey = ((s * width + c * height) * pose.scale) / 2 + gap;
+  const left = area.left - ex;
+  const right = area.right + ex;
+  const top = area.top - ey;
+  const bottom = area.bottom + ey;
+  if (pose.x <= left || pose.x >= right || pose.y <= top || pose.y >= bottom) {
+    return pose;
+  }
+
+  const cx = (left + right) / 2;
+  const cy = (top + bottom) / 2;
+  let dx = pose.x - cx;
+  const dy = pose.y - cy;
+  if (Math.abs(dx) < 0.001 && Math.abs(dy) < 0.001) dx = 1;
+  const tx =
+    dx > 0
+      ? (right - cx) / dx
+      : dx < 0
+        ? (left - cx) / dx
+        : Infinity;
+  const ty =
+    dy > 0
+      ? (bottom - cy) / dy
+      : dy < 0
+        ? (top - cy) / dy
+        : Infinity;
+  const t = Math.min(tx, ty);
+  return { ...pose, x: cx + dx * t, y: cy + dy * t };
+}
+
 function prefersReducedMotion(): boolean {
   if (typeof window === "undefined") return true;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -234,6 +283,9 @@ export function ProjectShowcaseStage({
 
       const heading = section.querySelector<HTMLElement>(".pj-heading");
       const filterBar = section.querySelector<HTMLElement>(".pj-filter-bar");
+      const filterGroup = filterBar?.querySelector<HTMLElement>(".pj-filter-group");
+      const filterCount = filterBar?.querySelector<HTMLElement>(".pj-filter-count");
+      const ring = section.querySelector<HTMLElement>(".pj-ring");
       const list = section.querySelector<HTMLElement>(".pj-list");
       const glowA = section.querySelector<HTMLElement>(".pj-glow-a");
       const glowB = section.querySelector<HTMLElement>(".pj-glow-b");
@@ -282,6 +334,26 @@ export function ProjectShowcaseStage({
           (1 + zoom * zoom * 5);
         const ringRotation = lerp(-0.6, 0, expand) + zoom * 0.5;
         const ringOpacity = clamp01(1 - zoom * 1.5);
+        // 스타일을 쓰기 전에 탭·개수 문구 영역과 카드 크기를 먼저 읽는다
+        let filterArea: FilterArea | null = null;
+        let ringSizes: { width: number; height: number }[] = [];
+        if (desktop && ring && filterGroup && filterCount && ringOpacity > 0) {
+          const origin = ring.getBoundingClientRect();
+          const group = filterGroup.getBoundingClientRect();
+          const count = filterCount.getBoundingClientRect();
+          if (group.width > 0) {
+            filterArea = {
+              left: Math.min(group.left, count.left) - origin.left,
+              right: Math.max(group.right, count.right) - origin.left,
+              top: Math.min(group.top, count.top) - origin.top,
+              bottom: Math.max(group.bottom, count.bottom) - origin.bottom,
+            };
+          }
+          ringSizes = ringItems.map((item) => ({
+            width: item.offsetWidth,
+            height: item.offsetHeight,
+          }));
+        }
         ringItems.forEach((item, index) => {
           const slug = item.dataset.slug ?? "";
           const angle =
@@ -294,14 +366,24 @@ export function ProjectShowcaseStage({
           const ringDrop = desktop
             ? Math.min(vh * RING_DROP_VH, RING_DROP_MAX) * (1 - zoom)
             : 0;
-          const targetPose: RingPose = {
+          const basePose: RingPose = {
             x: Math.cos(angle) * radius * ringSpreadX,
             y: Math.sin(angle) * radius + ringDrop,
             rot: angle + Math.PI / 2,
             scale: 1 + zoom * 1.2,
           };
+          const area = filterArea;
+          const size = ringSizes[index];
+          const targetPose =
+            area && size
+              ? keepRingItemOffFilter(basePose, size.width, size.height, area)
+              : basePose;
           ringPosesRef.current.set(slug, targetPose);
-          const pose = flipOverridesRef.current.get(slug) ?? targetPose;
+          const override = flipOverridesRef.current.get(slug);
+          const pose =
+            override && area && size
+              ? keepRingItemOffFilter(override, size.width, size.height, area)
+              : (override ?? targetPose);
           item.style.transform =
             "translate3d(" + pose.x.toFixed(1) + "px, " + pose.y.toFixed(1) + "px, 0) " +
             "translate(-50%, -50%) rotate(" + pose.rot.toFixed(3) + "rad) scale(" + pose.scale.toFixed(3) + ")";
