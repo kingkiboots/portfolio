@@ -215,6 +215,7 @@ export function ProjectShowcaseStage({
       if (!allowMotion) return;
 
       const heading = section.querySelector<HTMLElement>(".pj-heading");
+      const filterBar = section.querySelector<HTMLElement>(".pj-filter-bar");
       const list = section.querySelector<HTMLElement>(".pj-list");
       const glowA = section.querySelector<HTMLElement>(".pj-glow-a");
       const glowB = section.querySelector<HTMLElement>(".pj-glow-b");
@@ -292,6 +293,29 @@ export function ProjectShowcaseStage({
           heading.style.transform = desktop
             ? "scale(" + (1 + zoom * 2.2).toFixed(3) + ")"
             : "";
+        }
+
+        if (desktop && filterBar && titles[0]) {
+          // 인트로에서는 가운데 "프로젝트" 아래에 두고, 제목이 사라지면 개별 프로젝트 제목 아래로 옮긴다
+          const t = range(u, 0.45, 0.9);
+          const moved = t * t * (3 - 2 * t);
+          let shift = 0;
+          if (moved > 0) {
+            const title = titles[0];
+            const titleStyle = getComputedStyle(title);
+            const titleHeight = title.hasAttribute("data-long")
+              ? parseFloat(titleStyle.height)
+              : parseFloat(titleStyle.fontSize);
+            const fontSize = parseFloat(
+              getComputedStyle(document.documentElement).fontSize,
+            );
+            const finalTop =
+              parseFloat(titleStyle.top) + titleHeight + fontSize * 0.5;
+            const initialTop = parseFloat(getComputedStyle(filterBar).top);
+            shift = (finalTop - initialTop) * moved;
+          }
+          filterBar.style.transform =
+            "translate3d(0, " + shift.toFixed(1) + "px, 0)";
         }
 
         const introReveal = inIntro ? range(u, desktop ? 0.85 : 0.6, 1) : 1;
@@ -448,6 +472,7 @@ export function ProjectShowcaseStage({
         gsap.set(
           [
             heading,
+            filterBar,
             list,
             glowA,
             glowB,
@@ -553,7 +578,7 @@ export function ProjectShowcaseStage({
             y: 0,
             duration: 0.44,
             stagger,
-            ease: "back.out(1.85)",
+            ease: "back.out(1.257)",
             clearProps: "transform,opacity",
           },
           enterStart,
@@ -585,7 +610,7 @@ export function ProjectShowcaseStage({
           scale: 1,
           y: 0,
           duration: 0.44,
-          ease: "back.out(1.75)",
+          ease: "back.out(1.195)",
           clearProps: "transform,opacity",
         },
         0,
@@ -620,7 +645,7 @@ export function ProjectShowcaseStage({
             x: 0,
             duration: 0.32,
             stagger,
-            ease: "back.out(1.6)",
+            ease: "back.out(1.102)",
             clearProps: "transform,opacity",
           },
           0.04,
