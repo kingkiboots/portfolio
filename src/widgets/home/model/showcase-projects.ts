@@ -13,6 +13,7 @@ import {
   getProjectThumbnail,
   projects,
   type Project,
+  type ProjectKind,
 } from "@/features/project-card";
 import {
   formatPeriod,
@@ -23,6 +24,7 @@ import {
 
 export interface ShowcaseProject {
   slug: string;
+  kind: ProjectKind;
   title: string;
   /** 거대 제목·우측 목록에 쓰는 짧은 이름 */
   shortName: string;
@@ -35,6 +37,42 @@ export interface ShowcaseProject {
   /** 현재 슬라이드일 때만 재생하는 gif */
   gif?: string;
   href: string;
+}
+
+export type ProjectFilterId = "work" | "side" | "training" | "all";
+
+export interface ProjectFilterOption {
+  readonly id: ProjectFilterId;
+  /** 화면 표시 라벨(영문). 라벨·분류 조합을 바꿀 때 이 상수만 수정한다. */
+  readonly label: string;
+  /** 포함할 프로젝트 분류 */
+  readonly kinds: readonly ProjectKind[];
+}
+
+export const DEFAULT_PROJECT_FILTER: ProjectFilterId = "work";
+export const PROJECT_FILTER_QUERY_KEY = "projects";
+
+export const PROJECT_FILTERS: readonly ProjectFilterOption[] = [
+  { id: "work", label: "Work", kinds: ["work"] },
+  { id: "side", label: "Side Projects", kinds: ["personal"] },
+  { id: "training", label: "Training", kinds: ["education"] },
+  { id: "all", label: "All", kinds: ["work", "personal", "education"] },
+] as const;
+
+export function parseProjectFilter(value: string | null): ProjectFilterId | null {
+  if (!value) return null;
+  const matched = PROJECT_FILTERS.find((option) => option.id === value);
+  return matched ? matched.id : null;
+}
+
+export function filterShowcaseProjects(
+  list: readonly ShowcaseProject[],
+  filterId: ProjectFilterId,
+): ShowcaseProject[] {
+  const option =
+    PROJECT_FILTERS.find((item) => item.id === filterId) ?? PROJECT_FILTERS[0];
+  const allowed = new Set<ProjectKind>(option.kinds);
+  return list.filter((project) => allowed.has(project.kind));
 }
 
 /**
@@ -55,6 +93,7 @@ function orderForShowcase(list: Project[]): Project[] {
 export function getShowcaseProjects(): ShowcaseProject[] {
   return orderForShowcase(projects).map((project) => ({
     slug: project.slug,
+    kind: project.kind,
     title: project.title,
     shortName: project.shortName ?? project.title,
     period: project.period ? formatPeriod(project.period) : UNKNOWN_PERIOD,

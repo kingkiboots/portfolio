@@ -3456,3 +3456,84 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 
 - 변경은 `ToolkitBento.tsx` 필터 버튼 클래스에 `cursor-pointer`를 추가한 1줄이다.
 - 빌드 통과. 1440 라이트/다크에서 기술 섹션 버튼 25개가 모두 `cursor: pointer`이고, 칩 선택 뒤 나타나는 "선택 해제" 버튼도 pointer다. 연결 프로젝트가 없는 점선 항목은 버튼이 아니라 기본 커서이며, 의도한 동작이다. 콘솔 에러 0.
+
+## 2027-01-01 프로젝트 필터 재검증 (53f78dd)
+
+- 대상: `pipeline/20270101-project-filter`. 처음에는 `53f78dd`를 검사했고, 검사 도중 개발 커밋 `073d9eb`(필터 가운데 정렬, 바운스 완화 back.out 1.85→1.257 등, 호버 광택 opacity 1→0.3)가 올라와 최종 판정은 `073d9eb` 빌드 기준이다. 아래 결과는 모두 `073d9eb`를 다시 빌드해 확인한 것이다.
+- 빌드 통과, `tsc --noEmit` 오류 0, lint 오류 0(기존 경고 4).
+- 홈은 `html:has(.theme-main)` 규칙으로 OS 다크 모드와 무관하게 밝은 팔레트로 고정되어 있다. 라이트/다크 컨텍스트를 모두 돌렸고, 프로젝트 섹션 화면은 두 경우가 같다. 상세 페이지는 다크로 표시된다.
+- 증거: `/workspace/portfolio-qa/r10-filter/v73/` (53f78dd 검사 결과는 `/workspace/portfolio-qa/r10-filter/`에 있음).
+
+### 결과
+
+| 항목 | 결과 | 내용 |
+|---|---|---|
+| 1. 68회 매트릭스 | PASS | 17페이지 × 390/1440 × 라이트/다크 모두 200. 콘솔 에러 0, 가로 스크롤 0. 내부 링크 41개 정상. 390 홈의 "주요 프로젝트 바로가기" 03~05 넘침은 기존에 알려진 예외. 우리은행 상세 다크 1440에서 RSC prefetch `index.txt` 요청이 `ERR_ABORTED`로 1회 기록됐으나, 같은 페이지를 3회 다시 열었을 때는 재현되지 않았다. |
+| 2-1. 탭 구성 | PASS | 기본 Work 7개. Side Projects 3개(포트폴리오 파이프라인, 실시간 경매 시스템, glimpse-of-epiphany), Training 6개(E4 실습 AOS/IOS/web, Game Matching Site, Ho Eat, Mr.강 & Ms.고), All 16개. projects.ts의 kind 값과 일치. 1440/390, 라이트/다크 모두 같다. |
+| 2-2. 주소 쿼리 | PASS | `?projects=work/side/training/all`은 해당 탭을 연다. `foo`, `SIDE`, 빈 값은 Work로 돌아간다. 탭을 누르면 주소가 바뀌고, Work에서는 쿼리가 지워진다. |
+| 2-3. 접근성·키보드 | PASS | 묶음은 `role="group"`, 버튼은 `aria-pressed`로 상태를 표시한다(탭 역할이 아니라 토글 버튼 방식). Tab/Shift+Tab으로 이동, 방향키·Home·End로 이동과 선택, Enter·Space로 선택된다. 포커스 테두리 표시, cursor: pointer. |
+| 2-4. 빠른 연속 클릭 | FAIL | 1440 링(인트로) 화면에서 탭을 빠르게 누르면 카드가 투명하거나 반투명한 상태로 멈춘다. 6초가 지나도 그대로다. 라이트/다크 모두 재현. 390에서 카드 화면의 활성 카드도 불투명도 0.53~0.78로 멈춘다. 1440 확대 화면은 정상. |
+| 2-5. 전환 시간 | FAIL | 한 번씩 누를 때 390은 0.46~0.73초. 1440은 0.75~1.16초이고, 링 화면에서 Side→Work 1.06초, Work→Training 1.13초, Training→Work 1.15~1.16초로 0.9초를 넘는다. 빠지거나 들어올 카드가 없는 단계는 건너뛴다(Training→All은 교체가 43~100ms에 일어남). |
+| 2-6. 가운데 정렬 탭 겹침 | FAIL | 1440 링 화면에서 가운데로 옮긴 탭 묶음이 링 카드 위에 겹친다. Work에서는 비씨카드·Pay2.0 카드, All에서는 실시간 경매 시스템 카드 등이 탭에 가려진다. 확대 화면에서는 이전 프로젝트 카드가 위로 빠지면서 탭과 개수 문구 뒤로 지나간다. 390은 겹침 없음(모션 줄이기에서는 탭이 두 줄로 접히지만 겹치지 않음). |
+| 3. 호버(1440) | PASS | 링 카드: 커서 쪽 모서리에서 rotate 약 6.3~6.8°, scale 1.08, z-index 20, 테두리 rgb(169,185,255), 그림자 생김, 위아래 약 4.5px 떠오름. 확대 카드: 약 5.2°, scale 1.025, z-index 22, 테두리·그림자 강조. 마우스가 떠나면 0.6초 안에 원래 상태로 돌아온다. 글자 잘림 없음. 광택 opacity는 0.3(이전 1). 390 터치(hasTouch, isMobile)에서는 탭 뒤에도 기울기·그림자·떠오름이 남지 않는다. |
+| 4. 모션 줄이기 | PASS | 누른 뒤 60ms 시점에 이미 해당 탭의 카드가 불투명도 1로 표시된다. 실행 중인 애니메이션 0(All 전환 때 목록 버튼 transition 1건만 잠깐 기록). 호버해도 기울기·떠오름 없음. 1440/390, 라이트/다크 모두 같다. |
+
+### 발견된 문제
+
+1. **빠른 연속 클릭 후 카드가 멈춤 (코드, 디자인·개발)** — 53f78dd부터 있고 073d9eb에서도 같다.
+   - 재현: 1440에서 `/portfolio/`를 열고 프로젝트 섹션 시작 위치(링 화면)로 스크롤한다. Side Projects → Training → All → Work → Side Projects를 약 50ms 간격으로 누른 뒤 1.5초 이상 기다린다.
+   - 결과: Side Projects 3장이 불투명도 0.07/0/0(라이트), 0.43/0.2/0(다크)으로 남는다. 6초 뒤에도 같다. Work를 누르면 7장이 모두 1로 돌아온다.
+   - Side Projects → All을 약 150ms 간격으로 누르면(다크) All 16장 중 앞쪽 카드가 0.40, 0.65, 0.83…으로 멈춘다. 이후 Work를 눌러도 남은 카드가 0.40, 0.65…로 흐린 채 이어진다.
+   - 390 카드 화면: All → Work → Training → Side Projects → All을 빠르게 누르면 활성 카드(롯데호텔)가 불투명도 0.53(라이트), 0.74(다크)로 멈춘다.
+   - 원인 추정: 전환 도중 이전 타임라인을 kill하면 등장 애니메이션의 시작 상태(opacity 0)가 인라인 스타일로 남는다.
+2. **1440 전환 시간이 0.9초 초과 (코드, 디자인·개발)** — 위 표 2-5 참고.
+3. **가운데 정렬한 탭이 링 카드와 겹침 (레이아웃, 디자인·개발)** — 073d9eb에서 생김.
+   - 재현: 1440에서 프로젝트 섹션 시작 위치로 스크롤한다. 탭 묶음(x 507~933, y 504~550)이 "프로젝트" 제목 아래에 놓이면서 링 아래쪽 카드 위를 덮는다.
+   - 스크린샷: `v73/filter-light1440-default-ring.png`, `v73/overlap-light1440-All-off0.png`, `v73/overlap-dark1440-Work-off0.png`, `v73/late-light1440-off2400.png`.
+
+### 스크린샷·영상
+
+- 호버 1440 라이트(링 카드): `/workspace/portfolio-qa/r10-filter/v73/hover-ring-light-1440.png`
+- 호버 1440 다크(확대 카드): `/workspace/portfolio-qa/r10-filter/v73/hover-dark-expanded.png`
+- Side Projects 390 다크: `/workspace/portfolio-qa/r10-filter/v73/filter-dark390-Side_Projects-expanded.png`
+- 빠른 클릭 후 멈춤: `/workspace/portfolio-qa/r10-filter/v73/rapid2-stuck-light1440-ring-gap50-5.png`
+- 영상: `/workspace/portfolio-qa/r10-filter/v73/vid/filter-{light,dark}{1440-ring,1440-expanded,390-expanded}.webm`
+- 프레임 시트: `/workspace/portfolio-qa/r10-filter/v73/sheets/sheet-*-projects.png`
+
+- 판정: 수정 필요(문제 1~3).
+
+## 2027-01-01 프로젝트 필터 재검증 (cdd4956)
+
+- 대상: `pipeline/20270101-project-filter`의 `cdd4956` (763140c 이후 adcdedb, cdd4956). 개발 주장: 연속 클릭 뒤 남은 등장 상태를 지워 보이는 카드가 불투명도 1로 끝남, 1440 링 전환 0.61~0.795초, 탭은 제목 아래 가운데 유지, 링을 넓히고 아래로 이동, 높이 900px 미만에서 카드 축소, 카드를 탭 영역 밖으로 밀어냄, 확대 화면 탭 뒤 배경 판. 1280×720, 1280×800, 1366×768, 1440×720, 1440×900, 1920×1080에서 겹침 없음.
+- 빌드 통과, `tsc --noEmit` 오류 0, lint 오류 0(기존 경고 4).
+- 홈은 OS 다크 모드와 무관하게 밝은 팔레트로 고정되어 있다. 라이트/다크 컨텍스트를 모두 돌렸다.
+- 증거: `/workspace/portfolio-qa/r10-filter/cdd/`.
+
+### 결과
+
+| 항목 | 결과 | 내용 |
+|---|---|---|
+| 1. 68회 매트릭스 | PASS | 17페이지 × 390/1440 × 라이트/다크 모두 200. 콘솔 에러 0, 깨진 이미지 0, 가로 스크롤 0. 내부 링크 41개 정상(나머지 12개는 외부 링크). 390 홈 "주요 프로젝트 바로가기" 03~05 넘침은 기존 예외. 다크 1440 홈 기술 스택 넘침 표시는 인트로를 건너뛴 재확인에서 재현되지 않음. |
+| 2-1. 탭 구성 | PASS | 기본 Work 7. Side Projects 3, Training 6, All 16. 1440/390, 라이트/다크 동일. |
+| 2-2. 주소 쿼리 | PASS | `?projects=work/side/training/all`은 해당 탭. `foo`, `SIDE`, 빈 값은 Work. |
+| 2-3. 키보드 | PASS | Tab/Shift+Tab, 방향키, Home/End, Enter, Space 동작. 포커스 테두리, cursor: pointer. |
+| 2-4. 빠른 연속 클릭 | PASS | 1440 링·확대, 50ms·150ms 간격, 라이트/다크, 390 링·확대. 1.5초와 6초 뒤 보이는 카드 불투명도 모두 1. 이전의 0 또는 반투명 멈춤은 재현되지 않음. |
+| 2-5. 전환 시간 | PASS | 1440 링 415~711ms, 1440 확대 425~796ms, 390 462~795ms. 모두 0.9초 이하. 끝난 뒤 낮은 불투명도 없음. |
+| 2-6. 탭·카드 겹침 | FAIL | 정지 상태의 링·확대 화면은 요청한 7개 크기, 4개 탭, 라이트/다크에서 경계 상자 교차 0. 탭 중심은 화면 가운데와 2px 이내. 다만 링 화면 탭 전환 도중 교차가 기록됨. 다크 1440×720 Work→Side Projects 216ms: 들어오는 portfolio-pipeline 상자와 탭 묶음 교차 2508px², 개수 문구와 293px². 다크 1440×900 같은 전환 219ms: 3244px², 개수 문구 1014px². 같은 조건을 다시 돌린 1440×720 다크 3회 중 1회에서 Work→Side Projects 210ms, Side Projects→Training 205ms에 교차. 교차 지점의 맨 위 요소는 탭이라 카드는 탭 뒤에 있고, 탭 글자는 가려지지 않음. 1440×900 재실행 6회에서는 교차 없음. 1280×720, 1280×800, 1366×768, 1920×1080, 390×844의 전환 표본은 교차 0. 390은 링이 표시되지 않아 카드 화면과 섹션 시작 위치를 확인. |
+| 3. 호버 | PASS | 링 카드 모서리 약 6.3~6.8°, scale 1.08, z-index 20. 확대 카드 약 5.2°, scale 1.025, z-index 22. 떠나면 0.6초 안에 복귀. 390 터치 뒤 기울기 남지 않음. |
+| 4. 모션 줄이기 | PASS | 전환 60ms 시점에 해당 탭 카드가 불투명도 1. 호버 기울기·떠오름 없음. 1440/390, 라이트/다크 동일. |
+
+### 발견된 문제
+
+1. **링 화면 탭 전환 도중 들어오는 카드의 경계 상자가 탭과 겹침 (레이아웃, 디자인·개발)** — 정지 화면의 겹침은 해결됐지만, 전환 중간 프레임에서는 남아 있다. 매번 나오지는 않는다.
+   - 재현: 1440×720 또는 1440×900에서 `/portfolio/`를 열고 프로젝트 섹션 시작 위치(링 화면)로 스크롤한다. Work에서 Side Projects를 누른 뒤 약 200~220ms 시점의 화면을 확인한다. 탭 묶음과 개수 문구의 경계 상자가 들어오는 링 카드(portfolio-pipeline)의 경계 상자와 교차하는지 본다.
+   - 결과: 다크 1440×720에서 탭 묶음과 2508px², 다크 1440×900에서 3244px² 교차. 카드 불투명도는 약 0.32. 교차 중심의 맨 위 요소는 필터 탭이어서 카드는 탭 뒤에 깔린다.
+   - 스크린샷: `/workspace/portfolio-qa/r10-filter/cdd/trans/dark-r2-Work-to-Side_Projects-210ms.png`, `/workspace/portfolio-qa/r10-filter/cdd/trans/dark-r2-Side_Projects-to-Training-205ms.png`.
+
+### 스크린샷
+
+- 1440 링 기본(Work): `/workspace/portfolio-qa/r10-filter/cdd/filter-light1440-default-ring.png`
+- 1440×720 확대 All: `/workspace/portfolio-qa/r10-filter/cdd/ov-dark1440x720-expanded-All.png`
+- 1280×720 링 All: `/workspace/portfolio-qa/r10-filter/cdd/ov-light1280x720-ring-All.png`
+
+- 판정: 수정 필요(문제 1). 전환 도중 경계 상자 교차가 남아 있어 통합 브랜치와 PR은 진행하지 않았다.
