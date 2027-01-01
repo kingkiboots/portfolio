@@ -3451,3 +3451,48 @@ HomePage.tsx는 여섯 섹션을 조합한다. globals.css, SocialIcon.tsx, home
 - 변경은 `.lh-plates span` 그라데이션의 `color-mix` 2개를 같은 색의 rgba(#2f5bff 30%, #f6f5f1 78%)로 바꾼 것뿐이다. 토큰 값과 일치한다.
 - 빌드 통과. Chrome 390 라이트/다크에서 계산된 배경이 의도한 그라데이션이고, 화면은 수정 전과 같다. 콘솔 에러 0, 가로 스크롤 없음.
 - Safari 엔진이 없어 iOS 재현은 하지 못했다. 배포 후 iPhone에서 확인이 필요하다.
+
+## 2027-01-01 프로젝트 필터 재검증 (53f78dd)
+
+- 대상: `pipeline/20270101-project-filter`. 처음에는 `53f78dd`를 검사했고, 검사 도중 개발 커밋 `073d9eb`(필터 가운데 정렬, 바운스 완화 back.out 1.85→1.257 등, 호버 광택 opacity 1→0.3)가 올라와 최종 판정은 `073d9eb` 빌드 기준이다. 아래 결과는 모두 `073d9eb`를 다시 빌드해 확인한 것이다.
+- 빌드 통과, `tsc --noEmit` 오류 0, lint 오류 0(기존 경고 4).
+- 홈은 `html:has(.theme-main)` 규칙으로 OS 다크 모드와 무관하게 밝은 팔레트로 고정되어 있다. 라이트/다크 컨텍스트를 모두 돌렸고, 프로젝트 섹션 화면은 두 경우가 같다. 상세 페이지는 다크로 표시된다.
+- 증거: `/workspace/portfolio-qa/r10-filter/v73/` (53f78dd 검사 결과는 `/workspace/portfolio-qa/r10-filter/`에 있음).
+
+### 결과
+
+| 항목 | 결과 | 내용 |
+|---|---|---|
+| 1. 68회 매트릭스 | PASS | 17페이지 × 390/1440 × 라이트/다크 모두 200. 콘솔 에러 0, 가로 스크롤 0. 내부 링크 41개 정상. 390 홈의 "주요 프로젝트 바로가기" 03~05 넘침은 기존에 알려진 예외. 우리은행 상세 다크 1440에서 RSC prefetch `index.txt` 요청이 `ERR_ABORTED`로 1회 기록됐으나, 같은 페이지를 3회 다시 열었을 때는 재현되지 않았다. |
+| 2-1. 탭 구성 | PASS | 기본 Work 7개. Side Projects 3개(포트폴리오 파이프라인, 실시간 경매 시스템, glimpse-of-epiphany), Training 6개(E4 실습 AOS/IOS/web, Game Matching Site, Ho Eat, Mr.강 & Ms.고), All 16개. projects.ts의 kind 값과 일치. 1440/390, 라이트/다크 모두 같다. |
+| 2-2. 주소 쿼리 | PASS | `?projects=work/side/training/all`은 해당 탭을 연다. `foo`, `SIDE`, 빈 값은 Work로 돌아간다. 탭을 누르면 주소가 바뀌고, Work에서는 쿼리가 지워진다. |
+| 2-3. 접근성·키보드 | PASS | 묶음은 `role="group"`, 버튼은 `aria-pressed`로 상태를 표시한다(탭 역할이 아니라 토글 버튼 방식). Tab/Shift+Tab으로 이동, 방향키·Home·End로 이동과 선택, Enter·Space로 선택된다. 포커스 테두리 표시, cursor: pointer. |
+| 2-4. 빠른 연속 클릭 | FAIL | 1440 링(인트로) 화면에서 탭을 빠르게 누르면 카드가 투명하거나 반투명한 상태로 멈춘다. 6초가 지나도 그대로다. 라이트/다크 모두 재현. 390에서 카드 화면의 활성 카드도 불투명도 0.53~0.78로 멈춘다. 1440 확대 화면은 정상. |
+| 2-5. 전환 시간 | FAIL | 한 번씩 누를 때 390은 0.46~0.73초. 1440은 0.75~1.16초이고, 링 화면에서 Side→Work 1.06초, Work→Training 1.13초, Training→Work 1.15~1.16초로 0.9초를 넘는다. 빠지거나 들어올 카드가 없는 단계는 건너뛴다(Training→All은 교체가 43~100ms에 일어남). |
+| 2-6. 가운데 정렬 탭 겹침 | FAIL | 1440 링 화면에서 가운데로 옮긴 탭 묶음이 링 카드 위에 겹친다. Work에서는 비씨카드·Pay2.0 카드, All에서는 실시간 경매 시스템 카드 등이 탭에 가려진다. 확대 화면에서는 이전 프로젝트 카드가 위로 빠지면서 탭과 개수 문구 뒤로 지나간다. 390은 겹침 없음(모션 줄이기에서는 탭이 두 줄로 접히지만 겹치지 않음). |
+| 3. 호버(1440) | PASS | 링 카드: 커서 쪽 모서리에서 rotate 약 6.3~6.8°, scale 1.08, z-index 20, 테두리 rgb(169,185,255), 그림자 생김, 위아래 약 4.5px 떠오름. 확대 카드: 약 5.2°, scale 1.025, z-index 22, 테두리·그림자 강조. 마우스가 떠나면 0.6초 안에 원래 상태로 돌아온다. 글자 잘림 없음. 광택 opacity는 0.3(이전 1). 390 터치(hasTouch, isMobile)에서는 탭 뒤에도 기울기·그림자·떠오름이 남지 않는다. |
+| 4. 모션 줄이기 | PASS | 누른 뒤 60ms 시점에 이미 해당 탭의 카드가 불투명도 1로 표시된다. 실행 중인 애니메이션 0(All 전환 때 목록 버튼 transition 1건만 잠깐 기록). 호버해도 기울기·떠오름 없음. 1440/390, 라이트/다크 모두 같다. |
+
+### 발견된 문제
+
+1. **빠른 연속 클릭 후 카드가 멈춤 (코드, 디자인·개발)** — 53f78dd부터 있고 073d9eb에서도 같다.
+   - 재현: 1440에서 `/portfolio/`를 열고 프로젝트 섹션 시작 위치(링 화면)로 스크롤한다. Side Projects → Training → All → Work → Side Projects를 약 50ms 간격으로 누른 뒤 1.5초 이상 기다린다.
+   - 결과: Side Projects 3장이 불투명도 0.07/0/0(라이트), 0.43/0.2/0(다크)으로 남는다. 6초 뒤에도 같다. Work를 누르면 7장이 모두 1로 돌아온다.
+   - Side Projects → All을 약 150ms 간격으로 누르면(다크) All 16장 중 앞쪽 카드가 0.40, 0.65, 0.83…으로 멈춘다. 이후 Work를 눌러도 남은 카드가 0.40, 0.65…로 흐린 채 이어진다.
+   - 390 카드 화면: All → Work → Training → Side Projects → All을 빠르게 누르면 활성 카드(롯데호텔)가 불투명도 0.53(라이트), 0.74(다크)로 멈춘다.
+   - 원인 추정: 전환 도중 이전 타임라인을 kill하면 등장 애니메이션의 시작 상태(opacity 0)가 인라인 스타일로 남는다.
+2. **1440 전환 시간이 0.9초 초과 (코드, 디자인·개발)** — 위 표 2-5 참고.
+3. **가운데 정렬한 탭이 링 카드와 겹침 (레이아웃, 디자인·개발)** — 073d9eb에서 생김.
+   - 재현: 1440에서 프로젝트 섹션 시작 위치로 스크롤한다. 탭 묶음(x 507~933, y 504~550)이 "프로젝트" 제목 아래에 놓이면서 링 아래쪽 카드 위를 덮는다.
+   - 스크린샷: `v73/filter-light1440-default-ring.png`, `v73/overlap-light1440-All-off0.png`, `v73/overlap-dark1440-Work-off0.png`, `v73/late-light1440-off2400.png`.
+
+### 스크린샷·영상
+
+- 호버 1440 라이트(링 카드): `/workspace/portfolio-qa/r10-filter/v73/hover-ring-light-1440.png`
+- 호버 1440 다크(확대 카드): `/workspace/portfolio-qa/r10-filter/v73/hover-dark-expanded.png`
+- Side Projects 390 다크: `/workspace/portfolio-qa/r10-filter/v73/filter-dark390-Side_Projects-expanded.png`
+- 빠른 클릭 후 멈춤: `/workspace/portfolio-qa/r10-filter/v73/rapid2-stuck-light1440-ring-gap50-5.png`
+- 영상: `/workspace/portfolio-qa/r10-filter/v73/vid/filter-{light,dark}{1440-ring,1440-expanded,390-expanded}.webm`
+- 프레임 시트: `/workspace/portfolio-qa/r10-filter/v73/sheets/sheet-*-projects.png`
+
+- 판정: 수정 필요(문제 1~3).
