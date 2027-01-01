@@ -1342,10 +1342,13 @@ section[tabindex="-1"]:focus {
   letter-spacing: -0.01em;
 }
 
-.lh-meta-emoji {
+.lh-meta-icon {
+  display: inline-block;
   flex: none;
-  font-size: 1em;
-  line-height: 1;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  color: var(--color-subtle);
 }
 
 .lh-meta-projects {

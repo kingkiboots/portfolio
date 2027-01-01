@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  heroMetaEmoji,
   heroMetaProjectSeparator,
   heroMetaProjectsLabel,
   heroMetaTenure,
@@ -29,9 +28,21 @@ export function HeroMeta() {
     <div className="lh-meta">
       <div className="lh-reveal-inner">
         <p className="lh-meta-tenure">
-          <span className="lh-meta-emoji" aria-hidden="true">
-            {heroMetaEmoji}
-          </span>
+          {/* Lucide briefcase (ISC) */}
+          <svg
+            className="lh-meta-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+            <rect width="20" height="14" x="2" y="6" rx="2" />
+          </svg>
           <span>
             {heroMetaSince}
             {heroMetaTenure.from}
