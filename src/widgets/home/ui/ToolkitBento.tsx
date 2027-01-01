@@ -12,7 +12,7 @@ import css from "./toolkit-bento.module.css";
 
 const SPANS = [css.span4, css.span2, css.span2, css.span4];
 
-const filterButton = `${chipClass} min-h-11 gap-2 duration-150 transition-[color,background-color,border-color] motion-reduce:transition-none hover:border-primary ${focusRing}`;
+const filterButton = `${chipClass} min-h-11 cursor-pointer gap-2 duration-150 transition-[color,background-color,border-color] motion-reduce:transition-none hover:border-primary ${focusRing}`;
 const selectedClass = "border-primary bg-primary/15 font-semibold";
 
 /**
