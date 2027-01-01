@@ -7,6 +7,7 @@ export const projects: Project[] = [
   {
     slug: "woori-samsung-wallet-money",
     category: "work",
+    kind: "work",
     title: "우리은행 삼성월렛머니 고도화",
     description:
       "텐페이 해외 QR 결제 연동의 C 계정계 프로그램을 개발하고 오픈 후 안정화를 맡았습니다. 모바일 웹뷰 리뉴얼에서는 카드번호 조회와 FAQ를 개발했습니다. 웹뷰는 오픈하지 않고 철수했습니다.",
@@ -29,6 +30,7 @@ export const projects: Project[] = [
   {
     slug: "kbank-admin-portal",
     category: "work",
+    kind: "work",
     title: "케이뱅크 서비스 관리자 포털 구축",
     description:
       "여러 업무 도메인을 통합하는 케이뱅크 관리자 포털의 프론트엔드 공통 담당으로 구조와 개발 환경을 설계했습니다.",
@@ -72,6 +74,7 @@ export const projects: Project[] = [
   {
     slug: "bccard-bigdata-platform",
     category: "work",
+    kind: "work",
     title: "비씨카드 AI 기반 빅데이터플랫폼 고도화 사업",
     description:
       "Java, Spring Boot, Thymeleaf 기반으로 데이터 경진대회 REST API와 UI의 CRUD 기능을 구현했습니다.",
@@ -92,6 +95,7 @@ export const projects: Project[] = [
   {
     slug: "lotte-hotel-renewal",
     category: "work",
+    kind: "work",
     title: "롯데호텔 채널시스템 리뉴얼",
     description:
       "롯데호텔 채널시스템 리뉴얼의 프론트엔드 공통 담당으로 아키텍처, 빌드 환경, 공통 UI와 모듈, 앱 브릿지, 가이드와 교육을 맡았습니다.",
@@ -130,6 +134,7 @@ export const projects: Project[] = [
   {
     slug: "e4net-homepage-renewal",
     category: "work",
+    kind: "work",
     title: "이포넷 홈페이지 리뉴얼",
     description:
       "Express.js 기반 홈페이지를 React와 Spring Boot로 개편하면서 프론트엔드 구조와 개발 환경을 담당했습니다.",
@@ -164,6 +169,7 @@ export const projects: Project[] = [
   {
     slug: "sectanine-pay2",
     category: "work",
+    kind: "work",
     title: "Pay2.0",
     description:
       "SPC 관리자 페이지와 웹뷰, MDI 개발에 참여했습니다. 같은 업무의 파일을 여러 폴더에서 찾아야 했습니다. 이후 롯데호텔에서 FSD를 도입한 계기였습니다.",
@@ -201,6 +207,7 @@ export const projects: Project[] = [
   {
     slug: "portfolio-pipeline",
     category: "personal",
+    kind: "personal",
     title: "AI 협업 기반 포트폴리오 구축과 멀티 에이전트 운영 파이프라인",
     shortName: "포트폴리오 파이프라인",
     description:
@@ -217,20 +224,21 @@ export const projects: Project[] = [
   {
     slug: "worth-it-auction",
     category: "personal",
+    kind: "personal",
     title: "실시간 경매 시스템",
     description:
-      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 스택은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다.",
+      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 스택은 AI와 함께 결정했고 구현 대부분은 AI 기반 협업으로 진행했습니다.",
     detail:
-      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 바이브 코딩으로 진행했습니다.",
+      "오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 보는 사이드프로젝트입니다. 기획, 아키텍처, 기술 스택을 AI와 대화하며 결정했고, 구현 대부분은 AI 기반 협업으로 진행했습니다.",
     period: "2026.07 - 2026.08",
-    role: "기획·설계(AI와 공동 결정) · 바이브 코딩",
+    role: "기획·설계(AI와 공동 결정) · AI 기반 협업",
     thumbnail: "/resources/img/projects/worth-it-auction/onboarding-1.webp",
     gif: "/resources/img/projects/worth-it-auction/onboarding-2.gif",
     images: ["/resources/img/projects/worth-it-auction/onboarding-3.webp"],
     shortName: "실시간 경매 시스템",
     highlights: [
       "참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황 표시",
-      "기획, 아키텍처, 스택은 AI와 함께 결정, 구현 대부분은 바이브 코딩",
+      "기획, 아키텍처, 스택은 AI와 함께 결정, 구현 대부분은 AI 기반 협업",
       "실제 행사 이용자 약 150명",
     ],
     size: "sm",
@@ -248,11 +256,12 @@ export const projects: Project[] = [
   {
     slug: "glimpse-of-epiphany",
     category: "personal",
+    kind: "personal",
     title: "glimpse-of-epiphany",
     description:
       "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 설계는 AI와 논의했고, 레이아웃과 컴포넌트 CSS를 직접 작성했습니다. 업로드 오류를 수정한 뒤에는 사진을 다시 올려 확인했습니다.",
     detail:
-      "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획, 구조, 스택을 AI와 논의했고 구현 대부분은 바이브 코딩입니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃과 컴포넌트의 CSS는 직접 작업했습니다.",
+      "행사 참가자가 휴대폰으로 올린 사진을 프로젝터에 표시하고 운영자가 노트북으로 관리하는 사이드프로젝트입니다. 기획, 구조, 스택을 AI와 논의했고 구현 대부분은 AI 기반 협업으로 진행했습니다. Figma MCP로 기본 틀을 잡은 뒤 레이아웃과 컴포넌트의 CSS는 직접 작업했습니다.",
     period: "2026.08",
     role: "기획·설계(AI와 논의) · CSS 작업 · 검증",
     shortName: "glimpse-of-epiphany",
@@ -273,6 +282,7 @@ export const projects: Project[] = [
   {
     slug: "admin-typescript-migration",
     category: "work",
+    kind: "work",
     title: "관리자 페이지 TypeScript 마이그레이션",
     description:
       "관리자 페이지 템플릿의 공통 레이아웃과 컴포넌트, 유틸리티를 TypeScript로 옮겼습니다.",
@@ -291,6 +301,7 @@ export const projects: Project[] = [
   {
     slug: "e4-edu-aos",
     category: "personal",
+    kind: "education",
     title: "E4.카드결제시스템실습프로젝트-AOS",
     description:
       "사내 카드결제 실습에서 Android 로그인 화면과 회원가입 화면을 만들고, FCM으로 거래 알림을 보냈습니다.",
@@ -304,6 +315,7 @@ export const projects: Project[] = [
   {
     slug: "e4-edu-ios",
     category: "personal",
+    kind: "education",
     title: "E4.카드결제시스템실습프로젝트-IOS",
     description:
       "사내 카드결제 실습에서 SwiftUI 회원가입 화면과 웹뷰의 카메라와 갤러리 연동을 구현했습니다.",
@@ -317,6 +329,7 @@ export const projects: Project[] = [
   {
     slug: "e4-edu-web",
     category: "personal",
+    kind: "education",
     title: "E4.카드결제시스템실습프로젝트-web",
     description:
       "사내 수습 기간에 Spring Boot로 카드결제 서버를 구축하고 React.js로 웹 화면을 개발했습니다.",
@@ -341,6 +354,7 @@ export const projects: Project[] = [
   {
     slug: "game-matching-site",
     category: "personal",
+    kind: "education",
     title: "Game Matching Site",
     description:
       "함께 게임할 사람을 찾는 서비스입니다. 카테고리 필터와 추천으로 파티를 찾고, 방을 만들어 실시간으로 대화할 수 있습니다. 게시판과 설문조사도 제공합니다.",
@@ -355,6 +369,7 @@ export const projects: Project[] = [
   {
     slug: "ho-eat",
     category: "personal",
+    kind: "education",
     title: "Ho Eat",
     description:
       "레시피를 올리고 서로 의견을 나누는 서비스입니다. 카테고리별로 인기 레시피를 볼 수 있습니다.",
@@ -368,6 +383,7 @@ export const projects: Project[] = [
   {
     slug: "mr-dog-ms-cat",
     category: "personal",
+    kind: "education",
     title: "Mr.강 & Ms.고",
     description:
       "부트캠프 최종 프로젝트에서 머신러닝(svm, tf-idf, knn)으로 두 가지 추천 기능을 만들었습니다. 설문 응답으로 강아지와 고양이 중 하나를 추천하고, 반려동물 소개글로 비슷한 성향의 친구를 찾았습니다. 사진 속 품종 분석에는 딥러닝(cnn)을 사용했습니다.",

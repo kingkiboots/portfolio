@@ -21,6 +21,7 @@ import {
   markHeroCanvasReady,
 } from "../model/intro-state";
 import { primaryButtonClass, textLinkClass } from "./link-styles";
+import { HeroMeta } from "./HeroMeta";
 
 // WebGL은 클라이언트에서만, 필요할 때 불러온다(정적 export라 서버 렌더가 없다).
 const HeroPlatesCanvas = dynamic(() => import("./canvas/HeroPlatesCanvas"), {
@@ -50,7 +51,7 @@ export function LayeredHero() {
   useSectionView(sectionRef, "about");
   const labelEls = useRef<(HTMLElement | null)[]>([]);
   const copyRef = useRef<HTMLDivElement>(null);
-  const giantRef = useRef<HTMLHeadingElement>(null);
+  const giantRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
   const invalidateRef = useRef<(() => void) | null>(null);
   const pointerRef = useRef({
@@ -259,9 +260,13 @@ export function LayeredHero() {
         ) : null}
 
         {/* 이름이 곧 큰 타이포다. 왼쪽 아래에 놓고, 유리판은 그 앞을 지나간다 */}
-        <h1 id="hero-heading" ref={giantRef} className="lh-heading">
-          <span className="lh-reveal-inner">김기현</span>
-        </h1>
+        {/* 재직 정보 줄과 이름을 한 덩어리로 둔다. 스크롤 시차는 이 덩어리에 건다 */}
+        <div ref={giantRef} className="lh-identity">
+          <HeroMeta />
+          <h1 id="hero-heading" className="lh-heading">
+            <span className="lh-reveal-inner">김기현</span>
+          </h1>
+        </div>
 
         <div ref={copyRef} className="lh-copy">
           <div className="lh-reveal-inner">
