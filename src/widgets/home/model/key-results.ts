@@ -47,6 +47,7 @@ const keyResultSources: KeyResultSource[] = [
   {
     value: "FCP 79% 감소",
     title: "관리자 페이지 템플릿 TypeScript 전환과 렌더링 개선",
+    note: "측정 환경: Lighthouse, 개선 전후 비교",
     slug: "admin-typescript-migration",
     anchor: "구현-내용",
   },

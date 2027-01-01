@@ -47,7 +47,7 @@ export const projectSeo: Record<string, ProjectSeo> = {
   },
   "worth-it-auction": {
     description:
-      "2026.07부터 2026.08까지 개발한 사이드프로젝트입니다. 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 봅니다. 기획은 AI와 함께 결정했고 구현 대부분은 바이브 코딩으로 진행했습니다.",
+      "2026.07부터 2026.08까지 개발한 사이드프로젝트입니다. 오프라인 행사 참가자가 휴대폰으로 입찰하고 현장 TV로 경매 상황을 봅니다. 기획은 AI와 함께 결정했고 구현 대부분은 AI 기반 협업으로 진행했습니다.",
     temporalCoverage: "2026-07/2026-08",
   },
   "glimpse-of-epiphany": {
